@@ -1,0 +1,388 @@
+"""Knowledge base configuration settings.
+
+This module provides knowledge base related configuration properties.
+
+Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
+All Rights Reserved
+Proprietary License
+"""
+
+from typing import TYPE_CHECKING, Any
+
+from config.cos_env_prefix import cos_feature_prefix
+from utils.public_https_url import (
+    normalize_external_base_url,
+    public_background_base_url,
+    strip_public_bind_port,
+)
+
+
+class KnowledgeConfigMixin:
+    """Mixin class for knowledge base configuration properties.
+
+    This mixin expects the class to inherit from BaseConfig or provide
+    a _get_cached_value method.
+    """
+
+    if TYPE_CHECKING:
+
+        def _get_cached_value(self, _key: str, _default: Any = None) -> Any:
+            """Type stub: method provided by BaseConfig."""
+            raise NotImplementedError
+
+    @property
+    def DASHSCOPE_RERANK_MODEL(self) -> str:
+        """DashScope rerank model (qwen3-rerank recommended)"""
+        return self._get_cached_value("DASHSCOPE_RERANK_MODEL", "qwen3-rerank")
+
+    @property
+    def DEFAULT_RETRIEVAL_METHOD(self) -> str:
+        """Default retrieval method (semantic, keyword, hybrid)"""
+        return self._get_cached_value("DEFAULT_RETRIEVAL_METHOD", "hybrid")
+
+    @property
+    def HYBRID_VECTOR_WEIGHT(self) -> float:
+        """Weight for vector search in hybrid search"""
+        return float(self._get_cached_value("HYBRID_VECTOR_WEIGHT", "0.5"))
+
+    @property
+    def HYBRID_KEYWORD_WEIGHT(self) -> float:
+        """Weight for keyword search in hybrid search"""
+        return float(self._get_cached_value("HYBRID_KEYWORD_WEIGHT", "0.5"))
+
+    @property
+    def USE_RERANK_MODEL(self) -> bool:
+        """Use rerank model vs weighted scores (deprecated: use RERANKING_MODE instead)"""
+        return self._get_cached_value("USE_RERANK_MODEL", "true").lower() == "true"
+
+    @property
+    def RERANKING_MODE(self) -> str:
+        """Reranking mode: 'reranking_model', 'weighted_score', or 'none'"""
+        return self._get_cached_value("RERANKING_MODE", "reranking_model")
+
+    @property
+    def KB_RETRIEVAL_RPM(self) -> int:
+        """Knowledge base retrieval requests per minute per user"""
+        try:
+            return int(self._get_cached_value("KB_RETRIEVAL_RPM", "60"))
+        except (ValueError, TypeError):
+            return 60
+
+    @property
+    def KB_EMBEDDING_RPM(self) -> int:
+        """Knowledge base embedding generation per minute per user"""
+        try:
+            return int(self._get_cached_value("KB_EMBEDDING_RPM", "100"))
+        except (ValueError, TypeError):
+            return 100
+
+    @property
+    def KB_UPLOAD_PER_HOUR(self) -> int:
+        """Knowledge base document uploads per hour per user"""
+        try:
+            return int(self._get_cached_value("KB_UPLOAD_PER_HOUR", "10"))
+        except (ValueError, TypeError):
+            return 10
+
+    @property
+    def DASHSCOPE_MULTIMODAL_MODEL(self) -> str:
+        """DashScope multimodal embedding model (for image/video embeddings)"""
+        return self._get_cached_value("DASHSCOPE_MULTIMODAL_MODEL", "tongyi-embedding-vision-plus")
+
+    @property
+    def DASHSCOPE_VISION_MODEL(self) -> str:
+        """DashScope multimodal model for image OCR / understanding (document ingestion).
+
+        Native vision-language model used by the document processor to read image
+        sources and OCR rasterized scanned-PDF pages. Defaults to ``qwen3.8-flash``;
+        override with ``DASHSCOPE_VISION_MODEL``.
+        """
+        return self._get_cached_value("DASHSCOPE_VISION_MODEL", "qwen3.8-flash")
+
+    @property
+    def LIBREOFFICE_PATH(self) -> str:
+        """Optional absolute path to LibreOffice ``soffice`` for legacy .doc/.ppt/.xls."""
+        return self._get_cached_value("LIBREOFFICE_PATH", "")
+
+    @property
+    def DASHSCOPE_ASR_FILETRANS_MODEL(self) -> str:
+        """DashScope async recording-file transcription model for audio sources.
+
+        Used for batch (submit/poll) transcription of uploaded audio files.
+        Defaults to ``fun-asr-flash-2026-06-15``; override with
+        ``DASHSCOPE_ASR_FILETRANS_MODEL``.
+        """
+        return self._get_cached_value("DASHSCOPE_ASR_FILETRANS_MODEL", "fun-asr-flash-2026-06-15")
+
+    @property
+    def KNOWLEDGE_AUDIO_PUBLIC_BASE(self) -> str:
+        """Public base URL DashScope uses to fetch hosted audio for transcription.
+
+        The async ASR API only accepts publicly reachable URLs. An explicit
+        ``KNOWLEDGE_AUDIO_PUBLIC_BASE`` wins. Otherwise the same public origin
+        as temp-image links is used: ``EXTERNAL_BASE_URL``, then
+        ``EXTERNAL_HOST`` without the process bind port. A public host is
+        https. Must be reachable from Alibaba Cloud.
+        """
+        override = self._get_cached_value("KNOWLEDGE_AUDIO_PUBLIC_BASE", "")
+        if isinstance(override, str) and override.strip():
+            normalized = normalize_external_base_url(override)
+            chosen = normalized or override.strip().rstrip("/")
+            return strip_public_bind_port(chosen)
+        return public_background_base_url()
+
+    @property
+    def RERANK_SCORE_THRESHOLD(self) -> float:
+        """Minimum score threshold for reranked results"""
+        return float(self._get_cached_value("RERANK_SCORE_THRESHOLD", "0.5"))
+
+    @property
+    def RETRIEVAL_PARALLEL_WORKERS(self) -> int:
+        """Number of parallel workers for hybrid search"""
+        return int(self._get_cached_value("RETRIEVAL_PARALLEL_WORKERS", "2"))
+
+    @property
+    def CHUNK_SIZE(self) -> int:
+        """Tokens per chunk"""
+        return int(self._get_cached_value("CHUNK_SIZE", "500"))
+
+    @property
+    def CHUNK_OVERLAP(self) -> int:
+        """Overlap tokens between chunks"""
+        return int(self._get_cached_value("CHUNK_OVERLAP", "50"))
+
+    @property
+    def MAX_DOCUMENTS_PER_USER(self) -> int:
+        """Personal-knowledge files per user. Document Summary extracts are not included."""
+        return int(self._get_cached_value("MAX_DOCUMENTS_PER_USER", "30"))
+
+    @property
+    def MAX_FILE_SIZE(self) -> int:
+        """Maximum file size in bytes (50MB)."""
+        return int(self._get_cached_value("MAX_FILE_SIZE", "52428800"))
+
+    @property
+    def MAX_STORAGE_PER_USER(self) -> int:
+        """Maximum storage per user in bytes (1.5GB, ten 50MB files in each of three folders)."""
+        return int(self._get_cached_value("MAX_STORAGE_PER_USER", "1572864000"))
+
+    @property
+    def MAX_CHUNKS_PER_USER(self) -> int:
+        """Maximum chunks per user"""
+        return int(self._get_cached_value("MAX_CHUNKS_PER_USER", "1000"))
+
+    @property
+    def KNOWLEDGE_STORAGE_DIR(self) -> str:
+        """Directory for storing knowledge documents"""
+        return self._get_cached_value("KNOWLEDGE_STORAGE_DIR", "./storage/knowledge_documents")
+
+    @property
+    def COS_DOCUMENTS_ENABLED(self) -> bool:
+        """Store Document Summary extracted markdown in Tencent COS when configured."""
+        return self._get_cached_value("COS_DOCUMENTS_ENABLED", "true").lower() == "true"
+
+    @property
+    def COS_DOCUMENTS_PREFIX(self) -> str:
+        """COS key prefix for Document Summary extracted markdown.
+
+        Defaults to ``{env}/documents`` (see ``cos_feature_prefix``). Objects are
+        UUID-keyed. Access is always via ownership-checked APIs.
+        """
+        return cos_feature_prefix(
+            "documents",
+            self._get_cached_value("COS_DOCUMENTS_PREFIX", ""),
+        )
+
+    @property
+    def COS_SHOWCASE_ENABLED(self) -> bool:
+        """Private-bucket Showcase media (presigned PUT/GET). Default on; local if COS auth missing."""
+        return self._get_cached_value("COS_SHOWCASE_ENABLED", "true").lower() == "true"
+
+    @property
+    def COS_SHOWCASE_PREFIX(self) -> str:
+        """COS key prefix for Showcase posts. Default ``{env}/showcase``."""
+        return cos_feature_prefix(
+            "showcase",
+            self._get_cached_value("COS_SHOWCASE_PREFIX", ""),
+        )
+
+    @property
+    def COS_SHOWCASE_PRESIGN_PUT_TTL(self) -> int:
+        """Seconds for browser→COS presigned PUT URLs (short-lived)."""
+        return int(self._get_cached_value("COS_SHOWCASE_PRESIGN_PUT_TTL", "900"))
+
+    @property
+    def COS_SHOWCASE_PRESIGN_GET_TTL(self) -> int:
+        """Seconds for COS→browser presigned GET URLs (short-lived)."""
+        return int(self._get_cached_value("COS_SHOWCASE_PRESIGN_GET_TTL", "300"))
+
+    @property
+    def COS_ZHIHUI_ENABLED(self) -> bool:
+        """Private-bucket ZhiHui (智绘) media. Default on; local if COS auth missing."""
+        return self._get_cached_value("COS_ZHIHUI_ENABLED", "true").lower() == "true"
+
+    @property
+    def COS_ZHIHUI_PREFIX(self) -> str:
+        """COS key prefix for ZhiHui generations. Default ``{env}/zhihui``."""
+        return cos_feature_prefix(
+            "zhihui",
+            self._get_cached_value("COS_ZHIHUI_PREFIX", ""),
+        )
+
+    @property
+    def COS_ZHIHUI_PRESIGN_GET_TTL(self) -> int:
+        """Seconds for COS→browser presigned GET URLs (short-lived)."""
+        return int(self._get_cached_value("COS_ZHIHUI_PRESIGN_GET_TTL", "300"))
+
+    @property
+    def COS_TEMP_IMAGES_PREFIX(self) -> str:
+        """COS key prefix for generate_dingtalk / MindMate preview PNGs."""
+        return cos_feature_prefix(
+            "temp_images",
+            self._get_cached_value("COS_TEMP_IMAGES_PREFIX", ""),
+        )
+
+    @property
+    def COS_TEMP_IMAGES_URL_TTL_SECONDS(self) -> int:
+        """Signed /api/temp_images URL lifetime when COS holds the durable copy."""
+        return int(self._get_cached_value("COS_TEMP_IMAGES_URL_TTL_SECONDS", "315360000"))
+
+    @property
+    def FILE_CENTER_WIKI_COMPILE(self) -> bool:
+        """Compile a per-package wiki (markdown on disk) after chunk indexing (v2a)."""
+        return self._get_cached_value("FILE_CENTER_WIKI_COMPILE", "true").lower() == "true"
+
+
+class TrainingCosConfigMixin:
+    """COS knobs for 校本培训 course folders."""
+
+    if TYPE_CHECKING:
+
+        def _get_cached_value(self, _key: str, _default: Any = None) -> Any:
+            """Type stub: method provided by BaseConfig."""
+            raise NotImplementedError
+
+    @property
+    def COS_TRAINING_ENABLED(self) -> bool:
+        """Private-bucket training course media. Default on; local if COS auth missing."""
+        return self._get_cached_value("COS_TRAINING_ENABLED", "true").lower() == "true"
+
+    @property
+    def COS_TRAINING_PREFIX(self) -> str:
+        """COS key prefix for training course folders. Default ``{env}/training``."""
+        return cos_feature_prefix(
+            "training",
+            self._get_cached_value("COS_TRAINING_PREFIX", ""),
+        )
+
+    @property
+    def COS_TRAINING_PRESIGN_PUT_TTL(self) -> int:
+        """Seconds for browser→COS presigned PUT URLs (short-lived)."""
+        return int(self._get_cached_value("COS_TRAINING_PRESIGN_PUT_TTL", "900"))
+
+    @property
+    def COS_TRAINING_PRESIGN_GET_TTL(self) -> int:
+        """Seconds for COS→browser presigned GET URLs (short-lived)."""
+        return int(self._get_cached_value("COS_TRAINING_PRESIGN_GET_TTL", "300"))
+
+    @property
+    def COURSE_BUILDER_LOAD_FROM_COS(self) -> bool:
+        """True: browser talks to COS (GET 302, PUT presign). False: API serves and accepts bytes."""
+        return self._get_cached_value("COURSE_BUILDER_LOAD_FROM_COS", "true").lower() == "true"
+
+
+class WorkshopCosConfigMixin:
+    """COS knobs for 研习社 chat attachments (bytes only; message text stays in PG)."""
+
+    if TYPE_CHECKING:
+
+        def _get_cached_value(self, _key: str, _default: Any = None) -> Any:
+            """Type stub: method provided by BaseConfig."""
+            raise NotImplementedError
+
+    @property
+    def COS_WORKSHOP_ENABLED(self) -> bool:
+        """Private-bucket workshop attachments. Default on; local if COS auth missing."""
+        return self._get_cached_value("COS_WORKSHOP_ENABLED", "true").lower() == "true"
+
+    @property
+    def COS_WORKSHOP_PREFIX(self) -> str:
+        """COS key prefix for 研习社 files. Default ``{env}/workshop``."""
+        return cos_feature_prefix(
+            "workshop",
+            self._get_cached_value("COS_WORKSHOP_PREFIX", ""),
+        )
+
+    @property
+    def COS_WORKSHOP_PRESIGN_GET_TTL(self) -> int:
+        """Seconds for COS→browser presigned GET URLs (short-lived)."""
+        return int(self._get_cached_value("COS_WORKSHOP_PRESIGN_GET_TTL", "300"))
+
+
+class SeminarCosConfigMixin:
+    """COS knobs for MindMate seminar files (bytes only; chat text stays in PG)."""
+
+    if TYPE_CHECKING:
+
+        def _get_cached_value(self, _key: str, _default: Any = None) -> Any:
+            """Type stub: method provided by BaseConfig."""
+            raise NotImplementedError
+
+    @property
+    def COS_SEMINAR_ENABLED(self) -> bool:
+        """Private-bucket seminar files. Default on; local if COS auth missing."""
+        return self._get_cached_value("COS_SEMINAR_ENABLED", "true").lower() == "true"
+
+    @property
+    def COS_SEMINAR_PREFIX(self) -> str:
+        """COS key prefix for seminar files. Default ``{env}/mindmate``."""
+        return cos_feature_prefix(
+            "mindmate",
+            self._get_cached_value("COS_SEMINAR_PREFIX", ""),
+        )
+
+
+class LearningSpaceCosConfigMixin:
+    """COS knobs for Learning Space instruction images (bytes only; refs stay in PG)."""
+
+    if TYPE_CHECKING:
+
+        def _get_cached_value(self, _key: str, _default: Any = None) -> Any:
+            """Type stub: method provided by BaseConfig."""
+            raise NotImplementedError
+
+    @property
+    def COS_LEARNING_SPACE_ENABLED(self) -> bool:
+        """Private-bucket assignment images. Default on; local if COS auth missing."""
+        return self._get_cached_value("COS_LEARNING_SPACE_ENABLED", "true").lower() == "true"
+
+    @property
+    def COS_LEARNING_SPACE_PREFIX(self) -> str:
+        """COS key prefix for Learning Space images. Default ``{env}/learning-space``."""
+        return cos_feature_prefix(
+            "learning-space",
+            self._get_cached_value("COS_LEARNING_SPACE_PREFIX", ""),
+        )
+
+    @property
+    def COS_LEARNING_SPACE_PRESIGN_GET_TTL(self) -> int:
+        """Seconds for COS→browser presigned GET URLs (short-lived)."""
+        return int(self._get_cached_value("COS_LEARNING_SPACE_PRESIGN_GET_TTL", "300"))
+
+    @property
+    def COS_COURSE_RESOURCE_ENABLED(self) -> bool:
+        """Private-bucket WorkBuddy course sites. Default on; local if COS auth missing."""
+        return self._get_cached_value("COS_COURSE_RESOURCE_ENABLED", "true").lower() == "true"
+
+    @property
+    def COS_COURSE_RESOURCE_PREFIX(self) -> str:
+        """COS key prefix for AI course resources. Default ``{env}/course-resources``."""
+        return cos_feature_prefix(
+            "course-resources",
+            self._get_cached_value("COS_COURSE_RESOURCE_PREFIX", ""),
+        )
+
+    @property
+    def COS_CLIP_TEACHING_PREFIX(self) -> str:
+        """Shared COS folder for clip video and decks. The same objects on every server."""
+        return "shared/clip-teaching"

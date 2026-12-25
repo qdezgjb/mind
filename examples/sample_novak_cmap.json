@@ -1,0 +1,263 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "title": "Why Do We Have Seasons? (Novak & Cañas Classic Example)",
+    "title_zh": "为什么会有四季？（诺瓦克与卡尼亚斯经典层级概念图原型）",
+    "focus_question": "Why do we have seasons?",
+    "focus_question_zh": "为什么地球上会有四季变化？",
+    "domain": "Earth Science / Astronomy",
+    "source_reference": "Novak, J. D. & Cañas, A. J. (2008), Figure 5 (examples/images/02_why_do_we_have_seasons.png)",
+    "layout_direction": "TB"
+  },
+  "concepts": [
+    {
+      "id": "c1",
+      "label": "Seasons",
+      "label_zh": "四季",
+      "level": 0,
+      "node_type": "concept",
+      "branch_group": "root"
+    },
+    {
+      "id": "c2",
+      "label": "Amount of Sunlight",
+      "label_zh": "太阳光照量",
+      "level": 1,
+      "node_type": "concept",
+      "branch_group": "core_driver"
+    },
+    {
+      "id": "c3",
+      "label": "Seasonal Temperature Variations",
+      "label_zh": "季节性温度变化",
+      "level": 1,
+      "node_type": "concept",
+      "branch_group": "effect"
+    },
+    {
+      "id": "c4",
+      "label": "Length of Day",
+      "label_zh": "白昼长度",
+      "level": 2,
+      "node_type": "concept",
+      "branch_group": "day_length"
+    },
+    {
+      "id": "c5",
+      "label": "Height of Sun above Horizon",
+      "label_zh": "太阳地平高度",
+      "level": 2,
+      "node_type": "concept",
+      "branch_group": "sun_height"
+    },
+    {
+      "id": "c6",
+      "label": "Summer",
+      "label_zh": "夏季",
+      "level": 3,
+      "node_type": "example",
+      "branch_group": "season_summer"
+    },
+    {
+      "id": "c7",
+      "label": "Winter",
+      "label_zh": "冬季",
+      "level": 3,
+      "node_type": "example",
+      "branch_group": "season_winter"
+    },
+    {
+      "id": "c8",
+      "label": "23.5 Degrees Tilt of Axis",
+      "label_zh": "地轴23.5度倾角",
+      "level": 3,
+      "node_type": "concept",
+      "branch_group": "axial_tilt"
+    },
+    {
+      "id": "c9",
+      "label": "Position in Orbit",
+      "label_zh": "公转轨道位置",
+      "level": 3,
+      "node_type": "concept",
+      "branch_group": "orbital_position"
+    },
+    {
+      "id": "c10",
+      "label": "Sun",
+      "label_zh": "太阳",
+      "level": 4,
+      "node_type": "concept",
+      "branch_group": "astronomical_anchor"
+    },
+    {
+      "id": "c11",
+      "label": "Slight variation in distance",
+      "label_zh": "日地距离微小变化",
+      "level": 4,
+      "node_type": "concept",
+      "branch_group": "orbital_position"
+    },
+    {
+      "id": "c12",
+      "label": "Negligible Effect",
+      "label_zh": "可忽略的影响",
+      "level": 4,
+      "node_type": "concept",
+      "branch_group": "orbital_position"
+    }
+  ],
+  "linking_phrases": [
+    {
+      "id": "lp1",
+      "label": "are determined by",
+      "label_zh": "决定于",
+      "proposition_type": "dynamic",
+      "is_cross_link": false
+    },
+    {
+      "id": "lp2",
+      "label": "results in",
+      "label_zh": "导致",
+      "proposition_type": "dynamic",
+      "is_cross_link": false
+    },
+    {
+      "id": "lp3",
+      "label": "is determined by",
+      "label_zh": "决定于",
+      "proposition_type": "dynamic",
+      "is_cross_link": false
+    },
+    {
+      "id": "lp4",
+      "label": "is longer in",
+      "label_zh": "更长于",
+      "proposition_type": "static",
+      "is_cross_link": false
+    },
+    {
+      "id": "lp5",
+      "label": "is shorter in",
+      "label_zh": "更短于",
+      "proposition_type": "static",
+      "is_cross_link": true
+    },
+    {
+      "id": "lp6",
+      "label": "is higher in",
+      "label_zh": "更高在",
+      "proposition_type": "static",
+      "is_cross_link": true
+    },
+    {
+      "id": "lp7",
+      "label": "is lower in",
+      "label_zh": "更低在",
+      "proposition_type": "static",
+      "is_cross_link": false
+    },
+    {
+      "id": "lp8",
+      "label": "is determined by",
+      "label_zh": "共同决定于",
+      "proposition_type": "dynamic",
+      "is_cross_link": true,
+      "note": "Shared M-to-N linking phrase: both Length of Day and Height of Sun converge here and fan out to Axial Tilt and Position in Orbit."
+    },
+    {
+      "id": "lp9",
+      "label": "in summer points toward",
+      "label_zh": "在夏季指向",
+      "proposition_type": "dynamic",
+      "is_cross_link": false
+    },
+    {
+      "id": "lp10",
+      "label": "axis points towards or away from",
+      "label_zh": "使地轴指向或背离",
+      "proposition_type": "dynamic",
+      "is_cross_link": true
+    },
+    {
+      "id": "lp11",
+      "label": "with",
+      "label_zh": "伴随",
+      "proposition_type": "static",
+      "is_cross_link": false
+    },
+    {
+      "id": "lp12",
+      "label": "to",
+      "label_zh": "相对于",
+      "proposition_type": "static",
+      "is_cross_link": true
+    },
+    {
+      "id": "lp13",
+      "label": "has",
+      "label_zh": "仅具有",
+      "proposition_type": "dynamic",
+      "is_cross_link": false
+    }
+  ],
+  "connections": [
+    { "from": "c1", "to": "lp1" },
+    { "from": "lp1", "to": "c2" },
+    { "from": "c2", "to": "lp2" },
+    { "from": "lp2", "to": "c3" },
+    { "from": "c2", "to": "lp3" },
+    { "from": "lp3", "to": "c4" },
+    { "from": "lp3", "to": "c5" },
+    { "from": "c4", "to": "lp4" },
+    { "from": "lp4", "to": "c6" },
+    { "from": "c4", "to": "lp5" },
+    { "from": "lp5", "to": "c7" },
+    { "from": "c5", "to": "lp6" },
+    { "from": "lp6", "to": "c6" },
+    { "from": "c5", "to": "lp7" },
+    { "from": "lp7", "to": "c7" },
+    { "from": "c4", "to": "lp8" },
+    { "from": "c5", "to": "lp8" },
+    { "from": "lp8", "to": "c8" },
+    { "from": "lp8", "to": "c9" },
+    { "from": "c8", "to": "lp9" },
+    { "from": "lp9", "to": "c10" },
+    { "from": "c9", "to": "lp10" },
+    { "from": "lp10", "to": "c10" },
+    { "from": "c9", "to": "lp11" },
+    { "from": "lp11", "to": "c11" },
+    { "from": "c11", "to": "lp12" },
+    { "from": "lp12", "to": "c10" },
+    { "from": "c11", "to": "lp13" },
+    { "from": "lp13", "to": "c12" }
+  ],
+  "propositions": [
+    { "from": "c1", "linking_phrase": "lp1", "to": "c2", "statement": "Seasons are determined by Amount of Sunlight." },
+    { "from": "c2", "linking_phrase": "lp2", "to": "c3", "statement": "Amount of Sunlight results in Seasonal Temperature Variations." },
+    { "from": "c2", "linking_phrase": "lp3", "to": "c4", "statement": "Amount of Sunlight is determined by Length of Day." },
+    { "from": "c2", "linking_phrase": "lp3", "to": "c5", "statement": "Amount of Sunlight is determined by Height of Sun above Horizon." },
+    { "from": "c4", "linking_phrase": "lp4", "to": "c6", "statement": "Length of Day is longer in Summer." },
+    { "from": "c4", "linking_phrase": "lp5", "to": "c7", "statement": "Length of Day is shorter in Winter." },
+    { "from": "c5", "linking_phrase": "lp6", "to": "c6", "statement": "Height of Sun above Horizon is higher in Summer." },
+    { "from": "c5", "linking_phrase": "lp7", "to": "c7", "statement": "Height of Sun above Horizon is lower in Winter." },
+    { "from": "c4", "linking_phrase": "lp8", "to": "c8", "statement": "Length of Day is determined by 23.5 Degrees Tilt of Axis." },
+    { "from": "c4", "linking_phrase": "lp8", "to": "c9", "statement": "Length of Day is determined by Position in Orbit." },
+    { "from": "c5", "linking_phrase": "lp8", "to": "c8", "statement": "Height of Sun above Horizon is determined by 23.5 Degrees Tilt of Axis." },
+    { "from": "c5", "linking_phrase": "lp8", "to": "c9", "statement": "Height of Sun above Horizon is determined by Position in Orbit." },
+    { "from": "c8", "linking_phrase": "lp9", "to": "c10", "statement": "23.5 Degrees Tilt of Axis in summer points toward Sun." },
+    { "from": "c9", "linking_phrase": "lp10", "to": "c10", "statement": "Position in Orbit axis points towards or away from Sun." },
+    { "from": "c9", "linking_phrase": "lp11", "to": "c11", "statement": "Position in Orbit with Slight variation in distance." },
+    { "from": "c11", "linking_phrase": "lp12", "to": "c10", "statement": "Slight variation in distance to Sun." },
+    { "from": "c11", "linking_phrase": "lp13", "to": "c12", "statement": "Slight variation in distance has Negligible Effect." }
+  ],
+  "quality_metrics_summary": {
+    "concept_count": 12,
+    "linking_phrase_count": 13,
+    "proposition_count": 17,
+    "hierarchy_levels": 5,
+    "dynamic_proposition_count": 11,
+    "dynamic_proposition_ratio": 0.65,
+    "topology_class_kinchin": "Net (Hierarchical Network)"
+  }
+}

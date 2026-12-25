@@ -1,0 +1,829 @@
+/* Vue Flow base styles */
+@import '@vue-flow/core/dist/style.css';
+@import '@vue-flow/core/dist/theme-default.css';
+@import '@vue-flow/minimap/dist/style.css';
+
+.diagram-canvas {
+  position: relative;
+  min-height: 0;
+}
+
+.diagram-canvas > .vue-flow-wrapper,
+.diagram-canvas .vue-flow,
+.diagram-canvas .vue-flow__container {
+  min-height: 0;
+}
+
+/* Pointer mode: default arrow on empty canvas (Vue Flow sets grab when pan-on-drag is enabled). */
+.diagram-canvas:not(.diagram-canvas--hand-tool) .vue-flow__pane.draggable,
+.diagram-canvas:not(.diagram-canvas--hand-tool) .vue-flow__pane.selection {
+  cursor: default;
+}
+
+.diagram-canvas:not(.diagram-canvas--hand-tool) .vue-flow__pane.dragging {
+  cursor: grabbing;
+}
+
+/* Browse viewer: drag the pane to pan, click a node to select it. */
+.diagram-canvas.diagram-canvas--browse .vue-flow__pane.draggable,
+.diagram-canvas.diagram-canvas--browse .vue-flow__pane.selection {
+  cursor: grab;
+}
+
+.diagram-canvas.diagram-canvas--browse .vue-flow__pane.dragging {
+  cursor: grabbing;
+}
+
+.diagram-canvas.diagram-canvas--browse .vue-flow__node {
+  cursor: pointer;
+}
+
+/* Hand tool: grab to pan the canvas. */
+.diagram-canvas.diagram-canvas--hand-tool .vue-flow__pane.draggable {
+  cursor: grab;
+}
+
+.diagram-canvas.diagram-canvas--hand-tool .vue-flow__pane.dragging {
+  cursor: grabbing;
+}
+
+/* Trackpad: two-finger pan should grab even when the gesture starts on a node. */
+.diagram-canvas.diagram-canvas--hand-tool .vue-flow__node,
+.diagram-canvas.diagram-canvas--hand-tool .vue-flow__edge {
+  cursor: grab;
+}
+
+.diagram-canvas.diagram-canvas--hand-tool .vue-flow__pane.dragging .vue-flow__node,
+.diagram-canvas.diagram-canvas--hand-tool .vue-flow__pane.dragging .vue-flow__edge {
+  cursor: grabbing;
+}
+
+.vue-flow-wrapper {
+  transition: filter 0.2s ease;
+}
+
+.vue-flow-wrapper.wireframe-mode--export-instant {
+  transition: none !important;
+}
+
+.vue-flow-wrapper.wireframe-mode {
+  filter: grayscale(1);
+}
+
+.vue-flow-wrapper.export-raster-capture .vue-flow,
+.vue-flow-wrapper.export-raster-capture .vue-flow__pane {
+  background: transparent !important;
+}
+
+.vue-flow-wrapper.export-raster-capture .vue-flow__background {
+  display: none !important;
+}
+
+/* Worksheet 不含答案. html-to-image clones this wrapper and inlines computed style. */
+.vue-flow-wrapper.mg-export-sheet-answers-hidden .learning-sheet-overlay {
+  display: none !important;
+}
+
+.vue-flow-wrapper.mg-export-sheet-answers-hidden .learning-sheet-blanked {
+  visibility: hidden !important;
+}
+
+/* Mind map v2 paints its own outline. Drop a toolbar grayscale filter if both are on.
+   Other diagrams: diagramCanvasExportOutline.css. */
+.diagram-canvas.mind-map-canvas .vue-flow-wrapper.export-outline-wireframe {
+  filter: none;
+}
+
+/* Concept map link preview pill (matches ConceptNode styling) */
+.concept-map-link-preview-pill {
+  fill: #e3f2fd;
+  stroke: #4e79a7;
+  stroke-width: 2;
+}
+.dark .concept-map-link-preview-pill {
+  fill: #1f2937;
+  stroke: #5a8fc7;
+}
+
+/* All diagrams: hide Vue Flow's default blue selection box, use pulse glow animation instead */
+.diagram-canvas .vue-flow__nodesselection,
+.diagram-canvas .vue-flow__nodesselection-rect {
+  display: none !important;
+}
+
+/* Mind map: show rubber-band selection rectangle in pointer mode */
+.diagram-canvas.mind-map-canvas .vue-flow__nodesselection,
+.diagram-canvas.mind-map-canvas .vue-flow__nodesselection-rect {
+  display: block !important;
+}
+
+/* Mobile / e-blackboard: browser must not scroll; custom touch owns pan/pinch.
+ * iOS treats a still finger as text selection unless the callout is off. */
+.diagram-canvas.canvas-touch,
+.diagram-canvas.canvas-touch .vue-flow__viewport,
+.diagram-canvas.canvas-touch .vue-flow__node,
+.diagram-canvas.canvas-touch .inline-edit-display {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.diagram-canvas.canvas-touch .inline-edit-input,
+.diagram-canvas.canvas-touch textarea,
+.diagram-canvas.canvas-touch input {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+/* Phone pan owns the one-finger drag. Laptop and board still box-select. */
+.diagram-canvas.canvas-touch.mind-map-canvas.canvas-mobile-pan .vue-flow__nodesselection,
+.diagram-canvas.canvas-touch.mind-map-canvas.canvas-mobile-pan .vue-flow__nodesselection-rect {
+  display: none !important;
+}
+
+.diagram-canvas.mind-map-canvas .vue-flow__nodesselection-rect {
+  background: rgba(59, 130, 246, 0.08);
+  border: 1px solid rgba(59, 130, 246, 0.45);
+  border-radius: 4px;
+}
+
+.diagram-canvas .canvas-board-marquee {
+  position: absolute;
+  z-index: 35;
+  pointer-events: none;
+  background: rgba(59, 130, 246, 0.08);
+  border: 1px solid rgba(59, 130, 246, 0.45);
+  border-radius: 4px;
+}
+
+/* Default node selection: pulse glow animation (same as circle map, concept map) */
+.vue-flow__node.selected {
+  box-shadow: none !important;
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+/* Circle nodes: circular wrapper so any outline follows circle shape; pulse animation when selected */
+.vue-flow__node-circle {
+  border-radius: 50% !important;
+  overflow: visible;
+}
+
+/* Double-bubble capsules stay pills when they hold a thumbnail. */
+.vue-flow__node-circle:has(.circle-node--capsule.circle-node--image) {
+  border-radius: 9999px !important;
+  overflow: visible;
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 8px rgba(102, 126, 234, 0.6))
+      drop-shadow(0 0 4px rgba(102, 126, 234, 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 16px rgba(102, 126, 234, 0.9))
+      drop-shadow(0 0 8px rgba(102, 126, 234, 0.7));
+  }
+}
+
+.vue-flow__node-circle.selected {
+  box-shadow: none !important;
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+/*
+ * pulseGlow uses `filter`, and WebKit drops text-decoration inside a filtered
+ * ancestor. On a touch canvas the node stays selected while the toolbar is
+ * open, so underline and strikethrough would never show. A ring does not.
+ */
+.diagram-canvas.canvas-touch .vue-flow__node.selected,
+.diagram-canvas.canvas-touch .vue-flow__node-circle.selected {
+  animation: none !important;
+  filter: none !important;
+  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.75) !important;
+}
+
+/* Smooth transitions */
+.vue-flow__node {
+  transition:
+    box-shadow 0.2s ease,
+    filter 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* Suppress position animation while a measure-batch settles after loadFromSpec */
+.diagram-canvas--bulk-load .vue-flow__node {
+  transition: none;
+}
+
+/* Body-teleported node chrome sits above the in-canvas freeze overlay. */
+html.mg-export-capturing .node-floating-toolbar,
+html.mg-export-capturing .nft-dropdown-menu,
+html.mg-export-capturing .nft-color-panel,
+html.mg-export-capturing .mind-map-add-overlay,
+html.mg-export-capturing .mind-map-collapse-overlay,
+html.mg-export-capturing .mm-summary-toolbar,
+html.mg-export-capturing .context-menu,
+html.mg-export-capturing .ls-session-bar {
+  pointer-events: none !important;
+}
+
+.diagram-canvas__export-freeze {
+  position: absolute;
+  inset: 0;
+  z-index: 4800;
+  cursor: wait;
+}
+
+/* Mind map: allow four-directional + handles to extend outside node bounds */
+.vue-flow__node-branch:has(.mind-map-node),
+.vue-flow__node-branch:has(.mind-map-legacy-node),
+.vue-flow__node-topic:has(.mind-map-topic-node),
+.vue-flow__node-topic:has(.topic-node.pill-shape) {
+  overflow: visible !important;
+}
+
+/* Boundary node styling - ensure it's visible and not clipped */
+.vue-flow__node-boundary {
+  overflow: visible !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  z-index: -1 !important;
+}
+
+/* Ensure boundary node doesn't interfere with other nodes */
+.vue-flow__node-boundary:hover {
+  box-shadow: none !important;
+}
+
+/* Boundary nodes should never show selection */
+.vue-flow__node-boundary.selected {
+  box-shadow: none !important;
+  filter: none !important;
+  animation: none !important;
+}
+
+/* Multi-flow map node selection - matches circle map approach */
+/* Use :has() selector to target wrapper when it contains multi-flow-map-node component */
+/* This is the SAME approach as circle map - target by node type classes */
+.vue-flow__node-flow.selected:has(.multi-flow-map-node),
+.vue-flow__node-topic.selected:has(.multi-flow-map-node) {
+  box-shadow: none !important;
+  border: none !important;
+  outline: none !important;
+  filter: drop-shadow(0 0 8px rgba(102, 126, 234, 0.6))
+    drop-shadow(0 0 4px rgba(102, 126, 234, 0.4)) !important;
+  animation: pulseGlow 2s ease-in-out infinite !important;
+}
+
+/* ── Workshop collab: marching ants on the remote-edited node's shape ─────
+ *
+ * Ants render on the painted node chrome so the stroke follows pills,
+ * capsules, and circles — not the Vue Flow wrapper rectangle.
+ * V2 mind-map topic/branch (and other LlmPhaseRing hosts) wrap chrome in
+ * `.llm-phase-ring`; ants must skip that ring and paint the inner node.
+ * The Vue Flow wrapper supplies `--workshop-ant-color` / `--editor-color`
+ * (the participant's assigned collab color) plus a sticker on the top border.
+ *
+ * While a peer is editing, suppress the selection pulse on the wrapper so only
+ * the ant border reads as activity, and block pointer interaction so others
+ * cannot select, drag, or open the inline editor (matches `isNodeLockedByOther`).
+ *
+ * `collab-remote-selected`: orange dashed outline on the painted chrome; when
+ * editing too, drop that outline — ants on the node replace it.
+ * ──────────────────────────────────────────────────────────────────────── */
+
+.vue-flow__node.workshop-editing:not(.vue-flow__node-boundary) > :not(.llm-phase-ring),
+.vue-flow__node.workshop-editing:not(.vue-flow__node-boundary) > .llm-phase-ring > *,
+.vue-flow__node.collab-remote-selected:not(.vue-flow__node-boundary) > :not(.llm-phase-ring),
+.vue-flow__node.collab-remote-selected:not(.vue-flow__node-boundary) > .llm-phase-ring > * {
+  position: relative;
+  isolation: isolate;
+}
+
+.vue-flow__node.workshop-editing {
+  --_ea-d: 10px;
+  --_ea-g: 8px;
+  --_ea-p: calc(var(--_ea-d) + var(--_ea-g));
+  --_ea-w: 4px;
+  --_ea-c: var(--workshop-ant-color, var(--editor-color, #9ca3af));
+
+  border: none !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  animation: none !important;
+  filter: none !important;
+  /* Peer is editing: observers must not select, drag, or open the inline editor. */
+  pointer-events: none !important;
+  /* Sticker is wider than a short branch (EN “is editing…”); do not clip it. */
+  overflow: visible !important;
+}
+
+.diagram-canvas .vue-flow__node.workshop-editing.selected {
+  animation: none !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+:root.dark .vue-flow__node.workshop-editing {
+  --_ea-c: var(--workshop-ant-color, var(--editor-color, #94a3b8));
+}
+
+.vue-flow__node.workshop-editing:not(.vue-flow__node-boundary) > :not(.llm-phase-ring),
+.vue-flow__node.workshop-editing:not(.vue-flow__node-boundary) > .llm-phase-ring > * {
+  border-color: transparent !important;
+}
+
+.vue-flow__node.workshop-editing:not(.vue-flow__node-boundary) > :not(.llm-phase-ring)::before,
+.vue-flow__node.workshop-editing:not(.vue-flow__node-boundary) > .llm-phase-ring > *::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-sizing: border-box;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      var(--_ea-c) 0,
+      var(--_ea-c) var(--_ea-d),
+      transparent var(--_ea-d),
+      transparent var(--_ea-p)
+    ),
+    repeating-linear-gradient(
+      180deg,
+      var(--_ea-c) 0,
+      var(--_ea-c) var(--_ea-d),
+      transparent var(--_ea-d),
+      transparent var(--_ea-p)
+    ),
+    repeating-linear-gradient(
+      270deg,
+      var(--_ea-c) 0,
+      var(--_ea-c) var(--_ea-d),
+      transparent var(--_ea-d),
+      transparent var(--_ea-p)
+    ),
+    repeating-linear-gradient(
+      0deg,
+      var(--_ea-c) 0,
+      var(--_ea-c) var(--_ea-d),
+      transparent var(--_ea-d),
+      transparent var(--_ea-p)
+    );
+  background-size:
+    var(--_ea-p) var(--_ea-w),
+    var(--_ea-w) var(--_ea-p),
+    var(--_ea-p) var(--_ea-w),
+    var(--_ea-w) var(--_ea-p);
+  background-position:
+    0 0,
+    100% 0,
+    100% 100%,
+    0 100%;
+  background-repeat: repeat-x, repeat-y, repeat-x, repeat-y;
+  background-origin: border-box;
+  animation: workshop-ants 0.55s linear infinite;
+}
+
+/* Clockwise march: advance each edge's pattern by one full period per cycle */
+@keyframes workshop-ants {
+  from {
+    background-position:
+      0 0,
+      100% 0,
+      100% 100%,
+      0 100%;
+  }
+  to {
+    background-position:
+      var(--_ea-p) 0,
+      100% var(--_ea-p),
+      calc(100% - var(--_ea-p)) 100%,
+      0 calc(100% - var(--_ea-p));
+  }
+}
+
+@keyframes workshop-ants-underline {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: var(--_ea-p) 0;
+  }
+}
+
+/* V2 underline chrome is text + a bar, not a box. Box ants look like a
+ * rectangle around empty space — march the bar instead. */
+.vue-flow__node.workshop-editing .mind-map-underline-node::before {
+  content: none !important;
+  display: none !important;
+  animation: none !important;
+  background-image: none !important;
+}
+
+.vue-flow__node.workshop-editing .mind-map-underline-line {
+  background-color: transparent !important;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--_ea-c) 0,
+    var(--_ea-c) var(--_ea-d),
+    transparent var(--_ea-d),
+    transparent var(--_ea-p)
+  );
+  background-size: var(--_ea-p) 100%;
+  background-repeat: repeat-x;
+  animation: workshop-ants-underline 0.55s linear infinite;
+}
+
+/* Rotating dashed ring — used only for true-circle nodes (aspect-ratio: 1, border-radius: 50%).
+ * Bubble nodes are pill/oval-shaped (no fixed aspect-ratio) and use gradient ants instead. */
+@keyframes circle-ants {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Fix Bug 1: gradient ant stubs look wrong on true-circle nodes — replace with rotating dashed ring at a
+ * speed tuned to match workshop-ants' perceived pace (4s ≈ ~100px/s on typical 120px-diameter nodes).
+ * Only .vue-flow__node-circle non-capsule nodes qualify; bubble nodes are pill-shaped and stay on gradient. */
+.vue-flow__node-circle.workshop-editing:not(:has(.circle-node--capsule)) > *::before {
+  background-image: none !important;
+  border: var(--_ea-w) dashed var(--_ea-c);
+  border-radius: 50% !important;
+  animation: circle-ants 4s linear infinite;
+}
+
+/* ── Peer editing: sticker straddles top border (centered on upper edge) ───── */
+.vue-flow__node.workshop-editing::after {
+  /* Values come from node.style CSS vars set by useDiagramCanvasNodesEdges — no DOM setAttribute needed. */
+  content: var(--editor-emoji) '\00a0\00a0' var(--editor-label);
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(80vw, 360px);
+
+  background: var(--editor-color, #ff6b6b);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+  padding: 6px 14px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+
+  z-index: 1001;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.06),
+    0 4px 14px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.01em;
+
+  animation: workshop-sticker-in 0.32s cubic-bezier(0.34, 1.34, 0.64, 1) both;
+}
+
+@keyframes workshop-sticker-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+:root.dark .vue-flow__node.workshop-editing::after {
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.2),
+    0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+/* ── Remote selection indicator ────────────────────────────────────────────
+ * Uses painted-chrome ::after so border-radius: inherit picks up the node
+ * shape (skip `.llm-phase-ring` on V2 mind-map / topic hosts).
+ * ──────────────────────────────────────────────────────────────────────── */
+.vue-flow__node.collab-remote-selected:not(.vue-flow__node-boundary) > :not(.llm-phase-ring)::after,
+.vue-flow__node.collab-remote-selected:not(.vue-flow__node-boundary) > .llm-phase-ring > *::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 2px dashed var(--collab-select-color, #f97316);
+  border-radius: inherit;
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* True-circle nodes: rotating dashed ring instead of static dashed border.
+ * Bubble nodes stay on the inherited shape (border-radius: inherit from pill wrapper). */
+.vue-flow__node-circle.collab-remote-selected:not(:has(.circle-node--capsule)) > *::after {
+  border-radius: 50% !important;
+  animation: circle-ants 4s linear infinite;
+}
+
+/* Editing + remote selection: workshop ants take precedence — hide the orange frame */
+.vue-flow__node.workshop-editing.collab-remote-selected > :not(.llm-phase-ring)::after,
+.vue-flow__node.workshop-editing.collab-remote-selected > .llm-phase-ring > *::after {
+  display: none !important;
+}
+
+/* ── Mind map slide focus: blue outline on the current slide node ────────── */
+.vue-flow__node.mind-map-slide-focus > * {
+  position: relative;
+  isolation: isolate;
+}
+
+.vue-flow__node.mind-map-slide-focus:not(.vue-flow__node-boundary) > *::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 3px solid #3b82f6;
+  border-radius: inherit;
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: 2;
+  box-shadow:
+    0 0 0 1px rgb(59 130 246 / 0.25),
+    0 0 12px rgb(59 130 246 / 0.35);
+}
+
+:root.dark .vue-flow__node.mind-map-slide-focus:not(.vue-flow__node-boundary) > *::after {
+  border-color: #60a5fa;
+  box-shadow:
+    0 0 0 1px rgb(96 165 250 / 0.3),
+    0 0 14px rgb(96 165 250 / 0.4);
+}
+
+.vue-flow__node-circle.mind-map-slide-focus:not(:has(.circle-node--capsule)) > *::after {
+  border-radius: 50% !important;
+}
+
+.vue-flow__node.workshop-editing.mind-map-slide-focus > *::after,
+.vue-flow__node.tab-rec-active.mind-map-slide-focus > *::before {
+  display: none !important;
+}
+
+/* Dim non-focus nodes during branch slides */
+.vue-flow__node.mind-map-slide-dimmed {
+  opacity: 0.3;
+  filter: grayscale(0.25);
+  transition:
+    opacity 0.45s ease,
+    filter 0.45s ease;
+}
+
+.vue-flow__node.mind-map-slide-focus.mind-map-slide-dimmed {
+  opacity: 1;
+  filter: none;
+}
+
+.vue-flow__edge.mind-map-slide-edge-dimmed {
+  opacity: 0.22;
+  transition: opacity 0.45s ease;
+}
+
+/* ── Branch-move ghost: semi-transparent dragged node following cursor ─── */
+.branch-move-ghost {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.72;
+  box-shadow: 0 8px 24px rgb(15 23 42 / 0.18);
+  z-index: 1001;
+  transform: translateZ(0);
+  transition: opacity 0.12s ease;
+}
+
+.branch-move-ghost--standard {
+  padding: 9px 18px;
+  border: 1.5px solid;
+}
+
+.branch-move-ghost--underline {
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  border: none;
+  background: transparent !important;
+  box-shadow: none;
+}
+
+.branch-move-ghost__label {
+  display: block;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  line-height: 1.35;
+  pointer-events: none;
+  user-select: none;
+}
+
+.branch-move-ghost__underline {
+  display: block;
+  width: 100%;
+  height: 2px;
+  margin-top: 4px;
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+/* ── Branch-move drop-target preview: primary blue dashed outline ──────────
+ * Sized/shaped in JS (`getDropTargetStyle`) to the target node's box.
+ * `border` follows `border-radius`, so pills, circles, and rounded rects
+ * trace the real outline instead of a larger rectangle.
+ * ──────────────────────────────────────────────────────────────────────── */
+.branch-move-drop-preview {
+  --_dp-d: 10px;
+  --_dp-g: 8px;
+  --_dp-p: calc(var(--_dp-d) + var(--_dp-g));
+  --_dp-w: 3px;
+  --_dp-c: #3b82f6;
+  /* `workshop-ants` keyframes read `--_ea-p`; alias so drop-preview marches correctly */
+  --_ea-p: var(--_dp-p);
+
+  box-sizing: border-box;
+  border: var(--_dp-w) dashed var(--_dp-c);
+  background-image: none;
+  animation: none;
+}
+
+:root.dark .branch-move-drop-preview {
+  --_dp-c: #60a5fa;
+}
+
+/* True circles: same box as the node, ring follows the circumference. */
+.branch-move-drop-preview.is-circle {
+  border-radius: 50% !important;
+  animation: circle-ants 4s linear infinite;
+}
+
+:root.dark .branch-move-drop-preview.is-circle {
+  border-color: #60a5fa;
+}
+
+/* Underline chrome is a rule, not a box. Dash that rule at the node width. */
+.branch-move-drop-preview.is-underline {
+  border: none;
+  border-radius: 0 !important;
+  background-color: transparent;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--_dp-c) 0,
+    var(--_dp-c) var(--_dp-d),
+    transparent var(--_dp-d),
+    transparent var(--_dp-p)
+  );
+  background-size: var(--_dp-p) 100%;
+  background-repeat: repeat-x;
+  background-position: 0 0;
+  animation: workshop-ants-underline 0.55s linear infinite;
+}
+
+/* ── AI tab-rec active: green ant line (gradient for pills/rects, rotating ring for circles) ──
+ * Applied when the AI inline-recommendation picker is open for this node.
+ * ──────────────────────────────────────────────────────────────────────── */
+.vue-flow__node.tab-rec-active {
+  --_ta-d: 10px;
+  --_ta-g: 8px;
+  --_ta-p: calc(var(--_ta-d) + var(--_ta-g));
+  --_ta-w: 4px;
+  --_ta-c: #22c55e;
+  /* reuse workshop-ants keyframes */
+  --_ea-p: var(--_ta-p);
+}
+
+:root.dark .vue-flow__node.tab-rec-active {
+  --_ta-c: #4ade80;
+}
+
+.vue-flow__node.tab-rec-active:not(.vue-flow__node-boundary) > * {
+  position: relative;
+  isolation: isolate;
+  border-color: transparent !important;
+}
+
+.vue-flow__node.tab-rec-active:not(.vue-flow__node-boundary) > *::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-sizing: border-box;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      var(--_ta-c) 0,
+      var(--_ta-c) var(--_ta-d),
+      transparent var(--_ta-d),
+      transparent var(--_ta-p)
+    ),
+    repeating-linear-gradient(
+      180deg,
+      var(--_ta-c) 0,
+      var(--_ta-c) var(--_ta-d),
+      transparent var(--_ta-d),
+      transparent var(--_ta-p)
+    ),
+    repeating-linear-gradient(
+      270deg,
+      var(--_ta-c) 0,
+      var(--_ta-c) var(--_ta-d),
+      transparent var(--_ta-d),
+      transparent var(--_ta-p)
+    ),
+    repeating-linear-gradient(
+      0deg,
+      var(--_ta-c) 0,
+      var(--_ta-c) var(--_ta-d),
+      transparent var(--_ta-d),
+      transparent var(--_ta-p)
+    );
+  background-size:
+    var(--_ta-p) var(--_ta-w),
+    var(--_ta-w) var(--_ta-p),
+    var(--_ta-p) var(--_ta-w),
+    var(--_ta-w) var(--_ta-p);
+  background-position:
+    0 0,
+    100% 0,
+    100% 100%,
+    0 100%;
+  background-repeat: repeat-x, repeat-y, repeat-x, repeat-y;
+  background-origin: border-box;
+  animation: workshop-ants 0.55s linear infinite;
+}
+
+/* True-circle nodes: rotating green ring.
+ * Bubble nodes stay on gradient ants (pill/oval shape, no fixed aspect-ratio). */
+.vue-flow__node-circle.tab-rec-active:not(:has(.circle-node--capsule)) > *::before {
+  background-image: none !important;
+  border: var(--_ta-w) dashed var(--_ta-c);
+  border-radius: 50% !important;
+  animation: circle-ants 4s linear infinite;
+}
+
+/* workshop-editing ants take precedence over tab-rec */
+.vue-flow__node.workshop-editing.tab-rec-active > *::before {
+  display: none !important;
+}
+
+/* ── AI tab-rec edge ant line: concept map relationship-label mode ──────────
+ * A full-bezier overlay path (class curved-edge-tab-rec-overlay) is injected
+ * by CurvedEdge.vue for every concept map edge.  The overlay spans A → B
+ * as a single unsplit bezier, so the marching ants animate in one seamless
+ * sweep from source to target (A → B) rather than from two independently-
+ * phased half-segments.
+ *
+ * Direction: stroke-dashoffset 0 → -18 moves each dash one period (18px)
+ * forward along the SVG path direction (source → target = A → B). ✓
+ * ──────────────────────────────────────────────────────────────────────────── */
+@keyframes edge-ants {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+/* Overlay has no inline :style binding, so no !important needed. */
+.vue-flow__edge.tab-rec-active .curved-edge-tab-rec-overlay {
+  stroke: #22c55e;
+  stroke-width: 3;
+  stroke-dasharray: 10 8;
+  stroke-dashoffset: 0;
+  animation: edge-ants 1.4s linear infinite;
+}
+
+:root.dark .vue-flow__edge.tab-rec-active .curved-edge-tab-rec-overlay {
+  stroke: #4ade80;
+}
+
+.vue-flow__node-flow[data-id^='cause-'].selected,
+.vue-flow__node-flow[data-id^='effect-'].selected,
+.vue-flow__node-topic[data-id='event'].selected {
+  box-shadow: none !important;
+  border: none !important;
+  outline: none !important;
+  filter: drop-shadow(0 0 8px rgba(102, 126, 234, 0.6))
+    drop-shadow(0 0 4px rgba(102, 126, 234, 0.4)) !important;
+  animation: pulseGlow 2s ease-in-out infinite !important;
+}

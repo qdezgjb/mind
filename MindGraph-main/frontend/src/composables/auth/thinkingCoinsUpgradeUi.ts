@@ -1,0 +1,110 @@
+/**
+ * Shared UI helpers for thinking-coins upgrade page and modal.
+ */
+import type { Component } from 'vue'
+
+import {
+  Calendar,
+  Camera,
+  Download,
+  FileText,
+  Hammer,
+  Languages,
+  Sparkles,
+  Users,
+} from '@lucide/vue'
+
+import { buildSidebarPromoSlides } from '@/composables/sidebar/sidebarThinkingCoinTaskPromo'
+import type { ThinkingCoinEarnTask } from '@/types/thinkingCoins'
+
+export type UpgradePageTaskCard = {
+  key: string
+  kind: 'task'
+  task: ThinkingCoinEarnTask
+  themeIndex: number
+}
+
+/** Active earn tasks from the wallet API (pending first). */
+export function buildUpgradePageTaskCards(tasks: ThinkingCoinEarnTask[]): UpgradePageTaskCard[] {
+  return buildSidebarPromoSlides(tasks).map((slide, themeIndex) => ({
+    ...slide,
+    themeIndex,
+  }))
+}
+
+export type TaskTheme = {
+  card: string
+  iconWrap: string
+  icon: string
+  reward: string
+}
+
+export const TASK_THEMES: TaskTheme[] = [
+  {
+    card: 'bg-amber-50 border-amber-100',
+    iconWrap: 'bg-amber-400 text-white',
+    icon: 'text-white',
+    reward: 'text-amber-800',
+  },
+  {
+    card: 'bg-violet-50 border-violet-100',
+    iconWrap: 'bg-violet-400 text-white',
+    icon: 'text-white',
+    reward: 'text-violet-800',
+  },
+  {
+    card: 'bg-emerald-50 border-emerald-100',
+    iconWrap: 'bg-emerald-400 text-white',
+    icon: 'text-white',
+    reward: 'text-emerald-800',
+  },
+  {
+    card: 'bg-sky-50 border-sky-100',
+    iconWrap: 'bg-sky-400 text-white',
+    icon: 'text-white',
+    reward: 'text-sky-800',
+  },
+  {
+    card: 'bg-rose-50 border-rose-100',
+    iconWrap: 'bg-rose-400 text-white',
+    icon: 'text-white',
+    reward: 'text-rose-800',
+  },
+]
+
+export function taskTheme(index: number): TaskTheme {
+  return TASK_THEMES[index % TASK_THEMES.length]
+}
+
+export function taskIcon(slug: string): Component {
+  if (slug.includes('checkin')) return Calendar
+  if (slug.includes('share') || slug.includes('referral')) return Users
+  if (slug.includes('export')) return Download
+  if (slug.includes('translate')) return Languages
+  if (slug.includes('snapshot')) return Camera
+  if (slug.includes('workshop')) return Users
+  if (slug.includes('learning_sheet')) return Hammer
+  if (slug.includes('mindmate')) return Sparkles
+  if (slug.includes('diagram')) return Sparkles
+  if (slug.includes('case') || slug.includes('publish')) return FileText
+  return FileText
+}
+
+export function taskIsActionable(task: ThinkingCoinEarnTask): boolean {
+  if (task.coming_soon) {
+    return false
+  }
+  if (task.handler_key === 'copy_referral_link') {
+    return true
+  }
+  if (task.handler_key === 'navigate') {
+    return true
+  }
+  if (task.handler_key === 'auto_login') {
+    return !task.completed_today
+  }
+  if (task.handler_key === 'usage_daily') {
+    return false
+  }
+  return false
+}

@@ -1,0 +1,946 @@
+{
+  "extName": {
+    "message": "MindGraph — Web to mind map",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Turn the current page into mind maps, chat context, documents, and video files via your MindGraph account.",
+    "description": "Extension description for store"
+  },
+  "browserActionTitle": {
+    "message": "MindGraph",
+    "description": "Toolbar tooltip"
+  },
+  "settingsEyebrow": {
+    "message": "SETTINGS",
+    "description": "Small label above settings heading"
+  },
+  "appTitle": {
+    "message": "MindGraph",
+    "description": "App title in popup"
+  },
+  "mainTagline": {
+    "message": "From page to structured map — one gesture.",
+    "description": "Subtitle on main view"
+  },
+  "btnGenerate": {
+    "message": "Generate",
+    "description": "Primary button"
+  },
+  "tabGenerate": {
+    "message": "Mind map",
+    "description": "Popup tab for mind map generation"
+  },
+  "tabDownload": {
+    "message": "Download",
+    "description": "Popup tab for document download"
+  },
+  "tabMindmate": {
+    "message": "MindMate",
+    "description": "Popup tab for AI chat"
+  },
+  "tabSettings": {
+    "message": "Settings",
+    "description": "Popup tab for connection settings"
+  },
+  "mindmateTitle": {
+    "message": "MindMate",
+    "description": "MindMate tab title"
+  },
+  "mindmateSetupHint": {
+    "message": "Connect MindGraph first — add your server URL, account, and API token in Settings.",
+    "description": "MindMate not configured hint"
+  },
+  "mindmateGoSettings": {
+    "message": "Open Settings",
+    "description": "Button to open settings tab from MindMate"
+  },
+  "mindmateInputPlaceholder": {
+    "message": "Ask MindMate…",
+    "description": "MindMate input placeholder"
+  },
+  "btnMindmateSend": {
+    "message": "Send",
+    "description": "Send MindMate message"
+  },
+  "btnMindmateStop": {
+    "message": "Stop",
+    "description": "Stop MindMate streaming"
+  },
+  "btnMindmateNew": {
+    "message": "New chat",
+    "description": "Start new MindMate conversation"
+  },
+  "mindmateHistory": {
+    "message": "History",
+    "description": "Unified MindMate conversation history"
+  },
+  "linkMindmateWeb": {
+    "message": "Open web history",
+    "description": "Link to MindGraph web app"
+  },
+  "mindmateStreaming": {
+    "message": "MindMate is typing…",
+    "description": "Streaming status"
+  },
+  "mindmateNewChatStarted": {
+    "message": "New chat started.",
+    "description": "New chat confirmation"
+  },
+  "mindmateStopped": {
+    "message": "Stopped.",
+    "description": "User stopped generation"
+  },
+  "mindmateReadingPage": {
+    "message": "Reading page content…",
+    "description": "Capturing web page for first MindMate message"
+  },
+  "mindmateIncludePage": {
+    "message": "Include current web page",
+    "description": "Checkbox to attach page markdown to first MindMate message"
+  },
+  "mindmatePageContextNotFirstMessage": {
+    "message": "Page content is only attached to the first message in a new chat.",
+    "description": "Page context disabled after first message"
+  },
+  "mindmatePageContextReading": {
+    "message": "Scanning page and extracting main content…",
+    "description": "Generic page auto-extraction in progress"
+  },
+  "mindmatePageContextHostExtract": {
+    "message": "Extracting document from $1…",
+    "description": "Site-specific document extraction"
+  },
+  "mindmatePageContextSmarteduStarting": {
+    "message": "Reading SmartEdu lesson…",
+    "description": "SmartEdu extraction start"
+  },
+  "mindmatePageContextSmarteduAssets": {
+    "message": "$1 courseware/resource file(s) detected",
+    "description": "SmartEdu asset count"
+  },
+  "mindmatePageContextSmarteduDownloading": {
+    "message": "Downloading ($1/$2): $3",
+    "description": "SmartEdu asset download"
+  },
+  "mindmatePageContextSmarteduExtracting": {
+    "message": "Extracting text ($1/$2): $3",
+    "description": "SmartEdu PDF text extraction"
+  },
+  "mindmatePageContextSmarteduOcr": {
+    "message": "Reading scanned pages ($1/$2): $3",
+    "description": "SmartEdu image-only PDF OCR"
+  },
+  "mindmatePageContextSmarteduReady": {
+    "message": "Ready: $1 file(s), $2 chars · $3",
+    "description": "SmartEdu extraction complete"
+  },
+  "mindmatePageContextReady": {
+    "message": "Page text ready: $2 chars · $1",
+    "description": "Known-host page extraction complete"
+  },
+  "mindmatePageContextReadyGeneric": {
+    "message": "Extracted $1 characters · $2",
+    "description": "Generic page auto-extraction complete"
+  },
+  "mindmatePageContextReadySelection": {
+    "message": "Using selected text: $2 chars · $1",
+    "description": "Selection as material"
+  },
+  "mindmatePageContextReadyWenku": {
+    "message": "Baidu Wenku PDF ready: $2 chars · $1",
+    "description": "Wenku extraction complete"
+  },
+  "mindmatePageContextReadyCnki": {
+    "message": "CNKI PDF ready: $2 chars · $1",
+    "description": "CNKI extraction complete"
+  },
+  "mindmatePageContextIntro": {
+    "message": "[MindGraph extension · page context] The user is reading a web page in Chrome/Edge and attached extracted page text below for MindMate (thinking-teaching copilot).",
+    "description": "MindMate first-message page context intro"
+  },
+  "mindmatePageContextRouting": {
+    "message": "[Routing] Classify intent, retrieve knowledge, and answer using the user question above only. The page body below is material the teacher is reading—not a request to generate new content. If the material looks like a lesson plan but the user did not explicitly ask to create/write/design a new lesson plan, do not route to lesson-plan generation.",
+    "description": "MindMate classifier routing note for Dify"
+  },
+  "mindmatePageContextGuidance": {
+    "message": "Assume the user is likely a K-12 teacher preparing or researching lessons, focused on thinking-development classrooms. Answer using both the reference material and the user's question. If the material is a lesson plan, slide text, article, or policy doc, you may proactively discuss possible student misconceptions, cognitive-conflict design, conceptual/process variations, and suitable thinking visualization or strategy tools. If the question is unrelated to the material, prioritize the question. Answer directly; do not mention the browser extension, markdown extraction, or this message format.",
+    "description": "MindMate page context teaching guidance for Dify"
+  },
+  "mindmatePageContextMeta": {
+    "message": "**Page title:** $1\n**Page URL:** $2\n**Extracted from:** $3",
+    "description": "MindMate page context metadata"
+  },
+  "mindmatePageContextMaterialHeader": {
+    "message": "**[Reference material: page body]**",
+    "description": "MindMate page body section header"
+  },
+  "mindmatePageContextSource_browser_pdf": {
+    "message": "PDF opened in the browser",
+    "description": "MindMate source: browser PDF"
+  },
+  "mindmatePageContextSource_smartedu_pdf": {
+    "message": "SmartEdu (courseware / lesson plan / task sheet PDFs)",
+    "description": "MindMate source: SmartEdu"
+  },
+  "mindmatePageContextSource_cnki_pdf": {
+    "message": "CNKI PDF",
+    "description": "MindMate source: CNKI"
+  },
+  "mindmatePageContextSource_wenku_pdf": {
+    "message": "Baidu Wenku PDF",
+    "description": "MindMate source: Wenku"
+  },
+  "mindmatePageContextSource_dom_article": {
+    "message": "Web article text",
+    "description": "MindMate source: DOM article"
+  },
+  "mindmatePageContextSource_page_markdown": {
+    "message": "Web page text extraction",
+    "description": "MindMate source: generic"
+  },
+  "mindmatePageContextSource_selection": {
+    "message": "User text selection on page",
+    "description": "MindMate source: selection"
+  },
+  "mindmatePageContextQuestion": {
+    "message": "**User question (classify intent and answer from this line):** $1",
+    "description": "MindMate page context user question line"
+  },
+  "errMindMatePageEmpty": {
+    "message": "This page has no readable content. Select text on the page or try another page.",
+    "description": "MindMate page capture empty"
+  },
+  "mindmateCaptureDebugHint": {
+    "message": "Capture debug",
+    "description": "Prefix for MindMate page capture failure debug summary"
+  },
+  "errMindMateCanvasPreviewEmpty": {
+    "message": "This site renders the document as images (canvas). Scroll to load preview pages, select text to send, or use a PDF/text download when available.",
+    "description": "MindMate canvas-only reader with no extractable text"
+  },
+  "mindmateNoticeWenkuPreview": {
+    "message": "This document may only expose about $1 pages in the current view.",
+    "description": "MindMate partial-document cap notice prepended to markdown"
+  },
+  "mindmateNoticeCanvasHost": {
+    "message": "Document preview may be image-based; extracted text can be partial.",
+    "description": "MindMate canvas host partial text notice"
+  },
+  "errMindMatePageCaptureFailed": {
+    "message": "Could not read this page.",
+    "description": "MindMate page capture failed"
+  },
+  "errMindMateNotConfigured": {
+    "message": "Not connected yet. Open Settings and save your MindGraph credentials.",
+    "description": "MindMate missing credentials"
+  },
+  "errMindMateLoginExpired": {
+    "message": "Your login expired. Update your API token in Settings.",
+    "description": "MindMate 401"
+  },
+  "errMindMateConnectFailed": {
+    "message": "Could not reach MindMate. Check your server URL and try again.",
+    "description": "MindMate setup fetch failed"
+  },
+  "errMindMateStreamFailed": {
+    "message": "MindMate could not reply. Please try again.",
+    "description": "MindMate stream error"
+  },
+  "errMindMateDailyTokenCap": {
+    "message": "Daily AI token limit reached. Try again tomorrow or use the web app for details.",
+    "description": "Daily token cap from server SSE"
+  },
+  "errMindMateThinkingCoins": {
+    "message": "Not enough thinking coins for this message.",
+    "description": "Thinking coin insufficient from server SSE"
+  },
+  "localServerHttpWarning": {
+    "message": "Local dev uses HTTP — API tokens and page content are not encrypted on the network. Use only on a trusted machine.",
+    "description": "Warning when localhost server preset is selected"
+  },
+  "downloadTitle": {
+    "message": "Download",
+    "description": "Download tab title"
+  },
+  "downloadTagline": {
+    "message": "Save PDFs, documents, and videos from supported sites.",
+    "description": "Download tab subtitle"
+  },
+  "downloadUnsupportedPage": {
+    "message": "This page is not supported for download. Open a supported document page, then open this panel again.",
+    "description": "Hint when current tab has no document extract host"
+  },
+  "btnSettings": {
+    "message": "Settings",
+    "description": "Settings button"
+  },
+  "settingsTitle": {
+    "message": "Connection",
+    "description": "Settings panel title"
+  },
+  "settingsLead": {
+    "message": "Use the same credentials as the MindGraph API token flow.",
+    "description": "Settings intro"
+  },
+  "labelBaseUrl": {
+    "message": "Server",
+    "description": "Label"
+  },
+  "baseUrlPresetProduction": {
+    "message": "www.mindspringedu.com",
+    "description": "Production server preset"
+  },
+  "baseUrlPresetBayi": {
+    "message": "bayi.mindspringedu.com",
+    "description": "Bayi server preset"
+  },
+  "baseUrlPresetTest": {
+    "message": "test.mindspringedu.com",
+    "description": "Test server preset"
+  },
+  "baseUrlPresetLocal": {
+    "message": "localhost:9527",
+    "description": "Local dev server preset"
+  },
+  "labelAccount": {
+    "message": "Account (phone)",
+    "description": "Label"
+  },
+  "placeholderAccount": {
+    "message": "Phone number for X-MG-Account",
+    "description": "Placeholder"
+  },
+  "labelToken": {
+    "message": "API token",
+    "description": "Label"
+  },
+  "placeholderToken": {
+    "message": "mgat_…",
+    "description": "Placeholder"
+  },
+  "btnSave": {
+    "message": "Save",
+    "description": "Save button"
+  },
+  "btnBack": {
+    "message": "Back",
+    "description": "Back button"
+  },
+  "btnClose": {
+    "message": "Close",
+    "description": "Close popup (top right)"
+  },
+  "statusWorking": {
+    "message": "Working…",
+    "description": "Status"
+  },
+  "statusDownloadStarted": {
+    "message": "Download started.",
+    "description": "Status"
+  },
+  "statusSaved": {
+    "message": "Saved.",
+    "description": "Status"
+  },
+  "statusVerifying": {
+    "message": "Checking credentials…",
+    "description": "Before save"
+  },
+  "errFillAll": {
+    "message": "Please fill all fields.",
+    "description": "Validation"
+  },
+  "errNoTab": {
+    "message": "No active tab.",
+    "description": "Error"
+  },
+  "errFailed": {
+    "message": "Something went wrong. Try again, or reload the extension on chrome://extensions.",
+    "description": "Generic error"
+  },
+  "errDownloadPrepare": {
+    "message": "Could not start the file download. Reload the extension, then try again (Chrome 109+ or Edge 120+).",
+    "description": "Blob URL, offscreen, or data-URL download prep failed"
+  },
+  "errSettingsIncomplete": {
+    "message": "Please log in first. Open Settings and save your MindGraph URL, phone number, and API token.",
+    "description": "Missing extension credentials"
+  },
+  "errNoPageText": {
+    "message": "No text found on this page. Select some text first, or try a different page.",
+    "description": "Background error"
+  },
+  "errJobAlreadyRunning": {
+    "message": "A capture or download is already running for this tab. Wait for it to finish.",
+    "description": "Service worker rejected overlapping tab job"
+  },
+  "errApi": {
+    "message": "MindGraph server error ($1). Check Settings and try again.",
+    "description": "API error; $1 status, $2 detail"
+  },
+  "errRestrictedPage": {
+    "message": "This page type is not supported. Open a normal website (http or https) and try again.",
+    "description": "Non-web URL"
+  },
+  "errRateLimit": {
+    "message": "Too many requests. Wait a minute and try again.",
+    "description": "HTTP 429"
+  },
+  "errServiceUnavailable": {
+    "message": "Service temporarily unavailable. Try again later.",
+    "description": "HTTP 503"
+  },
+  "errFetchTimeout": {
+    "message": "The server took too long to respond (over 3 minutes). Try again or check your network.",
+    "description": "AbortController timeout on PNG fetch"
+  },
+  "errVerifyTimeout": {
+    "message": "Credential check timed out. Try again or check your network.",
+    "description": "AbortController timeout on GET /me"
+  },
+  "errNotPng": {
+    "message": "The server did not return a PNG image. Check your base URL and account.",
+    "description": "Wrong content type"
+  },
+  "notificationTitle": {
+    "message": "MindGraph",
+    "description": "Notification title"
+  },
+  "contextMenuGenerate": {
+    "message": "Generate mind map PNG",
+    "description": "Context menu"
+  },
+  "contextMenuExtractDocument": {
+    "message": "Extract document (MindGraph)",
+    "description": "Context menu document extract"
+  },
+  "docExtractSectionLabel": {
+    "message": "Extract document",
+    "description": "Document extract section label"
+  },
+  "docExtractDetected": {
+    "message": "Detected: $1 · $2",
+    "description": "Legacy site label and engine"
+  },
+  "docExtractDetectedSite": {
+    "message": "This page: $1",
+    "description": "Friendly site label for Download tab"
+  },
+  "docExtractActiveTab": {
+    "message": "Reading from tab: $1",
+    "description": "Hostname of the tab used for extract preview"
+  },
+  "docExtractAssetCount": {
+    "message": "$1 assets available",
+    "description": "SmartEdu asset count"
+  },
+  "docExtractPageCount": {
+    "message": "About $1 pages visible — scroll the preview to load more before you extract.",
+    "description": "Canvas page estimate"
+  },
+  "docExtractScrollHint": {
+    "message": "Scroll the document preview to load pages first, then extract. Prefer the content already visible in the reader.",
+    "description": "Autoscroll hint when page count unknown"
+  },
+  "btnSyncSmartEduToken": {
+    "message": "Sync login from SmartEdu",
+    "description": "Read ND_UC_AUTH from open SmartEdu tabs"
+  },
+  "btnPasteSmartEduToken": {
+    "message": "Paste token manually…",
+    "description": "Fallback token entry"
+  },
+  "smarteduPasteTokenPrompt": {
+    "message": "Paste SmartEdu access_token (only if auto-sync fails):",
+    "description": "Prompt for manual token"
+  },
+  "smarteduTokenSyncing": {
+    "message": "SmartEdu token: syncing…",
+    "description": "Token sync in progress"
+  },
+  "smarteduTokenConnected": {
+    "message": "SmartEdu token: connected (from your login)",
+    "description": "Token status"
+  },
+  "smarteduTokenMissing": {
+    "message": "SmartEdu token: not found — log in at auth.smartedu.cn, open a SmartEdu page, then tap Sync",
+    "description": "Token status"
+  },
+  "btnExtractDocument": {
+    "message": "Extract document",
+    "description": "Start local document download"
+  },
+  "statusExtractDownloadStarted": {
+    "message": "Done — your file download should start in a moment.",
+    "description": "Status after extract download"
+  },
+  "statusWenkuPreviewLimited": {
+    "message": "Download started — saved the first $1 pages currently available in the reader.",
+    "description": "Success notice when partial document is capped"
+  },
+  "errExtractFailed": {
+    "message": "Could not download this document. Refresh the page and try again.",
+    "description": "Generic document extract failure"
+  },
+  "errExtractNoPages": {
+    "message": "No document pages found. Scroll the preview to load pages, then try Extract again.",
+    "description": "Canvas/html2canvas found nothing"
+  },
+  "errExtractNoText": {
+    "message": "No article text found on this page. Try a different page or section.",
+    "description": "DOM article extract empty"
+  },
+  "errExtractRetry": {
+    "message": "The page was not ready. Refresh the tab and try Extract again.",
+    "description": "Prep/collect injection failed"
+  },
+  "errExtractSmartEduNoFiles": {
+    "message": "No downloadable files found on this SmartEdu lesson. Pick another activity or check asset checkboxes.",
+    "description": "SmartEdu empty asset list"
+  },
+  "errExtractSmartEduLogin": {
+    "message": "SmartEdu login needed. Sign in at auth.smartedu.cn, open the lesson page, then tap Sync login from SmartEdu.",
+    "description": "SmartEdu metadata/auth failure"
+  },
+  "errExtractSmartEduDownload": {
+    "message": "SmartEdu blocked the download. Sync your login again or try another file.",
+    "description": "SmartEdu asset fetch failed"
+  },
+  "errExtractSmartEduVideoUnsupported": {
+    "message": "Could not turn this classroom video into an MP4.",
+    "description": "SmartEdu video asset"
+  },
+  "errExtractWrongPage": {
+    "message": "This link is not a supported document page. Open the document viewer and try again.",
+    "description": "URL/host mismatch"
+  },
+  "errExtractWenkuNoPreview": {
+    "message": "Nothing to save yet. Scroll the reader to load pages, then try again.",
+    "description": "Canvas reader empty capture"
+  },
+  "errExtractLoginRequired": {
+    "message": "This site requires you to log in first. Sign in on the website, then try Extract again.",
+    "description": "HTTP 401/403 on binary fetch"
+  },
+  "errExtractDownloadBlocked": {
+    "message": "The website refused the download. Sign in on the site if required, then try again.",
+    "description": "Binary HTTP error"
+  },
+  "errExtractCnkiCaptcha": {
+    "message": "The website is showing a captcha. Complete it in the browser tab, then try Extract again.",
+    "description": "Host captcha visible"
+  },
+  "extractStagePreparing": {
+    "message": "Getting the page ready…",
+    "description": "Extract progress"
+  },
+  "extractStageScrolling": {
+    "message": "Scrolling to load pages…",
+    "description": "Extract progress"
+  },
+  "extractStageCollecting": {
+    "message": "Copying page content…",
+    "description": "Extract progress"
+  },
+  "extractStageAssembling": {
+    "message": "Building your file…",
+    "description": "Extract progress"
+  },
+  "extractStageDownloading": {
+    "message": "Saving to your computer…",
+    "description": "Extract progress"
+  },
+  "settingsAdvanced": {
+    "message": "Advanced",
+    "description": "Settings section"
+  },
+  "labelSaveAs": {
+    "message": "Ask where to save each file",
+    "description": "Checkbox"
+  },
+  "stageReadingPage": {
+    "message": "Reading page content…",
+    "description": "Progress: capture tab text"
+  },
+  "stageSending": {
+    "message": "Sending to MindGraph server…",
+    "description": "Progress: HTTP request started"
+  },
+  "stageServerProcessing": {
+    "message": "Server is generating your mind map…",
+    "description": "Progress: waiting for API"
+  },
+  "stageReceiving": {
+    "message": "Receiving PNG from server…",
+    "description": "Progress: download response body"
+  },
+  "stageSaving": {
+    "message": "Saving file…",
+    "description": "Progress: browser download"
+  },
+  "errNetwork": {
+    "message": "Could not reach the server. Check the base URL and your network.",
+    "description": "Fetch failed"
+  },
+  "errNetworkDetail": {
+    "message": "Could not complete the request: $1",
+    "description": "Fetch failed with detail"
+  },
+  "errPortDisconnected": {
+    "message": "Connection lost. Click Extract again. If it keeps failing, reload MindGraph on chrome://extensions.",
+    "description": "Service worker port closed"
+  },
+  "errGeneratePortDisconnected": {
+    "message": "Connection lost. Click Generate again. If it keeps failing, reload MindGraph on chrome://extensions.",
+    "description": "Service worker port closed during mind map generation"
+  },
+  "commandGenerateDescription": {
+    "message": "Generate mind map from the current page",
+    "description": "Keyboard command"
+  },
+  "labelPngWidth": {
+    "message": "PNG width (px)",
+    "description": "Advanced"
+  },
+  "labelPngHeight": {
+    "message": "PNG height (px)",
+    "description": "Advanced"
+  },
+  "placeholderPngSize": {
+    "message": "default if empty",
+    "description": "PNG dimension placeholder"
+  },
+  "labelUiLanguage": {
+    "message": "Language",
+    "description": "UI and API language for generated diagram"
+  },
+  "optionLangAuto": {
+    "message": "Match browser",
+    "description": "UI and diagram language follow browser"
+  },
+  "optionLangEn": {
+    "message": "English",
+    "description": "UI and diagram in English"
+  },
+  "optionLangZhCN": {
+    "message": "简体",
+    "description": "UI and diagram in Simplified Chinese"
+  },
+  "optionLangZhTW": {
+    "message": "正體",
+    "description": "UI and diagram in Traditional Chinese"
+  },
+  "labelTokenStatus": {
+    "message": "Token",
+    "description": "Short label for token line meta"
+  },
+  "tokenStatusValid": {
+    "message": "Valid until $1",
+    "description": "Token expiry; $1 = datetime"
+  },
+  "tokenStatusExpired": {
+    "message": "This API token is expired. Create a new one in the web app (Account / API).",
+    "description": "Token meta"
+  },
+  "tokenStatusNoToken": {
+    "message": "No active API token on the server, or the token is expired. Verify your token or create one in the app.",
+    "description": "Token meta"
+  },
+  "tokenStatusUnknown": {
+    "message": "Could not load token expiry. Check network or save settings again.",
+    "description": "Token meta"
+  },
+  "linkOpenLibrary": {
+    "message": "Open my library",
+    "description": "Opens the personal library before a diagram exists for this page"
+  },
+  "linkOpenThisDiagram": {
+    "message": "Open this mind map in the library",
+    "description": "Opens the diagram just generated from this page"
+  },
+  "errLibraryFull": {
+    "message": "Library full (20 diagrams). Delete a saved diagram to enable saving future mind maps.",
+    "description": "Shown when the user's diagram library quota is reached and the generated diagram could not be saved"
+  },
+  "tabCapture": {
+    "message": "Capture",
+    "description": "Popup tab for clipping a diagram from the page"
+  },
+  "captureTitle": {
+    "message": "Capture",
+    "description": "Capture tab title"
+  },
+  "captureInstruction": {
+    "message": "Start capture. A red box follows the element under your cursor. Click a mind map, or any picture with text, such as a newspaper clipping. MindGraph imports it into your library.",
+    "description": "Short instructions on the capture tab"
+  },
+  "btnStartCapture": {
+    "message": "Start capture",
+    "description": "Begins the on-page element picker"
+  },
+  "captureSeminarLabel": {
+    "message": "Seminar",
+    "description": "Joined seminars at the top of the capture tab"
+  },
+  "btnSendToSeminar": {
+    "message": "Send to seminar",
+    "description": "Sends the open SmartEdu lesson to the selected seminar"
+  },
+  "seminarSendEmpty": {
+    "message": "You have not joined a live seminar",
+    "description": "Empty seminar list"
+  },
+  "seminarSendWorking": {
+    "message": "Sending to the seminar…",
+    "description": "Send in progress"
+  },
+  "seminarSendNeedAccount": {
+    "message": "Sign in to MindGraph in Settings first",
+    "description": "Extension has no MindGraph account"
+  },
+  "seminarSendNeedSeminar": {
+    "message": "Choose a seminar first",
+    "description": "No seminar selected"
+  },
+  "seminarSendNotLesson": {
+    "message": "Open a SmartEdu lesson, then send",
+    "description": "Current page is not a lesson"
+  },
+  "seminarSendNoMaterial": {
+    "message": "This lesson has no courseware or video to send",
+    "description": "No documents and no video"
+  },
+  "seminarSendNoMatch": {
+    "message": "Could not match this viewer to a lesson file",
+    "description": "The viewer did not match a lesson file"
+  },
+  "seminarSendNoQuestion": {
+    "message": "Could not read this question",
+    "description": "The exercise stem could not be read"
+  },
+  "seminarSendDone": {
+    "message": "Sent to the seminar",
+    "description": "Courseware uploaded, or the video link was posted"
+  },
+  "seminarSendFailed": {
+    "message": "Could not send to the seminar",
+    "description": "Upload or message failed"
+  },
+  "seminarSendPickerHint": {
+    "message": "Click what to send to the seminar. Esc cancels.",
+    "description": "Picker hint while choosing an item for the seminar"
+  },
+  "capturePickerHint": {
+    "message": "Click a mind map, or a picture with text. Esc cancels.",
+    "description": "Hint shown on the page while picking an element"
+  },
+  "capturePickerCancel": {
+    "message": "Cancel",
+    "description": "Cancels the on-page element picker"
+  },
+  "captureImporting": {
+    "message": "Importing into your library…",
+    "description": "Status while the captured image is recognized"
+  },
+  "captureSaved": {
+    "message": "Imported “$1” into your library.",
+    "description": "Success after a captured diagram is saved"
+  },
+  "captureNotDiagram": {
+    "message": "No text found in that picture.",
+    "description": "The picture had no diagram and no readable text"
+  },
+  "captureVisionFailed": {
+    "message": "Could not read that picture. Try again.",
+    "description": "Vision request failed"
+  },
+  "captureFailed": {
+    "message": "Capture failed. Try again.",
+    "description": "Generic capture failure"
+  },
+  "captureRestricted": {
+    "message": "Open a normal web page, then start capture.",
+    "description": "Capture is unavailable on browser-internal pages"
+  },
+  "captureElementTooSmall": {
+    "message": "That element is too small or off screen. Scroll it into view and click again.",
+    "description": "Selected box has no visible pixels"
+  },
+  "captureNoImage": {
+    "message": "Could not read the picture from that element.",
+    "description": "Screenshot and image fetch both failed"
+  },
+  "linkOpenCapturedDiagram": {
+    "message": "Open in library",
+    "description": "Opens the diagram imported from the page"
+  },
+  "captureStageSelected": {
+    "message": "Element selected",
+    "description": "Capture step after the user clicks an element"
+  },
+  "captureStageReading": {
+    "message": "Reading the picture…",
+    "description": "Capture step while the element image is read"
+  },
+  "captureStageSending": {
+    "message": "Sending to the server…",
+    "description": "Capture step while the image is uploaded"
+  },
+  "captureStageRecognizing": {
+    "message": "Turning the picture into a mind map…",
+    "description": "Capture step while the picture becomes a mind map"
+  },
+  "videoLessonDetected": {
+    "message": "Video detected",
+    "description": "Capture tab notice when the page has a video"
+  },
+  "videoLessonExport": {
+    "message": "Export lesson plan",
+    "description": "Button that turns the video into a teaching-design document"
+  },
+  "videoLessonReading": {
+    "message": "Reading the audio…",
+    "description": "Capture step while the video audio is downloaded"
+  },
+  "videoLessonUploading": {
+    "message": "Uploading the audio…",
+    "description": "Capture step while the audio is sent to the server"
+  },
+  "videoLessonTranscribing": {
+    "message": "Transcribing the lesson…",
+    "description": "Capture step while speech is transcribed"
+  },
+  "videoLessonWriting": {
+    "message": "Writing the lesson plan…",
+    "description": "Capture step while the document is written"
+  },
+  "videoLessonSaved": {
+    "message": "Lesson plan saved",
+    "description": "The teaching-design document was downloaded"
+  },
+  "videoLessonFailed": {
+    "message": "Could not make a lesson plan from this video",
+    "description": "Video lesson export failed"
+  },
+  "videoLessonNoAudio": {
+    "message": "This video has no audio file to export",
+    "description": "The page has a video but no downloadable soundtrack"
+  },
+  "videoLessonFfmpeg": {
+    "message": "The server needs ffmpeg to read this video's audio",
+    "description": "ffmpeg is not installed on the server"
+  },
+  "videoLessonTooLarge": {
+    "message": "This video's audio is too large to export.",
+    "description": "Audio upload is over the size limit"
+  },
+  "videoLessonUnreadable": {
+    "message": "Could not read this video's audio.",
+    "description": "ffmpeg ran and could not extract audio"
+  },
+  "videoLessonTranscribeFailed": {
+    "message": "Could not transcribe this video. Try again.",
+    "description": "Speech recognition failed"
+  },
+  "videoLessonTimeout": {
+    "message": "This is taking too long. Try again.",
+    "description": "Transcription or writing did not finish in time"
+  },
+  "errExtractSmartEduVideoTooLarge": {
+    "message": "This classroom video is too large to convert in the browser.",
+    "description": "SmartEdu MP4 size cap"
+  },
+  "errExtractSmartEduVideoEncrypted": {
+    "message": "This classroom video is encrypted, so it cannot be saved as MP4.",
+    "description": "SmartEdu encrypted HLS"
+  },
+  "videoMp4Save": {
+    "message": "Download MP4",
+    "description": "Save the page video as an MP4"
+  },
+  "videoMp4Reading": {
+    "message": "Downloading the highest quality…",
+    "description": "MP4 download in progress"
+  },
+  "videoMp4Saved": {
+    "message": "MP4 download started.",
+    "description": "MP4 file handed to the browser"
+  },
+  "videoMp4Failed": {
+    "message": "Could not save this video as MP4.",
+    "description": "MP4 download failed"
+  },
+  "videoMp4TooLarge": {
+    "message": "This video is too large to save as MP4 in the browser.",
+    "description": "MP4 exceeded the browser size cap"
+  },
+  "videoMp4Encrypted": {
+    "message": "This video is encrypted, so it cannot be saved as MP4.",
+    "description": "Encrypted stream"
+  },
+  "videoMp4NoVideo": {
+    "message": "No downloadable video address was found.",
+    "description": "Player did not expose a media URL"
+  },
+  "videoLessonDownloading": {
+    "message": "Downloading",
+    "description": "Lesson step while the media file is downloaded"
+  },
+  "videoLessonExtracting": {
+    "message": "Extracting the audio",
+    "description": "Lesson step while the picture is removed"
+  },
+  "videoLessonSaving": {
+    "message": "Saving",
+    "description": "Lesson step while the document is saved"
+  },
+  "videoLessonComplete": {
+    "message": "Complete",
+    "description": "Lesson export finished"
+  },
+  "generateIncludeVideo": {
+    "message": "Transcribe this video into the mind map",
+    "description": "Shown under Generate when the page has a video. Starts unticked. Ticking it downloads the audio, transcribes it, and builds the mind map from that transcript."
+  },
+  "languageFromAccountHint": {
+    "message": "This panel follows your MindGraph interface language. Diagrams and MindMate use your MindGraph output language.",
+    "description": "Shown after the account language replaces the local picker"
+  },
+  "generateLevelTrigger": {
+    "message": "Audience: $1",
+    "description": "Audience-level dropdown beside Generate, showing the current choice"
+  },
+  "generateLevelAria": {
+    "message": "Choose the audience level for generated content",
+    "description": "Accessible name for the audience-level dropdown"
+  },
+  "generateLevelGeneral": {
+    "message": "General",
+    "description": "Audience level: general"
+  },
+  "generateLevelPrimary": {
+    "message": "Primary",
+    "description": "Audience level: primary school"
+  },
+  "generateLevelJunior": {
+    "message": "Middle school",
+    "description": "Audience level: middle school"
+  },
+  "generateLevelSenior": {
+    "message": "High school",
+    "description": "Audience level: high school"
+  },
+  "generateLevelUniversity": {
+    "message": "University",
+    "description": "Audience level: university"
+  },
+  "generateLevelAdult": {
+    "message": "Adult",
+    "description": "Audience level: adult"
+  },
+  "generateLevelExpert": {
+    "message": "Expert",
+    "description": "Audience level: expert"
+  }
+}

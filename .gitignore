@@ -1,0 +1,18 @@
+# Local Redis runtime snapshots at workspace root
+/appendonlydir/
+/dump.rdb
+
+# Environment & secrets (never upload)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.log
+*.pid

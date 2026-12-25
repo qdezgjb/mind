@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>Kitty LVGL face — 360 preview</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #0b0c10;
+      color: #f2f2f2;
+      padding: 24px;
+    }
+    h1 { font-size: 20px; font-weight: 600; margin: 0 0 8px; }
+    p { color: #9aa0a8; margin: 0 0 16px; max-width: 780px; line-height: 1.45; }
+    .row { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tabs button {
+      border: 1px solid #3a404c;
+      background: #2a2f38;
+      color: #f2f2f2;
+      border-radius: 999px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .tabs button.active { background: #7C3AED; border-color: #7C3AED; }
+    figure { margin: 0; text-align: center; }
+    figcaption { margin-top: 10px; font-size: 13px; color: #9aa0a8; }
+    .watch {
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: #F8FAFC;
+      color: #0F172A;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 0 10px #1a1a1a;
+    }
+    .title {
+      position: absolute; left: 70px; top: 28px; width: 220px; height: 22px;
+      text-align: center; font-size: 16px; font-weight: 600; line-height: 22px;
+    }
+    .live {
+      position: absolute; left: 70px; top: 50px; width: 220px; height: 16px;
+      text-align: center; font-size: 12px; line-height: 16px; color: #64748B;
+    }
+    .user {
+      position: absolute; left: 52px; top: 70px; width: 256px; height: 20px;
+      text-align: right; font-size: 13px; line-height: 20px; color: #7C3AED;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .kitty {
+      position: absolute; left: 52px; top: 92px; width: 256px; height: 20px;
+      text-align: left; font-size: 13px; line-height: 20px; color: #0F172A;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .chip {
+      position: absolute; top: 116px; width: 118px; height: 28px;
+      border-radius: 14px; background: #FFFFFF; border: 1px solid #E2E8F0;
+      font-size: 12px; line-height: 26px; text-align: center;
+      color: #0F172A; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .chip.a { left: 58px; }
+    .chip.b { left: 184px; }
+    .mascot {
+      position: absolute; left: 110px; top: 136px; width: 140px; height: 140px;
+      object-fit: contain;
+    }
+    .library {
+      position: absolute; left: 68px; top: 264px; width: 164px; height: 52px;
+      border-radius: 26px; background: #FFFFFF; border: 1px solid #E2E8F0;
+      font-size: 13px; line-height: 52px; text-align: center; overflow: hidden;
+      text-overflow: ellipsis; white-space: nowrap; padding: 0 12px;
+      z-index: 3;
+    }
+    .mic {
+      position: absolute; left: 238px; top: 258px; width: 64px; height: 64px;
+      border-radius: 50%; background: #7C3AED; display: flex; align-items: center;
+      justify-content: center; z-index: 6;
+    }
+    .mic.hold { background: #4F46E5; }
+    .mic img { width: 28px; height: 28px; }
+    .picker {
+      position: absolute; left: 40px; top: 62px; width: 280px; height: 198px;
+      border-radius: 16px; background: #FFFFFF; border: 1px solid #E2E8F0;
+      padding: 8px; overflow: hidden; z-index: 5;
+    }
+    .picker-row {
+      height: 40px; margin-bottom: 6px; border-radius: 12px;
+      background: #F1F5F9; color: #0F172A; font-size: 13px; line-height: 40px;
+      padding: 0 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .picker-row.create { background: #7C3AED; color: #FFFFFF; }
+    .hidden { display: none; }
+    .note {
+      max-width: 420px; color: #9aa0a8; font-size: 13px; line-height: 1.5;
+    }
+    code { color: #d8d8d8; }
+  </style>
+</head>
+<body>
+  <h1>LVGL face preview (not Super WASM)</h1>
+  <p>
+    Pixel layout copied from <code>kitty_ui_widgets.cpp</code>: 360 circle, light Swiss,
+    title, two chat lines, chips, pixel-cat still, 图库 card + 64px violet mic.
+    Mascot PNG is the same LittleFS asset the watch will load.
+  </p>
+  <div class="tabs">
+    <button class="active" data-scene="idle">Idle</button>
+    <button data-scene="hold">Hold</button>
+    <button data-scene="ask">Ask</button>
+    <button data-scene="choose">Choose</button>
+    <button data-scene="speak">Speak</button>
+    <button data-scene="picker">Library tap</button>
+  </div>
+  <div class="row">
+    <figure>
+      <div class="watch" id="face">
+        <div class="title">Kitty智能体</div>
+        <div class="live" id="live">连接中</div>
+        <div class="user" id="user"></div>
+        <div class="kitty" id="kitty"></div>
+        <div class="chip a hidden" id="chipA"></div>
+        <div class="chip b hidden" id="chipB"></div>
+        <img class="mascot" id="mascot" src="kitty/mascot.png" alt="">
+        <div class="library" id="library">图库</div>
+        <div class="mic" id="mic"><img src="kitty/mic.png" alt=""></div>
+        <div class="picker hidden" id="picker">
+          <div class="picker-row create">新建思维导图</div>
+          <div class="picker-row">未命名思维导图 · 思维导图</div>
+          <div class="picker-row">运动会 · 思维导图</div>
+          <div class="picker-row">支付宝合同 · 思维导图</div>
+        </div>
+      </div>
+      <figcaption>Same 360×360 clip the ST77916 will draw</figcaption>
+    </figure>
+    <div class="note" id="note"></div>
+  </div>
+  <script>
+    const scenes = {
+      idle: {
+        live: "实时对话",
+        user: "",
+        kitty: "",
+        a: "",
+        b: "",
+        hold: false,
+        speak: false,
+        picker: false,
+        lib: "图库",
+        note: "Idle face: cat, 图库 chip, mic. Chip shows the focused diagram title after a pick or desktop focus."
+      },
+      hold: {
+        live: "聆听中",
+        user: "",
+        kitty: "",
+        a: "",
+        b: "",
+        hold: true,
+        speak: false,
+        picker: false,
+        lib: "图库",
+        note: "Mic pressed. Firmware sends asr_start + 16 kHz PCM, then asr_stop."
+      },
+      ask: {
+        live: "思考中",
+        user: "打开支付宝那张图",
+        kitty: "",
+        a: "",
+        b: "",
+        hold: false,
+        speak: false,
+        picker: false,
+        lib: "图库",
+        note: "User line is right-aligned violet. Library list stays closed until 图库 is tapped."
+      },
+      choose: {
+        live: "思考中",
+        user: "打开支付宝那张图",
+        kitty: "用哪一张？",
+        a: "支付宝合同",
+        b: "未命名导图",
+        hold: false,
+        speak: false,
+        picker: false,
+        lib: "图库",
+        note: "Clarify chips sit over the cat. Opening 图库 hides chips and the cat so the list is the only face content."
+      },
+      speak: {
+        live: "说话中",
+        user: "打开支付宝那张图",
+        kitty: "已切到支付宝支付服务合同",
+        a: "",
+        b: "",
+        hold: false,
+        speak: true,
+        picker: false,
+        lib: "支付宝支付服务合同",
+        note: "Speaking keeps the idle cat still. CosyVoice PCM is 22050 Hz."
+      },
+      picker: {
+        live: "实时对话",
+        user: "",
+        kitty: "",
+        a: "",
+        b: "",
+        hold: false,
+        speak: false,
+        picker: true,
+        lib: "图库",
+        note: "图库 opens an exclusive list on the face (cat and chips hidden). 图库 stays in its own band below the list so a row tap cannot click-through."
+      }
+    };
+
+    function apply(name) {
+      const s = scenes[name];
+      document.getElementById("live").textContent = s.live;
+      document.getElementById("user").textContent = s.user;
+      document.getElementById("kitty").textContent = s.kitty;
+      document.getElementById("library").textContent = s.lib;
+      document.getElementById("note").textContent = s.note;
+      document.getElementById("mascot").src = "kitty/mascot.png";
+      document.getElementById("mic").classList.toggle("hold", s.hold);
+      const a = document.getElementById("chipA");
+      const b = document.getElementById("chipB");
+      a.textContent = s.a;
+      b.textContent = s.b;
+      a.classList.toggle("hidden", s.picker || !s.a);
+      b.classList.toggle("hidden", s.picker || !s.b);
+      document.getElementById("picker").classList.toggle("hidden", !s.picker);
+      document.getElementById("mascot").classList.toggle("hidden", s.picker);
+      document.getElementById("user").classList.toggle("hidden", s.picker || !s.user);
+      document.getElementById("kitty").classList.toggle("hidden", s.picker || !s.kitty);
+    }
+
+    document.querySelectorAll(".tabs button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tabs button").forEach((el) => el.classList.remove("active"));
+        btn.classList.add("active");
+        apply(btn.dataset.scene);
+      });
+    });
+    apply("idle");
+  </script>
+</body>
+</html>

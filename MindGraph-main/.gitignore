@@ -1,0 +1,356 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+# Python distribution folder (not Vue frontend/dist)
+/dist/
+downloads/
+!frontend/public/downloads/
+!frontend/public/downloads/**
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Local Python environments (project uses miniconda; ignore accidental venv dirs)
+venv/
+.venv/
+.venv.copies/
+.venv.test/
+.venv-lint/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.cursor/*
+!.cursor/environment.json
+!.cursor/Dockerfile
+.vscode/
+.idea/
+*.code-workspace
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Application specific
+# Accidental WSL self-symlink at repo root (breaks uvicorn reload watcher)
+/MindGraph
+test_output.jpg
+*.log
+*.tmp
+*.temp
+.tmp/
+temp/
+tmp/
+temp_images/
+logs/*.log
+*.pid
+logs/*.pid
+
+# Runtime data directory (captcha storage, database files)
+data/**
+# Reviewed course map drafts are published to COS, never shipped in Git.
+/services/features/training_center/study_maps/
+# Local playback key downloads must stay out of the repository.
+/key
+enc.key
+!data/prompt_language_registry.json
+!data/kikobeats_free_email_domains.json
+!data/abuseipdb/
+!data/abuseipdb/README.md
+!data/abuseipdb/blacklist_baseline.txt
+!data/crowdsec/
+!data/crowdsec/README.md
+!data/crowdsec/blocklist_baseline.txt
+# Alipay cert-mode upload (private key + 3 .crt). Never commit.
+data/alipay-certs/
+captcha_store.json
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+# SQLite WAL mode files (created automatically)
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+
+# Database backups
+backup/
+backups/
+*.backup_*
+*_backup_*.sql
+*.db.*
+mindgraph.db.*
+*.sqlite.*
+*.sqlite3.*
+
+# Environment file backups
+logs/env_backups/
+.env.backup.*
+.env.*.backup
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Docker (removed - will be added back later)
+# .dockerignore
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+chrome-extension/.env.edge-publish
+chrome-extension/dist/
+
+# API Keys and sensitive data
+*API_KEY*.txt
+*API_KEY*.json
+*_key.txt
+api_keys/
+keys/
+
+# Development temporary files
+development_prompts/*.md
+extracted_prompts/
+
+# Test outputs
+tests/images/
+tests/results/
+tests/specs/
+tests/html_viewer/
+
+# Coverage reports
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# PEP 582
+__pypackages__/
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# Large binary files
+*.zip
+*.tar.gz
+*.rar
+*.7z
+*.iso
+*.pdf
+
+# Prototype folder
+prototype/
+
+# Browser binaries (offline Chromium installer)
+# Ignore entire browsers folder (transfer via personal methods, keep GitHub small)
+browsers/
+
+# Vue Frontend Build (v5.0.0+)
+# Ignore entire dist folder - build on server during deployment
+frontend/dist/
+frontend/dist-teacher/
+frontend/dist-teacher-canvas/
+openclaw/skills/mindgraph/examples/*.html
+openclaw/skills/mindgraph/mindgraph-teacher.html
+# vite-plugin-pwa dev service worker output (npm run dev:pwa)
+frontend/dev-dist/
+# vitest coverage reports (npm test -- --coverage)
+frontend/coverage/
+# TypeScript / ESLint incremental caches
+*.tsbuildinfo
+.eslintcache
+
+# Runtime static files and user content
+# - announcement images and other runtime uploads
+# These are user uploads, not part of the codebase
+static/
+
+# Runtime object/file storage (library pages, knowledge docs, tiktoken, leftover local qdrant)
+# Not part of the codebase — Knowledge Space still creates knowledge_documents/ at runtime
+# Leading slash: repo-root only. Nested packages (services/*/storage/) must stay tracked.
+/storage/
+
+# Documentation — ship operator/setup guides; ignore local drafts and bulky assets
+docs/*
+!docs/README.md
+!docs/API_REFERENCE.md
+!docs/ARCHITECTURE.md
+!docs/MG_FILE_FORMAT.md
+!docs/DIAGRAM_TYPE_TABLE.md
+!docs/IP2REGION_PATCH_GUIDE.md
+!docs/REDIS_SETUP.md
+!docs/QDRANT_SETUP.md
+!docs/POSTGRES_SETUP.md
+!docs/CELERY_SETUP.md
+!docs/FAIL2BAN_SETUP.md
+!docs/NODE_NVM_SETUP.md
+!docs/VUE_SETUP.md
+!docs/PERSONAL_KNOWLEDGE.md
+!docs/connection_capacity_analysis.md
+!docs/db-*.md
+!docs/assets/
+docs/assets/*
+!docs/assets/readme-*.jpg
+!docs/architecture/
+docs/architecture/*
+!docs/architecture/**/*.md
+!docs/operations/
+docs/operations/*
+!docs/operations/online-collab-runbook.md
+!docs/operations/online-collab-grafana-dashboard.json
+!docs/operations/UVICORN_RESOURCE_TRACKER.md
+!docs/operations/mcp_http.md
+!docs/operations/POSTGRES_ORPHAN_CLUSTER_RECOVERY.md
+!docs/ops/
+docs/ops/*
+!docs/ops/*.md
+!docs/zh/
+docs/zh/*
+!docs/zh/*.md
+!docs/zh/architecture/
+docs/zh/architecture/*
+!docs/zh/architecture/**/*.md
+!docs/zh/operations/
+docs/zh/operations/*
+!docs/zh/operations/**/*.md
+!docs/zh/ops/
+docs/zh/ops/*
+!docs/zh/ops/**/*.md
+!docs/en/
+docs/en/*
+!docs/en/*.md
+!docs/en/architecture/
+docs/en/architecture/*
+!docs/en/architecture/**/*.md
+# ruff
+.ruff_cache/
+
+# Local PG mind-map export fixtures (may contain user diagram data)
+frontend/tests/fixtures/pg_mindmaps/
+
+# ESP32 / Brookesia — track source under esp32/; ignore toolchain output
+# Push: firmware/1.85c/main, round_ui, boards/, apps/kitty/src, littlefs/kitty stills,
+#       sdkconfig.defaults (shared). Never push sdkconfig.defaults.local (Wi-Fi + mgat_).
+esp32/**/dist/
+esp32/**/build/
+esp32/**/managed_components/
+esp32/firmware/**/components/gen_bmgr_codes/
+esp32/firmware/**/littlefs/apps/
+esp32/firmware/**/littlefs/system/
+esp32/**/.cache/
+esp32/**/.brookesia/
+esp32/**/sdkconfig
+esp32/**/sdkconfig.old
+esp32/**/sdkconfig.defaults.local
+esp32/**/dependencies.lock
+esp32/**/sign/
+esp32/**/node_modules/
+
+# Archive (most features complete)
+archive/
+
+# File-reader build artifacts and bundled ffmpeg (download before build; see tools/README.md)
+clients/file-reader/tools/ffmpeg.exe
+clients/file-reader/tools/wx_key.dll
+clients/file-reader/dist/
+clients/file-reader/dist/mindgraph-file-reader.exe
+clients/file-reader/build/
+frontend/public/downloads/mindgraph-file-reader.zip
+*.otf
+*.woff
+*.woff2
+*.eot
+*.fnt
+
+# Offline mind-map PDF export fonts (vendored; keep README)
+frontend/public/fonts/*
+!frontend/public/fonts/README.md
+
+# Playwright local auth + isolated e2e deps (optional; not in CI)
+frontend/e2e/.auth/
+frontend/e2e/node_modules/
+frontend/e2e/test-results/
+frontend/e2e/playwright-report/
+frontend/test-results/
+frontend/playwright-report/
+
+# Wan I2V / T2I scratch (mp4s, frames, stills, task ids)
+.wan-work/
+scripts/training_roles/.work/
+scripts/white_cat_emoji/.work/
+scripts/siamese_cat_emoji/.work/
+scripts/cat_office_battles/.work/
+scripts/auth_login_video/.work/
+scripts/zhilian_junan_video/.work/
+scripts/sync_classroom_video/.work/
+scripts/october_update_promo/.work/
+scripts/desktop_pet/.work/
+clients/desktop-pet/dist/
+clients/desktop-pet/assets/**/*.webp
+frontend/public/auth-hero/*.mp4

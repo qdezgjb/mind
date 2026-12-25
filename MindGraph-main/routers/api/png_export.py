@@ -1,0 +1,866 @@
+"""
+PNG Export API Router
+=====================
+
+API endpoints for PNG export functionality:
+- /api/export_png: Export diagram as PNG from diagram data
+- /api/generate_png: Generate PNG directly from user prompt
+- /api/generate_dingtalk: Generate PNG for DingTalk integration
+- /api/temp_images/{filepath}: Serve temporary PNG files
+
+Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
+All Rights Reserved
+Proprietary License
+"""
+
+import hashlib
+import logging
+import time
+import uuid
+from typing import Any, NoReturn, Optional, Tuple
+
+import aiofiles
+import aiofiles.os
+from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi.responses import FileResponse, PlainTextResponse, Response
+
+from agents.core.prompt_to_diagram_result import (
+    coerce_prompt_to_diagram_spec,
+    is_llm_clarification_dict,
+    normalize_prompt_to_diagram_result,
+)
+from agents.core.prompt_to_diagram_run import (
+    attach_learning_sheet_metadata,
+    run_prompt_to_diagram_llm,
+)
+from models import (
+    ExportPNGRequest,
+    GenerateDingTalkRequest,
+    GeneratePNGRequest,
+    Messages,
+    get_request_language,
+)
+from models.domain.messages import Language
+from models.domain.auth import User
+from services.diagram.semantic_spec_validation import ensure_valid_semantic_spec
+from services.monitoring.activity_stream import get_activity_stream_service
+from services.llm.manual_usage import track_buffer_unless_coin_user
+from services.diagram.dify_user_resolve import (
+    conversation_id_from_request,
+    library_save_limit_notice,
+    library_save_skip_reason,
+    library_save_skip_user_notice,
+    resolve_diagram_save_identity,
+)
+from services.diagram.generation_library_save import SAVE_LIMIT_REACHED, try_save_diagram_to_library
+from services.diagram.home_library_handoff import embed_home_library_handoff
+from services.diagram.generation_library_claim import (
+    CLAIM_ERROR_LIMIT,
+    CLAIM_ERROR_NOT_FOUND,
+    CLAIM_ERROR_NO_SPEC,
+    CLAIM_ERROR_SAVE,
+    claim_generation_preview_for_user,
+)
+from services.diagram.generation_skip_registry import (
+    get_generation_library_skip,
+    store_generation_preview_outcome,
+)
+from services.admin.user_usage_activity import schedule_user_usage_activity
+from services.dify.output_language_inputs import bind_simplified_chinese_policy_for_user_id
+from services.diagram.library_save_user_notices import library_save_user_notice
+from services.diagram.temp_image_storage import (
+    hydrate_diagram_preview_png,
+    hydrate_dingtalk_temp_png,
+    is_safe_diagram_preview_filename,
+    is_safe_dingtalk_temp_filename,
+    persist_dingtalk_temp_png,
+    temp_images_dir,
+    temp_images_signed_ttl,
+)
+from services.auth.thinking_coin.usage_wire import thinking_coin_limit_message
+from services.infrastructure.http.error_handler import (
+    LLMServiceError,
+    ThinkingCoinInsufficientError,
+    UserDailyTokenCapExceededError,
+)
+from services.infrastructure.http.llm_http_errors import is_user_llm_limit_error, raise_http_for_llm_error
+from services.infrastructure.utils.browser import BrowserUnavailableError
+from services.monitoring.module_activity import schedule_module_activity
+from services.utils.error_types import BACKGROUND_INFRA_ERRORS
+from utils.auth import get_current_user, get_current_user_or_api_key
+from utils.auth.user_daily_token_quota import daily_token_limit_message
+from utils.chinese_language_policy import coerce_generation_language, guard_user_visible
+from utils.db.session_open import actor_rls_session, system_rls_session, user_rls_session
+from .helpers import (
+    build_public_temp_image_url,
+    check_endpoint_rate_limit,
+    generate_signed_url,
+    get_rate_limit_identifier,
+    verify_signed_url,
+)
+from .vueflow_screenshot import capture_diagram_screenshot
+
+logger = logging.getLogger(__name__)
+
+
+def _dingtalk_user_limit_reply(exc: LLMServiceError, generation_language: str) -> Optional[str]:
+    """Text Dify can post into DingTalk. A 402 fails the workflow before any reply is sent."""
+    reply_lang = get_request_language(generation_language)
+    if isinstance(exc, ThinkingCoinInsufficientError):
+        return thinking_coin_limit_message(reply_lang, exc.balance, exc.cost)
+    if isinstance(exc, UserDailyTokenCapExceededError):
+        return daily_token_limit_message(reply_lang, exc.cap)
+    return None
+
+
+def _log_png_llm_failure(label: str, exc: LLMServiceError) -> None:
+    """Log provider failures. Coin and daily-token limits are expected user state."""
+    if is_user_llm_limit_error(exc):
+        logger.info("[%s] %s", label, exc)
+        return
+    logger.error("[%s] LLM error: %s", label, exc)
+
+
+def _raise_png_generation_http(exc: Exception, lang: Language) -> NoReturn:
+    """Map browser/infra failures to HTTP errors for PNG generation routes."""
+    if isinstance(exc, BrowserUnavailableError):
+        raise HTTPException(
+            status_code=503,
+            detail=Messages.error("browser_unavailable", lang=lang),
+        ) from exc
+    raise HTTPException(
+        status_code=500,
+        detail=Messages.error("generation_failed", lang, str(exc)),
+    ) from exc
+
+
+def _prompt_meta_for_log(text: str) -> str:
+    """Length and SHA-256 prefix for logs (does not log raw user prompt text)."""
+    stripped = (text or "").strip()
+    if not stripped:
+        return "len=0"
+    digest = hashlib.sha256(stripped.encode("utf-8")).hexdigest()[:12]
+    return f"len={len(stripped)} sha256_12={digest}"
+
+
+def _resolve_prompt_to_diagram_payload(
+    result: Any,
+    *,
+    endpoint_label: str,
+    lang: Language,
+) -> Tuple[dict, str]:
+    """Normalize LLM JSON and return (spec, diagram_type) or raise HTTPException."""
+    if isinstance(result, dict) and result.get("_error") == "non_json_response":
+        logger.warning("%s LLM returned non-JSON response asking for more info", endpoint_label)
+        raise HTTPException(
+            status_code=400,
+            detail=Messages.error("generate_png_unclear_intent", lang=lang),
+        )
+
+    if isinstance(result, dict) and is_llm_clarification_dict(result):
+        logger.warning(
+            "%s LLM returned clarification/error dict keys=%s",
+            endpoint_label,
+            list(result.keys()),
+        )
+        raise HTTPException(
+            status_code=400,
+            detail=Messages.error("generate_png_unclear_intent", lang=lang),
+        )
+
+    normalized = normalize_prompt_to_diagram_result(result)
+    if not normalized or "spec" not in normalized:
+        keys = list(result.keys()) if isinstance(result, dict) else None
+        logger.error(
+            "%s Invalid response format from LLM: type=%s keys=%s",
+            endpoint_label,
+            type(result),
+            keys,
+        )
+        raise HTTPException(
+            status_code=500,
+            detail=Messages.error("generate_png_unclear_intent", lang=lang),
+        )
+
+    spec = normalized.get("spec", {})
+    diagram_type = normalized.get("diagram_type", "bubble_map")
+    if diagram_type == "mindmap":
+        diagram_type = "mind_map"
+
+    if isinstance(spec, dict) and spec.get("error"):
+        error_from_spec = spec.get("error")
+        logger.warning("%s Spec contains error field: %s", endpoint_label, error_from_spec)
+        raise HTTPException(
+            status_code=400,
+            detail=Messages.error("generate_png_unclear_intent", lang=lang),
+        )
+
+    if isinstance(spec, dict):
+        spec = coerce_prompt_to_diagram_spec(spec, str(diagram_type or ""))
+
+    return spec, diagram_type
+
+
+TEMP_IMAGES_DIR = temp_images_dir()
+
+router = APIRouter(tags=["api"])
+
+
+@router.post("/export_png")
+async def export_png(
+    req: ExportPNGRequest,
+    request: Request,
+    x_language: Optional[str] = None,
+    current_user: Optional[User] = Depends(get_current_user_or_api_key),
+):
+    """
+    Export diagram as PNG using Vue Flow frontend rendering via Playwright (async).
+
+    Loads the Vue Flow frontend in headless Chromium, renders the diagram,
+    and captures a screenshot for pixel-perfect output matching the editor.
+
+    Rate limited: 100 requests per minute per user/IP (PNG generation is expensive).
+    """
+    # Rate limiting: 100 requests per minute per user/IP (PNG generation is expensive)
+    identifier = get_rate_limit_identifier(current_user, request)
+    await check_endpoint_rate_limit("export_png", identifier, max_requests=100, window_seconds=60)
+
+    # Get language for error messages
+    accept_language = request.headers.get("Accept-Language", "")
+    lang = get_request_language(x_language, accept_language)
+
+    diagram_data = req.diagram_data
+    diagram_type = req.diagram_type.value if hasattr(req.diagram_type, "value") else str(req.diagram_type)
+
+    if not diagram_data:
+        raise HTTPException(status_code=400, detail=Messages.error("diagram_data_required", lang))
+
+    if diagram_type == "mindmap":
+        diagram_type = "mind_map"
+
+    ensure_valid_semantic_spec(diagram_type, diagram_data)
+
+    if current_user and hasattr(current_user, "id"):
+        schedule_module_activity(
+            user=current_user,
+            module="canvas",
+            redis_activity_type="export_png",
+            request=request,
+            details={"diagram_type": diagram_type, "endpoint": "export_png"},
+            detail=f"export_png type={diagram_type}",
+            usage_source="mindgraph",
+            usage_action="export_diagram",
+            title=f"export_png:{diagram_type}",
+            prompt_preview=f"export_png {diagram_type}",
+            diagram_type=diagram_type,
+        )
+
+    logger.debug(
+        "PNG export request - diagram_type: %s, data keys: %s",
+        diagram_type,
+        list(diagram_data.keys()),
+    )
+
+    try:
+        # Ensure diagram_data is a dict and add any missing metadata (same as generate_dingtalk)
+        if isinstance(diagram_data, dict):
+            # Add learning sheet metadata if not present (defaults to False/0)
+            if "is_learning_sheet" not in diagram_data:
+                diagram_data["is_learning_sheet"] = False
+            if "hidden_node_percentage" not in diagram_data:
+                diagram_data["hidden_node_percentage"] = 0
+
+        # Render via Vue Flow frontend and capture screenshot
+        screenshot_bytes = await capture_diagram_screenshot(
+            diagram_data=diagram_data,
+            diagram_type=diagram_type,
+            width=req.width or 1200,
+            height=req.height or 800,
+        )
+
+        # Return PNG as response
+        return Response(
+            content=screenshot_bytes,
+            media_type="image/png",
+            headers={"Content-Disposition": 'attachment; filename="diagram.png"'},
+        )
+
+    except BrowserUnavailableError as e:
+        logger.error("PNG export browser unavailable: %s", e)
+        raise HTTPException(
+            status_code=503,
+            detail=Messages.error("browser_unavailable", lang=lang),
+        ) from e
+    except BACKGROUND_INFRA_ERRORS as e:
+        logger.error("PNG export error: %s", e, exc_info=True)
+        raise HTTPException(status_code=500, detail=Messages.error("export_failed", lang, str(e))) from e
+
+
+@router.post("/generate_png")
+async def generate_png_from_prompt(
+    req: GeneratePNGRequest,
+    request: Request,
+    x_language: Optional[str] = None,
+    current_user: Optional[User] = Depends(get_current_user_or_api_key),
+):
+    """
+    Generate PNG directly from user prompt using simplified prompt-to-diagram agent.
+
+    Uses Express in a single LLM call for fast, efficient diagram generation.
+
+    Rate limited: 100 requests per minute per user/IP (PNG generation is expensive).
+    """
+    # Rate limiting: 100 requests per minute per user/IP (PNG generation is expensive)
+    identifier = get_rate_limit_identifier(current_user, request)
+    await check_endpoint_rate_limit("generate_png", identifier, max_requests=100, window_seconds=60)
+
+    accept_language = request.headers.get("Accept-Language", "")
+    lang = get_request_language(x_language, accept_language)
+    prompt = req.prompt.strip()
+
+    if not prompt:
+        raise HTTPException(status_code=400, detail=Messages.error("invalid_prompt", lang))
+
+    language = coerce_generation_language((req.language or "zh").strip(), prompt)
+
+    user_id = current_user.id if current_user and hasattr(current_user, "id") else None
+    organization_id = (
+        getattr(current_user, "organization_id", None) if current_user and hasattr(current_user, "id") else None
+    )
+    if current_user and hasattr(current_user, "id"):
+        schedule_module_activity(
+            user=current_user,
+            module="canvas",
+            redis_activity_type="diagram_generation",
+            request=request,
+            details={"endpoint": "generate_png", "language": language},
+            detail=f"generate_png lang={language}",
+            persist_usage=False,
+        )
+    logger.debug(
+        "[GeneratePNG] Request: prompt_meta=%s language=%s",
+        _prompt_meta_for_log(prompt),
+        language,
+    )
+
+    try:
+        api_key_id = None
+        if hasattr(request, "state"):
+            api_key_id = getattr(request.state, "api_key_id", None)
+
+        run = await run_prompt_to_diagram_llm(
+            prompt=prompt,
+            language=language,
+            user_id=user_id,
+            organization_id=organization_id,
+            api_key_id=api_key_id,
+            endpoint_path="/api/generate_png",
+        )
+        is_learning_sheet = run.prepared.is_learning_sheet
+        start_time = run.started_at
+        usage_data = run.usage_data
+        logger.debug("[GeneratePNG] Audience level=%s", run.prepared.ai_content_level)
+
+        if run.missing_template:
+            error_detail = Messages.error(
+                "generation_failed",
+                f"No prompt template found for language {language}",
+                lang=lang,
+            )
+            raise HTTPException(status_code=500, detail=error_detail)
+
+        if run.empty_response:
+            raise HTTPException(
+                status_code=500,
+                detail=Messages.error("generate_png_unclear_intent", lang=lang),
+            )
+
+        spec, diagram_type = _resolve_prompt_to_diagram_payload(
+            run.raw_result,
+            endpoint_label="[GeneratePNG]",
+            lang=lang,
+        )
+
+        if isinstance(spec, dict):
+            spec = attach_learning_sheet_metadata(spec, is_learning_sheet)
+
+        # Track tokens with correct diagram_type
+        if usage_data:
+            try:
+                await track_buffer_unless_coin_user(
+                    model_alias="express",
+                    usage_data=usage_data,
+                    request_type="diagram_generation",
+                    diagram_type=diagram_type,
+                    user_id=user_id,
+                    organization_id=organization_id,
+                    api_key_id=api_key_id,
+                    endpoint_path="/api/generate_png",
+                    response_time=time.time() - start_time,
+                    success=True,
+                )
+            except BACKGROUND_INFRA_ERRORS as e:
+                logger.warning(
+                    "[GeneratePNG] Token tracking failed (non-critical): %s",
+                    e,
+                    exc_info=False,
+                )
+
+        # Render via Vue Flow frontend and capture screenshot
+        screenshot_bytes = await capture_diagram_screenshot(
+            diagram_data=spec,
+            diagram_type=diagram_type,
+            width=req.width or 1200,
+            height=req.height or 800,
+        )
+
+        # Broadcast activity to dashboard stream (if user is authenticated)
+        if user_id:
+            try:
+                activity_service = get_activity_stream_service()
+                user_name = getattr(current_user, "name", None) if current_user else None
+
+                # Format topic based on diagram type
+                topic_display = prompt[:50]  # Default: truncate prompt
+                if diagram_type == "double_bubble_map" and isinstance(spec, dict):
+                    left = spec.get("left", "")
+                    right = spec.get("right", "")
+                    if left and right:
+                        # Format as "Left vs Right" (English) or "左和右" (Chinese)
+                        topic_display = f"{left}和{right}" if str(language).startswith("zh") else f"{left} vs {right}"
+                    elif left or right:
+                        topic_display = left or right
+
+                await activity_service.broadcast_activity(
+                    user_id=user_id,
+                    action="generated",
+                    diagram_type=diagram_type,
+                    topic=topic_display[:50],  # Truncate to 50 chars
+                    user_name=user_name,
+                )
+            except BACKGROUND_INFRA_ERRORS as e:
+                logger.debug("Failed to broadcast activity: %s", e)
+
+        if user_id:
+            topic_for_activity = prompt[:50]
+            if diagram_type == "double_bubble_map" and isinstance(spec, dict):
+                left = spec.get("left", "")
+                right = spec.get("right", "")
+                if left and right:
+                    topic_for_activity = (
+                        f"{left} vs {right}" if not str(language).startswith("zh") else f"{left}和{right}"
+                    )
+                elif left or right:
+                    topic_for_activity = str(left or right)
+            schedule_user_usage_activity(
+                user_id=int(user_id),
+                organization_id=organization_id,
+                source="mindgraph",
+                action="diagram_generate",
+                title=topic_for_activity or None,
+                prompt_preview=prompt or None,
+                diagram_type=diagram_type,
+            )
+
+        return Response(
+            content=screenshot_bytes,
+            media_type="image/png",
+            headers={"Content-Disposition": 'attachment; filename="diagram.png"'},
+        )
+
+    except LLMServiceError as e:
+        _log_png_llm_failure("GeneratePNG", e)
+        raise_http_for_llm_error(e)
+    except BrowserUnavailableError as e:
+        logger.error("[GeneratePNG] Browser unavailable: %s", e)
+        _raise_png_generation_http(e, lang)
+    except BACKGROUND_INFRA_ERRORS as e:
+        logger.error("[GeneratePNG] Error: %s", e, exc_info=True)
+        _raise_png_generation_http(e, lang)
+
+
+@router.post("/generate_dingtalk")
+async def generate_dingtalk_png(
+    req: GenerateDingTalkRequest,
+    request: Request,
+    x_language: Optional[str] = None,
+    current_user: Optional[User] = Depends(get_current_user_or_api_key),
+):
+    """
+    Generate PNG for DingTalk integration using simplified prompt-to-diagram agent.
+
+    Uses only Qwen in a single LLM call. Saves PNG to temp folder and returns
+    plain text in ![]() format for DingTalk bot integration.
+    """
+    accept_language = request.headers.get("Accept-Language", "")
+    lang = get_request_language(x_language, accept_language)
+    prompt = req.prompt.strip()
+
+    if not prompt:
+        raise HTTPException(status_code=400, detail=Messages.error("invalid_prompt", lang))
+
+    language = req.language
+
+    try:
+        # Short RLS session for identity only — LLM + Playwright must not hold an open txn.
+        if current_user is not None and hasattr(current_user, "id"):
+            async with actor_rls_session(current_user) as db:
+                save_identity = await resolve_diagram_save_identity(db, request, current_user, req)
+        else:
+            async with system_rls_session() as db:
+                save_identity = await resolve_diagram_save_identity(db, request, current_user, req)
+            await bind_simplified_chinese_policy_for_user_id(save_identity.user_id)
+        user_id = save_identity.user_id
+        organization_id = save_identity.organization_id
+        language = coerce_generation_language(language, prompt)
+        logger.debug(
+            "[GenerateDingTalk] Request: prompt_meta=%s language=%s",
+            _prompt_meta_for_log(prompt),
+            language,
+        )
+
+        if user_id is not None and int(user_id) > 0:
+            schedule_module_activity(
+                user_id=int(user_id),
+                organization_id=organization_id,
+                module="dingtalk",
+                redis_activity_type="export_dingtalk",
+                request=request,
+                details={"endpoint": "generate_dingtalk", "language": language},
+                detail=f"dingtalk lang={language}",
+                persist_usage=False,
+            )
+
+        api_key_id = None
+        if hasattr(request, "state"):
+            api_key_id = getattr(request.state, "api_key_id", None)
+
+        run = await run_prompt_to_diagram_llm(
+            prompt=prompt,
+            language=language,
+            user_id=user_id,
+            organization_id=organization_id,
+            api_key_id=api_key_id,
+            endpoint_path="/api/generate_dingtalk",
+        )
+        is_learning_sheet = run.prepared.is_learning_sheet
+        start_time = run.started_at
+        usage_data = run.usage_data
+        logger.debug("[GenerateDingTalk] Audience level=%s", run.prepared.ai_content_level)
+
+        if run.missing_template:
+            raise HTTPException(
+                status_code=500,
+                detail=Messages.error(
+                    "generation_failed",
+                    f"No prompt template found for language {language}",
+                    lang=lang,
+                ),
+            )
+
+        if run.empty_response:
+            raise HTTPException(
+                status_code=500,
+                detail=Messages.error("generate_png_unclear_intent", lang=lang),
+            )
+
+        spec, diagram_type = _resolve_prompt_to_diagram_payload(
+            run.raw_result,
+            endpoint_label="[GenerateDingTalk]",
+            lang=lang,
+        )
+
+        if isinstance(spec, dict):
+            spec = attach_learning_sheet_metadata(guard_user_visible(spec), is_learning_sheet)
+
+        # Track tokens with correct diagram_type
+        if usage_data:
+            try:
+                await track_buffer_unless_coin_user(
+                    model_alias="express",
+                    usage_data=usage_data,
+                    request_type="diagram_generation",
+                    diagram_type=diagram_type,
+                    user_id=user_id,
+                    organization_id=organization_id,
+                    api_key_id=api_key_id,
+                    endpoint_path="/api/generate_dingtalk",
+                    response_time=time.time() - start_time,
+                    success=True,
+                )
+            except BACKGROUND_INFRA_ERRORS as e:
+                logger.warning(
+                    "[GenerateDingTalk] Token tracking failed (non-critical): %s",
+                    e,
+                    exc_info=False,
+                )
+
+        # Export PNG via Vue Flow frontend rendering (replaces old D3 pipeline)
+        screenshot_bytes = await capture_diagram_screenshot(
+            diagram_data=spec,
+            diagram_type=diagram_type,
+            width=1200,
+            height=800,
+        )
+
+        # Broadcast activity to dashboard stream (if user is authenticated)
+        if user_id:
+            try:
+                activity_service = get_activity_stream_service()
+                user_name = getattr(current_user, "name", None) if current_user else None
+
+                # Format topic based on diagram type
+                topic_display = prompt[:50]  # Default: truncate prompt
+                if diagram_type == "double_bubble_map" and isinstance(spec, dict):
+                    left = spec.get("left", "")
+                    right = spec.get("right", "")
+                    if left and right:
+                        # Format as "Left vs Right" (English) or "左和右" (Chinese)
+                        topic_display = f"{left}和{right}" if str(language).startswith("zh") else f"{left} vs {right}"
+                    elif left or right:
+                        topic_display = left or right
+
+                await activity_service.broadcast_activity(
+                    user_id=user_id,
+                    action="generated",
+                    diagram_type=diagram_type,
+                    topic=topic_display[:50],  # Truncate to 50 chars
+                    user_name=user_name,
+                )
+            except BACKGROUND_INFRA_ERRORS as e:
+                logger.debug("Failed to broadcast activity: %s", e)
+
+        # unique_id keys Redis skip metadata for MindBot
+        unique_id = uuid.uuid4().hex[:8]
+        timestamp = int(time.time())
+        filename = f"dingtalk_{unique_id}_{timestamp}.png"
+
+        save_title = guard_user_visible(prompt[:50].strip()) or "Diagram"
+        dify_key = (save_identity.dify_user_key or "").strip()
+        source_channel = "dingtalk" if dify_key.startswith("mindbot_") else "mindmate"
+        saved_id = await try_save_diagram_to_library(
+            user_id,
+            title=save_title,
+            diagram_type=diagram_type,
+            spec=spec if isinstance(spec, dict) else {},
+            language=language,
+            organization_id=organization_id,
+            http_request_id=getattr(getattr(request, "state", None), "request_id", None),
+            log_prefix="generate_dingtalk",
+            source_channel=source_channel,
+            conversation_id=conversation_id_from_request(req),
+            dify_user_key=dify_key or None,
+        )
+        skip_reason = library_save_skip_reason(
+            user_id=user_id,
+            saved_id=saved_id,
+            dify_user_key=save_identity.dify_user_key,
+        )
+        if skip_reason:
+            log_fn = logger.warning if skip_reason == "no_user" else logger.info
+            log_fn(
+                "[GenerateDingTalk] Library save skipped reason=%s user_id=%s dify_key=%s "
+                "(Dify tool should pass conversation_id={{sys.conversation_id}} or dify_user_id={{sys.user_id}})",
+                skip_reason,
+                user_id,
+                save_identity.dify_user_key[:64] if save_identity.dify_user_key else "none",
+            )
+
+        stored_diagram_id = saved_id if saved_id and saved_id != SAVE_LIMIT_REACHED else None
+        preview_spec = spec if isinstance(spec, dict) and not stored_diagram_id else None
+        owner_id = int(user_id) if user_id is not None and int(user_id) > 0 else None
+        preview_session = user_rls_session(owner_id, organization_id) if owner_id is not None else system_rls_session()
+        async with preview_session as preview_db:
+            await store_generation_preview_outcome(
+                unique_id,
+                reason=skip_reason,
+                language=language,
+                diagram_id=stored_diagram_id,
+                diagram_type=diagram_type,
+                title=save_title,
+                spec=preview_spec,
+                user_id=user_id,
+                organization_id=organization_id,
+                db=preview_db,
+            )
+
+        await persist_dingtalk_temp_png(filename, screenshot_bytes)
+
+        signed_path = generate_signed_url(
+            filename,
+            expiration_seconds=temp_images_signed_ttl(),
+        )
+        if stored_diagram_id:
+            # Survives in Dify message history when alt text / HTML comments are stripped.
+            signed_path = f"{signed_path}&mgdid={stored_diagram_id}"
+
+        image_url = build_public_temp_image_url(request, signed_path)
+
+        # Alt text carries library id (Dify often strips HTML comments from assistant markdown).
+        if saved_id and saved_id != SAVE_LIMIT_REACHED:
+            plain_text = f"![mg:{saved_id}]({image_url})\n<!-- mg-diagram-id:{saved_id} -->"
+        else:
+            plain_text = f"![]({image_url})"
+            if saved_id == SAVE_LIMIT_REACHED:
+                plain_text += f"\n{library_save_limit_notice(language)}"
+            else:
+                notice = library_save_skip_user_notice(
+                    skip_reason,
+                    language,
+                    dify_user_key=save_identity.dify_user_key,
+                )
+                if notice:
+                    plain_text += f"\n{notice}"
+            if skip_reason in ("no_user", "unbound_staff"):
+                plain_text = embed_home_library_handoff(
+                    plain_text,
+                    dify_user_key=save_identity.dify_user_key,
+                    spec=spec if isinstance(spec, dict) else None,
+                    diagram_type=diagram_type,
+                    title=save_title,
+                    language=language,
+                )
+
+        logger.info("[GenerateDingTalk] Success: %s saved=%s", image_url, saved_id or "none")
+
+        if user_id is not None and int(user_id) > 0:
+            schedule_user_usage_activity(
+                user_id=int(user_id),
+                organization_id=organization_id,
+                source="dingtalk",
+                action="dingtalk_diagram",
+                title=save_title,
+                prompt_preview=prompt,
+                diagram_type=diagram_type,
+                diagram_id=stored_diagram_id,
+                conversation_id=conversation_id_from_request(req),
+            )
+
+        return PlainTextResponse(content=plain_text)
+
+    except LLMServiceError as e:
+        _log_png_llm_failure("GenerateDingTalk", e)
+        limit_reply = _dingtalk_user_limit_reply(e, language)
+        if limit_reply:
+            return PlainTextResponse(content=limit_reply)
+        raise_http_for_llm_error(e)
+    except BrowserUnavailableError as e:
+        logger.error("[GenerateDingTalk] Browser unavailable: %s", e)
+        _raise_png_generation_http(e, lang)
+    except BACKGROUND_INFRA_ERRORS as e:
+        logger.error("[GenerateDingTalk] Error: %s", e, exc_info=True)
+        _raise_png_generation_http(e, lang)
+
+
+@router.get("/generation_library_skip/{unique_id}")
+async def read_generation_library_skip(
+    unique_id: str,
+    current_user: User = Depends(get_current_user),
+) -> dict[str, str]:
+    """Return library-save outcome metadata for a generate_dingtalk temp PNG id."""
+    _ = current_user
+    data = await get_generation_library_skip(unique_id)
+    if not data:
+        raise HTTPException(status_code=404, detail="Skip metadata not found")
+    reason = data.get("reason", "")
+    language = data.get("language", "zh")
+    diagram_id = data.get("diagram_id", "")
+    notice = ""
+    if reason:
+        notice = library_save_user_notice(reason, language, audience="mindmate")
+    result: dict[str, str] = {
+        "reason": reason,
+        "language": language,
+        "notice": notice,
+    }
+    if diagram_id:
+        result["diagram_id"] = diagram_id
+    return result
+
+
+@router.post("/generation_library_claim/{unique_id}")
+async def claim_generation_library_preview(
+    unique_id: str,
+    current_user: User = Depends(get_current_user),
+) -> dict[str, str]:
+    """Save a pending generate_dingtalk preview into the logged-in user's library."""
+    diagram_id, err_code = await claim_generation_preview_for_user(unique_id, current_user)
+    if err_code == CLAIM_ERROR_NOT_FOUND:
+        raise HTTPException(status_code=404, detail="Preview metadata not found")
+    if err_code == CLAIM_ERROR_NO_SPEC:
+        raise HTTPException(status_code=409, detail="Preview is not reclaimable")
+    if err_code == CLAIM_ERROR_LIMIT:
+        raise HTTPException(status_code=409, detail="Diagram library is full")
+    if err_code == CLAIM_ERROR_SAVE:
+        raise HTTPException(status_code=500, detail="Library save failed")
+    return {"diagram_id": diagram_id or ""}
+
+
+@router.get("/temp_images/{filepath:path}")
+async def serve_temp_image(filepath: str, sig: Optional[str] = None, exp: Optional[int] = None):
+    """
+    Serve generate_dingtalk / diagram preview PNGs.
+
+    Signed URLs are required for durable dingtalk_*.png objects. Local files
+    still age out after 24h; COS hydrate restores them so MindMate history
+    keeps working. A valid HMAC is accepted after exp when the file exists.
+    Unsigned (legacy) URLs stay local-only with a 24h age cap.
+    """
+    if "?" in filepath:
+        filename = filepath.split("?")[0]
+    else:
+        filename = filepath
+
+    if ".." in filename or "/" in filename or "\\" in filename:
+        raise HTTPException(status_code=400, detail="Invalid filename")
+
+    if sig and exp and is_safe_dingtalk_temp_filename(filename):
+        temp_path = await hydrate_dingtalk_temp_png(filename)
+    elif sig and exp and is_safe_diagram_preview_filename(filename):
+        temp_path = await hydrate_diagram_preview_png(filename)
+    else:
+        temp_path = TEMP_IMAGES_DIR / filename
+        if not temp_path.exists():
+            temp_path = None
+
+    if temp_path is None:
+        if sig and exp:
+            logger.debug("Temp image file not found (may have been cleaned): %s", filename)
+        elif filename.startswith("dingtalk_"):
+            logger.warning(
+                "[GenerateDingTalk] Temp PNG missing locally: %s "
+                "(Dify HTTP tool may target another MindGraph host, or EXTERNAL_BASE_URL "
+                "on the generating server pointed at localhost while files live elsewhere)",
+                filename,
+            )
+        raise HTTPException(status_code=404, detail="Image not found or expired")
+
+    if sig and exp:
+        if not verify_signed_url(filename, sig, exp, allow_expired=True):
+            logger.warning("Invalid signed URL for temp image: %s", filename)
+            raise HTTPException(status_code=403, detail="Invalid or expired image URL")
+    else:
+        try:
+            stat_result = await aiofiles.os.stat(temp_path)
+            file_age = time.time() - stat_result.st_mtime
+            if file_age > 86400:
+                file_age_hours = file_age / 3600
+                logger.warning(
+                    "Legacy temp image URL expired: %s (age: %.1fh)",
+                    filename,
+                    file_age_hours,
+                )
+                raise HTTPException(status_code=403, detail="Image URL expired")
+        except BACKGROUND_INFRA_ERRORS as e:
+            logger.error("Failed to check file age: %s", e)
+            raise HTTPException(status_code=404, detail="Image not found") from e
+
+    return FileResponse(
+        path=str(temp_path),
+        media_type="image/png",
+        filename=filename,
+        headers={
+            "Cache-Control": "public, max-age=86400",
+            "X-Content-Type-Options": "nosniff",
+        },
+    )

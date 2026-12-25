@@ -1,0 +1,641 @@
+"""
+Workshop Session Manager: centralized lifecycle controller.
+
+Idle expiry / zombie / silence handling runs in ``online_collab_idle_monitor``.
+This module owns orchestration hooks and Redis session layout:
+
+Redis layout owned here:
+  workshop:sessionmeta:{code}     HASH  ??diagram_id, owner_id, org_id, visibility,
+                                          title, owner_name, expires_at, last_activity
+  workshop:registry:org:{org_id}  SET   ??active org-scope codes
+  workshop:registry:network       SET   ??active network-scope codes
+  workshop:idle_scores            ZSET  ??code ??last_activity unix ts
+
+Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
+All Rights Reserved
+Proprietary License
+"""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+import os
+import time
+from datetime import datetime
+from typing import Any, Awaitable, Callable, Coroutine, Dict, List, Optional, Tuple, cast
+
+from redis.exceptions import RedisError
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from models.domain.diagrams import Diagram
+from services.online_collab.core.online_collab_code import (
+    ONLINE_COLLAB_MAX_PARTICIPANTS,
+    ONLINE_COLLAB_SESSION_TTL,
+    _allocate_unique_online_collab_code,
+    _online_collab_start_session_redis_value,
+    _online_collab_start_validation_error,
+)
+from services.online_collab.core.online_collab_idle_monitor import idle_monitor_loop
+from services.online_collab.core.online_collab_join import (
+    get_active_online_collab_code_for_diagram_impl,
+    join_online_collab_by_diagram_impl,
+    join_online_collab_impl,
+)
+from services.online_collab.core.online_collab_lifecycle import (
+    cleanup_expired_online_collabs_impl,
+    start_online_collab_impl,
+)
+from services.online_collab.core.online_collab_manager_access import (
+    get_online_collab_manager,
+    register_online_collab_manager,
+)
+from services.online_collab.core.online_collab_org_listing import (
+    list_org_sessions_redis,
+)
+from services.online_collab.core.online_collab_status import (
+    get_online_collab_status_for_viewer,
+    list_org_online_collab_sessions_for_user,
+)
+from services.online_collab.core.online_collab_stop import (
+    stop_online_collab_for_room_idle_impl,
+    stop_online_collab_impl,
+)
+from services.online_collab.lifecycle.online_collab_expiry import (
+    DURATION_TODAY,
+    is_online_collab_expired,
+)
+from services.online_collab.lifecycle.online_collab_join_helpers import restore_online_collab_redis_from_db_row
+from services.online_collab.lifecycle.online_collab_session_fields import (
+    backfill_online_collab_expiry_if_needed,
+)
+from services.online_collab.lifecycle.online_collab_single_owner_session import (
+    stop_other_owner_online_collabs,
+)
+from services.online_collab.lifecycle.online_collab_visibility_helpers import (
+    ONLINE_COLLAB_VISIBILITY_NETWORK,
+    ONLINE_COLLAB_VISIBILITY_ORGANIZATION,
+    diagram_online_collab_visibility,
+    user_may_join_diagram_online_collab,
+)
+from services.online_collab.lifecycle.session_meta_cache import (
+    get_session_meta_cached,
+    invalidate_session_meta,
+)
+from services.online_collab.participant.online_collab_participant_ops import (
+    ONLINE_COLLAB_PARTICIPANTS_TTL,
+    get_participants_for_code,
+    participant_count_for_code,
+    refresh_participant_ttl_for_code,
+    remove_participant_from_online_collab,
+)
+from services.online_collab.redis.online_collab_redis_keys import (
+    code_to_diagram_key,
+    destroy_lock_key,
+    idle_scores_key,
+    organization_registry_keys,
+    participants_key,
+    purge_online_collab_redis_keys,
+    registry_network_key,
+    session_closing_key,
+    session_key,
+    session_meta_key,
+)
+from services.online_collab.redis.online_collab_redis_locks import (
+    acquire_nx_lock,
+    release_nx_lock,
+)
+from services.online_collab.redis.online_collab_redis_scripts import (
+    JOIN_CAP_SCRIPT_NAME,
+    evalsha_with_reload,
+)
+from services.redis.redis_async_client import get_async_redis
+from services.utils.typing_helpers import redis_hset_mapping
+
+logger = logging.getLogger(__name__)
+
+
+# ---------------------------------------------------------------------------
+# Redis durability helper
+# ---------------------------------------------------------------------------
+
+
+def _redis_wait_enabled() -> bool:
+    """Redis wait enabled."""
+    return os.getenv("COLLAB_REDIS_WAIT_DURABILITY", "0") not in ("0", "false", "False", "")
+
+
+async def _redis_wait(redis: Any) -> None:
+    """
+    Issue ``WAIT 1 200`` (wait for ≥1 replica ACK within 200 ms) after a
+    critical write pipeline when ``COLLAB_REDIS_WAIT_DURABILITY=1``.
+
+    Non-fatal: errors and timeouts are silently swallowed so the hot path
+    is never blocked on replica health.  Only active when the env flag is
+    explicitly enabled — default is off to avoid latency on single-node
+    setups.
+    """
+    if not _redis_wait_enabled():
+        return
+    try:
+        await redis.wait(1, 200)
+    except (RedisError, OSError, RuntimeError, TypeError):
+        pass
+
+
+# ---------------------------------------------------------------------------
+# Decode helper
+# ---------------------------------------------------------------------------
+
+
+def _s(val: Any) -> str:
+    """Decode bytes / memoryview to str; return '' for None."""
+    if isinstance(val, (bytes, bytearray)):
+        return val.decode("utf-8", errors="replace")
+    if isinstance(val, memoryview):
+        return bytes(val).decode("utf-8", errors="replace")
+    return str(val) if val is not None else ""
+
+
+# ---------------------------------------------------------------------------
+# OnlineCollabManager
+# ---------------------------------------------------------------------------
+
+
+class OnlineCollabManager:
+    """
+    Singleton lifecycle controller for workshop sessions.
+
+    All public coroutines are safe to call concurrently.  A per-code
+    asyncio.Lock (_destroy_locks) prevents double-destroy races; _destroy_locks
+    itself is guarded by _destroy_locks_mutex.
+    """
+
+    def __init__(self) -> None:
+        """init  ."""
+        self._destroy_locks: Dict[str, asyncio.Lock] = {}
+        self._destroy_locks_mutex = asyncio.Lock()
+        self.idle_monitor_task: Optional[asyncio.Task] = None
+
+    # ------------------------------------------------------------------
+    # Session lifecycle
+    # ------------------------------------------------------------------
+
+    async def create_session(
+        self,
+        *,
+        code: str,
+        diagram_id: str,
+        owner_id: int,
+        org_id: Optional[int],
+        visibility: str,
+        expires_at_unix: int,
+        ttl_sec: int,
+        title: str = "",
+        owner_name: str = "",
+        extra_org_ids: Optional[List[int]] = None,
+    ) -> None:
+        """
+        Register a new session in Redis.
+
+        Writes:
+          HSET  workshop:sessionmeta:{code}  ??full session metadata
+          SADD  workshop:registry:org:{org_id} or workshop:registry:network
+          ZADD  workshop:idle_scores  code ??now
+        """
+        redis = get_async_redis()
+        if not redis:
+            raise RedisError("Redis unavailable during workshop creation")
+        now = int(time.time())
+        bound_label = ",".join(str(int(item)) for item in (extra_org_ids or []) if item != org_id)
+        meta = {
+            "diagram_id": diagram_id,
+            "owner_id": str(owner_id),
+            "org_id": str(org_id) if org_id is not None else "",
+            "bound_org_ids": bound_label,
+            "visibility": visibility,
+            "expires_at": str(expires_at_unix),
+            "last_activity": str(now),
+            "started_at": str(now),
+            "title": title or "",
+            "owner_name": owner_name or "",
+        }
+        try:
+            async with redis.pipeline(transaction=False) as pipe:
+                pipe.hset(session_meta_key(code), mapping=redis_hset_mapping(meta))
+                pipe.expire(session_meta_key(code), ttl_sec)
+                for registry_key in organization_registry_keys(org_id, extra_org_ids, visibility):
+                    pipe.sadd(registry_key, code)
+                if visibility == "network":
+                    pipe.sadd(registry_network_key(), code)
+                pipe.zadd(idle_scores_key(), {code: float(now)})
+                await pipe.execute()
+            await _redis_wait(redis)
+            invalidate_session_meta(code)
+            logger.info(
+                "[OnlineCollabMgr] session_created code=%s diagram_id=%s owner_id=%s "
+                "org_id=%s visibility=%s expires_at=%s",
+                code,
+                diagram_id,
+                owner_id,
+                org_id,
+                visibility,
+                expires_at_unix,
+            )
+        except (RedisError, OSError, TypeError, RuntimeError) as exc:
+            logger.warning("[OnlineCollabMgr] create_session Redis error code=%s: %s", code, exc)
+            raise
+
+    async def destroy_session(
+        self,
+        code: str,
+        *,
+        reason: str = "explicit",
+        diagram_id: str = "",
+    ) -> bool:
+        """
+        Purge all Redis keys for a session (registry + idle_scores + all keys).
+
+        Uses a per-code asyncio.Lock to prevent double-destroy races.
+        Returns True if this call performed the destroy, False if already locked.
+        DB clearing is the caller's responsibility (either stop_online_collab or
+        stop_online_collab_for_room_idle performs it).
+        """
+        async with self._destroy_locks_mutex:
+            if code not in self._destroy_locks:
+                self._destroy_locks[code] = asyncio.Lock()
+            lock = self._destroy_locks[code]
+
+        if lock.locked():
+            logger.warning(
+                "[OnlineCollabMgr] destroy_session: double-destroy attempt code=%s reason=%s",
+                code,
+                reason,
+            )
+            return False
+
+        async with lock:
+            redis = get_async_redis()
+            if not redis:
+                logger.warning(
+                    "[OnlineCollabMgr] destroy_session: Redis unavailable code=%s",
+                    code,
+                )
+                return False
+            destroy_key = destroy_lock_key(code)
+            lock_token = await acquire_nx_lock(redis, destroy_key, 30)
+            if not lock_token:
+                logger.warning(
+                    "[OnlineCollabMgr] destroy_session: cross-worker lock busy code=%s reason=%s",
+                    code,
+                    reason,
+                )
+                return False
+            try:
+                return await self._destroy_session_inner(
+                    code,
+                    reason=reason,
+                    diagram_id=diagram_id,
+                )
+            finally:
+                await release_nx_lock(redis, destroy_key, lock_token)
+                async with self._destroy_locks_mutex:
+                    self._destroy_locks.pop(code, None)
+
+    async def _destroy_session_inner(
+        self,
+        code: str,
+        *,
+        reason: str,
+        diagram_id: str,
+    ) -> bool:
+        """Execute the purge body — always called while holding the per-code lock."""
+        redis = get_async_redis()
+        if not redis:
+            logger.warning("[OnlineCollabMgr] destroy_session: Redis unavailable code=%s", code)
+            return False
+
+        meta: dict = {}
+        try:
+            meta = (
+                await cast(
+                    Awaitable[Any],
+                    redis.hgetall(session_meta_key(code)),
+                )
+                or {}
+            )
+        except (RedisError, OSError, TypeError, RuntimeError):
+            pass
+
+        if not meta and reason not in ("explicit", "expired"):
+            logger.warning(
+                "[OnlineCollabMgr] destroy_session: no meta found code=%s reason=%s (may already be destroyed)",
+                code,
+                reason,
+            )
+
+        try:
+            if not await purge_online_collab_redis_keys(redis, code, diagram_id):
+                return False
+        except (RedisError, OSError, TypeError, RuntimeError) as exc:
+            logger.warning(
+                "[OnlineCollabMgr] destroy_session: purge error code=%s reason=%s: %s",
+                code,
+                reason,
+                exc,
+            )
+            return False
+
+        await _redis_wait(redis)
+        invalidate_session_meta(code)
+
+        resolved_diagram_id = diagram_id or _s(meta.get(b"diagram_id") or meta.get("diagram_id"))
+        logger.info(
+            "[OnlineCollabMgr] session_destroyed code=%s reason=%s diagram_id=%s",
+            code,
+            reason,
+            resolved_diagram_id,
+        )
+        return True
+
+    # ------------------------------------------------------------------
+    # Participant tracking
+    # ------------------------------------------------------------------
+
+    async def on_join(self, code: str, user_id: int) -> None:
+        """Called when a user connects via WebSocket. Refreshes idle score."""
+        await self.touch_activity(code)
+        logger.info("[OnlineCollabMgr] participant_joined code=%s user_id=%s", code, user_id)
+
+    async def owner_name_for_code(self, code: str) -> Optional[str]:
+        """
+        Short-circuit owner-username lookup via the cached session_meta HASH.
+
+        Uses the process-local :func:`get_session_meta_cached` to avoid a
+        per-call HGET round-trip on the hot invite-list path. Returns
+        ``None`` when no live session exists for ``code``.
+        """
+        if not code:
+            return None
+        meta = await get_session_meta_cached(code)
+        if not meta:
+            return None
+        name = (meta.get("owner_name") or "").strip()
+        return name or None
+
+    async def touch_leave(self, code: str) -> None:
+        """
+        Update idle_scores after a participant departs.
+
+        Keeps last_activity current so the monitor can detect zombie sessions
+        (zero participants) after the configured zombie grace window.
+        """
+        await self.touch_activity(code)
+
+    async def touch_activity(self, code: str) -> None:
+        """A late leave or heartbeat must not recreate a purged room without a TTL."""
+        redis = get_async_redis()
+        if not redis:
+            return
+        now = int(time.time())
+        try:
+            updated = await redis.eval(
+                """
+                if redis.call('EXISTS', KEYS[1], KEYS[2]) ~= 2 then return 0 end
+                redis.call('HSET', KEYS[1], 'last_activity', ARGV[1])
+                return 1
+                """,
+                2,
+                session_meta_key(code),
+                session_key(code),
+                now,
+            )
+            if not updated:
+                return
+            await redis.zadd(idle_scores_key(), {code: float(now)}, xx=True)
+            invalidate_session_meta(code)
+            logger.debug("[OnlineCollabMgr] activity_touched code=%s ts=%s", code, now)
+        except (RedisError, OSError, TypeError, RuntimeError) as exc:
+            logger.debug("[OnlineCollabMgr] touch_activity Redis error code=%s: %s", code, exc)
+
+    async def finalize_join_after_load(
+        self,
+        db: AsyncSession,
+        redis: Any,
+        diagram: Diagram,
+        diagram_id: str,
+        code: str,
+        user_id: int,
+    ) -> Optional[Dict[str, Any]]:
+        """Authorize join, add participant keys, return workshop info or None."""
+        await backfill_online_collab_expiry_if_needed(diagram, db)
+        if diagram.workshop_code != code or is_online_collab_expired(diagram.workshop_expires_at):
+            return None
+
+        vis = diagram_online_collab_visibility(diagram)
+        may_join = vis == ONLINE_COLLAB_VISIBILITY_NETWORK or await user_may_join_diagram_online_collab(
+            db, diagram, user_id
+        )
+        if not may_join:
+            logger.warning(
+                "[OnlineCollabMgr] Join denied user=%s diagram=%s",
+                user_id,
+                diagram_id,
+            )
+            return None
+
+        if not redis:
+            logger.error("[OnlineCollabMgr] Redis client not available")
+            return None
+
+        async def admit() -> int:
+            return await evalsha_with_reload(
+                redis,
+                JOIN_CAP_SCRIPT_NAME,
+                4,
+                participants_key(code),
+                session_key(code),
+                session_closing_key(code),
+                code_to_diagram_key(code),
+                str(user_id),
+                str(ONLINE_COLLAB_MAX_PARTICIPANTS),
+                str(ONLINE_COLLAB_PARTICIPANTS_TTL),
+                str(int(time.time())),
+                diagram_id,
+            )
+
+        try:
+            result = await admit()
+            if result == -2 and await restore_online_collab_redis_from_db_row(db, redis, code, diagram):
+                result = await admit()
+        except (RedisError, TypeError, AttributeError, RuntimeError, OSError) as exc:
+            logger.warning("[OnlineCollabMgr] Participant cap check failed: %s", exc)
+            return None
+
+        if result == -2:
+            return None
+        if result == -1:
+            logger.warning(
+                "[OnlineCollabMgr] Room full workshop=%s max=%s",
+                code,
+                ONLINE_COLLAB_MAX_PARTICIPANTS,
+            )
+            return None
+
+        logger.info(
+            "[OnlineCollabMgr] User %s joined workshop %s (diagram %s)",
+            user_id,
+            code,
+            diagram_id,
+        )
+
+        return {
+            "code": code,
+            "diagram_id": diagram_id,
+            "diagram_type": diagram.diagram_type,
+            "title": diagram.title,
+            "owner_id": diagram.user_id,
+        }
+
+    async def start_online_collab(
+        self,
+        diagram_id: str,
+        user_id: int,
+        visibility: str = ONLINE_COLLAB_VISIBILITY_ORGANIZATION,
+        duration: str = DURATION_TODAY,
+        target_org_id: Optional[int] = None,
+    ) -> Tuple[Optional[str], Optional[str], Optional[datetime], int]:
+        """Start collaboration session for ``diagram_id``."""
+        mgr = get_online_collab_manager()
+        return await start_online_collab_impl(
+            allocate_unique_code=_allocate_unique_online_collab_code,
+            validation_error=_online_collab_start_validation_error,
+            session_redis_value=_online_collab_start_session_redis_value,
+            diagram_id=diagram_id,
+            user_id=user_id,
+            visibility=visibility,
+            duration=duration,
+            workshop_session_ttl=ONLINE_COLLAB_SESSION_TTL,
+            target_org_id=target_org_id,
+            stop_other_owner_online_collabs=stop_other_owner_online_collabs,
+            create_session=mgr.create_session,
+        )
+
+    async def stop_online_collab(self, diagram_id: str, user_id: int) -> bool:
+        """Owner-initiated collaboration stop."""
+        return await stop_online_collab_impl(diagram_id, user_id)
+
+    async def stop_online_collab_for_room_idle(
+        self,
+        diagram_id: str,
+        expected_code: str,
+    ) -> bool:
+        """Idle-timer initiated stop."""
+        return await stop_online_collab_for_room_idle_impl(
+            diagram_id,
+            expected_code,
+        )
+
+    async def get_active_online_collab_code_for_diagram(
+        self,
+        diagram_id: str,
+    ) -> Optional[str]:
+        """Return active non-expired workshop code for diagram, else None."""
+        return await get_active_online_collab_code_for_diagram_impl(diagram_id)
+
+    async def join_online_collab(
+        self,
+        code: str,
+        user_id: int,
+    ) -> Optional[Dict[str, Any]]:
+        """Join collaboration by shared code."""
+        return await join_online_collab_impl(self, code, user_id)
+
+    async def join_online_collab_by_diagram(
+        self,
+        diagram_id: str,
+        user_id: int,
+    ) -> Optional[Dict[str, Any]]:
+        """Join organization-scoped session by diagram id."""
+        return await join_online_collab_by_diagram_impl(self, diagram_id, user_id)
+
+    async def get_participants(self, code: str) -> List[int]:
+        """Return participant ids for ``code``."""
+        return await get_participants_for_code(code)
+
+    async def refresh_participant_ttl(self, code: str, user_id: int) -> None:
+        """Extend participant TTL on activity."""
+        await refresh_participant_ttl_for_code(code, user_id)
+
+    async def remove_participant(self, code: str, user_id: int) -> None:
+        """Leave room and trigger live flush wiring."""
+        await remove_participant_from_online_collab(code, user_id)
+
+    async def list_org_online_collab_sessions(
+        self,
+        user_id: int,
+    ) -> List[Dict[str, Any]]:
+        """List org-scope active sessions."""
+        return await list_org_online_collab_sessions_for_user(user_id)
+
+    async def get_online_collab_status(
+        self,
+        diagram_id: str,
+        viewer_user_id: int,
+    ) -> Tuple[Optional[Dict[str, Any]], str]:
+        """Status payload plus error tag for viewers."""
+        return await get_online_collab_status_for_viewer(
+            diagram_id,
+            viewer_user_id,
+        )
+
+    async def _participant_count_for_code(self, code: str) -> int:
+        """Internal participant count probe for status/helpers."""
+        return await participant_count_for_code(code)
+
+    async def cleanup_expired_online_collabs(self) -> int:
+        """Clear expired collaborations (scheduler entry)."""
+        return await cleanup_expired_online_collabs_impl()
+
+    async def list_org_sessions(
+        self,
+        org_id: int,
+        db_fallback_fn: Optional[Callable[[], Coroutine[Any, Any, List[Dict[str, Any]]]]] = None,
+    ) -> List[Dict[str, Any]]:
+        """
+        Return live sessions for org_id (Redis-first, single-pipeline).
+
+        Delegates to :func:`online_collab_org_listing.list_org_sessions_redis`.
+        Falls back to db_fallback_fn when Redis is unavailable or registry is empty.
+        """
+        return await list_org_sessions_redis(org_id, db_fallback_fn)
+
+    async def run_idle_monitor_loop(self) -> None:
+        """Idle monitor loop."""
+        await idle_monitor_loop(self)
+
+
+# ---------------------------------------------------------------------------
+# Singleton accessor and startup helper
+# ---------------------------------------------------------------------------
+
+
+register_online_collab_manager(OnlineCollabManager())
+
+
+def start_online_collab_manager() -> asyncio.Task[None]:
+    """
+    Launch the idle monitor background task.
+
+    The task is pinned via a strong reference on the manager instance to
+    prevent GC cancellation (no wrapper needed — manager outlives the task).
+    Call once from the FastAPI lifespan. Cancel the returned Task on shutdown.
+    """
+    mgr = get_online_collab_manager()
+    task: asyncio.Task[None] = asyncio.create_task(
+        mgr.run_idle_monitor_loop(),
+        name="workshop_idle_monitor",
+    )
+    mgr.idle_monitor_task = task
+    logger.info("[OnlineCollabMgr] Idle monitor task created")
+    return task

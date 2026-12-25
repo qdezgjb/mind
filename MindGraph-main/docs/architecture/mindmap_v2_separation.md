@@ -1,0 +1,155 @@
+# Mind map canvas — classic vs v2 separation
+
+**English** · [中文](../zh/architecture/mindmap_v2_separation.md)
+
+New (v2) mind map canvas is the only product canvas (`mindMapCanvasMode: v2`).
+There is no feature flag and no settings choice. A browser migration
+(`mindgraph_mindmap_canvas_legacy_archived`) moves every stored Classic preference
+onto New, including an explicit Classic choice left by the earlier
+`mindgraph_mindmap_canvas_v2_default_migrated` stamp. The classic engine stays in
+the tree for tests that pass a session mode of `legacy`.
+
+## Canvas component split
+
+Mind maps mount through **`DiagramCanvasHost`** → **`MindMapCanvasRouter`**, which
+always loads `MindMapV2Canvas`. Leftover stored `v3` uses the same shell
+(same `:key` as New canvas). The unused `MindMapLegacyCanvas` shell is gone;
+classic nodes, edges, and layout stay for tests that pass a session mode of
+`legacy`.
+
+| Shell | Chunk | Edge registry | Overlays |
+|-------|-------|---------------|----------|
+| `MindMapV2Canvas` | v2 (leftover `v3` clamps here) | `diagramCanvasEdgeTypesMindMapV2` (+ orthogonal) | `MindMapV2CanvasOverlays` |
+
+The v2 shell passes `mindMapVariant` into `DiagramCanvas` and **`provide`s
+`MIND_MAP_CANVAS_VARIANT_KEY`** so `TopicNode` / `BranchNode` use
+`useMindMapCanvasVisuals()` instead of re-resolving from the store on first paint.
+
+Non–mind-map types still mount `DiagramCanvas` directly (showcase and other hosts). `/export-render` uses `DiagramCanvasHost`, so mind maps take the v2 shell.
+
+### Node component split (lazy-loaded)
+
+`TopicNode` and `BranchNode` remain the Vue Flow registry entry points but are thin routers:
+
+| Router | Legacy chunk | V2 chunk | Other types |
+|--------|--------------|----------|-------------|
+| `TopicNode.vue` | `mindMap/MindMapLegacyTopicNode.vue` | `mindMap/MindMapV2TopicNode.vue` | `TopicNodeDiagram.vue` |
+| `BranchNode.vue` | `mindMap/MindMapLegacyBranchNode.vue` | `mindMap/MindMapV2BranchNode.vue` | `BranchNodeDiagram.vue` |
+
+Variant files hardcode styling (no runtime legacy/v2 branches). `useMindMapCanvasVisuals()` reads
+`MIND_MAP_CANVAS_VARIANT_KEY` from the canvas shell for the router decision only.
+
+## Central gate
+
+- `useMindMapV2Chrome()` — New-canvas UI chrome (ribbon + status bar)
+- `readMindMapV2VisualDesignActive()` — layout, geometry, themes, stroke sync in stores/spec loader
+- `effectiveMindMapCanvasMode(mode)` — leftover stored `v3` becomes `v2`
+
+## Layout split (baseline c2611060e for classic)
+
+| Mode | Initial loader | Reactive recalc |
+|------|----------------|-----------------|
+| Legacy | [`mindMapLegacyLayout.ts`](../../frontend/src/stores/specLoader/mindMapLegacyLayout.ts) — column X per depth, top-down Y | [`mindMapLayoutLegacy.ts`](../../frontend/src/stores/diagram/mindMapLayoutLegacy.ts) |
+| V2 | [`mindMapV2Layout.ts`](../../frontend/src/stores/specLoader/mindMapV2Layout.ts) — subtree-relative X, symmetric root stacking | [`mindMapLayout.ts`](../../frontend/src/stores/diagram/mindMapLayout.ts) |
+
+Size estimates: [`mindMapMeasurements.ts`](../../frontend/src/stores/specLoader/mindMapMeasurements.ts) branches on mode. Legacy uses [`mindMapLegacyGeometry.ts`](../../frontend/src/config/mindMapLegacyGeometry.ts); v2 uses `MIND_MAP_GEOMETRY`.
+
+### V2 layout ownership (production)
+
+| Concern | Owner |
+|---------|--------|
+| Sole layout compute | `mindMapV2LayoutResult` in [`vueFlowIntegration.ts`](../../frontend/src/stores/diagram/vueFlowIntegration.ts) → `computeMindMapDisplayLayout('v2')` → `recalculateMindMapV2ColumnPositions` |
+| Canvas nodes | `vueFlowNodes` maps `mindMapV2LayoutNodes` (no second layout engine) |
+| Pinia write-back | `scheduleMindMapRecalc` → `writeBackMindMapV2LayoutFromComputed` (merge positions into `data.nodes`) |
+| Topic width SoT | `mindMapTopicActualWidth` via `resolveMindMapTopicLayoutWidth` (layout + topic→L1 edges) |
+
+**`mindMapPreserveIncomingY` (sticky L1 Enter):**
+
+- **Set** on v2 L1 in-place sibling commit so first paint keeps insert Y (settle only: fan center, overlap push, side pack).
+- **Kept** across measure / text edit-end / L1 height delta (full restack on measure caused delayed L1 shift).
+- **Cleared** on collapse/expand, diagram style shape switch, and full reload (`commitMindMapReload` / `loadSpec` / store reset) so those ops can run `correctYPositions`.
+
+## Color split
+
+Baseline for Material fills/borders/default text: commit `7c7df0d3` (pre–v2 layout port).
+
+| Mode | Branches | Topic | Connections |
+|------|----------|-------|-------------|
+| Legacy | 20 Material hues — default `getMindmapBranchColor(i)` / `LEGACY_MINDMAP_BRANCH_COLORS` (alias of `MINDMAP_BRANCH_COLORS`) | Blue pill via `LEGACY_MINDMAP_THEME` (`#1976d2` / `#ffffff`); classic apply paths never seed v2 theme `textColor` | Per-branch palette, curved edges; topic handles indexed per side, **evenly spaced on the pill** (`classicMindMapTopicHandles.ts`); **Add branch** redistributes clockwise and seeds two children |
+| V2 | Unified `mindMapThemes` presets for node paint; Radix-12 only via `getMindmapBranchColor(i, 'v2')` when a branch-index caller still needs it | Theme accent | Unified topic border, orthogonal edges |
+
+Other diagram types (tree map, flow map, bubble, double-bubble, …) use the same Material-20 default as classic mind map.
+
+## V2-only surfaces
+
+- **Visual design**: unified connection stroke, `mindMapThemes`, node shapes, `MIND_MAP_GEOMETRY`
+- Components: `MindMapDocumentSummaryPanel` (Document Summary portal; replaces unmounted `FileCenterPanel`), `MindMapDirectionalAddOverlay`, subgraph/collapse overlays. Left-rail icons live in the ribbon tabs (`useMindMapSideToolbarState`).
+- Store ops (gated): `toggleMindMapCollapse`, `performMindMapDirectionalAdd`, subgraph preview restore/apply
+
+## Shared paths (both modes)
+
+- Tree mutations: `addMindMapBranch`, `moveMindMapBranch`, spec round-trip via `nodesAndConnectionsToMindMapSpec`
+- `useAutoComplete`, `generateGraphStream`, backend agents
+- Inline recommendations on classic thinking-map toolbars (skipped for v2 in toolbar apps)
+
+## Persisted data (dual buckets)
+
+`_mindmap_canvas.legacy` and `_mindmap_canvas.v2` store independent path-keyed node styles.
+
+| Bucket | Contents |
+|--------|----------|
+| `legacy` | `node_styles_by_path` only (sanitized) |
+| `v2` | `node_styles_by_path`, `theme`, `diagram_style`, `collapsed_paths` |
+
+Live-spec extras (both travel with save / collab, v2 chrome only):
+
+| Extra | Contents |
+|-------|----------|
+| `_mindmap_summaries` | XMind-style 概要: `id`, `text`, `coveredPaths`, optional `children`, chrome (`kind`, `lineStyle`, `strokeColor`, `strokeWidth`) |
+| `_mindmap_adornments` | Path-keyed `{ icon?, href?, imageUrl? }` |
+
+Legacy sanitize strips `nodeShape`, `backgroundColor`, `borderColor`, `fontFamily`, and `borderWidth` (classic render uses Material palette + `LEGACY_MINDMAP_THEME`). Keeps user text formatting (`textColor`, font size/weight/style).
+On legacy load/switch, live `_mindmap_theme` and `_mindmap_diagram_style` are cleared; returning to v2 restores them from the v2 bucket. Classic apply never calls `buildMindMapStyleForNewBranchNode`.
+
+Mode switch: `reconcileMindMapCanvasModeSwitch` — snapshot outgoing mode, reload spec, restore target bucket, sync strokes.
+
+## Runtime gates checklist
+
+| Behavior | Gate |
+|----------|------|
+| Side toolbar + Document Summary | `useMindMapV2Chrome` + `FEATURE_KNOWLEDGE_SPACE` |
+| Initial layout loader | `readMindMapV2VisualDesignActive` → legacy vs v2 layout file |
+| Connection stroke colors | Legacy: `syncLegacyMindMapConnectionStrokeColors`. V2: `syncMindMapConnectionStrokeColors` |
+| Orthogonal edges | `getEdgeTypeForDiagram(..., mode)` |
+| Column vs subtree recalc | `vueFlowIntegration` + `effectiveMindMapCanvasMode` |
+| Node shapes, theme presets | v2 only |
+| Collapse / directional add / subgraph | v2 only (`mindMapOps`) |
+
+## Maintainer grep (regression check)
+
+```bash
+rg "readMindMapV2VisualDesignActive|useMindMapV2Chrome|MIND_MAP_GEOMETRY|getMindMapThemeForDiagram" \
+  frontend/src/stores/specLoader/mindMap.ts \
+  frontend/src/stores/diagram/nodeManagement.ts
+```
+
+Classic paths in those files should gate v2 imports/calls. Tests: `frontend/tests/mindMapSeparation.spec.ts`, `mindMapColorPalettes.spec.ts`.
+
+## Shared ribbon
+
+The obsolete V3 chrome **mode** is gone (no Language-settings V3 segment, no
+`FEATURE_MINDMAP_V3_CANVAS`, no bubble toolbar / Word V3 ribbons / property dock).
+Leftover stored `v3` clamps to New canvas (`v2`) and still uses `MindMapV2Canvas`.
+
+The New-canvas ribbon and status bar still live under
+[`frontend/src/canvas-ribbon/`](../../frontend/src/canvas-ribbon/) (`MindMapRibbonTabs`,
+`MindMapStatusBar`, ribbon state/actions). Title-row collab is on `CanvasTopBar`.
+
+| Concern | Owner |
+|---------|--------|
+| Ribbon tabs + status | [`frontend/src/canvas-ribbon/`](../../frontend/src/canvas-ribbon/) |
+| Diagram | `MindMapV2Canvas` via `MindMapCanvasRouter` |
+| Settings | New canvas only; no canvas choice |
+| Leftover `v3` | `parseMindMapCanvasMode` / training `normalize_mindmap_canvas_mode` → `v2` |
+| Showcase / export-render | Stay on **v2** |
+| Chrome gate | `useMindMapV2Chrome()`; layout/theme use `isSessionMindMapV2VisualDesignActive` |

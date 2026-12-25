@@ -1,0 +1,553 @@
+/**
+ * DOM-based text measurement for diagram node labels.
+ *
+ * Multi-flow / diagram labels with `$...$` math: use {@link measureRenderedDiagramLabelWidth}
+ * so width matches KaTeX output (plain `measureTextWidth` measures LaTeX source as text).
+ */
+import {
+  diagramLabelLikelyNeedsRenderedMeasure,
+  isDiagramMarkdownPipelineLoaded,
+  loadDiagramMarkdownPipeline,
+  renderMarkdownForDiagramLabelMeasureSync,
+} from '@/composables/core/diagramMarkdownPipeline'
+import { secondaryFontSize, stackedTextBlock } from '@/diagramBilingual/measure'
+import { diagramPaintFontFamily } from '@/fonts/diagramCanvasFonts'
+import { DIAGRAM_NODE_FONT_STACK } from '@/utils/diagramNodeFontStack'
+import { measureThinkingMapLabelBlockPx } from '@/utils/mindMapTextWrap'
+
+import {
+  cachedPlainTextBox,
+  cachedPlainTextWidth,
+  plainTextBoxKey,
+  plainTextNowrapKey,
+} from './plainTextMeasureBatch'
+import {
+  cachedMeasuredBox,
+  cachedMeasuredWidth,
+  containedMeasureRoot,
+  rememberMeasuredBox,
+  rememberMeasuredWidth,
+} from './textMeasureCache'
+import { estimateTextWidthFallbackPx } from './textMeasurementFallback'
+
+export { diagramLabelLikelyNeedsRenderedMeasure }
+
+const MEASURE_FONT_FAMILY = DIAGRAM_NODE_FONT_STACK
+const CONTEXT_DEFAULT_FONT_SIZE = 16
+const BORDER_TOPIC = 1.5
+
+/** Fixed font size for circle map context nodes (L1). Grow the circle instead of shrinking type. */
+export const CONTEXT_FONT_SIZE = 16
+/** Fixed font size for circle map topic node (never change; grow circle instead). */
+export const TOPIC_FONT_SIZE = 18
+/** Topic labels wrap at this width. CircleNode uses the same cap. */
+export const CIRCLE_MAP_TOPIC_MAX_TEXT_WIDTH = 200
+
+/** Minimum radius for circle map topic (avoid too small when text is very short). */
+const MIN_TOPIC_RADIUS_CIRCLE_MAP = 60
+/** Inner padding inside topic circle (added after diagonal/2). */
+const TOPIC_CIRCLE_INNER_PADDING = 10
+
+let measureEl: HTMLDivElement | null = null
+/** Separate from {@link measureEl} so KaTeX innerHTML does not break plain-text measurement. */
+let diagramLabelHtmlMeasureEl: HTMLDivElement | null = null
+let wrappedBlockEl: HTMLDivElement | null = null
+
+function applyMeasureFontFamily(el: HTMLDivElement, fontFamily?: string): void {
+  el.style.fontFamily = diagramPaintFontFamily(fontFamily, MEASURE_FONT_FAMILY)
+}
+
+function getMeasureEl(fontFamily?: string): HTMLDivElement {
+  if (measureEl?.isConnected) {
+    applyMeasureFontFamily(measureEl, fontFamily)
+    return measureEl
+  }
+  measureEl = document.createElement('div')
+  measureEl.setAttribute('aria-hidden', 'true')
+  measureEl.style.cssText = [
+    'position:absolute',
+    'left:0',
+    'top:0',
+    'visibility:hidden',
+    'pointer-events:none',
+    'white-space:pre-wrap',
+    'word-break:normal',
+    'overflow-wrap:break-word',
+    'line-break:auto',
+    'text-align:center',
+    'line-height:1.4',
+    'box-sizing:border-box',
+  ].join(';')
+  applyMeasureFontFamily(measureEl, fontFamily)
+  containedMeasureRoot()?.appendChild(measureEl)
+  return measureEl
+}
+
+/** Own element: balance and content-box must not leak into the plain measurer. */
+function getWrappedBlockMeasureEl(fontFamily?: string): HTMLDivElement {
+  if (!wrappedBlockEl?.isConnected) {
+    wrappedBlockEl = document.createElement('div')
+    wrappedBlockEl.setAttribute('aria-hidden', 'true')
+    wrappedBlockEl.style.cssText = [
+      'position:absolute',
+      'left:0',
+      'top:0',
+      'visibility:hidden',
+      'pointer-events:none',
+      'box-sizing:content-box',
+      'width:max-content',
+      'padding:0',
+      'white-space:pre-wrap',
+      'word-break:normal',
+      'overflow-wrap:break-word',
+      'line-break:auto',
+      'text-wrap:balance',
+      'text-align:center',
+      'line-height:1.4',
+    ].join(';')
+    containedMeasureRoot()?.appendChild(wrappedBlockEl)
+  }
+  applyMeasureFontFamily(wrappedBlockEl, fontFamily)
+  return wrappedBlockEl
+}
+
+/**
+ * Single-line labels: nowrap when measured width (+ padding) fits within maxWidthPx. Uses diagram font stack.
+ */
+export function shouldPreferSingleLineNoWrap(
+  text: string,
+  maxWidthPx: number,
+  fontSizePx: number,
+  options?: {
+    fontWeight?: string
+    horizontalPaddingPx?: number
+    fontFamily?: string
+  }
+): boolean {
+  const pad = options?.horizontalPaddingPx ?? 8
+  const w = measureTextWidth(text || ' ', fontSizePx, {
+    fontWeight: options?.fontWeight ?? 'normal',
+    fontFamily: options?.fontFamily,
+  })
+  return w + pad <= maxWidthPx
+}
+
+export interface MeasureTextWidthOptions {
+  /** Font weight (e.g. 'normal', 'bold'). Default 'normal'. */
+  fontWeight?: string
+  /** Optional override; defaults to diagram multiscript stack */
+  fontFamily?: string
+}
+
+/**
+ * Measure width of text in single line (no-wrap) at given fontSize.
+ * Exported for use in overlays (e.g. learning sheet answer chips).
+ */
+export function measureTextWidth(
+  text: string,
+  fontSize: number,
+  options?: MeasureTextWidthOptions
+): number {
+  if (typeof document === 'undefined') return 0
+  const t = (text || '').trim() || ' '
+  const fontWeight = options?.fontWeight ?? 'normal'
+  const fontFamily = options?.fontFamily ?? MEASURE_FONT_FAMILY
+  const key = plainTextNowrapKey(t, fontSize, fontWeight, fontFamily)
+  const cached = cachedPlainTextWidth(key) ?? cachedMeasuredWidth(key)
+  if (cached !== undefined) return cached
+  const el = getMeasureEl(fontFamily)
+  el.style.width = 'max-content'
+  el.style.whiteSpace = 'nowrap'
+  el.style.padding = '0'
+  el.style.maxWidth = 'none'
+  el.style.fontSize = `${fontSize}px`
+  el.style.fontWeight = fontWeight
+  el.textContent = t
+  const width = el.offsetWidth
+  rememberMeasuredWidth(key, width)
+  return width
+}
+
+/**
+ * Width of a label after the same wrap the node paints.
+ * One read: max-width, pre-wrap, and text-wrap balance. Without layout (jsdom)
+ * the box reads 0 and this returns null, so callers keep the em fallback.
+ */
+export function measureCssWrappedBlockPx(
+  text: string,
+  fontSize: number,
+  maxWidth: number,
+  options?: MeasureTextWidthOptions
+): { width: number; height: number } | null {
+  if (typeof document === 'undefined') return null
+  if (!Number.isFinite(maxWidth) || maxWidth <= 0) return null
+  const label = (text || '').trim()
+  if (!label) return null
+  const fontWeight = options?.fontWeight ?? 'normal'
+  const fontFamily = options?.fontFamily ?? MEASURE_FONT_FAMILY
+  const key = `w${plainTextBoxKey(label, fontSize, fontWeight, fontFamily, maxWidth, 0, 0)}`
+  const cached = cachedMeasuredBox(key)
+  if (cached) return cached
+  const el = getWrappedBlockMeasureEl(fontFamily)
+  el.style.maxWidth = `${maxWidth}px`
+  el.style.fontSize = `${fontSize}px`
+  el.style.fontWeight = fontWeight
+  el.textContent = label
+  const box = { width: el.offsetWidth, height: el.offsetHeight }
+  if (box.width <= 0) return null
+  rememberMeasuredBox(key, box)
+  return box
+}
+
+function getDiagramLabelHtmlMeasureEl(fontFamily?: string): HTMLDivElement {
+  if (diagramLabelHtmlMeasureEl?.isConnected) {
+    applyMeasureFontFamily(diagramLabelHtmlMeasureEl, fontFamily)
+    return diagramLabelHtmlMeasureEl
+  }
+  diagramLabelHtmlMeasureEl = document.createElement('div')
+  diagramLabelHtmlMeasureEl.setAttribute('aria-hidden', 'true')
+  diagramLabelHtmlMeasureEl.style.cssText = [
+    'position:absolute',
+    'left:-9999px',
+    'top:0',
+    'visibility:hidden',
+    'pointer-events:none',
+    'box-sizing:content-box',
+  ].join(';')
+  applyMeasureFontFamily(diagramLabelHtmlMeasureEl, fontFamily)
+  containedMeasureRoot()?.appendChild(diagramLabelHtmlMeasureEl)
+  return diagramLabelHtmlMeasureEl
+}
+
+/** Strip a single outer `<p>...</p>` from markdown-it so width is inline-sized like diagram labels. */
+function unwrapSingleParagraphHtml(html: string): string {
+  const t = html.trim()
+  const m = /^<p>([\s\S]*)<\/p>\s*$/i.exec(t)
+  return m ? m[1] : t
+}
+
+/**
+ * Measure label width after the same markdown + KaTeX pipeline as diagram nodes.
+ * Use for multi-flow map column width when DOM dimensions are not yet available.
+ */
+export function measureRenderedDiagramLabelWidth(
+  text: string,
+  fontSizePx: number,
+  options?: MeasureTextWidthOptions
+): number {
+  if (typeof document === 'undefined') {
+    return estimateTextWidthFallbackPx(text || ' ', fontSizePx)
+  }
+  const t = (text || '').trim() || ' '
+  const el = getDiagramLabelHtmlMeasureEl(options?.fontFamily)
+  el.style.width = 'max-content'
+  el.style.maxWidth = 'none'
+  el.style.whiteSpace = 'nowrap'
+  el.style.padding = '0'
+  el.style.margin = '0'
+  el.style.fontSize = `${fontSizePx}px`
+  el.style.fontWeight = options?.fontWeight ?? 'normal'
+  el.style.display = 'inline-block'
+  el.style.lineHeight = '1.4'
+  try {
+    if (!diagramLabelLikelyNeedsRenderedMeasure(t)) {
+      el.textContent = t
+      void el.offsetWidth
+      return Math.max(0, Math.ceil(el.getBoundingClientRect().width || el.offsetWidth))
+    }
+    if (!isDiagramMarkdownPipelineLoaded()) {
+      void loadDiagramMarkdownPipeline()
+      el.textContent = t
+      void el.offsetWidth
+      return Math.max(0, Math.ceil(el.getBoundingClientRect().width || el.offsetWidth))
+    }
+    let html: string
+    try {
+      html = unwrapSingleParagraphHtml(renderMarkdownForDiagramLabelMeasureSync(t))
+    } catch {
+      el.textContent = t
+      void el.offsetWidth
+      return el.offsetWidth
+    }
+    el.innerHTML = html
+    void el.offsetWidth
+    const w = el.getBoundingClientRect().width || el.offsetWidth
+    return Math.max(0, Math.ceil(w))
+  } finally {
+    el.innerHTML = ''
+    el.textContent = ''
+  }
+}
+
+/**
+ * Measure label height after the same markdown + KaTeX pipeline as diagram nodes.
+ * The hidden element gets the `diagram-node-md` class so global KaTeX overrides
+ * (inline-flex centering, line-height) apply, matching actual node rendering.
+ *
+ * @param maxTextWidthPx  max-width for the text content (triggers wrapping).
+ */
+export function measureRenderedDiagramLabelHeight(
+  text: string,
+  fontSizePx: number,
+  maxTextWidthPx: number,
+  options?: MeasureTextWidthOptions
+): number {
+  if (typeof document === 'undefined') {
+    return fontSizePx * 1.5
+  }
+  const t = (text || '').trim() || ' '
+  const el = getDiagramLabelHtmlMeasureEl(options?.fontFamily)
+  el.style.width = 'max-content'
+  el.style.maxWidth = `${maxTextWidthPx}px`
+  el.style.whiteSpace = 'normal'
+  el.style.padding = '0'
+  el.style.margin = '0'
+  el.style.fontSize = `${fontSizePx}px`
+  el.style.fontWeight = options?.fontWeight ?? 'normal'
+  el.style.display = 'inline-block'
+  el.style.lineHeight = '1.35'
+  el.className = 'diagram-node-md'
+  try {
+    if (!diagramLabelLikelyNeedsRenderedMeasure(t)) {
+      el.textContent = t
+      void el.offsetHeight
+      return Math.max(0, el.getBoundingClientRect().height || el.offsetHeight)
+    }
+    if (!isDiagramMarkdownPipelineLoaded()) {
+      void loadDiagramMarkdownPipeline()
+      el.textContent = t
+      void el.offsetHeight
+      return Math.max(0, el.getBoundingClientRect().height || el.offsetHeight)
+    }
+    let html: string
+    try {
+      html = renderMarkdownForDiagramLabelMeasureSync(t)
+    } catch {
+      el.textContent = t
+      void el.offsetHeight
+      return el.offsetHeight
+    }
+    el.innerHTML = html
+    void el.offsetHeight
+    const measured = Math.max(0, el.getBoundingClientRect().height || el.offsetHeight)
+    return measured
+  } finally {
+    el.innerHTML = ''
+    el.textContent = ''
+    el.className = ''
+  }
+}
+
+export interface MeasureTextDimensionsOptions {
+  /** Max width for wrapping (multi-line). If set, text wraps and height is measured. */
+  maxWidth?: number
+  /** Horizontal padding (each side). Default 16 (matches px-4). */
+  paddingX?: number
+  /** Vertical padding (each side). Default 8 (matches py-2). */
+  paddingY?: number
+  /** Font weight. Default 'normal'. */
+  fontWeight?: string
+  /** Optional override; defaults to diagram multiscript stack */
+  fontFamily?: string
+  /** Second language line. Empty leaves the primary box unchanged. */
+  secondary?: string
+}
+
+/**
+ * Measure text dimensions (width and height) for layout.
+ * With maxWidth: text wraps, returns actual width and height.
+ * Without maxWidth: single-line, width from content, height from line-height.
+ */
+export function measureTextDimensions(
+  text: string,
+  fontSize: number,
+  options?: MeasureTextDimensionsOptions
+): { width: number; height: number } {
+  if (typeof document === 'undefined') {
+    const w = estimateTextWidthFallbackPx(text, fontSize, {
+      isTopic: (options?.fontWeight ?? 'normal') === 'bold',
+    })
+    const h = fontSize * 1.4 + (options?.paddingY ?? 8) * 2
+    return finishMeasuredBox(
+      { width: w + (options?.paddingX ?? 16) * 2, height: h },
+      fontSize,
+      options
+    )
+  }
+  const t = (text || '').trim() || ' '
+  const paddingX = options?.paddingX ?? 16
+  const paddingY = options?.paddingY ?? 8
+  const fontWeight = options?.fontWeight ?? 'normal'
+  const fontFamily = options?.fontFamily ?? MEASURE_FONT_FAMILY
+  const boxKey = plainTextBoxKey(
+    t,
+    fontSize,
+    fontWeight,
+    fontFamily,
+    options?.maxWidth,
+    paddingX,
+    paddingY
+  )
+  const cachedBox = cachedPlainTextBox(boxKey) ?? cachedMeasuredBox(boxKey)
+  if (cachedBox) return finishMeasuredBox(cachedBox, fontSize, options)
+  const el = getMeasureEl(fontFamily)
+  el.style.fontSize = `${fontSize}px`
+  el.style.fontWeight = fontWeight
+  el.style.padding = `${paddingY}px ${paddingX}px`
+  el.style.lineHeight = '1.4'
+  if (options?.maxWidth != null) {
+    el.style.maxWidth = `${options.maxWidth}px`
+    el.style.width = 'max-content'
+    el.style.whiteSpace = 'pre-wrap'
+    el.style.wordBreak = 'normal'
+  } else {
+    el.style.width = 'max-content'
+    el.style.whiteSpace = 'nowrap'
+    el.style.maxWidth = 'none'
+  }
+  el.textContent = t
+  const box = { width: el.offsetWidth, height: el.offsetHeight }
+  rememberMeasuredBox(boxKey, box)
+  return finishMeasuredBox(box, fontSize, options)
+}
+
+function finishMeasuredBox(
+  box: { width: number; height: number },
+  fontSize: number,
+  options?: MeasureTextDimensionsOptions
+): { width: number; height: number } {
+  const gloss = (options?.secondary ?? '').trim()
+  if (!gloss) return box
+  const glossFont = secondaryFontSize(fontSize)
+  const glossWidth =
+    typeof document === 'undefined'
+      ? Math.ceil(gloss.length * glossFont * 0.6)
+      : measureTextWidth(gloss, glossFont, {
+          fontWeight: options?.fontWeight,
+          fontFamily: options?.fontFamily,
+        })
+  const paddingX = options?.paddingX ?? 16
+  return stackedTextBlock(box.width, box.height, glossWidth + paddingX * 2, fontSize, gloss)
+}
+
+/**
+ * Calculate bubble map node radius based on text length
+ * Uses DOM measurement and diagonal calculation
+ * as per BUBBLE_MAP_TEXT_ADAPTATION.md and BUBBLE_MAP_SIZE_CALCULATION.md
+ *
+ * Formula: radius = sqrt(width² + height²) / 2 + padding
+ */
+export function calculateBubbleMapRadius(
+  text: string,
+  fontSize: number = CONTEXT_DEFAULT_FONT_SIZE,
+  padding: number = 10,
+  minRadius: number = 30,
+  isTopic: boolean = false,
+  measureBoldOverride?: boolean,
+  fontFamily?: string
+): number {
+  if (!text || !text.trim()) {
+    return minRadius
+  }
+
+  const measureBold = measureBoldOverride !== undefined ? measureBoldOverride : isTopic
+  const { width, height } = measureTextDimensions(text.trim(), fontSize, {
+    paddingX: 0,
+    paddingY: 0,
+    fontWeight: measureBold ? 'bold' : 'normal',
+    fontFamily,
+  })
+
+  const measuredWidth =
+    width || estimateTextWidthFallbackPx(text, fontSize, { isTopic: measureBold })
+  const measuredHeight = height || fontSize * 1.4
+
+  const diagonal = Math.sqrt(measuredWidth * measuredWidth + measuredHeight * measuredHeight)
+  const radius = Math.ceil(diagonal / 2 + padding)
+
+  return Math.max(minRadius, radius)
+}
+
+const DOUBLE_BUBBLE_MIN_TOPIC_RADIUS = 32
+const DOUBLE_BUBBLE_MIN_ITEM_RADIUS = 24
+const DOUBLE_BUBBLE_TOPIC_PADDING = 12
+const DOUBLE_BUBBLE_ITEM_PADDING = 5
+
+export function growRadiusForSecondary(
+  radius: number,
+  secondary: string | undefined,
+  fontSize: number,
+  fontFamily?: string
+): number {
+  const gloss = (secondary ?? '').trim()
+  if (!gloss) return radius
+  const secFs = secondaryFontSize(fontSize)
+  const secW =
+    typeof document === 'undefined'
+      ? estimateTextWidthFallbackPx(gloss, secFs)
+      : measureTextWidth(gloss, secFs, { fontFamily })
+  const diameter = radius * 2
+  const block = stackedTextBlock(diameter, diameter, secW + 24, fontSize, gloss)
+  return Math.max(radius, block.width / 2, block.height / 2)
+}
+
+export function doubleBubbleRequiredRadius(
+  text: string,
+  options: {
+    isTopic: boolean
+    savedRadius?: number
+    fontSize?: number
+    fontWeight?: string
+    fontFamily?: string
+    secondary?: string
+  }
+): number {
+  const { isTopic, savedRadius, fontFamily, fontWeight } = options
+  const minR = isTopic ? DOUBLE_BUBBLE_MIN_TOPIC_RADIUS : DOUBLE_BUBBLE_MIN_ITEM_RADIUS
+  const trimmed = (text || '').trim()
+  if (!trimmed) {
+    if (savedRadius != null && Number.isFinite(savedRadius) && savedRadius > 0) return savedRadius
+    return minR
+  }
+  const fontSize = options.fontSize ?? (isTopic ? TOPIC_FONT_SIZE : CONTEXT_FONT_SIZE)
+  const padding = isTopic ? DOUBLE_BUBBLE_TOPIC_PADDING : DOUBLE_BUBBLE_ITEM_PADDING
+  const measureBold = fontWeight === 'bold' || (isTopic && fontWeight !== 'normal')
+  return growRadiusForSecondary(
+    calculateBubbleMapRadius(trimmed, fontSize, padding, minR, isTopic, measureBold, fontFamily),
+    options.secondary,
+    fontSize,
+    fontFamily
+  )
+}
+
+export interface TopicCircleMeasureOptions {
+  fontSize?: number
+  fontWeight?: string
+  fontFamily?: string
+  secondary?: string
+}
+
+export function computeTopicRadiusForCircleMap(
+  text: string,
+  measure?: TopicCircleMeasureOptions
+): number {
+  const t = (text || '').trim() || ' '
+  const fs = measure?.fontSize ?? TOPIC_FONT_SIZE
+  const measureBold = measure?.fontWeight !== 'normal'
+  const fontFamily = measure?.fontFamily
+  const block = measureThinkingMapLabelBlockPx(t, fs, CIRCLE_MAP_TOPIC_MAX_TEXT_WIDTH, {
+    fontWeight: measureBold ? 'bold' : 'normal',
+    fontFamily,
+  })
+  const w = block.width
+  const h = block.height
+  const diagonal = Math.sqrt(w * w + h * h)
+  const contentR = Math.ceil(diagonal / 2 + TOPIC_CIRCLE_INNER_PADDING)
+  const radius = contentR + BORDER_TOPIC
+  return growRadiusForSecondary(
+    Math.max(MIN_TOPIC_RADIUS_CIRCLE_MAP, radius),
+    measure?.secondary,
+    fs,
+    fontFamily
+  )
+}

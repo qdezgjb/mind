@@ -1,0 +1,56 @@
+import { useRouter } from 'vue-router'
+
+import { eventBus, getDefaultDiagramName, useLanguage, useNotifications } from '@/composables'
+import { applyCanvasSessionReset } from '@/composables/canvasPage/applyCanvasSessionReset'
+import { loadBlankCanvasForType } from '@/composables/canvasPage/newCanvasBootstrap'
+import { swissGlassConfirm } from '@/composables/common/useSwissGlassConfirm'
+import { useDiagramStore, useSavedDiagramsStore, useUIStore } from '@/stores'
+import type { DiagramType } from '@/types'
+
+/**
+ * Reset canvas to the default template for the current diagram type.
+ * Shared by CanvasTopBar and mind-map toolbar.
+ */
+export function useCanvasReset() {
+  const router = useRouter()
+  const diagramStore = useDiagramStore()
+  const savedDiagramsStore = useSavedDiagramsStore()
+  const uiStore = useUIStore()
+  const notify = useNotifications()
+  const { t, currentLanguage } = useLanguage()
+
+  async function resetToDefaultTemplate(): Promise<void> {
+    const diagramType = diagramStore.type as DiagramType | null
+    if (!diagramType) {
+      notify.warningKey('canvas.reset.warnSelectType')
+      return
+    }
+
+    try {
+      await swissGlassConfirm(t('canvas.reset.confirmBody'), t('canvas.reset.confirmTitle'), {
+        confirmButtonText: t('canvas.reset.confirmButton'),
+        cancelButtonText: t('common.cancel'),
+        type: 'warning',
+      })
+    } catch {
+      return
+    }
+
+    applyCanvasSessionReset()
+    // Blank first so an in-place type-query watch (if URL type changes) dedupes.
+    loadBlankCanvasForType({
+      diagramType,
+      force: true,
+      setDiagramType: (type) => diagramStore.setDiagramType(type),
+      clearActiveDiagram: () => savedDiagramsStore.clearActiveDiagram(),
+      loadDefaultTemplate: (type) => diagramStore.loadDefaultTemplate(type),
+      setSelectedChartType: (name) => uiStore.setSelectedChartType(name),
+    })
+    await router.replace({ path: '/canvas', query: { type: diagramType } })
+    diagramStore.initTitle(getDefaultDiagramName(diagramType, currentLanguage.value))
+    eventBus.emit('view:fit_to_canvas_requested', { animate: true, userInitiated: true })
+    notify.successKey('notification.resetDefaultTemplate')
+  }
+
+  return { resetToDefaultTemplate }
+}

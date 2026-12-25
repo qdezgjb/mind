@@ -1,0 +1,36 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "module": "ESNext",
+    "lib": ["ES2021", "DOM", "DOM.Iterable"],
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+
+    /* Path aliases — keep `@/*` / `@data/*` in sync with `vite.config.ts` `resolve.alias`.
+       Do not map packages to `.d.ts` here: Vite `resolve.tsconfigPaths` would bundle those
+       as runtime modules (Rolldown MISSING_EXPORT on @lucide/vue). Types come from package typings. */
+    "paths": {
+      "@/*": ["./src/*"],
+      "@data/*": ["../data/*"]
+    },
+
+    /* `vite/client` lives under node_modules/vite, not @types. */
+    "typeRoots": ["./node_modules/@types", "./node_modules"],
+    "types": ["vite/client"]
+  },
+  /* Vitest specs are a separate project (`tests/tsconfig.json`) so `vue-tsc` here stays the app check. */
+  "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.vue", "src/**/*.d.ts"],
+  "references": [{ "path": "./tsconfig.node.json" }]
+}

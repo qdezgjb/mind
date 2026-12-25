@@ -1,0 +1,567 @@
+{
+  "type": "concept_map",
+  "focus_question": "为什么地球上会有四季变化？",
+  "nodes": [
+    {
+      "id": "focus-question",
+      "type": "topic",
+      "text": "焦点问题：为什么地球上会有四季变化？",
+      "position": { "x": 300, "y": 10 },
+      "style": {
+        "backgroundColor": "#f8fafc",
+        "borderColor": "#cbd5e1",
+        "borderWidth": 1,
+        "borderStyle": "dashed",
+        "borderRadius": 6,
+        "nodeShape": "rounded",
+        "textColor": "#334155",
+        "fontSize": 15,
+        "fontWeight": "bold"
+      },
+      "data": { "novakRole": "focus_question" }
+    },
+    {
+      "id": "c1",
+      "type": "branch",
+      "text": "四季",
+      "position": { "x": 420, "y": 88 },
+      "style": {
+        "backgroundColor": "#ffffff",
+        "borderColor": "#1B2A7A",
+        "borderWidth": 2.4,
+        "borderStyle": "solid",
+        "borderRadius": 4,
+        "nodeShape": "rectangle",
+        "textColor": "#0f172a",
+        "fontSize": 17,
+        "fontWeight": "bold"
+      },
+      "data": { "novakRole": "root", "level": 0, "branchGroup": "root" }
+    },
+    {
+      "id": "lp1",
+      "type": "linking_phrase",
+      "text": "决定于",
+      "position": { "x": 438, "y": 156 },
+      "data": { "novakRole": "linking_phrase", "propositionType": "dynamic", "isCrossLink": false }
+    },
+    {
+      "id": "c2",
+      "type": "branch",
+      "text": "太阳光照量",
+      "position": { "x": 395, "y": 212 },
+      "style": {
+        "backgroundColor": "#ffffff",
+        "borderColor": "#1B2A7A",
+        "borderWidth": 2,
+        "borderRadius": 4,
+        "nodeShape": "rectangle",
+        "textColor": "#0f172a",
+        "fontSize": 15,
+        "fontWeight": "bold"
+      },
+      "data": { "novakRole": "concept", "level": 1, "branchGroup": "core_driver" }
+    },
+    {
+      "id": "lp2",
+      "type": "linking_phrase",
+      "text": "导致",
+      "position": { "x": 605, "y": 220 },
+      "data": { "novakRole": "linking_phrase", "propositionType": "dynamic", "isCrossLink": false }
+    },
+    {
+      "id": "c3",
+      "type": "branch",
+      "text": "季节性温度变化",
+      "position": { "x": 705, "y": 212 },
+      "style": {
+        "backgroundColor": "#ffffff",
+        "borderColor": "#1B2A7A",
+        "borderWidth": 2,
+        "borderRadius": 4,
+        "nodeShape": "rectangle",
+        "textColor": "#0f172a",
+        "fontSize": 15,
+        "fontWeight": "bold"
+      },
+      "data": { "novakRole": "concept", "level": 1, "branchGroup": "effect" }
+    },
+    {
+      "id": "lp3",
+      "type": "linking_phrase",
+      "text": "决定于",
+      "position": { "x": 438, "y": 286 },
+      "data": { "novakRole": "linking_phrase", "propositionType": "dynamic", "isCrossLink": false }
+    },
+    {
+      "id": "c4",
+      "type": "branch",
+      "text": "白昼长度",
+      "position": { "x": 235, "y": 346 },
+      "style": {
+        "backgroundColor": "#ffffff",
+        "borderColor": "#1B2A7A",
+        "borderWidth": 2,
+        "borderRadius": 4,
+        "nodeShape": "rectangle",
+        "textColor": "#0f172a",
+        "fontSize": 15,
+        "fontWeight": "bold"
+      },
+      "data": { "novakRole": "concept", "level": 2, "branchGroup": "day_length" }
+    },
+    {
+      "id": "c5",
+      "type": "branch",
+      "text": "太阳地平高度",
+      "position": { "x": 570, "y": 346 },
+      "style": {
+        "backgroundColor": "#ffffff",
+        "borderColor": "#1B2A7A",
+        "borderWidth": 2,
+        "borderRadius": 4,
+        "nodeShape": "rectangle",
+        "textColor": "#0f172a",
+        "fontSize": 15,
+        "fontWeight": "bold"
+      },
+      "data": { "novakRole": "concept", "level": 2, "branchGroup": "sun_height" }
+    },
+    {
+      "id": "lp4",
+      "type": "linking_phrase",
+      "text": "更长于",
+      "position": { "x": 118, "y": 424 },
+      "data": { "novakRole": "linking_phrase", "propositionType": "static", "isCrossLink": false }
+    },
+    {
+      "id": "lp8",
+      "type": "linking_phrase",
+      "text": "共同决定于",
+      "position": { "x": 420, "y": 424 },
+      "data": { "novakRole": "linking_phrase", "propositionType": "dynamic", "isCrossLink": true }
+    },
+    {
+      "id": "lp7",
+      "type": "linking_phrase",
+      "text": "更低在",
+      "position": { "x": 755, "y": 424 },
+      "data": { "novakRole": "linking_phrase", "propositionType": "static", "isCrossLink": false }
+    },
+    {
+      "id": "c6",
+      "type": "branch",
+      "text": "例：夏季",
+      "position": { "x": 70, "y": 496 },
+      "style": {
+        "backgroundColor": "transparent",
+        "borderWidth": 0,
+        "borderRadius": 4,
+        "nodeShape": "rectangle",
+        "textColor": "#334155",
+        "fontSize": 14,
+        "fontStyle": "italic",
+        "fontWeight": "normal"
+      },
+      "data": { "novakRole": "example", "level": 3, "branchGroup": "season_summer" }
+    },
+    {
+      "id": "c8",
+      "type": "branch",
+      "text": "地轴 23.5° 倾角",
+      "position": { "x": 270, "y": 494 },
+      "style": {
+        "backgroundColor": "#ffffff",
+        "borderColor": "#1B2A7A",
+        "borderWidth": 2,
+        "borderRadius": 4,
+        "nodeShape": "rectangle",
+        "textColor": "#0f172a",
+        "fontSize": 15,
+        "fontWeight": "bold"
+      },
+      "data": { "novakRole": "concept", "level": 3, "branchGroup": "axial_tilt" }
+    },
+    {
+      "id": "c9",
+      "type": "branch",
+      "text": "公转轨道位置",
+      "position": { "x": 525, "y": 494 },
+      "style": {
+        "backgroundColor": "#ffffff",
+        "borderColor": "#1B2A7A",
+        "borderWidth": 2,
+        "borderRadius": 4,
+        "nodeShape": "rectangle",
+        "textColor": "#0f172a",
+        "fontSize": 15,
+        "fontWeight": "bold"
+      },
+      "data": { "novakRole": "concept", "level": 3, "branchGroup": "orbital_position" }
+    },
+    {
+      "id": "c7",
+      "type": "branch",
+      "text": "例：冬季",
+      "position": { "x": 765, "y": 496 },
+      "style": {
+        "backgroundColor": "transparent",
+        "borderWidth": 0,
+        "borderRadius": 4,
+        "nodeShape": "rectangle",
+        "textColor": "#334155",
+        "fontSize": 14,
+        "fontStyle": "italic",
+        "fontWeight": "normal"
+      },
+      "data": { "novakRole": "example", "level": 3, "branchGroup": "season_winter" }
+    },
+    {
+      "id": "lp9",
+      "type": "linking_phrase",
+      "text": "在夏季指向",
+      "position": { "x": 310, "y": 572 },
+      "data": { "novakRole": "linking_phrase", "propositionType": "dynamic", "isCrossLink": false }
+    },
+    {
+      "id": "lp10",
+      "type": "linking_phrase",
+      "text": "使地轴指向或背离",
+      "position": { "x": 455, "y": 572 },
+      "data": { "novakRole": "linking_phrase", "propositionType": "dynamic", "isCrossLink": true }
+    },
+    {
+      "id": "lp11",
+      "type": "linking_phrase",
+      "text": "伴随",
+      "position": { "x": 670, "y": 572 },
+      "data": { "novakRole": "linking_phrase", "propositionType": "static", "isCrossLink": false }
+    },
+    {
+      "id": "c10",
+      "type": "branch",
+      "text": "太阳",
+      "position": { "x": 405, "y": 642 },
+      "style": {
+        "backgroundColor": "#ffffff",
+        "borderColor": "#1B2A7A",
+        "borderWidth": 2,
+        "borderRadius": 4,
+        "nodeShape": "rectangle",
+        "textColor": "#0f172a",
+        "fontSize": 15,
+        "fontWeight": "bold"
+      },
+      "data": { "novakRole": "concept", "level": 4, "branchGroup": "astronomical_anchor" }
+    },
+    {
+      "id": "c11",
+      "type": "branch",
+      "text": "日地距离微小变化",
+      "position": { "x": 625, "y": 642 },
+      "style": {
+        "backgroundColor": "#ffffff",
+        "borderColor": "#1B2A7A",
+        "borderWidth": 2,
+        "borderRadius": 4,
+        "nodeShape": "rectangle",
+        "textColor": "#0f172a",
+        "fontSize": 15,
+        "fontWeight": "bold"
+      },
+      "data": { "novakRole": "concept", "level": 4, "branchGroup": "orbital_position" }
+    },
+    {
+      "id": "lp13",
+      "type": "linking_phrase",
+      "text": "仅具有",
+      "position": { "x": 680, "y": 712 },
+      "data": { "novakRole": "linking_phrase", "propositionType": "dynamic", "isCrossLink": false }
+    },
+    {
+      "id": "c12",
+      "type": "branch",
+      "text": "可忽略的影响",
+      "position": { "x": 642, "y": 768 },
+      "style": {
+        "backgroundColor": "#ffffff",
+        "borderColor": "#1B2A7A",
+        "borderWidth": 2,
+        "borderRadius": 4,
+        "nodeShape": "rectangle",
+        "textColor": "#0f172a",
+        "fontSize": 15,
+        "fontWeight": "bold"
+      },
+      "data": { "novakRole": "concept", "level": 5, "branchGroup": "orbital_position" }
+    }
+  ],
+  "connections": [
+    {
+      "id": "e-c1-lp1",
+      "source": "c1",
+      "target": "lp1",
+      "sourceHandle": "source-bottom",
+      "targetHandle": "target-top",
+      "handlesLocked": true,
+      "arrowheadDirection": "none",
+      "arrowheadLocked": true,
+      "style": { "strokeColor": "#1B2A7A", "strokeWidth": 1.8 }
+    },
+    {
+      "id": "e-lp1-c2",
+      "source": "lp1",
+      "target": "c2",
+      "sourceHandle": "source-bottom",
+      "targetHandle": "target-top",
+      "handlesLocked": true,
+      "arrowheadDirection": "target",
+      "arrowheadLocked": true,
+      "style": { "strokeColor": "#1B2A7A", "strokeWidth": 1.8 }
+    },
+    {
+      "id": "e-c2-lp2",
+      "source": "c2",
+      "target": "lp2",
+      "sourceHandle": "source-right",
+      "targetHandle": "target-left",
+      "handlesLocked": true,
+      "arrowheadDirection": "none",
+      "arrowheadLocked": true,
+      "style": { "strokeColor": "#1B2A7A", "strokeWidth": 1.8 }
+    },
+    {
+      "id": "e-lp2-c3",
+      "source": "lp2",
+      "target": "c3",
+      "sourceHandle": "source-right",
+      "targetHandle": "target-left",
+      "handlesLocked": true,
+      "arrowheadDirection": "target",
+      "arrowheadLocked": true,
+      "style": { "strokeColor": "#1B2A7A", "strokeWidth": 1.8 }
+    },
+    {
+      "id": "e-c2-lp3",
+      "source": "c2",
+      "target": "lp3",
+      "sourceHandle": "source-bottom",
+      "targetHandle": "target-top",
+      "handlesLocked": true,
+      "arrowheadDirection": "none",
+      "arrowheadLocked": true,
+      "style": { "strokeColor": "#1B2A7A", "strokeWidth": 1.8 }
+    },
+    {
+      "id": "e-lp3-c4",
+      "source": "lp3",
+      "target": "c4",
+      "sourceHandle": "source-bottom",
+      "targetHandle": "target-top",
+      "handlesLocked": true,
+      "arrowheadDirection": "target",
+      "arrowheadLocked": true,
+      "style": { "strokeColor": "#1B2A7A", "strokeWidth": 1.8 }
+    },
+    {
+      "id": "e-lp3-c5",
+      "source": "lp3",
+      "target": "c5",
+      "sourceHandle": "source-bottom",
+      "targetHandle": "target-top",
+      "handlesLocked": true,
+      "arrowheadDirection": "target",
+      "arrowheadLocked": true,
+      "style": { "strokeColor": "#1B2A7A", "strokeWidth": 1.8 }
+    },
+    {
+      "id": "e-c4-lp4",
+      "source": "c4",
+      "target": "lp4",
+      "sourceHandle": "source-bottom",
+      "targetHandle": "target-top",
+      "handlesLocked": true,
+      "arrowheadDirection": "none",
+      "arrowheadLocked": true,
+      "style": { "strokeColor": "#1B2A7A", "strokeWidth": 1.8 }
+    },
+    {
+      "id": "e-lp4-c6",
+      "source": "lp4",
+      "target": "c6",
+      "sourceHandle": "source-bottom",
+      "targetHandle": "target-top",
+      "handlesLocked": true,
+      "arrowheadDirection": "target",
+      "arrowheadLocked": true,
+      "style": { "strokeColor": "#1B2A7A", "strokeWidth": 1.8 }
+    },
+    {
+      "id": "e-c5-lp7",
+      "source": "c5",
+      "target": "lp7",
+      "sourceHandle": "source-bottom",
+      "targetHandle": "target-top",
+      "handlesLocked": true,
+      "arrowheadDirection": "none",
+      "arrowheadLocked": true,
+      "style": { "strokeColor": "#1B2A7A", "strokeWidth": 1.8 }
+    },
+    {
+      "id": "e-lp7-c7",
+      "source": "lp7",
+      "target": "c7",
+      "sourceHandle": "source-bottom",
+      "targetHandle": "target-top",
+      "handlesLocked": true,
+      "arrowheadDirection": "target",
+      "arrowheadLocked": true,
+      "style": { "strokeColor": "#1B2A7A", "strokeWidth": 1.8 }
+    },
+    {
+      "id": "e-c4-lp8",
+      "source": "c4",
+      "target": "lp8",
+      "sourceHandle": "source-bottom",
+      "targetHandle": "target-top",
+      "handlesLocked": true,
+      "arrowheadDirection": "none",
+      "arrowheadLocked": true,
+      "style": { "strokeColor": "#1B2A7A", "strokeWidth": 1.8 }
+    },
+    {
+      "id": "e-c5-lp8",
+      "source": "c5",
+      "target": "lp8",
+      "sourceHandle": "source-bottom",
+      "targetHandle": "target-top",
+      "handlesLocked": true,
+      "arrowheadDirection": "none",
+      "arrowheadLocked": true,
+      "style": { "strokeColor": "#1B2A7A", "strokeWidth": 1.8 }
+    },
+    {
+      "id": "e-lp8-c8",
+      "source": "lp8",
+      "target": "c8",
+      "sourceHandle": "source-bottom",
+      "targetHandle": "target-top",
+      "handlesLocked": true,
+      "arrowheadDirection": "target",
+      "arrowheadLocked": true,
+      "style": { "strokeColor": "#1B2A7A", "strokeWidth": 1.8 }
+    },
+    {
+      "id": "e-lp8-c9",
+      "source": "lp8",
+      "target": "c9",
+      "sourceHandle": "source-bottom",
+      "targetHandle": "target-top",
+      "handlesLocked": true,
+      "arrowheadDirection": "target",
+      "arrowheadLocked": true,
+      "style": { "strokeColor": "#1B2A7A", "strokeWidth": 1.8 }
+    },
+    {
+      "id": "e-c8-lp9",
+      "source": "c8",
+      "target": "lp9",
+      "sourceHandle": "source-bottom",
+      "targetHandle": "target-top",
+      "handlesLocked": true,
+      "arrowheadDirection": "none",
+      "arrowheadLocked": true,
+      "style": { "strokeColor": "#1B2A7A", "strokeWidth": 1.8 }
+    },
+    {
+      "id": "e-lp9-c10",
+      "source": "lp9",
+      "target": "c10",
+      "sourceHandle": "source-bottom",
+      "targetHandle": "target-top",
+      "handlesLocked": true,
+      "arrowheadDirection": "target",
+      "arrowheadLocked": true,
+      "style": { "strokeColor": "#1B2A7A", "strokeWidth": 1.8 }
+    },
+    {
+      "id": "e-c9-lp10",
+      "source": "c9",
+      "target": "lp10",
+      "sourceHandle": "source-bottom",
+      "targetHandle": "target-top",
+      "handlesLocked": true,
+      "arrowheadDirection": "none",
+      "arrowheadLocked": true,
+      "style": { "strokeColor": "#1B2A7A", "strokeWidth": 1.8, "strokeDasharray": "6,4" }
+    },
+    {
+      "id": "e-lp10-c10",
+      "source": "lp10",
+      "target": "c10",
+      "sourceHandle": "source-bottom",
+      "targetHandle": "target-top",
+      "handlesLocked": true,
+      "arrowheadDirection": "target",
+      "arrowheadLocked": true,
+      "style": { "strokeColor": "#1B2A7A", "strokeWidth": 1.8, "strokeDasharray": "6,4" }
+    },
+    {
+      "id": "e-c9-lp11",
+      "source": "c9",
+      "target": "lp11",
+      "sourceHandle": "source-bottom",
+      "targetHandle": "target-top",
+      "handlesLocked": true,
+      "arrowheadDirection": "none",
+      "arrowheadLocked": true,
+      "style": { "strokeColor": "#1B2A7A", "strokeWidth": 1.8 }
+    },
+    {
+      "id": "e-lp11-c11",
+      "source": "lp11",
+      "target": "c11",
+      "sourceHandle": "source-bottom",
+      "targetHandle": "target-top",
+      "handlesLocked": true,
+      "arrowheadDirection": "target",
+      "arrowheadLocked": true,
+      "style": { "strokeColor": "#1B2A7A", "strokeWidth": 1.8 }
+    },
+    {
+      "id": "e-c11-lp13",
+      "source": "c11",
+      "target": "lp13",
+      "sourceHandle": "source-bottom",
+      "targetHandle": "target-top",
+      "handlesLocked": true,
+      "arrowheadDirection": "none",
+      "arrowheadLocked": true,
+      "style": { "strokeColor": "#1B2A7A", "strokeWidth": 1.8 }
+    },
+    {
+      "id": "e-lp13-c12",
+      "source": "lp13",
+      "target": "c12",
+      "sourceHandle": "source-bottom",
+      "targetHandle": "target-top",
+      "handlesLocked": true,
+      "arrowheadDirection": "target",
+      "arrowheadLocked": true,
+      "style": { "strokeColor": "#1B2A7A", "strokeWidth": 1.8 }
+    },
+    {
+      "id": "e-cross-c12-c3",
+      "source": "c12",
+      "target": "c3",
+      "label": "对……几乎无影响",
+      "sourceHandle": "source-right",
+      "targetHandle": "target-right",
+      "handlesLocked": true,
+      "arrowheadDirection": "target",
+      "arrowheadLocked": true,
+      "curveOffset": { "x": 140, "y": 0 },
+      "style": { "strokeColor": "#2563eb", "strokeWidth": 1.6, "strokeDasharray": "6,4" }
+    }
+  ]
+}
