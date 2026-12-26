@@ -22,7 +22,10 @@ from agents.novak_concept_map import (
     LLMStageRequest,
     NovakConceptMapAgent,
     NovakPipelineConfig,
+    SemanticAuditPatch,
+    apply_semantic_audit_patches,
     sanitize_graph_ir,
+    validate_novak_graph,
 )
 from services.diagram.semantic_spec_validation import (
     is_canvas_persist_spec,
@@ -38,6 +41,9 @@ def _focus_payload_photosynthesis() -> dict[str, Any]:
         "focus_question": "植物如何通过光合作用将光能转化为化学能？",
         "root_concept": "光合作用",
         "domain": "生物学",
+        "target_grade": "high",
+        "must_include_concepts": ["光合作用", "光反应", "碳反应", "卡尔文循环"],
+        "subject_artifacts_hint": "标注关键能量载体 ATP 与 NADPH",
         "language": "zh",
         "branch_groups": [
             {"id": "light_reaction", "title": "光反应阶段", "scope": "捕光与能量转换"},
@@ -115,14 +121,24 @@ def _cross_links_payload_photosynthesis() -> dict[str, Any]:
     }
 
 
+def _fact_audit_clean_payload() -> dict[str, Any]:
+    """Return a clean Stage 5a diff-only fact-audit response with zero patches."""
+    return {
+        "passed": True,
+        "audit_summary": "未发现学科事实、因果倒置或学段硬伤",
+        "patches": [],
+    }
+
+
 @pytest.mark.asyncio
 async def test_novak_agent_happy_path_emits_progress_and_valid_canvas_spec() -> None:
-    """Valid 4-stage LLM responses compile directly into a MindGraph Canvas Spec without critic churn."""
+    """Valid 4-stage LLM responses run lightweight Stage 5a fact audit without full critic churn."""
     stage_responses: dict[str, dict[str, Any]] = {
         "focus_analyzer": _focus_payload_photosynthesis(),
         "parking_lot": _concepts_payload_photosynthesis(),
         "backbone": _backbone_payload_photosynthesis(),
         "cross_links": _cross_links_payload_photosynthesis(),
+        "semantic_fact_audit": _fact_audit_clean_payload(),
     }
     called_stages: list[str] = []
     emitted_events: list[GenerateGraphEvent] = []
@@ -143,7 +159,13 @@ async def test_novak_agent_happy_path_emits_progress_and_valid_canvas_spec() -> 
 
     assert result["success"] is True
     assert "warning" not in result
-    assert called_stages == ["focus_analyzer", "parking_lot", "backbone", "cross_links"]
+    assert called_stages == [
+        "focus_analyzer",
+        "parking_lot",
+        "backbone",
+        "cross_links",
+        "semantic_fact_audit",
+    ]
 
     spec = result["spec"]
     assert is_canvas_persist_spec(spec) is True
@@ -153,6 +175,9 @@ async def test_novak_agent_happy_path_emits_progress_and_valid_canvas_spec() -> 
     assert normalized == "concept_map"
     assert spec["novak_meta"]["isValid"] is True
     assert spec["novak_meta"]["criticRoundsUsed"] == 0
+    assert spec["novak_meta"]["factAuditRan"] is True
+    assert spec["novak_meta"]["factAuditPatchCount"] == 0
+    assert spec["novak_meta"]["targetGrade"] == "high"
     assert spec["novak_meta"]["metrics"]["topology_class"] == "Net"
     assert spec["novak_meta"]["score"]["total_score"] >= 45
 
@@ -162,6 +187,7 @@ async def test_novak_agent_happy_path_emits_progress_and_valid_canvas_spec() -> 
         "parking_lot",
         "backbone",
         "cross_links",
+        "semantic_fact_audit",
         "compile_layout",
     ]
 
@@ -213,6 +239,8 @@ async def test_critic_refine_loop_repairs_orphan_banned_phrase_and_level_reversa
                 },
                 ensure_ascii=False,
             )
+        if request.stage_name == "semantic_fact_audit":
+            return json.dumps(_fact_audit_clean_payload(), ensure_ascii=False)
         raise AssertionError(f"Unexpected stage {request.stage_name}")
 
     agent = NovakConceptMapAgent(model="deepseek", llm_caller=fake_llm)
@@ -224,6 +252,7 @@ async def test_critic_refine_loop_repairs_orphan_banned_phrase_and_level_reversa
     assert "BACKBONE_LEVEL_REVERSAL" in captured_critic_prompt
     assert result["spec"]["novak_meta"]["isValid"] is True
     assert result["spec"]["novak_meta"]["criticRoundsUsed"] == 1
+    assert result["spec"]["novak_meta"]["factAuditRan"] is True
     assert len(result["spec"]["novak_meta"]["repairSummaries"]) == 1
 
 
@@ -311,7 +340,9 @@ async def test_json_retry_passthrough_errors_and_cancellation() -> None:
             return json.dumps(_concepts_payload_photosynthesis(), ensure_ascii=False)
         if request.stage_name == "backbone":
             return json.dumps(_backbone_payload_photosynthesis(), ensure_ascii=False)
-        return json.dumps(_cross_links_payload_photosynthesis(), ensure_ascii=False)
+        if request.stage_name == "cross_links":
+            return json.dumps(_cross_links_payload_photosynthesis(), ensure_ascii=False)
+        return json.dumps(_fact_audit_clean_payload(), ensure_ascii=False)
 
     agent = NovakConceptMapAgent(model="deepseek", llm_caller=flaky_llm)
     recovered = await agent.generate_graph("光合作用", language="zh")
@@ -329,3 +360,141 @@ async def test_json_retry_passthrough_errors_and_cancellation() -> None:
     cancel_event.set()
     with pytest.raises(asyncio.CancelledError):
         await agent.generate_graph("光合作用", language="zh", cancel_event=cancel_event)
+
+
+@pytest.mark.asyncio
+async def test_semantic_fact_audit_applies_safe_patches_and_rolls_back_unsafe_ones() -> None:
+    """Stage 5a applies valid factual/causal patches and atomically rolls back unsafe mutations."""
+    brief = FocusBrief(
+        original_query="光合作用",
+        focus_question="植物如何通过光合作用将光能转化为化学能？",
+        root_concept="光合作用",
+        branch_groups=["light_reaction", "calvin_cycle", "conditions"],
+        language="zh",
+        domain="生物学",
+        target_grade="high",
+        must_include_concepts=["光合作用", "光反应", "碳反应", "卡尔文循环"],
+    )
+    raw_props = [
+        *_backbone_payload_photosynthesis()["propositions"],
+        *[
+            {**item, "is_cross_link": True}
+            for item in _cross_links_payload_photosynthesis()["cross_links"]
+        ],
+    ]
+    # Inject a causal inversion on edge 3 ("c1 --驱动--> c4") to be fixed by rephrase_edge.
+    raw_props[2] = {
+        "from_concept": "c1",
+        "linking_phrase": "驱动",
+        "to_concept": "c4",
+        "proposition_type": "dynamic",
+    }
+    base_ir = sanitize_graph_ir(
+        brief,
+        _concepts_payload_photosynthesis()["concepts"],
+        raw_props,
+        raw_branch_order=["light_reaction", "calvin_cycle", "conditions"],
+    )
+    base_report = validate_novak_graph(base_ir)
+    assert base_report.is_valid is True
+
+    patches = [
+        # Valid 1: fix causal inversion via rephrase_edge
+        SemanticAuditPatch(
+            op="rephrase_edge",
+            edge_index=3,
+            from_concept="c1",
+            to_concept="c4",
+            new_linking_phrase="受控于",
+            proposition_type="dynamic",
+            reason="修正因果倒置",
+        ),
+        # Valid 2: rename a non-required concept cleanly
+        SemanticAuditPatch(
+            op="rename_concept",
+            concept_id="c6",
+            new_label="光合色素",
+            reason="更贴合课标表述",
+        ),
+        # Valid 2b: reparent an edge via rephrase_edge + new_from_concept (c9 -> c14 becomes c4 -> c14)
+        SemanticAuditPatch(
+            op="rephrase_edge",
+            edge_index=14,
+            from_concept="c9",
+            to_concept="c14",
+            new_from_concept="c4",
+            new_linking_phrase="体现于",
+            proposition_type="static",
+            reason="调整归属到更上层概念",
+        ),
+        # Valid 3: delete one of two cross-links (leaves 1 valid cross-link)
+        SemanticAuditPatch(
+            op="delete_edge",
+            edge_index=16,
+            from_concept="c9",
+            to_concept="c2",
+            reason="删除多余跨链",
+        ),
+        # Unsafe 1: delete the LAST remaining cross-link -> triggers TOO_FEW_CROSS_LINKS -> rollback!
+        SemanticAuditPatch(
+            op="delete_edge",
+            edge_index=15,
+            from_concept="c10",
+            to_concept="c12",
+            reason="尝试删掉最后一条跨链",
+        ),
+        # Unsafe 2: delete a backbone edge -> ignored!
+        SemanticAuditPatch(
+            op="delete_edge",
+            edge_index=1,
+            from_concept="c1",
+            to_concept="c2",
+            reason="非法删骨干边",
+        ),
+        # Unsafe 3: rename a must-include concept away -> triggers MISSING_FOCUS_KEY_CONCEPT -> rollback!
+        SemanticAuditPatch(
+            op="rename_concept",
+            concept_id="c12",
+            new_label="碳固定途径",
+            reason="试图抹掉必含核心词卡尔文循环",
+        ),
+    ]
+
+    patched_ir, patched_report, applied = apply_semantic_audit_patches(
+        base_ir,
+        base_report,
+        patches,
+        validator_config=NovakPipelineConfig().validator_config,
+    )
+    assert patched_report.is_valid is True
+    assert len(applied) == 4
+    assert patched_ir.propositions[2].linking_phrase == "受控于"
+    assert patched_ir.propositions[13].from_concept == "c4"
+    assert patched_ir.propositions[13].linking_phrase == "体现于"
+    assert next(c for c in patched_ir.concepts if c.id == "c6").label == "光合色素"
+    # Last cross-link c10 -> c12 was preserved, backbone c1 -> c2 preserved, 卡尔文循环 preserved!
+    assert any(p.from_concept == "c10" and p.to_concept == "c12" for p in patched_ir.propositions)
+    assert any(p.from_concept == "c1" and p.to_concept == "c2" for p in patched_ir.propositions)
+    assert next(c for c in patched_ir.concepts if c.id == "c12").label == "卡尔文循环"
+
+
+@pytest.mark.asyncio
+async def test_fact_audit_json_failure_gracefully_retains_validated_ir() -> None:
+    """If Stage 5a returns malformed JSON, generation still succeeds with the validated IR."""
+
+    async def broken_audit_llm(request: LLMStageRequest) -> str:
+        if request.stage_name == "focus_analyzer":
+            return json.dumps(_focus_payload_photosynthesis(), ensure_ascii=False)
+        if request.stage_name == "parking_lot":
+            return json.dumps(_concepts_payload_photosynthesis(), ensure_ascii=False)
+        if request.stage_name == "backbone":
+            return json.dumps(_backbone_payload_photosynthesis(), ensure_ascii=False)
+        if request.stage_name == "cross_links":
+            return json.dumps(_cross_links_payload_photosynthesis(), ensure_ascii=False)
+        return "NOT VALID JSON AT ALL"
+
+    agent = NovakConceptMapAgent(model="deepseek", llm_caller=broken_audit_llm)
+    result = await agent.generate_graph("光合作用", language="zh")
+    assert result["success"] is True
+    assert result["spec"]["novak_meta"]["isValid"] is True
+    assert result["spec"]["novak_meta"]["factAuditRan"] is False

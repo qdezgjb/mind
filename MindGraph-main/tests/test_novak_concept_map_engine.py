@@ -479,3 +479,177 @@ def test_same_level_cross_link_phrases_stay_between_their_two_connected_nodes() 
         assert {in_route.target_side, out_route.source_side} == {"left", "right"}
         assert in_route.source_side == "bottom"
         assert out_route.target_side == "bottom"
+
+
+def test_morphology_guards_catch_unreachable_subtrees_empty_branches_overwide_rows_and_cap_crosslinks() -> None:
+    """Validator catches detached subtrees (#49), empty L1 stubs (#37), pancake rows (#48), and caps XL score."""
+    # Detached floating subtree (undirected-connected at bottom, NOT directed-reachable from root)
+    detached_ir = NovakGraphIR(
+        focus_question="制度如何保障民主？",
+        root_concept_id="c1",
+        concepts=[
+            NovakConcept(id="c1", label="全过程人民民主", level=0, branch_group="root"),
+            NovakConcept(id="c2", label="人民代表大会制度", level=1, branch_group="b1"),
+            NovakConcept(id="c3", label="政党制度", level=1, branch_group="b2"),
+            NovakConcept(id="c4", label="空壳分支", level=1, branch_group="b3"),
+            NovakConcept(id="c5", label="立法职能", level=2, branch_group="b1"),
+            NovakConcept(id="c6", label="协商民主", level=2, branch_group="b2"),
+            NovakConcept(id="c7", label="代表联系", level=2, branch_group="b1"),
+            NovakConcept(id="c8", label="监督职能", level=2, branch_group="b1"),
+            NovakConcept(id="c9", label="选举机制", level=2, branch_group="b1"),
+            NovakConcept(id="c10", label="民主集中", level=2, branch_group="b1"),
+            NovakConcept(id="c11", label="宪法保障", level=2, branch_group="b1"),
+            NovakConcept(id="c12", label="基层参与", level=2, branch_group="b1"),
+            NovakConcept(id="c13", label="人民当家作主", level=2, branch_group="b1"),
+        ],
+        propositions=[
+            NovakProposition(from_concept="c1", linking_phrase="依托", to_concept="c2"),
+            NovakProposition(from_concept="c1", linking_phrase="依托", to_concept="c4"),
+            *[
+                NovakProposition(from_concept="c2", linking_phrase="涵盖", to_concept=f"c{i}")
+                for i in (5, 7, 8, 9, 10, 11, 12, 13)
+            ],
+            NovakProposition(from_concept="c3", linking_phrase="运行", to_concept="c6"),
+            NovakProposition(from_concept="c6", linking_phrase="促进", to_concept="c5", is_cross_link=True),
+        ],
+    )
+    report = validate_novak_graph(detached_ir)
+    codes = {iss.code for iss in report.issues}
+    assert report.is_valid is False
+    assert "UNREACHABLE_FROM_ROOT" in codes
+    assert "EMPTY_TOP_BRANCH" in codes
+    assert "OVERWIDE_ROW" in codes
+    assert "BRANCH_IMBALANCE" in codes
+
+    # Cross-link score caps at 40 even when 6 cross-links are injected.
+    seasons_xl = _build_seasons_ir()
+    for src, tgt in (("c6", "c10"), ("c7", "c11"), ("c6", "c12"), ("c7", "c10")):
+        seasons_xl.propositions.append(
+            NovakProposition(from_concept=src, linking_phrase="关联影响", to_concept=tgt, is_cross_link=True)
+        )
+    xl_report = validate_novak_graph(seasons_xl)
+    assert xl_report.metrics.cross_link_count >= 5
+    assert xl_report.score.cross_link_score == 40
+    assert any(iss.code == "TOO_MANY_CROSS_LINKS" for iss in xl_report.issues)
+
+
+def test_bipartite_folder_tightens_skip_levels_and_never_merges_mixed_direction_phrases() -> None:
+    """Folder pulls artificial L1->L4 jumps to L2 and never folds downward edges with same-level links."""
+    ir = NovakGraphIR(
+        focus_question="内外力作用如何塑造地表形态？",
+        root_concept_id="c1",
+        concepts=[
+            NovakConcept(id="c1", label="地表形态", level=0, branch_group="root"),
+            NovakConcept(id="c2", label="内力作用", level=1, branch_group="endo"),
+            NovakConcept(id="c3", label="外力作用", level=1, branch_group="exo"),
+            NovakConcept(id="c4", label="板块运动", level=2, branch_group="endo"),
+            NovakConcept(id="c5", label="侵蚀作用", level=2, branch_group="exo"),
+            NovakConcept(id="c6", label="造山过程", level=3, branch_group="endo"),
+            NovakConcept(id="c7", label="岩浆活动", level=3, branch_group="endo"),
+            NovakConcept(id="c8", label="河流阶地", level=4, branch_group="exo", node_type="example"),
+        ],
+        propositions=[
+            NovakProposition(from_concept="c1", linking_phrase="决定于", to_concept="c2"),
+            NovakProposition(from_concept="c1", linking_phrase="决定于", to_concept="c3"),
+            NovakProposition(from_concept="c2", linking_phrase="表现为", to_concept="c4"),
+            NovakProposition(from_concept="c3", linking_phrase="表现为", to_concept="c5"),
+            NovakProposition(from_concept="c4", linking_phrase="驱动", to_concept="c6"),
+            NovakProposition(from_concept="c4", linking_phrase="驱动", to_concept="c7"),
+            NovakProposition(from_concept="c4", linking_phrase="驱动", to_concept="c5", is_cross_link=True),
+            NovakProposition(from_concept="c3", linking_phrase="例如", to_concept="c8"),
+        ],
+    )
+    compiled = compile_novak_ir_to_mindgraph_spec(ir)
+    cmap = {c.id: c for c in compiled.bipartite.concepts}
+    # Artificial L1 -> L4 example jump tightens cleanly to L2.
+    assert cmap["c8"].level == 2
+    # Downward `c4 -> {c6, c7}` and same-level cross-link `c4 -> c5` stay separate phrases!
+    drive_phrases = [p for p in compiled.bipartite.linking_phrases if p.label == "驱动"]
+    assert len(drive_phrases) == 2
+    for dp in drive_phrases:
+        assert compiled.layout.nodes[dp.id].corridor == "main"
+
+
+def test_content_guards_catch_placeholder_examples_missing_examples_core_terms_and_k12_jargon() -> None:
+    """Validator catches placeholder examples, zero examples, missing core terms, and K-12 jargon."""
+    # 1. Placeholder examples (both node_type='example' and target of '例如'), plus missing core terms & primary jargon.
+    bad_k12_ir = NovakGraphIR(
+        focus_question="记叙文六要素如何构成完整故事？",
+        language="zh",
+        domain="语文",
+        target_grade="primary",
+        must_include_concepts=["时间", "地点", "人物", "起因", "经过", "结果"],
+        root_concept_id="c1",
+        concepts=[
+            NovakConcept(id="c1", label="记叙文六要素", level=0, branch_group="root"),
+            NovakConcept(id="c2", label="叙事框架体系", level=1, branch_group="b1"),
+            NovakConcept(id="c3", label="情节推进机制", level=1, branch_group="b2"),
+            NovakConcept(id="c4", label="时间", level=2, branch_group="b1"),
+            NovakConcept(id="c5", label="地点", level=2, branch_group="b1"),
+            NovakConcept(id="c6", label="人物", level=2, branch_group="b1"),
+            NovakConcept(id="c7", label="具体事件意象", level=3, branch_group="b2", node_type="example"),
+            NovakConcept(id="c8", label="典型例句对比", level=3, branch_group="b2", node_type="concept"),
+        ],
+        propositions=[
+            NovakProposition(from_concept="c1", linking_phrase="依托", to_concept="c2"),
+            NovakProposition(from_concept="c1", linking_phrase="展开为", to_concept="c3"),
+            NovakProposition(from_concept="c2", linking_phrase="包括", to_concept="c4"),
+            NovakProposition(from_concept="c2", linking_phrase="包括", to_concept="c5"),
+            NovakProposition(from_concept="c2", linking_phrase="塑造", to_concept="c6"),
+            NovakProposition(from_concept="c3", linking_phrase="例如", to_concept="c7"),
+            NovakProposition(from_concept="c3", linking_phrase="例如", to_concept="c8"),
+            NovakProposition(from_concept="c6", linking_phrase="推动", to_concept="c3", is_cross_link=True),
+        ],
+    )
+    report = validate_novak_graph(bad_k12_ir)
+    codes = {iss.code for iss in report.issues}
+    assert report.is_valid is False
+    assert "PLACEHOLDER_EXAMPLE" in codes
+    placeholder_issue = next(iss for iss in report.issues if iss.code == "PLACEHOLDER_EXAMPLE")
+    assert set(placeholder_issue.target_ids) == {"c7", "c8"}
+    assert "MISSING_FOCUS_KEY_CONCEPT" in codes
+    missing_issue = next(iss for iss in report.issues if iss.code == "MISSING_FOCUS_KEY_CONCEPT")
+    assert "起因" in missing_issue.message and "经过" in missing_issue.message and "结果" in missing_issue.message
+    assert "EXCESSIVE_ABSTRACT_JARGON" in codes
+
+    # 2. Focus-question exemption + '具体问题具体分析' non-false-positive + general grade never trips K-12 jargon.
+    exempt_ir = _build_seasons_ir().model_copy(
+        update={
+            "focus_question": "为什么四季体系会周期性变化？",
+            "target_grade": "primary",
+            "must_include_concepts": ["四季", "白昼长度", "地轴23.5°倾角"],
+            "concepts": [
+                c.model_copy(update={"label": "四季体系"}) if c.id == "c1" else c
+                for c in _build_seasons_ir().concepts
+            ],
+        }
+    )
+    exempt_report = validate_novak_graph(exempt_ir)
+    exempt_codes = {iss.code for iss in exempt_report.issues}
+    assert exempt_report.is_valid is True
+    assert "EXCESSIVE_ABSTRACT_JARGON" not in exempt_codes
+    assert "MISSING_FOCUS_KEY_CONCEPT" not in exempt_codes
+    assert "PLACEHOLDER_EXAMPLE" not in exempt_codes
+
+    # 3. Full-sized map (>=12 concepts) with 0 examples triggers MISSING_EXAMPLES warning,
+    #    and meta-diagram/formula names ('光合作用总反应式', '季节移动示意图') are rejected as placeholders.
+    no_example_concepts = [
+        c.model_copy(update={"node_type": "concept"}) for c in _build_seasons_ir().concepts
+    ]
+    no_example_ir = _build_seasons_ir().model_copy(update={"concepts": no_example_concepts})
+    no_example_report = validate_novak_graph(no_example_ir)
+    assert any(iss.code == "MISSING_EXAMPLES" for iss in no_example_report.issues)
+
+    meta_diagram_concepts = [
+        c.model_copy(update={"label": "季节移动示意图"}) if c.id == "c6" else (
+            c.model_copy(update={"label": "光合作用总反应式"}) if c.id == "c7" else c
+        )
+        for c in _build_seasons_ir().concepts
+    ]
+    meta_diagram_report = validate_novak_graph(
+        _build_seasons_ir().model_copy(update={"concepts": meta_diagram_concepts})
+    )
+    assert meta_diagram_report.is_valid is False
+    meta_issue = next(iss for iss in meta_diagram_report.issues if iss.code == "PLACEHOLDER_EXAMPLE")
+    assert set(meta_issue.target_ids) == {"c6", "c7"}
+

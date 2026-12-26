@@ -1,0 +1,1615 @@
+{
+  "index": 44,
+  "slug": "geo_atmospheric_circulation_climate",
+  "grade_expected": "高中",
+  "subject": "地理",
+  "focus_question": "气压带风带的季节移动与海陆热力性质差异如何共同塑造世界主要气候类型？",
+  "success": true,
+  "elapsed_s": 14.72,
+  "target_grade": "high",
+  "must_include_concepts": [
+    "气压带风带",
+    "季节移动",
+    "海陆热力性质差异",
+    "气候类型"
+  ],
+  "subject_artifacts_hint": "地中海气候（夏季受副热带高气压带控制炎热干燥、冬季受西风带控制温和多雨）与温带季风气候（冬季西北季风寒冷干燥、夏季东南季风高温多雨）的成因对比",
+  "critic_rounds_used": 0,
+  "fact_audit_ran": true,
+  "fact_audit_patch_count": 8,
+  "fact_audit_summary": "发现三圈环流与气压带风带因果倒置、地中海气候被误挂季风环流调节、海陆气压中心与季节移动关系倒置等硬伤",
+  "repair_summaries": [
+    "rephrase_edge(c2->c6: '驱动' -> '源于') (三圈环流是气压带风带的形成机制，气压带风带并非驱动三圈环流，改为溯因词避免因果倒置)",
+    "rephrase_edge(c2->c7: '产生' -> '随太阳直射点移动而') (气压带风带本身不产生季节移动，季节移动由太阳直射点移动引起，气压带风带随之移动，修正施动关系)",
+    "rephrase_edge(c10->c17: '例如' -> '例如') (地中海气候由副热带高气压带与西风带交替控制形成，属大气环流实例，保留但需与第18条区分)",
+    "delete_edge(c7--调节-->c17) (地中海气候受副热带高气压带与西风带季节移动控制，并非由季风环流调节，属幻觉交叉连接)",
+    "flip_edge(c8->c7 => c7--叠加于-->c8) (海陆气压中心是海陆热力性质差异叠加在气压带风带季节移动之上的结果，原方向倒置，翻转方向)",
+    "rephrase_edge(c4->c10: '取决于' -> '受控于') (气候类型受大气环流控制，改为溯因词更准确)",
+    "rephrase_edge(c5->c11: '取决于' -> '受控于') (气候分布与判读受纬度位置控制，改为溯因词更准确)",
+    "rephrase_edge(c5->c12: '取决于' -> '受控于') (气候分布与判读受海陆位置控制，改为溯因词更准确)"
+  ],
+  "is_valid": true,
+  "issues": [],
+  "metrics": {
+    "concept_count": 18,
+    "proposition_count": 19,
+    "hierarchy_depth": 4,
+    "mean_degree": 2.111,
+    "std_degree": 1.048,
+    "q3_degree": 3.0,
+    "max_degree": 4,
+    "cross_link_count": 2,
+    "dynamic_proposition_ratio": 1.0,
+    "topology_class": "Net"
+  },
+  "score": {
+    "proposition_score": 19,
+    "hierarchy_score": 15,
+    "cross_link_score": 20,
+    "example_score": 2,
+    "total_score": 56
+  },
+  "concepts": [
+    {
+      "id": "c1",
+      "label": "气候形成机制",
+      "level": 0,
+      "branch_group": "root",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c2",
+      "label": "气压带风带",
+      "level": 1,
+      "branch_group": "planetary_wind_belts",
+      "node_type": "concept",
+      "variants": [
+        "全球气压带风带"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c3",
+      "label": "海陆热力性质差异",
+      "level": 1,
+      "branch_group": "land_sea_thermal",
+      "node_type": "concept",
+      "variants": [
+        "海陆比热容差异"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c4",
+      "label": "气候类型",
+      "level": 1,
+      "branch_group": "climate_mechanisms",
+      "node_type": "concept",
+      "variants": [
+        "主要气候类型"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c5",
+      "label": "气候分布与判读",
+      "level": 1,
+      "branch_group": "climate_distribution",
+      "node_type": "concept",
+      "variants": [
+        "气候类型分布规律"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c6",
+      "label": "三圈环流",
+      "level": 2,
+      "branch_group": "planetary_wind_belts",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c7",
+      "label": "季节移动",
+      "level": 2,
+      "branch_group": "planetary_wind_belts",
+      "node_type": "concept",
+      "variants": [
+        "气压带风带季节移动"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c8",
+      "label": "海陆气压中心",
+      "level": 2,
+      "branch_group": "land_sea_thermal",
+      "node_type": "concept",
+      "variants": [
+        "冬夏海陆气压中心"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c9",
+      "label": "季风环流",
+      "level": 2,
+      "branch_group": "land_sea_thermal",
+      "node_type": "concept",
+      "variants": [
+        "东亚季风",
+        "南亚季风"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c10",
+      "label": "大气环流",
+      "level": 2,
+      "branch_group": "climate_mechanisms",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c11",
+      "label": "纬度位置",
+      "level": 2,
+      "branch_group": "climate_distribution",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c12",
+      "label": "海陆位置",
+      "level": 2,
+      "branch_group": "climate_distribution",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c13",
+      "label": "副热带高气压带",
+      "level": 3,
+      "branch_group": "planetary_wind_belts",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c14",
+      "label": "西风带",
+      "level": 3,
+      "branch_group": "planetary_wind_belts",
+      "node_type": "concept",
+      "variants": [
+        "盛行西风带"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c15",
+      "label": "西北季风",
+      "level": 3,
+      "branch_group": "land_sea_thermal",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c16",
+      "label": "东南季风",
+      "level": 3,
+      "branch_group": "land_sea_thermal",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c17",
+      "label": "地中海气候",
+      "level": 3,
+      "branch_group": "climate_mechanisms",
+      "node_type": "example",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c18",
+      "label": "温带季风气候",
+      "level": 3,
+      "branch_group": "climate_mechanisms",
+      "node_type": "example",
+      "variants": [],
+      "source_evidence": null
+    }
+  ],
+  "examples": [
+    "地中海气候",
+    "温带季风气候"
+  ],
+  "propositions_text": "1. [c1:气候形成机制] --(受控于)--> [c2:气压带风带] (dynamic, vertical)\n2. [c1:气候形成机制] --(受控于)--> [c3:海陆热力性质差异] (dynamic, vertical)\n3. [c1:气候形成机制] --(塑造)--> [c4:气候类型] (dynamic, vertical)\n4. [c1:气候形成机制] --(指导)--> [c5:气候分布与判读] (dynamic, vertical)\n5. [c2:气压带风带] --(源于)--> [c6:三圈环流] (dynamic, vertical)\n6. [c2:气压带风带] --(随太阳直射点移动而)--> [c7:季节移动] (dynamic, vertical)\n7. [c3:海陆热力性质差异] --(形成)--> [c8:海陆气压中心] (dynamic, vertical)\n8. [c3:海陆热力性质差异] --(驱动)--> [c9:季风环流] (dynamic, vertical)\n9. [c4:气候类型] --(受控于)--> [c10:大气环流] (dynamic, vertical)\n10. [c5:气候分布与判读] --(受控于)--> [c11:纬度位置] (dynamic, vertical)\n11. [c5:气候分布与判读] --(受控于)--> [c12:海陆位置] (dynamic, vertical)\n12. [c6:三圈环流] --(生成)--> [c13:副热带高气压带] (dynamic, vertical)\n13. [c6:三圈环流] --(生成)--> [c14:西风带] (dynamic, vertical)\n14. [c9:季风环流] --(生成)--> [c15:西北季风] (dynamic, vertical)\n15. [c9:季风环流] --(生成)--> [c16:东南季风] (dynamic, vertical)\n16. [c10:大气环流] --(例如)--> [c17:地中海气候] (dynamic, vertical)\n17. [c10:大气环流] --(例如)--> [c18:温带季风气候] (dynamic, vertical)\n18. [c7:季节移动] --(叠加于)--> [c8:海陆气压中心] (dynamic, CROSS-LINK)\n19. [c9:季风环流] --(塑造)--> [c18:温带季风气候] (dynamic, CROSS-LINK)",
+  "spec": {
+    "type": "concept_map",
+    "topic": "焦点问题：气压带风带的季节移动与海陆热力性质差异如何共同塑造世界主要气候类型？",
+    "focus_question": "气压带风带的季节移动与海陆热力性质差异如何共同塑造世界主要气候类型？",
+    "nodes": [
+      {
+        "id": "focus-question",
+        "type": "topic",
+        "text": "焦点问题：气压带风带的季节移动与海陆热力性质差异如何共同塑造世界主要气候类型？",
+        "position": {
+          "x": 455.0,
+          "y": 16.0
+        },
+        "style": {
+          "backgroundColor": "#f8fafc",
+          "borderColor": "#cbd5e1",
+          "borderWidth": 1,
+          "borderStyle": "solid",
+          "borderRadius": 6,
+          "nodeShape": "rounded",
+          "textColor": "#334155",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "focus_question",
+          "estimatedWidth": 640.0,
+          "estimatedHeight": 66.6
+        }
+      },
+      {
+        "id": "c1",
+        "type": "branch",
+        "text": "气候形成机制",
+        "position": {
+          "x": 692.9,
+          "y": 116.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2.4,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 17,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "root",
+          "level": 0,
+          "branchGroup": "root",
+          "estimatedWidth": 164.3,
+          "estimatedHeight": 42.6
+        }
+      },
+      {
+        "id": "c2",
+        "type": "branch",
+        "text": "气压带风带",
+        "position": {
+          "x": 415.8,
+          "y": 274.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "planetary_wind_belts",
+          "estimatedWidth": 129.0,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c3",
+        "type": "branch",
+        "text": "海陆热力性质差异",
+        "position": {
+          "x": 601.1,
+          "y": 274.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "land_sea_thermal",
+          "estimatedWidth": 181.2,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c4",
+        "type": "branch",
+        "text": "气候类型",
+        "position": {
+          "x": 820.3,
+          "y": 274.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "climate_mechanisms",
+          "estimatedWidth": 111.6,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c5",
+        "type": "branch",
+        "text": "气候分布与判读",
+        "position": {
+          "x": 969.9,
+          "y": 274.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "climate_distribution",
+          "estimatedWidth": 163.8,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c6",
+        "type": "branch",
+        "text": "三圈环流",
+        "position": {
+          "x": 222.2,
+          "y": 432.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "planetary_wind_belts",
+          "estimatedWidth": 111.6,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c7",
+        "type": "branch",
+        "text": "季节移动",
+        "position": {
+          "x": 371.8,
+          "y": 432.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "planetary_wind_belts",
+          "estimatedWidth": 111.6,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c8",
+        "type": "branch",
+        "text": "海陆气压中心",
+        "position": {
+          "x": 521.4,
+          "y": 432.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "land_sea_thermal",
+          "estimatedWidth": 146.4,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c9",
+        "type": "branch",
+        "text": "季风环流",
+        "position": {
+          "x": 705.8,
+          "y": 432.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "land_sea_thermal",
+          "estimatedWidth": 111.6,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c10",
+        "type": "branch",
+        "text": "大气环流",
+        "position": {
+          "x": 877.3,
+          "y": 432.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "climate_mechanisms",
+          "estimatedWidth": 111.6,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c11",
+        "type": "branch",
+        "text": "纬度位置",
+        "position": {
+          "x": 1026.9,
+          "y": 432.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "climate_distribution",
+          "estimatedWidth": 111.6,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c12",
+        "type": "branch",
+        "text": "海陆位置",
+        "position": {
+          "x": 1176.5,
+          "y": 432.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "climate_distribution",
+          "estimatedWidth": 111.6,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c13",
+        "type": "branch",
+        "text": "副热带高气压带",
+        "position": {
+          "x": 48.0,
+          "y": 590.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "planetary_wind_belts",
+          "estimatedWidth": 163.8,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c14",
+        "type": "branch",
+        "text": "西风带",
+        "position": {
+          "x": 249.8,
+          "y": 590.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "planetary_wind_belts",
+          "estimatedWidth": 94.2,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c15",
+        "type": "branch",
+        "text": "西北季风",
+        "position": {
+          "x": 557.7,
+          "y": 590.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "land_sea_thermal",
+          "estimatedWidth": 111.6,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c16",
+        "type": "branch",
+        "text": "东南季风",
+        "position": {
+          "x": 707.3,
+          "y": 590.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "land_sea_thermal",
+          "estimatedWidth": 111.6,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c17",
+        "type": "branch",
+        "text": "地中海气候",
+        "position": {
+          "x": 1041.3,
+          "y": 590.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "example",
+          "level": 3,
+          "branchGroup": "climate_mechanisms",
+          "estimatedWidth": 129.0,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c18",
+        "type": "branch",
+        "text": "温带季风气候",
+        "position": {
+          "x": 856.9,
+          "y": 590.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "example",
+          "level": 3,
+          "branchGroup": "climate_mechanisms",
+          "estimatedWidth": 146.4,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "lp-1",
+        "type": "linking_phrase",
+        "text": "受控于",
+        "position": {
+          "x": 609.3,
+          "y": 201.5
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 71.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-2",
+        "type": "linking_phrase",
+        "text": "受控于",
+        "position": {
+          "x": 869.0,
+          "y": 357.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 71.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-3",
+        "type": "linking_phrase",
+        "text": "受控于",
+        "position": {
+          "x": 1056.9,
+          "y": 357.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 71.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-4",
+        "type": "linking_phrase",
+        "text": "塑造",
+        "position": {
+          "x": 797.5,
+          "y": 200.3
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-5",
+        "type": "linking_phrase",
+        "text": "塑造",
+        "position": {
+          "x": 817.8,
+          "y": 515.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-6",
+        "type": "linking_phrase",
+        "text": "指导",
+        "position": {
+          "x": 885.3,
+          "y": 200.3
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-7",
+        "type": "linking_phrase",
+        "text": "源于",
+        "position": {
+          "x": 351.1,
+          "y": 357.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-8",
+        "type": "linking_phrase",
+        "text": "随太阳直射点移动而",
+        "position": {
+          "x": 421.5,
+          "y": 357.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 161.7,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-9",
+        "type": "linking_phrase",
+        "text": "形成",
+        "position": {
+          "x": 615.1,
+          "y": 357.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-10",
+        "type": "linking_phrase",
+        "text": "驱动",
+        "position": {
+          "x": 698.6,
+          "y": 357.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-11",
+        "type": "linking_phrase",
+        "text": "生成",
+        "position": {
+          "x": 206.8,
+          "y": 515.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-12",
+        "type": "linking_phrase",
+        "text": "生成",
+        "position": {
+          "x": 684.6,
+          "y": 515.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-13",
+        "type": "linking_phrase",
+        "text": "例如",
+        "position": {
+          "x": 961.6,
+          "y": 515.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-14",
+        "type": "linking_phrase",
+        "text": "叠加于",
+        "position": {
+          "x": 475.5,
+          "y": 515.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 71.2,
+          "estimatedHeight": 30.8
+        }
+      }
+    ],
+    "connections": [
+      {
+        "id": "e-c1-lp-1",
+        "source": "c1",
+        "target": "lp-1",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-1-c2",
+        "source": "lp-1",
+        "target": "c2",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-1-c3",
+        "source": "lp-1",
+        "target": "c3",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c4-lp-2",
+        "source": "c4",
+        "target": "lp-2",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-2-c10",
+        "source": "lp-2",
+        "target": "c10",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c5-lp-3",
+        "source": "c5",
+        "target": "lp-3",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-3-c11",
+        "source": "lp-3",
+        "target": "c11",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-3-c12",
+        "source": "lp-3",
+        "target": "c12",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c1-lp-4",
+        "source": "c1",
+        "target": "lp-4",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-4-c4",
+        "source": "lp-4",
+        "target": "c4",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c9-lp-5",
+        "source": "c9",
+        "target": "lp-5",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-5-c18",
+        "source": "lp-5",
+        "target": "c18",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c1-lp-6",
+        "source": "c1",
+        "target": "lp-6",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-6-c5",
+        "source": "lp-6",
+        "target": "c5",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c2-lp-7",
+        "source": "c2",
+        "target": "lp-7",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-7-c6",
+        "source": "lp-7",
+        "target": "c6",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c2-lp-8",
+        "source": "c2",
+        "target": "lp-8",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-8-c7",
+        "source": "lp-8",
+        "target": "c7",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c3-lp-9",
+        "source": "c3",
+        "target": "lp-9",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-9-c8",
+        "source": "lp-9",
+        "target": "c8",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c3-lp-10",
+        "source": "c3",
+        "target": "lp-10",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-10-c9",
+        "source": "lp-10",
+        "target": "c9",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c6-lp-11",
+        "source": "c6",
+        "target": "lp-11",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-11-c13",
+        "source": "lp-11",
+        "target": "c13",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-11-c14",
+        "source": "lp-11",
+        "target": "c14",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c9-lp-12",
+        "source": "c9",
+        "target": "lp-12",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-12-c15",
+        "source": "lp-12",
+        "target": "c15",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-12-c16",
+        "source": "lp-12",
+        "target": "c16",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c10-lp-13",
+        "source": "c10",
+        "target": "lp-13",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-13-c17",
+        "source": "lp-13",
+        "target": "c17",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-13-c18",
+        "source": "lp-13",
+        "target": "c18",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c7-lp-14",
+        "source": "c7",
+        "target": "lp-14",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "left",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-left"
+      },
+      {
+        "id": "e-lp-14-c8",
+        "source": "lp-14",
+        "target": "c8",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "right",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-right",
+        "targetHandle": "target-bottom"
+      }
+    ],
+    "novak_meta": {
+      "schemaVersion": "1.0",
+      "domain": "地理",
+      "branchOrder": [
+        "planetary_wind_belts",
+        "land_sea_thermal",
+        "climate_mechanisms",
+        "climate_distribution"
+      ],
+      "crossingCount": 0,
+      "canvasSize": {
+        "width": 1336.1,
+        "height": 660.4
+      },
+      "parkingLot": [
+        "热带草原气候",
+        "热带季风气候",
+        "温带海洋性气候",
+        "太阳直射点回归运动",
+        "气候直方图判读"
+      ],
+      "isValid": true,
+      "metrics": {
+        "concept_count": 18,
+        "proposition_count": 19,
+        "hierarchy_depth": 4,
+        "mean_degree": 2.111,
+        "std_degree": 1.048,
+        "q3_degree": 3.0,
+        "max_degree": 4,
+        "cross_link_count": 2,
+        "dynamic_proposition_ratio": 1.0,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 19,
+        "hierarchy_score": 15,
+        "cross_link_score": 20,
+        "example_score": 2,
+        "total_score": 56
+      },
+      "criticRoundsUsed": 0,
+      "stagesCompleted": [
+        "focus_analyzer",
+        "parking_lot",
+        "backbone",
+        "cross_links",
+        "semantic_fact_audit",
+        "compile_layout"
+      ],
+      "repairSummaries": [
+        "rephrase_edge(c2->c6: '驱动' -> '源于') (三圈环流是气压带风带的形成机制，气压带风带并非驱动三圈环流，改为溯因词避免因果倒置)",
+        "rephrase_edge(c2->c7: '产生' -> '随太阳直射点移动而') (气压带风带本身不产生季节移动，季节移动由太阳直射点移动引起，气压带风带随之移动，修正施动关系)",
+        "rephrase_edge(c10->c17: '例如' -> '例如') (地中海气候由副热带高气压带与西风带交替控制形成，属大气环流实例，保留但需与第18条区分)",
+        "delete_edge(c7--调节-->c17) (地中海气候受副热带高气压带与西风带季节移动控制，并非由季风环流调节，属幻觉交叉连接)",
+        "flip_edge(c8->c7 => c7--叠加于-->c8) (海陆气压中心是海陆热力性质差异叠加在气压带风带季节移动之上的结果，原方向倒置，翻转方向)",
+        "rephrase_edge(c4->c10: '取决于' -> '受控于') (气候类型受大气环流控制，改为溯因词更准确)",
+        "rephrase_edge(c5->c11: '取决于' -> '受控于') (气候分布与判读受纬度位置控制，改为溯因词更准确)",
+        "rephrase_edge(c5->c12: '取决于' -> '受控于') (气候分布与判读受海陆位置控制，改为溯因词更准确)"
+      ],
+      "originalQuery": "气压带风带的季节移动与海陆热力性质差异如何共同塑造世界主要气候类型？",
+      "targetGrade": "high",
+      "mustIncludeConcepts": [
+        "气压带风带",
+        "季节移动",
+        "海陆热力性质差异",
+        "气候类型"
+      ],
+      "factAuditRan": true,
+      "factAuditPatchCount": 8,
+      "factAuditSummary": "发现三圈环流与气压带风带因果倒置、地中海气候被误挂季风环流调节、海陆气压中心与季节移动关系倒置等硬伤"
+    }
+  },
+  "dom_audit": {
+    "zoom": 1.472,
+    "bboxWidthPx": 1802.3,
+    "bboxHeightPx": 908.3,
+    "aspectRatio": 1.98,
+    "minRenderedFontPx": 19.1,
+    "focusCenterOffsetFlowPx": 10.6,
+    "nodeCountDom": 33,
+    "edgeCountDom": 33,
+    "expectedEdgeCount": 33,
+    "outOfViewportNodes": [],
+    "clippedNodes": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "edgeNodePiercingCount": 0,
+    "edgeNodePiercings": [],
+    "edgeCrossingCount": 0,
+    "edgeCrossings": [],
+    "missingArrowCount": 0,
+    "missingArrowEdges": [],
+    "maxWidthUnderestPx": 0,
+    "maxWidthUnderestNode": null,
+    "maxHeightUnderestPx": 4.7,
+    "maxHeightUnderestNode": {
+      "id": "c6",
+      "text": "三圈环流",
+      "estH": 37.8,
+      "realH": 42.5
+    },
+    "guardPatchCount": 8,
+    "guardError": null
+  },
+  "png_path": "c:\\Users\\Administrator\\Desktop\\concept map\\eval_50_runs\\after_top3_content_fix\\44_geo_atmospheric_circulation_climate.png"
+}

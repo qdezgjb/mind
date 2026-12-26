@@ -20,6 +20,7 @@ interface MeasuredBox {
   id: string
   type: DiagramNode['type']
   isFocus: boolean
+  isRoot: boolean
   x: number
   y: number
   width: number
@@ -29,9 +30,71 @@ interface MeasuredBox {
 }
 
 const ROW_CLUSTER_TOLERANCE_PX = 24
-const CONCEPT_MIN_H_GAP_PX = 34
+const CONCEPT_MIN_H_GAP_PX = 30
 const PHRASE_MIN_H_GAP_PX = 22
 const PAIRWISE_CLEARANCE_PX = 14
+const FOCUS_TO_ROOT_MIN_GAP_PX = 30
+
+function segmentIntersectsBox(
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+  box: MeasuredBox,
+  shrink = 2
+): boolean {
+  const left = box.x + shrink
+  const top = box.y + shrink
+  const right = box.x + box.width - shrink
+  const bottom = box.y + box.height - shrink
+  if (left >= right || top >= bottom) return false
+
+  const dx = x2 - x1
+  const dy = y2 - y1
+  let t0 = 0
+  let t1 = 1
+  const checks: Array<[number, number]> = [
+    [-dx, x1 - left],
+    [dx, right - x1],
+    [-dy, y1 - top],
+    [dy, bottom - y1],
+  ]
+  for (const [pVal, qVal] of checks) {
+    if (Math.abs(pVal) < 1e-9) {
+      if (qVal < 0) return false
+    } else {
+      const r = qVal / pVal
+      if (pVal < 0) {
+        if (r > t1) return false
+        if (r > t0) t0 = r
+      } else {
+        if (r < t0) return false
+        if (r < t1) t1 = r
+      }
+    }
+  }
+  return t0 <= t1
+}
+
+function countPhraseRayPiercings(
+  candCx: number,
+  candCy: number,
+  a: MeasuredBox,
+  b: MeasuredBox,
+  conceptBoxes: readonly MeasuredBox[]
+): number {
+  const aCx = a.x + a.width / 2
+  const aCy = a.y + a.height / 2
+  const bCx = b.x + b.width / 2
+  const bCy = b.y + b.height / 2
+  let count = 0
+  for (const obs of conceptBoxes) {
+    if (obs.id === a.id || obs.id === b.id || obs.isFocus) continue
+    if (segmentIntersectsBox(aCx, aCy, candCx, candCy, obs, 2)) count += 1
+    if (segmentIntersectsBox(candCx, candCy, bCx, bCy, obs, 2)) count += 1
+  }
+  return count
+}
 
 function resolveBoxSize(
   node: DiagramNode,
@@ -92,10 +155,15 @@ export function resolveNovakMeasuredOverlaps(
     const x = node.position?.x ?? 0
     const y = node.position?.y ?? 0
     const isFocus = node.id === 'focus-question' || node.data?.novakRole === 'focus_question'
+    const isRoot =
+      !isFocus &&
+      (node.data?.novakRole === 'root' ||
+        (node.type !== 'linking_phrase' && node.data?.level === 0))
     return {
       id: node.id,
       type: node.type,
       isFocus,
+      isRoot,
       x,
       y,
       width,
@@ -107,6 +175,8 @@ export function resolveNovakMeasuredOverlaps(
 
   const boxById = new Map(boxes.map((box) => [box.id, box]))
   const neighborsByPhrase = new Map<string, string[]>()
+  const sourcesByPhrase = new Map<string, string[]>()
+  const targetsByPhrase = new Map<string, string[]>()
   if (connections && connections.length > 0) {
     for (const conn of connections) {
       const src = boxById.get(conn.source)
@@ -116,18 +186,57 @@ export function resolveNovakMeasuredOverlaps(
         const list = neighborsByPhrase.get(src.id) ?? []
         if (!list.includes(tgt.id)) list.push(tgt.id)
         neighborsByPhrase.set(src.id, list)
+        const tgts = targetsByPhrase.get(src.id) ?? []
+        if (!tgts.includes(tgt.id)) tgts.push(tgt.id)
+        targetsByPhrase.set(src.id, tgts)
       } else if (tgt.type === 'linking_phrase' && src.type !== 'linking_phrase') {
         const list = neighborsByPhrase.get(tgt.id) ?? []
         if (!list.includes(src.id)) list.push(src.id)
         neighborsByPhrase.set(tgt.id, list)
+        const srcs = sourcesByPhrase.get(tgt.id) ?? []
+        if (!srcs.includes(src.id)) srcs.push(src.id)
+        sourcesByPhrase.set(tgt.id, srcs)
       }
     }
   }
 
-  // Pass 1: Resolve concept rows first so all concept boxes sit on crisp baselines with >= gap.
+  // Identify bidirectional 1:1 phrase pairs (A -> p1 -> B and B -> p2 -> A) so Pass 1d
+  // preserves their symmetric separation instead of collapsing them onto a shared midpoint.
+  const bidirectionalPhraseIds = new Set<string>()
+  const directedPairToPhrase = new Map<string, string>()
+  for (const [pid, srcs] of sourcesByPhrase.entries()) {
+    const tgts = targetsByPhrase.get(pid)
+    if (srcs.length === 1 && tgts && tgts.length === 1) {
+      const forwardKey = `${srcs[0]}->${tgts[0]}`
+      const reverseKey = `${tgts[0]}->${srcs[0]}`
+      const opposingPid = directedPairToPhrase.get(reverseKey)
+      if (opposingPid) {
+        bidirectionalPhraseIds.add(pid)
+        bidirectionalPhraseIds.add(opposingPid)
+      }
+      directedPairToPhrase.set(forwardKey, pid)
+    }
+  }
+
+  // Pass 1: Resolve non-focus concept rows first so all concept boxes sit on crisp baselines.
+  const focusBox = boxes.find((b) => b.isFocus)
+  const rootBox = boxes.find((b) => b.isRoot)
   const conceptBoxesOnly = boxes.filter((b) => b.type !== 'linking_phrase')
+  const nonFocusConceptBoxes = conceptBoxesOnly.filter((b) => !b.isFocus)
   const phraseBoxesOnly = boxes.filter((b) => b.type === 'linking_phrase')
-  const conceptRows = clusterByRow(conceptBoxesOnly)
+  const conceptRows = clusterByRow(nonFocusConceptBoxes)
+
+  const alignFocusOverRoot = (): void => {
+    if (!focusBox) return
+    const anchor = rootBox ?? nonFocusConceptBoxes[0]
+    if (!anchor) return
+    const anchorCx = anchor.x + anchor.width / 2
+    focusBox.x = Math.round((anchorCx - focusBox.width / 2) * 10) / 10
+    const maxAllowedFocusY = anchor.y - focusBox.height - FOCUS_TO_ROOT_MIN_GAP_PX
+    if (focusBox.y > maxAllowedFocusY) {
+      focusBox.y = Math.round(maxAllowedFocusY * 10) / 10
+    }
+  }
 
   let anyConceptShifted = false
   for (const row of conceptRows) {
@@ -255,6 +364,7 @@ export function resolveNovakMeasuredOverlaps(
     const crossLevelPhrases: Array<{ phrase: MeasuredBox; a: MeasuredBox; b: MeasuredBox }> = []
 
     for (const phrase of phraseBoxesOnly) {
+      if (bidirectionalPhraseIds.has(phrase.id)) continue
       const neighborIds = neighborsByPhrase.get(phrase.id)
       if (!neighborIds || neighborIds.length !== 2) continue
       const a = boxById.get(neighborIds[0])
@@ -284,6 +394,13 @@ export function resolveNovakMeasuredOverlaps(
       const aCy = a.y + a.height / 2
       const bCx = b.x + b.width / 2
       const bCy = b.y + b.height / 2
+      const currentPiercings = countPhraseRayPiercings(
+        phrase.x + phrase.width / 2,
+        phrase.y + phrase.height / 2,
+        a,
+        b,
+        nonFocusConceptBoxes
+      )
       for (const t of rayCandidates) {
         const candX = Math.round((aCx + t * (bCx - aCx) - phrase.width / 2) * 10) / 10
         const candY = Math.round((aCy + t * (bCy - aCy) - phrase.height / 2) * 10) / 10
@@ -295,12 +412,26 @@ export function resolveNovakMeasuredOverlaps(
         if (!isClearAt(phrase.id, candX, candY, phrase.width, phrase.height, phraseBoxesOnly, 16)) {
           continue
         }
+        // Never snap an obstacle-avoiding pocket back onto a ray that pierces an unrelated box.
+        const candPiercings = countPhraseRayPiercings(
+          candX + phrase.width / 2,
+          candY + phrase.height / 2,
+          a,
+          b,
+          nonFocusConceptBoxes
+        )
+        if (candPiercings > currentPiercings) {
+          continue
+        }
         phrase.x = candX
         phrase.y = candY
         break
       }
     }
   }
+
+  // Center the focus-question banner over the real measured root concept box.
+  alignFocusOverRoot()
 
   // Pass 2: Final 2D pairwise safety sweep for any remaining cross-row overlaps.
   for (let pass = 0; pass < 3; pass += 1) {
@@ -348,6 +479,9 @@ export function resolveNovakMeasuredOverlaps(
     }
     if (!anyMoved) break
   }
+
+  // Re-lock focus banner centering over root after any Pass-2 micro-shifts.
+  alignFocusOverRoot()
 
   return boxes
     .filter((b) => Math.abs(b.x - b.origX) > 0.5 || Math.abs(b.y - b.origY) > 0.5)

@@ -1,0 +1,1863 @@
+{
+  "index": 47,
+  "slug": "civ_constitution_rights_duties",
+  "grade_expected": "初中",
+  "subject": "道德与法治",
+  "focus_question": "宪法为何具有最高法律效力，公民的基本权利与基本义务之间有何统一关系？",
+  "success": true,
+  "elapsed_s": 28.65,
+  "target_grade": "middle",
+  "must_include_concepts": [
+    "宪法",
+    "最高法律效力",
+    "公民基本权利",
+    "公民基本义务",
+    "权利与义务统一"
+  ],
+  "subject_artifacts_hint": "融入宪法条文原文（如\"一切法律、行政法规和地方性法规都不得同宪法相抵触\"）及公民权利与义务的具体法条实例。",
+  "critic_rounds_used": 1,
+  "fact_audit_ran": false,
+  "fact_audit_patch_count": 0,
+  "fact_audit_summary": "",
+  "repair_summaries": [
+    "将三条超长交叉连接短语分别缩短为\"要求权利保障不抵触\"\"要求义务与权利统一\"\"体现权利与义务统一\"，保留三条交叉连接与全部核心概念原词，未改动节点与主干结构。"
+  ],
+  "is_valid": true,
+  "issues": [],
+  "metrics": {
+    "concept_count": 18,
+    "proposition_count": 20,
+    "hierarchy_depth": 6,
+    "mean_degree": 2.222,
+    "std_degree": 1.511,
+    "q3_degree": 2.75,
+    "max_degree": 6,
+    "cross_link_count": 3,
+    "dynamic_proposition_ratio": 0.65,
+    "topology_class": "Net"
+  },
+  "score": {
+    "proposition_score": 20,
+    "hierarchy_score": 25,
+    "cross_link_score": 30,
+    "example_score": 2,
+    "total_score": 77
+  },
+  "concepts": [
+    {
+      "id": "c1",
+      "label": "宪法与公民",
+      "level": 0,
+      "branch_group": "root",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c2",
+      "label": "宪法",
+      "level": 1,
+      "branch_group": "branch_a",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c3",
+      "label": "公民基本权利",
+      "level": 1,
+      "branch_group": "branch_b",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c4",
+      "label": "公民基本义务",
+      "level": 1,
+      "branch_group": "branch_c",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c5",
+      "label": "权利与义务统一",
+      "level": 1,
+      "branch_group": "branch_d",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c6",
+      "label": "最高法律效力",
+      "level": 2,
+      "branch_group": "branch_a",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c7",
+      "label": "政治权利",
+      "level": 2,
+      "branch_group": "branch_b",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c8",
+      "label": "人身自由",
+      "level": 2,
+      "branch_group": "branch_b",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c9",
+      "label": "依法纳税",
+      "level": 2,
+      "branch_group": "branch_c",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c10",
+      "label": "相互依存",
+      "level": 2,
+      "branch_group": "branch_d",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c11",
+      "label": "不得同宪法相抵触",
+      "level": 3,
+      "branch_group": "branch_a",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c12",
+      "label": "社会经济文化权利",
+      "level": 3,
+      "branch_group": "branch_b",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c13",
+      "label": "维护国家统一",
+      "level": 3,
+      "branch_group": "branch_c",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c14",
+      "label": "相互促进",
+      "level": 3,
+      "branch_group": "branch_d",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c15",
+      "label": "宪法修改程序",
+      "level": 4,
+      "branch_group": "branch_a",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c16",
+      "label": "依法服兵役",
+      "level": 4,
+      "branch_group": "branch_c",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c17",
+      "label": "受教育既是权利又是义务",
+      "level": 4,
+      "branch_group": "branch_d",
+      "node_type": "example",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c18",
+      "label": "宪法宣誓制度",
+      "level": 5,
+      "branch_group": "branch_a",
+      "node_type": "example",
+      "variants": [],
+      "source_evidence": null
+    }
+  ],
+  "examples": [
+    "受教育既是权利又是义务",
+    "宪法宣誓制度"
+  ],
+  "propositions_text": "1. [c1:宪法与公民] --(以宪法为根本)--> [c2:宪法] (static, vertical)\n2. [c1:宪法与公民] --(保障公民基本权利)--> [c3:公民基本权利] (dynamic, vertical)\n3. [c1:宪法与公民] --(要求公民基本义务)--> [c4:公民基本义务] (dynamic, vertical)\n4. [c1:宪法与公民] --(体现权利与义务统一)--> [c5:权利与义务统一] (dynamic, vertical)\n5. [c2:宪法] --(具有最高法律效力)--> [c6:最高法律效力] (dynamic, vertical)\n6. [c6:最高法律效力] --(要求法律不得同宪法相抵触)--> [c11:不得同宪法相抵触] (dynamic, vertical)\n7. [c11:不得同宪法相抵触] --(受宪法修改程序保障)--> [c15:宪法修改程序] (dynamic, vertical)\n8. [c15:宪法修改程序] --(例如宪法宣誓制度)--> [c18:宪法宣誓制度] (static, vertical)\n9. [c3:公民基本权利] --(包括政治权利)--> [c7:政治权利] (static, vertical)\n10. [c3:公民基本权利] --(包括人身自由)--> [c8:人身自由] (static, vertical)\n11. [c3:公民基本权利] --(包括社会经济文化权利)--> [c12:社会经济文化权利] (static, vertical)\n12. [c4:公民基本义务] --(要求依法纳税)--> [c9:依法纳税] (dynamic, vertical)\n13. [c4:公民基本义务] --(要求维护国家统一)--> [c13:维护国家统一] (dynamic, vertical)\n14. [c4:公民基本义务] --(要求依法服兵役)--> [c16:依法服兵役] (dynamic, vertical)\n15. [c5:权利与义务统一] --(表现为相互依存)--> [c10:相互依存] (dynamic, vertical)\n16. [c5:权利与义务统一] --(表现为相互促进)--> [c14:相互促进] (dynamic, vertical)\n17. [c14:相互促进] --(例如受教育既是权利又是义务)--> [c17:受教育既是权利又是义务] (static, vertical)\n18. [c6:最高法律效力] --(要求权利保障不抵触)--> [c3:公民基本权利] (dynamic, CROSS-LINK)\n19. [c5:权利与义务统一] --(要求义务与权利统一)--> [c4:公民基本义务] (dynamic, CROSS-LINK)\n20. [c17:受教育既是权利又是义务] --(体现权利与义务统一)--> [c3:公民基本权利] (static, CROSS-LINK)",
+  "spec": {
+    "type": "concept_map",
+    "topic": "焦点问题：宪法为何具有最高法律效力，公民的基本权利与基本义务之间有何统一关系？",
+    "focus_question": "宪法为何具有最高法律效力，公民的基本权利与基本义务之间有何统一关系？",
+    "nodes": [
+      {
+        "id": "focus-question",
+        "type": "topic",
+        "text": "焦点问题：宪法为何具有最高法律效力，公民的基本权利与基本义务之间有何统一关系？",
+        "position": {
+          "x": 550.3,
+          "y": 16.0
+        },
+        "style": {
+          "backgroundColor": "#f8fafc",
+          "borderColor": "#cbd5e1",
+          "borderWidth": 1,
+          "borderStyle": "solid",
+          "borderRadius": 6,
+          "nodeShape": "rounded",
+          "textColor": "#334155",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "focus_question",
+          "estimatedWidth": 640.0,
+          "estimatedHeight": 66.6
+        }
+      },
+      {
+        "id": "c1",
+        "type": "branch",
+        "text": "宪法与公民",
+        "position": {
+          "x": 798.0,
+          "y": 116.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2.4,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 17,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "root",
+          "level": 0,
+          "branchGroup": "root",
+          "estimatedWidth": 144.6,
+          "estimatedHeight": 42.6
+        }
+      },
+      {
+        "id": "c2",
+        "type": "branch",
+        "text": "宪法",
+        "position": {
+          "x": 492.1,
+          "y": 256.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "branch_a",
+          "estimatedWidth": 88.0,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c3",
+        "type": "branch",
+        "text": "公民基本权利",
+        "position": {
+          "x": 615.1,
+          "y": 254.8
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "branch_b",
+          "estimatedWidth": 146.4,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c4",
+        "type": "branch",
+        "text": "公民基本义务",
+        "position": {
+          "x": 1176.9,
+          "y": 256.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "branch_c",
+          "estimatedWidth": 146.4,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c5",
+        "type": "branch",
+        "text": "权利与义务统一",
+        "position": {
+          "x": 924.9,
+          "y": 256.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "branch_d",
+          "estimatedWidth": 163.8,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c6",
+        "type": "branch",
+        "text": "最高法律效力",
+        "position": {
+          "x": 268.5,
+          "y": 396.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "branch_a",
+          "estimatedWidth": 146.4,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c7",
+        "type": "branch",
+        "text": "政治权利",
+        "position": {
+          "x": 797.7,
+          "y": 400.5
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "branch_b",
+          "estimatedWidth": 111.6,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c8",
+        "type": "branch",
+        "text": "人身自由",
+        "position": {
+          "x": 656.1,
+          "y": 400.9
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "branch_b",
+          "estimatedWidth": 111.6,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c9",
+        "type": "branch",
+        "text": "依法纳税",
+        "position": {
+          "x": 1222.5,
+          "y": 396.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "branch_c",
+          "estimatedWidth": 111.6,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c10",
+        "type": "branch",
+        "text": "相互依存",
+        "position": {
+          "x": 939.3,
+          "y": 396.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "branch_d",
+          "estimatedWidth": 111.6,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c11",
+        "type": "branch",
+        "text": "不得同宪法相抵触",
+        "position": {
+          "x": 236.9,
+          "y": 536.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "branch_a",
+          "estimatedWidth": 181.2,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c12",
+        "type": "branch",
+        "text": "社会经济文化权利",
+        "position": {
+          "x": 444.9,
+          "y": 396.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "branch_b",
+          "estimatedWidth": 181.2,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c13",
+        "type": "branch",
+        "text": "维护国家统一",
+        "position": {
+          "x": 1364.1,
+          "y": 396.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "branch_c",
+          "estimatedWidth": 146.4,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c14",
+        "type": "branch",
+        "text": "相互促进",
+        "position": {
+          "x": 1080.9,
+          "y": 396.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "branch_d",
+          "estimatedWidth": 111.6,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c15",
+        "type": "branch",
+        "text": "宪法修改程序",
+        "position": {
+          "x": 254.3,
+          "y": 676.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 4,
+          "branchGroup": "branch_a",
+          "estimatedWidth": 146.4,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c16",
+        "type": "branch",
+        "text": "依法服兵役",
+        "position": {
+          "x": 1540.5,
+          "y": 396.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "branch_c",
+          "estimatedWidth": 129.0,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c17",
+        "type": "branch",
+        "text": "受教育既是权利又是义务",
+        "position": {
+          "x": 1005.8,
+          "y": 536.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "example",
+          "level": 3,
+          "branchGroup": "branch_d",
+          "estimatedWidth": 233.4,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c18",
+        "type": "branch",
+        "text": "宪法宣誓制度",
+        "position": {
+          "x": 254.3,
+          "y": 816.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "example",
+          "level": 5,
+          "branchGroup": "branch_a",
+          "estimatedWidth": 146.4,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "lp-1",
+        "type": "linking_phrase",
+        "text": "以宪法为根本",
+        "position": {
+          "x": 645.0,
+          "y": 191.3
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 116.5,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-2",
+        "type": "linking_phrase",
+        "text": "保障公民基本权利",
+        "position": {
+          "x": 802.0,
+          "y": 191.3
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 146.6,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-3",
+        "type": "linking_phrase",
+        "text": "要求公民基本义务",
+        "position": {
+          "x": 1082.9,
+          "y": 135.3
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 146.6,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-4",
+        "type": "linking_phrase",
+        "text": "体现权利与义务统一",
+        "position": {
+          "x": 1005.7,
+          "y": 191.3
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 161.7,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-5",
+        "type": "linking_phrase",
+        "text": "具有最高法律效力",
+        "position": {
+          "x": 365.6,
+          "y": 330.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 146.6,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-6",
+        "type": "linking_phrase",
+        "text": "要求法律不得同宪法相抵触",
+        "position": {
+          "x": 231.1,
+          "y": 470.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 207.0,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-7",
+        "type": "linking_phrase",
+        "text": "受宪法修改程序保障",
+        "position": {
+          "x": 246.6,
+          "y": 610.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 161.7,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-8",
+        "type": "linking_phrase",
+        "text": "例如宪法宣誓制度",
+        "position": {
+          "x": 254.2,
+          "y": 750.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 146.6,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-9",
+        "type": "linking_phrase",
+        "text": "包括政治权利",
+        "position": {
+          "x": 705.7,
+          "y": 308.7
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 116.5,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-10",
+        "type": "linking_phrase",
+        "text": "包括人身自由",
+        "position": {
+          "x": 789.9,
+          "y": 263.7
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 116.5,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-11",
+        "type": "linking_phrase",
+        "text": "包括社会经济文化权利",
+        "position": {
+          "x": 725.6,
+          "y": 355.5
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 176.8,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-12",
+        "type": "linking_phrase",
+        "text": "要求依法纳税",
+        "position": {
+          "x": 1420.9,
+          "y": 330.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 116.5,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-13",
+        "type": "linking_phrase",
+        "text": "要求维护国家统一",
+        "position": {
+          "x": 1581.4,
+          "y": 330.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 146.6,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-14",
+        "type": "linking_phrase",
+        "text": "要求依法服兵役",
+        "position": {
+          "x": 1457.8,
+          "y": 274.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 131.6,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-15",
+        "type": "linking_phrase",
+        "text": "表现为相互依存",
+        "position": {
+          "x": 918.4,
+          "y": 330.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 131.6,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-16",
+        "type": "linking_phrase",
+        "text": "表现为相互促进",
+        "position": {
+          "x": 1064.4,
+          "y": 330.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 131.6,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-17",
+        "type": "linking_phrase",
+        "text": "例如受教育既是权利又是义务",
+        "position": {
+          "x": 1018.6,
+          "y": 470.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 222.0,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-18",
+        "type": "linking_phrase",
+        "text": "要求权利保障不抵触",
+        "position": {
+          "x": 528.0,
+          "y": 330.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 161.7,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-19",
+        "type": "linking_phrase",
+        "text": "要求义务与权利统一",
+        "position": {
+          "x": 1215.2,
+          "y": 330.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 161.7,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-20",
+        "type": "linking_phrase",
+        "text": "体现权利与义务统一",
+        "position": {
+          "x": 48.0,
+          "y": 400.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": true,
+          "estimatedWidth": 161.7,
+          "estimatedHeight": 30.8
+        }
+      }
+    ],
+    "connections": [
+      {
+        "id": "e-c1-lp-1",
+        "source": "c1",
+        "target": "lp-1",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-1-c2",
+        "source": "lp-1",
+        "target": "c2",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c1-lp-2",
+        "source": "c1",
+        "target": "lp-2",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-2-c3",
+        "source": "lp-2",
+        "target": "c3",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c1-lp-3",
+        "source": "c1",
+        "target": "lp-3",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "right",
+        "targetPosition": "left",
+        "sourceHandle": "source-right",
+        "targetHandle": "target-left"
+      },
+      {
+        "id": "e-lp-3-c4",
+        "source": "lp-3",
+        "target": "c4",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c1-lp-4",
+        "source": "c1",
+        "target": "lp-4",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-4-c5",
+        "source": "lp-4",
+        "target": "c5",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c2-lp-5",
+        "source": "c2",
+        "target": "lp-5",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-5-c6",
+        "source": "lp-5",
+        "target": "c6",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c6-lp-6",
+        "source": "c6",
+        "target": "lp-6",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-6-c11",
+        "source": "lp-6",
+        "target": "c11",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c11-lp-7",
+        "source": "c11",
+        "target": "lp-7",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-7-c15",
+        "source": "lp-7",
+        "target": "c15",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c15-lp-8",
+        "source": "c15",
+        "target": "lp-8",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-8-c18",
+        "source": "lp-8",
+        "target": "c18",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c3-lp-9",
+        "source": "c3",
+        "target": "lp-9",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-9-c7",
+        "source": "lp-9",
+        "target": "c7",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c3-lp-10",
+        "source": "c3",
+        "target": "lp-10",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "right",
+        "targetPosition": "left",
+        "sourceHandle": "source-right",
+        "targetHandle": "target-left"
+      },
+      {
+        "id": "e-lp-10-c8",
+        "source": "lp-10",
+        "target": "c8",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c3-lp-11",
+        "source": "c3",
+        "target": "lp-11",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-11-c12",
+        "source": "lp-11",
+        "target": "c12",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "left",
+        "targetPosition": "right",
+        "sourceHandle": "source-left",
+        "targetHandle": "target-right"
+      },
+      {
+        "id": "e-c4-lp-12",
+        "source": "c4",
+        "target": "lp-12",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-12-c9",
+        "source": "lp-12",
+        "target": "c9",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c4-lp-13",
+        "source": "c4",
+        "target": "lp-13",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-13-c13",
+        "source": "lp-13",
+        "target": "c13",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c4-lp-14",
+        "source": "c4",
+        "target": "lp-14",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "right",
+        "targetPosition": "left",
+        "sourceHandle": "source-right",
+        "targetHandle": "target-left"
+      },
+      {
+        "id": "e-lp-14-c16",
+        "source": "lp-14",
+        "target": "c16",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c5-lp-15",
+        "source": "c5",
+        "target": "lp-15",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-15-c10",
+        "source": "lp-15",
+        "target": "c10",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c5-lp-16",
+        "source": "c5",
+        "target": "lp-16",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-16-c14",
+        "source": "lp-16",
+        "target": "c14",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c14-lp-17",
+        "source": "c14",
+        "target": "lp-17",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-17-c17",
+        "source": "lp-17",
+        "target": "c17",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c6-lp-18",
+        "source": "c6",
+        "target": "lp-18",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "top",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-top",
+        "targetHandle": "target-bottom"
+      },
+      {
+        "id": "e-lp-18-c3",
+        "source": "lp-18",
+        "target": "c3",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "top",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-top",
+        "targetHandle": "target-bottom"
+      },
+      {
+        "id": "e-c5-lp-19",
+        "source": "c5",
+        "target": "lp-19",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "left",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-left"
+      },
+      {
+        "id": "e-lp-19-c4",
+        "source": "lp-19",
+        "target": "c4",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "left",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-left",
+        "targetHandle": "target-bottom"
+      },
+      {
+        "id": "e-c17-lp-20",
+        "source": "c17",
+        "target": "lp-20",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "left",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-left",
+        "targetHandle": "target-bottom"
+      },
+      {
+        "id": "e-lp-20-c3",
+        "source": "lp-20",
+        "target": "c3",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "top",
+        "targetPosition": "left",
+        "sourceHandle": "source-top",
+        "targetHandle": "target-left"
+      }
+    ],
+    "novak_meta": {
+      "schemaVersion": "1.0",
+      "domain": "道德与法治",
+      "branchOrder": [
+        "branch_a",
+        "branch_b",
+        "branch_d",
+        "branch_c"
+      ],
+      "crossingCount": 9,
+      "canvasSize": {
+        "width": 1776.0,
+        "height": 886.4
+      },
+      "parkingLot": [
+        "违宪审查",
+        "宪法监督",
+        "公民权利保障书",
+        "劳动权",
+        "宗教信仰自由"
+      ],
+      "isValid": true,
+      "metrics": {
+        "concept_count": 18,
+        "proposition_count": 20,
+        "hierarchy_depth": 6,
+        "mean_degree": 2.222,
+        "std_degree": 1.511,
+        "q3_degree": 2.75,
+        "max_degree": 6,
+        "cross_link_count": 3,
+        "dynamic_proposition_ratio": 0.65,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 20,
+        "hierarchy_score": 25,
+        "cross_link_score": 30,
+        "example_score": 2,
+        "total_score": 77
+      },
+      "criticRoundsUsed": 1,
+      "stagesCompleted": [
+        "focus_analyzer",
+        "parking_lot",
+        "backbone",
+        "cross_links",
+        "critic_refine_r1",
+        "compile_layout"
+      ],
+      "repairSummaries": [
+        "将三条超长交叉连接短语分别缩短为\"要求权利保障不抵触\"\"要求义务与权利统一\"\"体现权利与义务统一\"，保留三条交叉连接与全部核心概念原词，未改动节点与主干结构。"
+      ],
+      "originalQuery": "宪法为何具有最高法律效力，公民的基本权利与基本义务之间有何统一关系？",
+      "targetGrade": "middle",
+      "mustIncludeConcepts": [
+        "宪法",
+        "最高法律效力",
+        "公民基本权利",
+        "公民基本义务",
+        "权利与义务统一"
+      ],
+      "factAuditRan": false,
+      "factAuditPatchCount": 0
+    }
+  },
+  "dom_audit": {
+    "zoom": 1.078,
+    "bboxWidthPx": 1779.4,
+    "bboxHeightPx": 908.5,
+    "aspectRatio": 1.96,
+    "minRenderedFontPx": 14,
+    "focusCenterOffsetFlowPx": 9.3,
+    "nodeCountDom": 39,
+    "edgeCountDom": 40,
+    "expectedEdgeCount": 40,
+    "outOfViewportNodes": [],
+    "clippedNodes": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "edgeNodePiercingCount": 6,
+    "edgeNodePiercings": [
+      {
+        "edgeId": "e-lp-9-c7",
+        "edgeSource": "lp-9",
+        "edgeTarget": "c7",
+        "piercedNodeId": "lp-11",
+        "piercedNodeText": "包括社会经济文化权利",
+        "piercedNodeRole": "linking_phrase"
+      },
+      {
+        "edgeId": "e-lp-10-c8",
+        "edgeSource": "lp-10",
+        "edgeTarget": "c8",
+        "piercedNodeId": "lp-9",
+        "piercedNodeText": "包括政治权利",
+        "piercedNodeRole": "linking_phrase"
+      },
+      {
+        "edgeId": "e-lp-10-c8",
+        "edgeSource": "lp-10",
+        "edgeTarget": "c8",
+        "piercedNodeId": "lp-11",
+        "piercedNodeText": "包括社会经济文化权利",
+        "piercedNodeRole": "linking_phrase"
+      },
+      {
+        "edgeId": "e-c3-lp-11",
+        "edgeSource": "c3",
+        "edgeTarget": "lp-11",
+        "piercedNodeId": "lp-9",
+        "piercedNodeText": "包括政治权利",
+        "piercedNodeRole": "linking_phrase"
+      },
+      {
+        "edgeId": "e-c17-lp-20",
+        "edgeSource": "c17",
+        "edgeTarget": "lp-20",
+        "piercedNodeId": "c6",
+        "piercedNodeText": "最高法律效力",
+        "piercedNodeRole": "concept"
+      },
+      {
+        "edgeId": "e-lp-20-c3",
+        "edgeSource": "lp-20",
+        "edgeTarget": "c3",
+        "piercedNodeId": "lp-5",
+        "piercedNodeText": "具有最高法律效力",
+        "piercedNodeRole": "linking_phrase"
+      }
+    ],
+    "edgeCrossingCount": 5,
+    "edgeCrossings": [
+      {
+        "e1": "c6->lp-6",
+        "e2": "c17->lp-20"
+      },
+      {
+        "e1": "lp-9->c7",
+        "e2": "lp-10->c8"
+      },
+      {
+        "e1": "lp-10->c8",
+        "e2": "c3->lp-11"
+      },
+      {
+        "e1": "c4->lp-13",
+        "e2": "lp-14->c16"
+      },
+      {
+        "e1": "lp-13->c13",
+        "e2": "lp-14->c16"
+      }
+    ],
+    "missingArrowCount": 0,
+    "missingArrowEdges": [],
+    "maxWidthUnderestPx": 0,
+    "maxWidthUnderestNode": null,
+    "maxHeightUnderestPx": 4.7,
+    "maxHeightUnderestNode": {
+      "id": "c6",
+      "text": "最高法律效力",
+      "estH": 37.8,
+      "realH": 42.5
+    },
+    "guardPatchCount": 19,
+    "guardError": null
+  },
+  "png_path": "c:\\Users\\Administrator\\Desktop\\concept map\\eval_50_runs\\after_top3_content_fix\\47_civ_constitution_rights_duties.png"
+}

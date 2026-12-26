@@ -1,0 +1,1673 @@
+{
+  "index": 19,
+  "slug": "eng_non_finite_verbs",
+  "grade_expected": "高中",
+  "subject": "英语",
+  "focus_question": "英语中不定式、动名词和分词等非谓语动词在句中分别承担什么语法功能？",
+  "success": true,
+  "elapsed_s": 13.0,
+  "target_grade": "high",
+  "must_include_concepts": [
+    "不定式",
+    "动名词",
+    "分词",
+    "语法功能"
+  ],
+  "subject_artifacts_hint": "可融入无句号英文短例句 To learn is important / Swimming is fun / The broken window was repaired",
+  "critic_rounds_used": 0,
+  "fact_audit_ran": true,
+  "fact_audit_patch_count": 0,
+  "fact_audit_summary": "未发现学科事实、因果倒置或学段硬伤",
+  "repair_summaries": [],
+  "is_valid": true,
+  "issues": [],
+  "metrics": {
+    "concept_count": 18,
+    "proposition_count": 20,
+    "hierarchy_depth": 5,
+    "mean_degree": 2.222,
+    "std_degree": 1.272,
+    "q3_degree": 3.0,
+    "max_degree": 5,
+    "cross_link_count": 3,
+    "dynamic_proposition_ratio": 0.85,
+    "topology_class": "Net"
+  },
+  "score": {
+    "proposition_score": 20,
+    "hierarchy_score": 20,
+    "cross_link_score": 30,
+    "example_score": 3,
+    "total_score": 73
+  },
+  "concepts": [
+    {
+      "id": "c1",
+      "label": "非谓语动词",
+      "level": 0,
+      "branch_group": "root",
+      "node_type": "concept",
+      "variants": [
+        "non-finite verbs"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c2",
+      "label": "非谓语动词的形式与特征",
+      "level": 1,
+      "branch_group": "branch_a",
+      "node_type": "concept",
+      "variants": [
+        "forms and features"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c3",
+      "label": "不定式的句法功能",
+      "level": 1,
+      "branch_group": "branch_b",
+      "node_type": "concept",
+      "variants": [
+        "functions of the infinitive"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c4",
+      "label": "动名词的句法功能",
+      "level": 1,
+      "branch_group": "branch_c",
+      "node_type": "concept",
+      "variants": [
+        "functions of the gerund"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c5",
+      "label": "分词的句法功能",
+      "level": 1,
+      "branch_group": "branch_d",
+      "node_type": "concept",
+      "variants": [
+        "functions of participles"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c6",
+      "label": "to do 不定式",
+      "level": 2,
+      "branch_group": "branch_a",
+      "node_type": "concept",
+      "variants": [
+        "infinitive",
+        "to-infinitive"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c7",
+      "label": "doing 动名词",
+      "level": 2,
+      "branch_group": "branch_a",
+      "node_type": "concept",
+      "variants": [
+        "gerund"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c8",
+      "label": "现在分词与过去分词",
+      "level": 2,
+      "branch_group": "branch_a",
+      "node_type": "concept",
+      "variants": [
+        "doing / done",
+        "present and past participles"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c9",
+      "label": "不定式作主语宾语表语",
+      "level": 2,
+      "branch_group": "branch_b",
+      "node_type": "concept",
+      "variants": [
+        "infinitive as subject object predicative"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c10",
+      "label": "不定式作定语状语补语",
+      "level": 2,
+      "branch_group": "branch_b",
+      "node_type": "concept",
+      "variants": [
+        "infinitive as attribute adverbial complement"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c11",
+      "label": "动名词作主语宾语表语定语",
+      "level": 2,
+      "branch_group": "branch_c",
+      "node_type": "concept",
+      "variants": [
+        "gerund as subject object predicative attribute"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c12",
+      "label": "动名词与不定式作宾语辨析",
+      "level": 3,
+      "branch_group": "branch_c",
+      "node_type": "concept",
+      "variants": [
+        "gerund vs infinitive as object"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c13",
+      "label": "分词作定语状语表语补语",
+      "level": 2,
+      "branch_group": "branch_d",
+      "node_type": "concept",
+      "variants": [
+        "participle as attribute adverbial predicative complement"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c14",
+      "label": "分词与不定式动名词功能交叉",
+      "level": 3,
+      "branch_group": "branch_d",
+      "node_type": "concept",
+      "variants": [
+        "functional overlap of participle infinitive gerund"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c15",
+      "label": "To learn is important",
+      "level": 3,
+      "branch_group": "branch_b",
+      "node_type": "example",
+      "variants": [
+        "不定式作主语实例"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c16",
+      "label": "Swimming is fun",
+      "level": 3,
+      "branch_group": "branch_c",
+      "node_type": "example",
+      "variants": [
+        "动名词作主语实例"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c17",
+      "label": "The broken window was repaired",
+      "level": 3,
+      "branch_group": "branch_d",
+      "node_type": "example",
+      "variants": [
+        "过去分词作定语实例"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c18",
+      "label": "语法功能",
+      "level": 4,
+      "branch_group": "branch_a",
+      "node_type": "concept",
+      "variants": [
+        "grammatical function",
+        "syntactic function"
+      ],
+      "source_evidence": null
+    }
+  ],
+  "examples": [
+    "To learn is important",
+    "Swimming is fun",
+    "The broken window was repaired"
+  ],
+  "propositions_text": "1. [c1:非谓语动词] --(取决于)--> [c2:非谓语动词的形式与特征] (dynamic, vertical)\n2. [c1:非谓语动词] --(划分为)--> [c3:不定式的句法功能] (dynamic, vertical)\n3. [c1:非谓语动词] --(划分为)--> [c4:动名词的句法功能] (dynamic, vertical)\n4. [c1:非谓语动词] --(划分为)--> [c5:分词的句法功能] (dynamic, vertical)\n5. [c2:非谓语动词的形式与特征] --(涵盖)--> [c6:to do 不定式] (dynamic, vertical)\n6. [c2:非谓语动词的形式与特征] --(涵盖)--> [c7:doing 动名词] (dynamic, vertical)\n7. [c2:非谓语动词的形式与特征] --(涵盖)--> [c8:现在分词与过去分词] (dynamic, vertical)\n8. [c3:不定式的句法功能] --(承担)--> [c9:不定式作主语宾语表语] (dynamic, vertical)\n9. [c3:不定式的句法功能] --(承担)--> [c10:不定式作定语状语补语] (dynamic, vertical)\n10. [c4:动名词的句法功能] --(承担)--> [c11:动名词作主语宾语表语定语] (dynamic, vertical)\n11. [c5:分词的句法功能] --(承担)--> [c13:分词作定语状语表语补语] (dynamic, vertical)\n12. [c11:动名词作主语宾语表语定语] --(辨析)--> [c12:动名词与不定式作宾语辨析] (dynamic, vertical)\n13. [c13:分词作定语状语表语补语] --(辨析)--> [c14:分词与不定式动名词功能交叉] (dynamic, vertical)\n14. [c9:不定式作主语宾语表语] --(例如)--> [c15:To learn is important] (static, vertical)\n15. [c11:动名词作主语宾语表语定语] --(例如)--> [c16:Swimming is fun] (static, vertical)\n16. [c13:分词作定语状语表语补语] --(例如)--> [c17:The broken window was repaired] (static, vertical)\n17. [c2:非谓语动词的形式与特征] --(体现)--> [c18:语法功能] (dynamic, vertical)\n18. [c12:动名词与不定式作宾语辨析] --(为辨析提供参照)--> [c14:分词与不定式动名词功能交叉] (dynamic, CROSS-LINK)\n19. [c10:不定式作定语状语补语] --(与分词功能形成交叉)--> [c13:分词作定语状语表语补语] (dynamic, CROSS-LINK)\n20. [c9:不定式作主语宾语表语] --(与动名词功能形成对照)--> [c11:动名词作主语宾语表语定语] (dynamic, CROSS-LINK)",
+  "spec": {
+    "type": "concept_map",
+    "topic": "焦点问题：英语中不定式、动名词和分词等非谓语动词在句中分别承担什么语法功能？",
+    "focus_question": "英语中不定式、动名词和分词等非谓语动词在句中分别承担什么语法功能？",
+    "nodes": [
+      {
+        "id": "focus-question",
+        "type": "topic",
+        "text": "焦点问题：英语中不定式、动名词和分词等非谓语动词在句中分别承担什么语法功能？",
+        "position": {
+          "x": 685.6,
+          "y": 16.0
+        },
+        "style": {
+          "backgroundColor": "#f8fafc",
+          "borderColor": "#cbd5e1",
+          "borderWidth": 1,
+          "borderStyle": "solid",
+          "borderRadius": 6,
+          "nodeShape": "rounded",
+          "textColor": "#334155",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "focus_question",
+          "estimatedWidth": 640.0,
+          "estimatedHeight": 66.6
+        }
+      },
+      {
+        "id": "c1",
+        "type": "branch",
+        "text": "非谓语动词",
+        "position": {
+          "x": 933.3,
+          "y": 116.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2.4,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 17,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "root",
+          "level": 0,
+          "branchGroup": "root",
+          "estimatedWidth": 144.6,
+          "estimatedHeight": 42.6
+        }
+      },
+      {
+        "id": "c2",
+        "type": "branch",
+        "text": "非谓语动词的形式与特征",
+        "position": {
+          "x": 160.0,
+          "y": 302.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "branch_a",
+          "estimatedWidth": 233.4,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c3",
+        "type": "branch",
+        "text": "不定式的句法功能",
+        "position": {
+          "x": 1126.1,
+          "y": 302.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "branch_b",
+          "estimatedWidth": 181.2,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c4",
+        "type": "branch",
+        "text": "动名词的句法功能",
+        "position": {
+          "x": 906.9,
+          "y": 302.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "branch_c",
+          "estimatedWidth": 181.2,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c5",
+        "type": "branch",
+        "text": "分词的句法功能",
+        "position": {
+          "x": 1449.7,
+          "y": 302.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "branch_d",
+          "estimatedWidth": 163.8,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c6",
+        "type": "branch",
+        "text": "to do 不定式",
+        "position": {
+          "x": 169.4,
+          "y": 546.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "branch_a",
+          "estimatedWidth": 141.6,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c7",
+        "type": "branch",
+        "text": "doing 动名词",
+        "position": {
+          "x": 48.0,
+          "y": 460.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "branch_a",
+          "estimatedWidth": 145.8,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c8",
+        "type": "branch",
+        "text": "现在分词与过去分词",
+        "position": {
+          "x": 286.7,
+          "y": 460.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "branch_a",
+          "estimatedWidth": 198.6,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c9",
+        "type": "branch",
+        "text": "不定式作主语宾语表语",
+        "position": {
+          "x": 672.9,
+          "y": 460.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "branch_b",
+          "estimatedWidth": 216.0,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c10",
+        "type": "branch",
+        "text": "不定式作定语状语补语",
+        "position": {
+          "x": 1215.7,
+          "y": 460.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "branch_b",
+          "estimatedWidth": 216.0,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c11",
+        "type": "branch",
+        "text": "动名词作主语宾语表语定语",
+        "position": {
+          "x": 926.9,
+          "y": 460.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "branch_c",
+          "estimatedWidth": 250.8,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c12",
+        "type": "branch",
+        "text": "动名词与不定式作宾语辨析",
+        "position": {
+          "x": 1368.2,
+          "y": 704.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "branch_c",
+          "estimatedWidth": 250.8,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c13",
+        "type": "branch",
+        "text": "分词作定语状语表语补语",
+        "position": {
+          "x": 1469.7,
+          "y": 460.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "branch_d",
+          "estimatedWidth": 233.4,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c14",
+        "type": "branch",
+        "text": "分词与不定式动名词功能交叉",
+        "position": {
+          "x": 1657.0,
+          "y": 704.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "branch_d",
+          "estimatedWidth": 268.2,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c15",
+        "type": "branch",
+        "text": "To learn is important",
+        "position": {
+          "x": 890.8,
+          "y": 704.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "example",
+          "level": 3,
+          "branchGroup": "branch_b",
+          "estimatedWidth": 226.5,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c16",
+        "type": "branch",
+        "text": "Swimming is fun",
+        "position": {
+          "x": 1155.3,
+          "y": 704.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "example",
+          "level": 3,
+          "branchGroup": "branch_c",
+          "estimatedWidth": 174.9,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c17",
+        "type": "branch",
+        "text": "The broken window was repaired",
+        "position": {
+          "x": 1963.2,
+          "y": 704.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "example",
+          "level": 3,
+          "branchGroup": "branch_d",
+          "estimatedWidth": 306.0,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c18",
+        "type": "branch",
+        "text": "语法功能",
+        "position": {
+          "x": 523.3,
+          "y": 460.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "branch_a",
+          "estimatedWidth": 111.6,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "lp-1",
+        "type": "linking_phrase",
+        "text": "取决于",
+        "position": {
+          "x": 605.6,
+          "y": 214.3
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 71.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-2",
+        "type": "linking_phrase",
+        "text": "划分为",
+        "position": {
+          "x": 1152.2,
+          "y": 195.4
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 71.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-3",
+        "type": "linking_phrase",
+        "text": "涵盖",
+        "position": {
+          "x": 212.1,
+          "y": 385.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-4",
+        "type": "linking_phrase",
+        "text": "承担",
+        "position": {
+          "x": 1093.4,
+          "y": 385.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-5",
+        "type": "linking_phrase",
+        "text": "承担",
+        "position": {
+          "x": 996.8,
+          "y": 385.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-6",
+        "type": "linking_phrase",
+        "text": "承担",
+        "position": {
+          "x": 1530.9,
+          "y": 385.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-7",
+        "type": "linking_phrase",
+        "text": "辨析",
+        "position": {
+          "x": 1249.2,
+          "y": 629.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-8",
+        "type": "linking_phrase",
+        "text": "辨析",
+        "position": {
+          "x": 1660.6,
+          "y": 586.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-9",
+        "type": "linking_phrase",
+        "text": "例如",
+        "position": {
+          "x": 828.0,
+          "y": 629.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-10",
+        "type": "linking_phrase",
+        "text": "例如",
+        "position": {
+          "x": 1119.4,
+          "y": 586.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-11",
+        "type": "linking_phrase",
+        "text": "例如",
+        "position": {
+          "x": 1823.2,
+          "y": 586.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-12",
+        "type": "linking_phrase",
+        "text": "体现",
+        "position": {
+          "x": 399.8,
+          "y": 385.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-13",
+        "type": "linking_phrase",
+        "text": "为辨析提供参照",
+        "position": {
+          "x": 1576.6,
+          "y": 771.0
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 131.6,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-14",
+        "type": "linking_phrase",
+        "text": "与分词功能形成交叉",
+        "position": {
+          "x": 1349.4,
+          "y": 629.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 161.7,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-15",
+        "type": "linking_phrase",
+        "text": "与动名词功能形成对照",
+        "position": {
+          "x": 928.2,
+          "y": 629.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 176.8,
+          "estimatedHeight": 30.8
+        }
+      }
+    ],
+    "connections": [
+      {
+        "id": "e-c1-lp-1",
+        "source": "c1",
+        "target": "lp-1",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-1-c2",
+        "source": "lp-1",
+        "target": "c2",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c1-lp-2",
+        "source": "c1",
+        "target": "lp-2",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-2-c3",
+        "source": "lp-2",
+        "target": "c3",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-2-c4",
+        "source": "lp-2",
+        "target": "c4",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-2-c5",
+        "source": "lp-2",
+        "target": "c5",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c2-lp-3",
+        "source": "c2",
+        "target": "lp-3",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-3-c6",
+        "source": "lp-3",
+        "target": "c6",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-3-c7",
+        "source": "lp-3",
+        "target": "c7",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-3-c8",
+        "source": "lp-3",
+        "target": "c8",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c3-lp-4",
+        "source": "c3",
+        "target": "lp-4",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-4-c10",
+        "source": "lp-4",
+        "target": "c10",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-4-c9",
+        "source": "lp-4",
+        "target": "c9",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c4-lp-5",
+        "source": "c4",
+        "target": "lp-5",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-5-c11",
+        "source": "lp-5",
+        "target": "c11",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c5-lp-6",
+        "source": "c5",
+        "target": "lp-6",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-6-c13",
+        "source": "lp-6",
+        "target": "c13",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c11-lp-7",
+        "source": "c11",
+        "target": "lp-7",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-7-c12",
+        "source": "lp-7",
+        "target": "c12",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c13-lp-8",
+        "source": "c13",
+        "target": "lp-8",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-8-c14",
+        "source": "lp-8",
+        "target": "c14",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c9-lp-9",
+        "source": "c9",
+        "target": "lp-9",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-9-c15",
+        "source": "lp-9",
+        "target": "c15",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c11-lp-10",
+        "source": "c11",
+        "target": "lp-10",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-10-c16",
+        "source": "lp-10",
+        "target": "c16",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c13-lp-11",
+        "source": "c13",
+        "target": "lp-11",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-11-c17",
+        "source": "lp-11",
+        "target": "c17",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c2-lp-12",
+        "source": "c2",
+        "target": "lp-12",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-12-c18",
+        "source": "lp-12",
+        "target": "c18",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c12-lp-13",
+        "source": "c12",
+        "target": "lp-13",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "left",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-left"
+      },
+      {
+        "id": "e-lp-13-c14",
+        "source": "lp-13",
+        "target": "c14",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "right",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-right",
+        "targetHandle": "target-bottom"
+      },
+      {
+        "id": "e-c10-lp-14",
+        "source": "c10",
+        "target": "lp-14",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "left",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-left"
+      },
+      {
+        "id": "e-lp-14-c13",
+        "source": "lp-14",
+        "target": "c13",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "right",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-right",
+        "targetHandle": "target-bottom"
+      },
+      {
+        "id": "e-c9-lp-15",
+        "source": "c9",
+        "target": "lp-15",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "left",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-left"
+      },
+      {
+        "id": "e-lp-15-c11",
+        "source": "lp-15",
+        "target": "c11",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "right",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-right",
+        "targetHandle": "target-bottom"
+      }
+    ],
+    "novak_meta": {
+      "schemaVersion": "1.0",
+      "domain": "英语",
+      "branchOrder": [
+        "branch_a",
+        "branch_b",
+        "branch_c",
+        "branch_d"
+      ],
+      "crossingCount": 1,
+      "canvasSize": {
+        "width": 2317.2,
+        "height": 833.8
+      },
+      "parkingLot": [
+        "不定式的时态与语态 to have done / to be done",
+        "动名词的完成式与被动式 having done / being done",
+        "独立主格结构",
+        "不定式省略 to 的情形",
+        "分词完成式 having done"
+      ],
+      "isValid": true,
+      "metrics": {
+        "concept_count": 18,
+        "proposition_count": 20,
+        "hierarchy_depth": 5,
+        "mean_degree": 2.222,
+        "std_degree": 1.272,
+        "q3_degree": 3.0,
+        "max_degree": 5,
+        "cross_link_count": 3,
+        "dynamic_proposition_ratio": 0.85,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 20,
+        "hierarchy_score": 20,
+        "cross_link_score": 30,
+        "example_score": 3,
+        "total_score": 73
+      },
+      "criticRoundsUsed": 0,
+      "stagesCompleted": [
+        "focus_analyzer",
+        "parking_lot",
+        "backbone",
+        "cross_links",
+        "semantic_fact_audit",
+        "compile_layout"
+      ],
+      "repairSummaries": [],
+      "originalQuery": "英语中不定式、动名词和分词等非谓语动词在句中分别承担什么语法功能？",
+      "targetGrade": "high",
+      "mustIncludeConcepts": [
+        "不定式",
+        "动名词",
+        "分词",
+        "语法功能"
+      ],
+      "factAuditRan": true,
+      "factAuditPatchCount": 0,
+      "factAuditSummary": "未发现学科事实、因果倒置或学段硬伤"
+    }
+  },
+  "dom_audit": {
+    "zoom": 0.842,
+    "bboxWidthPx": 1840.4,
+    "bboxHeightPx": 657.5,
+    "aspectRatio": 2.8,
+    "minRenderedFontPx": 11,
+    "focusCenterOffsetFlowPx": 1.8,
+    "nodeCountDom": 34,
+    "edgeCountDom": 35,
+    "expectedEdgeCount": 35,
+    "outOfViewportNodes": [],
+    "clippedNodes": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "edgeNodePiercingCount": 0,
+    "edgeNodePiercings": [],
+    "edgeCrossingCount": 1,
+    "edgeCrossings": [
+      {
+        "e1": "lp-4->c9",
+        "e2": "lp-5->c11"
+      }
+    ],
+    "missingArrowCount": 0,
+    "missingArrowEdges": [],
+    "maxWidthUnderestPx": 0,
+    "maxWidthUnderestNode": null,
+    "maxHeightUnderestPx": 4.7,
+    "maxHeightUnderestNode": {
+      "id": "c7",
+      "text": "doing 动名词",
+      "estH": 37.8,
+      "realH": 42.5
+    },
+    "guardPatchCount": 10,
+    "guardError": null
+  },
+  "png_path": "c:\\Users\\Administrator\\Desktop\\concept map\\eval_50_runs\\after_top3_content_fix\\19_eng_non_finite_verbs.png"
+}

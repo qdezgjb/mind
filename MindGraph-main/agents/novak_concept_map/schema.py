@@ -17,6 +17,8 @@ LayoutHintKind = Literal["vertical", "horizontal_chain"]
 TopologyClass = Literal["Net", "Spoke", "Chain", "Fragmented"]
 IssueSeverity = Literal["error", "warning"]
 HandleSide = Literal["top", "bottom", "left", "right"]
+TargetGradeKind = Literal["primary", "middle", "high", "university", "general"]
+SemanticPatchOp = Literal["rephrase_edge", "flip_edge", "delete_edge", "rename_concept"]
 
 
 def _strip_text(value: str) -> str:
@@ -35,6 +37,9 @@ class FocusBrief(BaseModel):
     branch_groups: list[str] = Field(default_factory=list)
     language: str = Field(default="zh")
     domain: str = Field(default="")
+    target_grade: TargetGradeKind = Field(default="general")
+    must_include_concepts: list[str] = Field(default_factory=list)
+    subject_artifacts_hint: str = Field(default="")
 
     @field_validator("original_query", "focus_question", "root_concept")
     @classmethod
@@ -96,6 +101,9 @@ class NovakGraphIR(BaseModel):
     focus_question: str = Field(..., min_length=1)
     language: str = Field(default="zh")
     domain: str = Field(default="")
+    target_grade: TargetGradeKind = Field(default="general")
+    must_include_concepts: list[str] = Field(default_factory=list)
+    subject_artifacts_hint: str = Field(default="")
     root_concept_id: str | None = Field(default=None)
     branch_order: list[str] = Field(default_factory=list)
     concepts: list[NovakConcept] = Field(default_factory=list)
@@ -267,3 +275,21 @@ class NovakValidationReport(BaseModel):
             targets = f" [{', '.join(issue.target_ids)}]" if issue.target_ids else ""
             lines.append(f"{idx}. ({issue.severity.upper()} / {issue.code}){targets}: {issue.message}")
         return "\n".join(lines)
+
+
+class SemanticAuditPatch(BaseModel):
+    """Single atomic factual, causal, example, or grade-level patch from Stage 5a."""
+
+    model_config = ConfigDict(extra="ignore")
+
+    op: SemanticPatchOp
+    edge_index: int | None = Field(default=None, ge=1)
+    from_concept: str | None = Field(default=None)
+    to_concept: str | None = Field(default=None)
+    new_from_concept: str | None = Field(default=None)
+    new_linking_phrase: str | None = Field(default=None)
+    proposition_type: PropositionKind | None = Field(default=None)
+    concept_id: str | None = Field(default=None)
+    new_label: str | None = Field(default=None)
+    new_node_type: ConceptNodeKind | None = Field(default=None)
+    reason: str = Field(default="")

@@ -180,15 +180,34 @@ export function useDiagramCanvasFit(options: {
     return nodes.some((node) => node.type === 'linking_phrase' || Boolean(node.data?.novakRole))
   }
 
-  function applyNovakMeasuredOverlapGuard(): void {
-    if (!isNovakBipartiteConceptMap() || diagramStore.isReadonly) return
+  function applyNovakMeasuredOverlapGuard(options?: { allowReadonly?: boolean }): void {
+    if (!isNovakBipartiteConceptMap()) return
+    if (diagramStore.isReadonly && !options?.allowReadonly) return
     const nodes = diagramStore.data?.nodes
     if (!nodes || nodes.length <= 1) return
-    const patches = resolveNovakMeasuredOverlaps(
-      nodes,
-      diagramStore.nodeDimensions,
-      diagramStore.data?.connections
-    )
+
+    // Merge store dimensions with live Vue Flow measured dimensions so readonly/export
+    // renders also get exact real-DOM text measurements.
+    const mergedDims: Record<string, { width: number; height: number }> = {
+      ...(diagramStore.nodeDimensions ?? {}),
+    }
+    const flowNodes = getNodes() as Array<{
+      id?: string
+      dimensions?: { width?: number; height?: number }
+      measured?: { width?: number; height?: number }
+    }>
+    if (Array.isArray(flowNodes)) {
+      for (const fn of flowNodes) {
+        if (!fn?.id) continue
+        const w = fn.dimensions?.width ?? fn.measured?.width
+        const h = fn.dimensions?.height ?? fn.measured?.height
+        if (w && h && w > 0 && h > 0) {
+          mergedDims[fn.id] = { width: Number(w), height: Number(h) }
+        }
+      }
+    }
+
+    const patches = resolveNovakMeasuredOverlaps(nodes, mergedDims, diagramStore.data?.connections)
     for (const patch of patches) {
       diagramStore.updateNodePosition(patch.id, { x: patch.x, y: patch.y }, false)
     }
@@ -405,6 +424,9 @@ export function useDiagramCanvasFit(options: {
   }
 
   function fitForExport(): Promise<boolean> {
+    if (isNovakBipartiteConceptMap()) {
+      applyNovakMeasuredOverlapGuard({ allowReadonly: true })
+    }
     const container = canvasContainer.value
     const bounds = container
       ? measureDiagramExportFlowBounds(container, getNodes() as DiagramExportFlowNode[])

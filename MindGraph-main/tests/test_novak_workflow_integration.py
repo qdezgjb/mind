@@ -81,6 +81,11 @@ async def test_workflow_routes_concept_map_through_novak_agent_skipping_legacy_r
         "parking_lot": _concepts_payload_photosynthesis(),
         "backbone": _backbone_payload_photosynthesis(),
         "cross_links": _cross_links_payload_photosynthesis(),
+        "semantic_fact_audit": {
+            "passed": True,
+            "audit_summary": "未发现学科事实错误",
+            "patches": [],
+        },
     }
 
     async def fake_llm(request: LLMStageRequest) -> str:
@@ -126,5 +131,6 @@ async def test_workflow_routes_concept_map_through_novak_agent_skipping_legacy_r
         "parking_lot",
         "backbone",
         "cross_links",
+        "semantic_fact_audit",
         "compile_layout",
     ]

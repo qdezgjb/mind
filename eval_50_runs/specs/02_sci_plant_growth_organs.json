@@ -1,0 +1,1840 @@
+{
+  "meta": {
+    "index": 2,
+    "grade": "小学",
+    "subject": "科学",
+    "slug": "sci_plant_growth_organs",
+    "focus_question": "绿色植物生长需要哪些条件，各器官如何协同完成生长与繁殖？",
+    "elapsed_s": 9.79,
+    "success": true,
+    "warning": null,
+    "error": null
+  },
+  "pipeline": {
+    "critic_rounds_used": 0,
+    "stages_completed": [
+      "focus_analyzer",
+      "parking_lot",
+      "backbone",
+      "cross_links",
+      "compile_layout"
+    ],
+    "repair_summaries": [],
+    "focus_brief": {
+      "original_query": "绿色植物生长需要哪些条件，各器官如何协同完成生长与繁殖？",
+      "focus_question": "绿色植物生长需要哪些条件，各器官如何协同完成生长与繁殖？",
+      "root_concept": "植物生长与繁殖",
+      "branch_groups": [
+        "growth_conditions",
+        "organ_structure_function",
+        "organ_coordination",
+        "reproduction_life_cycle"
+      ],
+      "language": "zh",
+      "domain": "生物学"
+    },
+    "validation": {
+      "is_valid": true,
+      "metrics": {
+        "concept_count": 18,
+        "proposition_count": 20,
+        "hierarchy_depth": 4,
+        "mean_degree": 2.222,
+        "std_degree": 1.133,
+        "q3_degree": 2.75,
+        "max_degree": 5,
+        "cross_link_count": 3,
+        "dynamic_proposition_ratio": 0.7,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 20,
+        "hierarchy_score": 15,
+        "cross_link_score": 30,
+        "example_score": 1,
+        "total_score": 66
+      },
+      "issues": []
+    },
+    "layout_summary": {
+      "canvas_width": 2004.0,
+      "canvas_height": 602.4,
+      "crossing_count": 1,
+      "branch_order": [
+        "growth_conditions",
+        "organ_coordination",
+        "organ_structure_function",
+        "reproduction_life_cycle"
+      ]
+    },
+    "bipartite_summary": {
+      "concept_count": 18,
+      "linking_phrase_count": 14,
+      "edge_count": 34,
+      "cross_link_phrase_count": 3,
+      "example_count": 1,
+      "max_level": 3
+    },
+    "graph_ir": {
+      "root_concept_id": "c1",
+      "concepts": [
+        {
+          "id": "c1",
+          "label": "植物生长与繁殖",
+          "level": 0,
+          "branch_group": "root",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c2",
+          "label": "生长条件",
+          "level": 1,
+          "branch_group": "growth_conditions",
+          "node_type": "concept",
+          "variants": [
+            "环境条件",
+            "生长环境"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c3",
+          "label": "物质能量代谢",
+          "level": 1,
+          "branch_group": "growth_conditions",
+          "node_type": "concept",
+          "variants": [
+            "代谢基础",
+            "物质与能量基础"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c4",
+          "label": "器官结构与功能",
+          "level": 1,
+          "branch_group": "organ_structure_function",
+          "node_type": "concept",
+          "variants": [
+            "器官分工",
+            "器官形态与功能"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c5",
+          "label": "器官协同调控",
+          "level": 1,
+          "branch_group": "organ_coordination",
+          "node_type": "concept",
+          "variants": [
+            "整体调控",
+            "协同机制"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c6",
+          "label": "繁殖与生活史",
+          "level": 1,
+          "branch_group": "reproduction_life_cycle",
+          "node_type": "concept",
+          "variants": [
+            "生活史",
+            "繁殖过程"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c7",
+          "label": "光照",
+          "level": 2,
+          "branch_group": "growth_conditions",
+          "node_type": "concept",
+          "variants": [
+            "光",
+            "光能"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c8",
+          "label": "水分与矿质",
+          "level": 2,
+          "branch_group": "growth_conditions",
+          "node_type": "concept",
+          "variants": [
+            "水分",
+            "矿质营养",
+            "无机盐"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c9",
+          "label": "二氧化碳与温度",
+          "level": 2,
+          "branch_group": "growth_conditions",
+          "node_type": "concept",
+          "variants": [
+            "CO2",
+            "温度"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c10",
+          "label": "光合作用",
+          "level": 2,
+          "branch_group": "growth_conditions",
+          "node_type": "concept",
+          "variants": [
+            "光能合成",
+            "碳同化"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c11",
+          "label": "呼吸作用",
+          "level": 2,
+          "branch_group": "growth_conditions",
+          "node_type": "concept",
+          "variants": [
+            "细胞呼吸",
+            "能量释放"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c12",
+          "label": "营养器官",
+          "level": 2,
+          "branch_group": "organ_structure_function",
+          "node_type": "concept",
+          "variants": [
+            "根茎叶",
+            "营养体"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c13",
+          "label": "繁殖器官",
+          "level": 2,
+          "branch_group": "organ_structure_function",
+          "node_type": "concept",
+          "variants": [
+            "花果实种子",
+            "生殖器官"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c14",
+          "label": "维管运输",
+          "level": 2,
+          "branch_group": "organ_coordination",
+          "node_type": "concept",
+          "variants": [
+            "维管系统",
+            "水分与有机物运输"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c15",
+          "label": "激素信号",
+          "level": 2,
+          "branch_group": "organ_coordination",
+          "node_type": "concept",
+          "variants": [
+            "植物激素",
+            "信号调控"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c16",
+          "label": "源库关系",
+          "level": 2,
+          "branch_group": "organ_coordination",
+          "node_type": "concept",
+          "variants": [
+            "源库分配",
+            "同化物分配"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c17",
+          "label": "传粉与受精",
+          "level": 2,
+          "branch_group": "reproduction_life_cycle",
+          "node_type": "concept",
+          "variants": [
+            "传粉",
+            "受精"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c18",
+          "label": "种子萌发",
+          "level": 3,
+          "branch_group": "reproduction_life_cycle",
+          "node_type": "example",
+          "variants": [
+            "萌发",
+            "种子形成与萌发"
+          ],
+          "source_evidence": null
+        }
+      ],
+      "propositions": [
+        {
+          "id": null,
+          "from_concept": "c1",
+          "linking_phrase": "决定于",
+          "to_concept": "c2",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c1",
+          "linking_phrase": "依赖于",
+          "to_concept": "c3",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c1",
+          "linking_phrase": "实现于",
+          "to_concept": "c4",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c1",
+          "linking_phrase": "协调于",
+          "to_concept": "c5",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c1",
+          "linking_phrase": "完成于",
+          "to_concept": "c6",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c2",
+          "linking_phrase": "包括",
+          "to_concept": "c7",
+          "proposition_type": "static",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c2",
+          "linking_phrase": "包括",
+          "to_concept": "c8",
+          "proposition_type": "static",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c2",
+          "linking_phrase": "包括",
+          "to_concept": "c9",
+          "proposition_type": "static",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c3",
+          "linking_phrase": "驱动",
+          "to_concept": "c10",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c3",
+          "linking_phrase": "驱动",
+          "to_concept": "c11",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c4",
+          "linking_phrase": "分为",
+          "to_concept": "c12",
+          "proposition_type": "static",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c4",
+          "linking_phrase": "分为",
+          "to_concept": "c13",
+          "proposition_type": "static",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c5",
+          "linking_phrase": "实现于",
+          "to_concept": "c14",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c5",
+          "linking_phrase": "实现于",
+          "to_concept": "c15",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c5",
+          "linking_phrase": "实现于",
+          "to_concept": "c16",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c6",
+          "linking_phrase": "起始于",
+          "to_concept": "c17",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c17",
+          "linking_phrase": "例如",
+          "to_concept": "c18",
+          "proposition_type": "static",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c10",
+          "linking_phrase": "依赖于",
+          "to_concept": "c7",
+          "proposition_type": "dynamic",
+          "is_cross_link": true,
+          "layout_hint": "vertical",
+          "rationale": "光合作用的光反应直接依赖光照提供能量，连接代谢分支与生长条件分支"
+        },
+        {
+          "id": null,
+          "from_concept": "c14",
+          "linking_phrase": "运输水分与矿质给",
+          "to_concept": "c8",
+          "proposition_type": "dynamic",
+          "is_cross_link": true,
+          "layout_hint": "vertical",
+          "rationale": "维管运输将根系吸收的水分与矿质输送至各器官，体现器官协同对生长条件的支撑"
+        },
+        {
+          "id": null,
+          "from_concept": "c15",
+          "linking_phrase": "调节",
+          "to_concept": "c13",
+          "proposition_type": "dynamic",
+          "is_cross_link": true,
+          "layout_hint": "vertical",
+          "rationale": "激素信号调控花、果实等繁殖器官的发育与成熟，连接协同调控与器官结构功能"
+        }
+      ]
+    }
+  },
+  "spec": {
+    "type": "concept_map",
+    "topic": "焦点问题：绿色植物生长需要哪些条件，各器官如何协同完成生长与繁殖？",
+    "focus_question": "绿色植物生长需要哪些条件，各器官如何协同完成生长与繁殖？",
+    "nodes": [
+      {
+        "id": "focus-question",
+        "type": "topic",
+        "text": "焦点问题：绿色植物生长需要哪些条件，各器官如何协同完成生长与繁殖？",
+        "position": {
+          "x": 955.3,
+          "y": 16.0
+        },
+        "style": {
+          "backgroundColor": "#f8fafc",
+          "borderColor": "#cbd5e1",
+          "borderWidth": 1,
+          "borderStyle": "solid",
+          "borderRadius": 6,
+          "nodeShape": "rounded",
+          "textColor": "#334155",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "focus_question",
+          "estimatedWidth": 342.2,
+          "estimatedHeight": 63.4
+        }
+      },
+      {
+        "id": "c1",
+        "type": "branch",
+        "text": "植物生长与繁殖",
+        "position": {
+          "x": 1036.7,
+          "y": 113.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2.4,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 17,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "root",
+          "level": 0,
+          "branchGroup": "root",
+          "estimatedWidth": 179.3,
+          "estimatedHeight": 41.8
+        }
+      },
+      {
+        "id": "c2",
+        "type": "branch",
+        "text": "生长条件",
+        "position": {
+          "x": 497.7,
+          "y": 253.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "growth_conditions",
+          "estimatedWidth": 109.2,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c3",
+        "type": "branch",
+        "text": "物质能量代谢",
+        "position": {
+          "x": 792.9,
+          "y": 253.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "growth_conditions",
+          "estimatedWidth": 142.8,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c4",
+        "type": "branch",
+        "text": "器官结构与功能",
+        "position": {
+          "x": 1347.4,
+          "y": 253.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "organ_structure_function",
+          "estimatedWidth": 159.6,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c5",
+        "type": "branch",
+        "text": "器官协同调控",
+        "position": {
+          "x": 1074.3,
+          "y": 253.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "organ_coordination",
+          "estimatedWidth": 142.8,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c6",
+        "type": "branch",
+        "text": "繁殖与生活史",
+        "position": {
+          "x": 1571.0,
+          "y": 253.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "reproduction_life_cycle",
+          "estimatedWidth": 142.8,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c7",
+        "type": "branch",
+        "text": "光照",
+        "position": {
+          "x": 48.0,
+          "y": 393.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "growth_conditions",
+          "estimatedWidth": 88.0,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c8",
+        "type": "branch",
+        "text": "水分与矿质",
+        "position": {
+          "x": 200.0,
+          "y": 393.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "growth_conditions",
+          "estimatedWidth": 126.0,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c9",
+        "type": "branch",
+        "text": "二氧化碳与温度",
+        "position": {
+          "x": 390.0,
+          "y": 393.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "growth_conditions",
+          "estimatedWidth": 159.6,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c10",
+        "type": "branch",
+        "text": "光合作用",
+        "position": {
+          "x": 613.6,
+          "y": 393.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "growth_conditions",
+          "estimatedWidth": 109.2,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c11",
+        "type": "branch",
+        "text": "呼吸作用",
+        "position": {
+          "x": 786.8,
+          "y": 393.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "growth_conditions",
+          "estimatedWidth": 109.2,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c12",
+        "type": "branch",
+        "text": "营养器官",
+        "position": {
+          "x": 1479.6,
+          "y": 393.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "organ_structure_function",
+          "estimatedWidth": 109.2,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c13",
+        "type": "branch",
+        "text": "繁殖器官",
+        "position": {
+          "x": 1652.8,
+          "y": 393.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "organ_structure_function",
+          "estimatedWidth": 109.2,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c14",
+        "type": "branch",
+        "text": "维管运输",
+        "position": {
+          "x": 960.0,
+          "y": 393.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "organ_coordination",
+          "estimatedWidth": 109.2,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c15",
+        "type": "branch",
+        "text": "激素信号",
+        "position": {
+          "x": 1133.2,
+          "y": 393.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "organ_coordination",
+          "estimatedWidth": 109.2,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c16",
+        "type": "branch",
+        "text": "源库关系",
+        "position": {
+          "x": 1306.4,
+          "y": 393.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "organ_coordination",
+          "estimatedWidth": 109.2,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c17",
+        "type": "branch",
+        "text": "传粉与受精",
+        "position": {
+          "x": 1826.0,
+          "y": 393.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "reproduction_life_cycle",
+          "estimatedWidth": 126.0,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c18",
+        "type": "branch",
+        "text": "种子萌发",
+        "position": {
+          "x": 1846.8,
+          "y": 533.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "example",
+          "level": 3,
+          "branchGroup": "reproduction_life_cycle",
+          "estimatedWidth": 109.2,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "lp-1",
+        "type": "linking_phrase",
+        "text": "决定于",
+        "position": {
+          "x": 806.5,
+          "y": 189.0
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 65.7,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-2",
+        "type": "linking_phrase",
+        "text": "依赖于",
+        "position": {
+          "x": 962.5,
+          "y": 189.0
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 65.7,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-3",
+        "type": "linking_phrase",
+        "text": "依赖于",
+        "position": {
+          "x": 347.2,
+          "y": 467.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 65.7,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-4",
+        "type": "linking_phrase",
+        "text": "实现于",
+        "position": {
+          "x": 1243.9,
+          "y": 189.0
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 65.7,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-5",
+        "type": "linking_phrase",
+        "text": "实现于",
+        "position": {
+          "x": 1144.4,
+          "y": 327.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 65.7,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-6",
+        "type": "linking_phrase",
+        "text": "协调于",
+        "position": {
+          "x": 1103.2,
+          "y": 189.0
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 65.7,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-7",
+        "type": "linking_phrase",
+        "text": "完成于",
+        "position": {
+          "x": 1351.5,
+          "y": 189.0
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 65.7,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-8",
+        "type": "linking_phrase",
+        "text": "包括",
+        "position": {
+          "x": 318.7,
+          "y": 327.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 51.1,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-9",
+        "type": "linking_phrase",
+        "text": "驱动",
+        "position": {
+          "x": 765.7,
+          "y": 327.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 51.1,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-10",
+        "type": "linking_phrase",
+        "text": "分为",
+        "position": {
+          "x": 1530.7,
+          "y": 327.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 51.1,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-11",
+        "type": "linking_phrase",
+        "text": "起始于",
+        "position": {
+          "x": 1732.8,
+          "y": 327.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 65.7,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-12",
+        "type": "linking_phrase",
+        "text": "例如",
+        "position": {
+          "x": 1869.6,
+          "y": 467.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 51.1,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-13",
+        "type": "linking_phrase",
+        "text": "运输水分与矿质给",
+        "position": {
+          "x": 569.5,
+          "y": 467.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 138.5,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-14",
+        "type": "linking_phrase",
+        "text": "调节",
+        "position": {
+          "x": 1422.1,
+          "y": 467.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 51.1,
+          "estimatedHeight": 28.2
+        }
+      }
+    ],
+    "connections": [
+      {
+        "id": "e-c1-lp-1",
+        "source": "c1",
+        "target": "lp-1",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-1-c2",
+        "source": "lp-1",
+        "target": "c2",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c1-lp-2",
+        "source": "c1",
+        "target": "lp-2",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-2-c3",
+        "source": "lp-2",
+        "target": "c3",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c10-lp-3",
+        "source": "c10",
+        "target": "lp-3",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "right",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-right"
+      },
+      {
+        "id": "e-lp-3-c7",
+        "source": "lp-3",
+        "target": "c7",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "left",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-left",
+        "targetHandle": "target-bottom"
+      },
+      {
+        "id": "e-c1-lp-4",
+        "source": "c1",
+        "target": "lp-4",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-4-c4",
+        "source": "lp-4",
+        "target": "c4",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c5-lp-5",
+        "source": "c5",
+        "target": "lp-5",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-5-c14",
+        "source": "lp-5",
+        "target": "c14",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-5-c15",
+        "source": "lp-5",
+        "target": "c15",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-5-c16",
+        "source": "lp-5",
+        "target": "c16",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c1-lp-6",
+        "source": "c1",
+        "target": "lp-6",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-6-c5",
+        "source": "lp-6",
+        "target": "c5",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c1-lp-7",
+        "source": "c1",
+        "target": "lp-7",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-7-c6",
+        "source": "lp-7",
+        "target": "c6",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c2-lp-8",
+        "source": "c2",
+        "target": "lp-8",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-8-c7",
+        "source": "lp-8",
+        "target": "c7",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-8-c8",
+        "source": "lp-8",
+        "target": "c8",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-8-c9",
+        "source": "lp-8",
+        "target": "c9",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c3-lp-9",
+        "source": "c3",
+        "target": "lp-9",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-9-c10",
+        "source": "lp-9",
+        "target": "c10",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-9-c11",
+        "source": "lp-9",
+        "target": "c11",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c4-lp-10",
+        "source": "c4",
+        "target": "lp-10",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-10-c12",
+        "source": "lp-10",
+        "target": "c12",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-10-c13",
+        "source": "lp-10",
+        "target": "c13",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c6-lp-11",
+        "source": "c6",
+        "target": "lp-11",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-11-c17",
+        "source": "lp-11",
+        "target": "c17",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c17-lp-12",
+        "source": "c17",
+        "target": "lp-12",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-12-c18",
+        "source": "lp-12",
+        "target": "c18",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c14-lp-13",
+        "source": "c14",
+        "target": "lp-13",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "right",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-right"
+      },
+      {
+        "id": "e-lp-13-c8",
+        "source": "lp-13",
+        "target": "c8",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "left",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-left",
+        "targetHandle": "target-bottom"
+      },
+      {
+        "id": "e-c15-lp-14",
+        "source": "c15",
+        "target": "lp-14",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "left",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-left"
+      },
+      {
+        "id": "e-lp-14-c13",
+        "source": "lp-14",
+        "target": "c13",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "right",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-right",
+        "targetHandle": "target-bottom"
+      }
+    ],
+    "novak_meta": {
+      "schemaVersion": "1.0",
+      "domain": "生物学",
+      "branchOrder": [
+        "growth_conditions",
+        "organ_coordination",
+        "organ_structure_function",
+        "reproduction_life_cycle"
+      ],
+      "crossingCount": 1,
+      "canvasSize": {
+        "width": 2004.0,
+        "height": 602.4
+      },
+      "parkingLot": [
+        "向光性",
+        "顶端优势",
+        "春化作用",
+        "营养繁殖",
+        "果实成熟"
+      ],
+      "isValid": true,
+      "metrics": {
+        "concept_count": 18,
+        "proposition_count": 20,
+        "hierarchy_depth": 4,
+        "mean_degree": 2.222,
+        "std_degree": 1.133,
+        "q3_degree": 2.75,
+        "max_degree": 5,
+        "cross_link_count": 3,
+        "dynamic_proposition_ratio": 0.7,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 20,
+        "hierarchy_score": 15,
+        "cross_link_score": 30,
+        "example_score": 1,
+        "total_score": 66
+      },
+      "criticRoundsUsed": 0,
+      "stagesCompleted": [
+        "focus_analyzer",
+        "parking_lot",
+        "backbone",
+        "cross_links",
+        "compile_layout"
+      ],
+      "repairSummaries": [],
+      "originalQuery": "绿色植物生长需要哪些条件，各器官如何协同完成生长与繁殖？"
+    }
+  }
+}

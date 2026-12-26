@@ -1,0 +1,1836 @@
+{
+  "meta": {
+    "index": 45,
+    "grade": "高中",
+    "subject": "地理",
+    "slug": "geo_endogenic_exogenic_landforms",
+    "focus_question": "内力作用与外力作用如何通过板块运动、风化侵蚀与沉积共同塑造地表形态？",
+    "elapsed_s": 12.84,
+    "success": true,
+    "warning": null,
+    "error": null
+  },
+  "pipeline": {
+    "critic_rounds_used": 0,
+    "stages_completed": [
+      "focus_analyzer",
+      "parking_lot",
+      "backbone",
+      "cross_links",
+      "compile_layout"
+    ],
+    "repair_summaries": [],
+    "focus_brief": {
+      "original_query": "内力作用与外力作用如何通过板块运动、风化侵蚀与沉积共同塑造地表形态？",
+      "focus_question": "内力作用与外力作用如何通过板块运动、风化侵蚀与沉积共同塑造地表形态？",
+      "root_concept": "地表形态塑造",
+      "branch_groups": [
+        "internal_forces",
+        "external_forces",
+        "deposition_landforms",
+        "coupling_evolution"
+      ],
+      "language": "zh",
+      "domain": "地球科学"
+    },
+    "validation": {
+      "is_valid": true,
+      "metrics": {
+        "concept_count": 18,
+        "proposition_count": 21,
+        "hierarchy_depth": 5,
+        "mean_degree": 2.333,
+        "std_degree": 1.155,
+        "q3_degree": 3.0,
+        "max_degree": 4,
+        "cross_link_count": 4,
+        "dynamic_proposition_ratio": 0.952,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 21,
+        "hierarchy_score": 20,
+        "cross_link_score": 40,
+        "example_score": 1,
+        "total_score": 82
+      },
+      "issues": []
+    },
+    "layout_summary": {
+      "canvas_width": 1442.2,
+      "canvas_height": 742.4,
+      "crossing_count": 13,
+      "branch_order": [
+        "deposition_landforms",
+        "external_forces",
+        "internal_forces",
+        "coupling_evolution"
+      ]
+    },
+    "bipartite_summary": {
+      "concept_count": 18,
+      "linking_phrase_count": 13,
+      "edge_count": 34,
+      "cross_link_phrase_count": 4,
+      "example_count": 1,
+      "max_level": 4
+    },
+    "graph_ir": {
+      "root_concept_id": "c1",
+      "concepts": [
+        {
+          "id": "c1",
+          "label": "地表形态塑造",
+          "level": 0,
+          "branch_group": "root",
+          "node_type": "concept",
+          "variants": [
+            "地貌塑造",
+            "地表形态演化"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c2",
+          "label": "内力作用",
+          "level": 1,
+          "branch_group": "internal_forces",
+          "node_type": "concept",
+          "variants": [
+            "内动力作用",
+            "内营力"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c3",
+          "label": "外力作用",
+          "level": 1,
+          "branch_group": "external_forces",
+          "node_type": "concept",
+          "variants": [
+            "外动力作用",
+            "外营力"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c4",
+          "label": "沉积作用",
+          "level": 1,
+          "branch_group": "deposition_landforms",
+          "node_type": "concept",
+          "variants": [
+            "堆积作用",
+            "沉积堆积"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c5",
+          "label": "内外力耦合",
+          "level": 1,
+          "branch_group": "coupling_evolution",
+          "node_type": "concept",
+          "variants": [
+            "内外力相互作用",
+            "内外营力耦合"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c6",
+          "label": "板块运动",
+          "level": 2,
+          "branch_group": "internal_forces",
+          "node_type": "concept",
+          "variants": [
+            "板块构造运动",
+            "岩石圈板块运动"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c7",
+          "label": "地壳变形",
+          "level": 2,
+          "branch_group": "internal_forces",
+          "node_type": "concept",
+          "variants": [
+            "构造变形",
+            "地壳形变"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c8",
+          "label": "风化作用",
+          "level": 2,
+          "branch_group": "external_forces",
+          "node_type": "concept",
+          "variants": [
+            "岩石风化",
+            "风化过程"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c9",
+          "label": "侵蚀作用",
+          "level": 2,
+          "branch_group": "external_forces",
+          "node_type": "concept",
+          "variants": [
+            "剥蚀作用",
+            "侵蚀过程"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c10",
+          "label": "搬运作用",
+          "level": 2,
+          "branch_group": "external_forces",
+          "node_type": "concept",
+          "variants": [
+            "物质搬运",
+            "搬运过程"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c11",
+          "label": "沉积地貌",
+          "level": 2,
+          "branch_group": "deposition_landforms",
+          "node_type": "concept",
+          "variants": [
+            "堆积地貌",
+            "沉积地形"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c12",
+          "label": "抬升与削蚀平衡",
+          "level": 2,
+          "branch_group": "coupling_evolution",
+          "node_type": "concept",
+          "variants": [
+            "抬升削蚀平衡",
+            "构造抬升与剥蚀平衡"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c13",
+          "label": "造山过程",
+          "level": 3,
+          "branch_group": "internal_forces",
+          "node_type": "concept",
+          "variants": [
+            "造山运动",
+            "山脉形成"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c14",
+          "label": "岩浆活动",
+          "level": 3,
+          "branch_group": "internal_forces",
+          "node_type": "concept",
+          "variants": [
+            "岩浆作用",
+            "火山活动"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c15",
+          "label": "流水侵蚀",
+          "level": 3,
+          "branch_group": "external_forces",
+          "node_type": "concept",
+          "variants": [
+            "河流侵蚀",
+            "水流侵蚀"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c16",
+          "label": "沉积成岩",
+          "level": 3,
+          "branch_group": "deposition_landforms",
+          "node_type": "concept",
+          "variants": [
+            "成岩作用",
+            "沉积物固结"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c17",
+          "label": "时间尺度差异",
+          "level": 3,
+          "branch_group": "coupling_evolution",
+          "node_type": "concept",
+          "variants": [
+            "内外力时间尺度",
+            "地质时间尺度差异"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c18",
+          "label": "河流阶地",
+          "level": 4,
+          "branch_group": "coupling_evolution",
+          "node_type": "example",
+          "variants": [
+            "阶地地貌",
+            "河流阶地实例"
+          ],
+          "source_evidence": null
+        }
+      ],
+      "propositions": [
+        {
+          "id": null,
+          "from_concept": "c1",
+          "linking_phrase": "决定于",
+          "to_concept": "c2",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c1",
+          "linking_phrase": "决定于",
+          "to_concept": "c3",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c1",
+          "linking_phrase": "决定于",
+          "to_concept": "c4",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c1",
+          "linking_phrase": "决定于",
+          "to_concept": "c5",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c2",
+          "linking_phrase": "驱动",
+          "to_concept": "c6",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c2",
+          "linking_phrase": "驱动",
+          "to_concept": "c7",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c3",
+          "linking_phrase": "驱动",
+          "to_concept": "c8",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c3",
+          "linking_phrase": "驱动",
+          "to_concept": "c9",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c3",
+          "linking_phrase": "驱动",
+          "to_concept": "c10",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c4",
+          "linking_phrase": "生成",
+          "to_concept": "c11",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c5",
+          "linking_phrase": "调控",
+          "to_concept": "c12",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c6",
+          "linking_phrase": "驱动",
+          "to_concept": "c13",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c6",
+          "linking_phrase": "驱动",
+          "to_concept": "c14",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c9",
+          "linking_phrase": "驱动",
+          "to_concept": "c15",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c11",
+          "linking_phrase": "转化为",
+          "to_concept": "c16",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c12",
+          "linking_phrase": "依赖于",
+          "to_concept": "c17",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c17",
+          "linking_phrase": "例如",
+          "to_concept": "c18",
+          "proposition_type": "static",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c6",
+          "linking_phrase": "驱动",
+          "to_concept": "c9",
+          "proposition_type": "dynamic",
+          "is_cross_link": true,
+          "layout_hint": "vertical",
+          "rationale": "板块运动通过抬升与造山增强地形起伏，为风化侵蚀提供势能与物质基础，连接内力与外力分支。"
+        },
+        {
+          "id": null,
+          "from_concept": "c9",
+          "linking_phrase": "提供物质给",
+          "to_concept": "c10",
+          "proposition_type": "dynamic",
+          "is_cross_link": true,
+          "layout_hint": "vertical",
+          "rationale": "侵蚀作用剥离并释放碎屑物质，直接为搬运作用提供物源，体现外力分支内部的连续机制。"
+        },
+        {
+          "id": null,
+          "from_concept": "c10",
+          "linking_phrase": "输送物质给",
+          "to_concept": "c11",
+          "proposition_type": "dynamic",
+          "is_cross_link": true,
+          "layout_hint": "vertical",
+          "rationale": "搬运作用将碎屑输送至沉积区，促成沉积地貌的发育，连接外力分支与沉积地貌分支。"
+        },
+        {
+          "id": null,
+          "from_concept": "c12",
+          "linking_phrase": "调节",
+          "to_concept": "c13",
+          "proposition_type": "dynamic",
+          "is_cross_link": true,
+          "layout_hint": "vertical",
+          "rationale": "抬升与削蚀平衡调控造山过程的地形演化速率，体现内外力耦合对内力造山结果的反馈约束。"
+        }
+      ]
+    }
+  },
+  "spec": {
+    "type": "concept_map",
+    "topic": "焦点问题：内力作用与外力作用如何通过板块运动、风化侵蚀与沉积共同塑造地表形态？",
+    "focus_question": "内力作用与外力作用如何通过板块运动、风化侵蚀与沉积共同塑造地表形态？",
+    "nodes": [
+      {
+        "id": "focus-question",
+        "type": "topic",
+        "text": "焦点问题：内力作用与外力作用如何通过板块运动、风化侵蚀与沉积共同塑造地表形态？",
+        "position": {
+          "x": 471.2,
+          "y": 16.0
+        },
+        "style": {
+          "backgroundColor": "#f8fafc",
+          "borderColor": "#cbd5e1",
+          "borderWidth": 1,
+          "borderStyle": "solid",
+          "borderRadius": 6,
+          "nodeShape": "rounded",
+          "textColor": "#334155",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "focus_question",
+          "estimatedWidth": 392.6,
+          "estimatedHeight": 63.4
+        }
+      },
+      {
+        "id": "c1",
+        "type": "branch",
+        "text": "地表形态塑造",
+        "position": {
+          "x": 587.4,
+          "y": 113.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2.4,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 17,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "root",
+          "level": 0,
+          "branchGroup": "root",
+          "estimatedWidth": 160.2,
+          "estimatedHeight": 41.8
+        }
+      },
+      {
+        "id": "c2",
+        "type": "branch",
+        "text": "内力作用",
+        "position": {
+          "x": 763.6,
+          "y": 253.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "internal_forces",
+          "estimatedWidth": 109.2,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c3",
+        "type": "branch",
+        "text": "外力作用",
+        "position": {
+          "x": 482.2,
+          "y": 253.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "external_forces",
+          "estimatedWidth": 109.2,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c4",
+        "type": "branch",
+        "text": "沉积作用",
+        "position": {
+          "x": 257.0,
+          "y": 253.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "deposition_landforms",
+          "estimatedWidth": 109.2,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c5",
+        "type": "branch",
+        "text": "内外力耦合",
+        "position": {
+          "x": 940.5,
+          "y": 253.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "coupling_evolution",
+          "estimatedWidth": 126.0,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c6",
+        "type": "branch",
+        "text": "板块运动",
+        "position": {
+          "x": 740.8,
+          "y": 393.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "internal_forces",
+          "estimatedWidth": 109.2,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c7",
+        "type": "branch",
+        "text": "地壳变形",
+        "position": {
+          "x": 914.0,
+          "y": 393.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "internal_forces",
+          "estimatedWidth": 109.2,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c8",
+        "type": "branch",
+        "text": "风化作用",
+        "position": {
+          "x": 221.2,
+          "y": 393.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "external_forces",
+          "estimatedWidth": 109.2,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c9",
+        "type": "branch",
+        "text": "侵蚀作用",
+        "position": {
+          "x": 567.6,
+          "y": 393.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "external_forces",
+          "estimatedWidth": 109.2,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c10",
+        "type": "branch",
+        "text": "搬运作用",
+        "position": {
+          "x": 394.4,
+          "y": 393.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "external_forces",
+          "estimatedWidth": 109.2,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c11",
+        "type": "branch",
+        "text": "沉积地貌",
+        "position": {
+          "x": 48.0,
+          "y": 393.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "deposition_landforms",
+          "estimatedWidth": 109.2,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c12",
+        "type": "branch",
+        "text": "抬升与削蚀平衡",
+        "position": {
+          "x": 1087.2,
+          "y": 393.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "coupling_evolution",
+          "estimatedWidth": 159.6,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c13",
+        "type": "branch",
+        "text": "造山过程",
+        "position": {
+          "x": 814.1,
+          "y": 533.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "internal_forces",
+          "estimatedWidth": 109.2,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c14",
+        "type": "branch",
+        "text": "岩浆活动",
+        "position": {
+          "x": 467.7,
+          "y": 533.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "internal_forces",
+          "estimatedWidth": 109.2,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c15",
+        "type": "branch",
+        "text": "流水侵蚀",
+        "position": {
+          "x": 640.9,
+          "y": 533.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "external_forces",
+          "estimatedWidth": 109.2,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c16",
+        "type": "branch",
+        "text": "沉积成岩",
+        "position": {
+          "x": 294.5,
+          "y": 533.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "deposition_landforms",
+          "estimatedWidth": 109.2,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c17",
+        "type": "branch",
+        "text": "时间尺度差异",
+        "position": {
+          "x": 987.3,
+          "y": 533.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "coupling_evolution",
+          "estimatedWidth": 142.8,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c18",
+        "type": "branch",
+        "text": "河流阶地",
+        "position": {
+          "x": 1285.0,
+          "y": 673.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "example",
+          "level": 4,
+          "branchGroup": "coupling_evolution",
+          "estimatedWidth": 109.2,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "lp-1",
+        "type": "linking_phrase",
+        "text": "决定于",
+        "position": {
+          "x": 634.7,
+          "y": 190.2
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 65.7,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-2",
+        "type": "linking_phrase",
+        "text": "驱动",
+        "position": {
+          "x": 835.2,
+          "y": 327.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 51.1,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-3",
+        "type": "linking_phrase",
+        "text": "驱动",
+        "position": {
+          "x": 445.4,
+          "y": 327.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 51.1,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-4",
+        "type": "linking_phrase",
+        "text": "驱动",
+        "position": {
+          "x": 83.1,
+          "y": 467.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 51.1,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-5",
+        "type": "linking_phrase",
+        "text": "驱动",
+        "position": {
+          "x": 633.3,
+          "y": 467.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 51.1,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-6",
+        "type": "linking_phrase",
+        "text": "生成",
+        "position": {
+          "x": 181.6,
+          "y": 327.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 51.1,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-7",
+        "type": "linking_phrase",
+        "text": "调控",
+        "position": {
+          "x": 1059.7,
+          "y": 327.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 51.1,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-8",
+        "type": "linking_phrase",
+        "text": "转化为",
+        "position": {
+          "x": 193.0,
+          "y": 467.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 65.7,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-9",
+        "type": "linking_phrase",
+        "text": "依赖于",
+        "position": {
+          "x": 1080.0,
+          "y": 467.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 65.7,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-10",
+        "type": "linking_phrase",
+        "text": "例如",
+        "position": {
+          "x": 1173.6,
+          "y": 607.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 51.1,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-11",
+        "type": "linking_phrase",
+        "text": "提供物质给",
+        "position": {
+          "x": 474.6,
+          "y": 467.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 94.8,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-12",
+        "type": "linking_phrase",
+        "text": "输送物质给",
+        "position": {
+          "x": 289.1,
+          "y": 467.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 94.8,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-13",
+        "type": "linking_phrase",
+        "text": "调节",
+        "position": {
+          "x": 992.3,
+          "y": 467.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 51.1,
+          "estimatedHeight": 28.2
+        }
+      }
+    ],
+    "connections": [
+      {
+        "id": "e-c1-lp-1",
+        "source": "c1",
+        "target": "lp-1",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-1-c2",
+        "source": "lp-1",
+        "target": "c2",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-1-c3",
+        "source": "lp-1",
+        "target": "c3",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-1-c4",
+        "source": "lp-1",
+        "target": "c4",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-1-c5",
+        "source": "lp-1",
+        "target": "c5",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c2-lp-2",
+        "source": "c2",
+        "target": "lp-2",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-2-c6",
+        "source": "lp-2",
+        "target": "c6",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-2-c7",
+        "source": "lp-2",
+        "target": "c7",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c3-lp-3",
+        "source": "c3",
+        "target": "lp-3",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-3-c10",
+        "source": "lp-3",
+        "target": "c10",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-3-c8",
+        "source": "lp-3",
+        "target": "c8",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-3-c9",
+        "source": "lp-3",
+        "target": "c9",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c6-lp-4",
+        "source": "c6",
+        "target": "lp-4",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "left",
+        "targetPosition": "top",
+        "sourceHandle": "source-left",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-4-c13",
+        "source": "lp-4",
+        "target": "c13",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "left",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-left"
+      },
+      {
+        "id": "e-lp-4-c14",
+        "source": "lp-4",
+        "target": "c14",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "left",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-left"
+      },
+      {
+        "id": "e-lp-4-c9",
+        "source": "lp-4",
+        "target": "c9",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "top",
+        "targetPosition": "left",
+        "sourceHandle": "source-top",
+        "targetHandle": "target-left"
+      },
+      {
+        "id": "e-c9-lp-5",
+        "source": "c9",
+        "target": "lp-5",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-5-c15",
+        "source": "lp-5",
+        "target": "c15",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c4-lp-6",
+        "source": "c4",
+        "target": "lp-6",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-6-c11",
+        "source": "lp-6",
+        "target": "c11",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c5-lp-7",
+        "source": "c5",
+        "target": "lp-7",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-7-c12",
+        "source": "lp-7",
+        "target": "c12",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c11-lp-8",
+        "source": "c11",
+        "target": "lp-8",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-8-c16",
+        "source": "lp-8",
+        "target": "c16",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c12-lp-9",
+        "source": "c12",
+        "target": "lp-9",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-9-c17",
+        "source": "lp-9",
+        "target": "c17",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c17-lp-10",
+        "source": "c17",
+        "target": "lp-10",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-10-c18",
+        "source": "lp-10",
+        "target": "c18",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c9-lp-11",
+        "source": "c9",
+        "target": "lp-11",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "right",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-right"
+      },
+      {
+        "id": "e-lp-11-c10",
+        "source": "lp-11",
+        "target": "c10",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "left",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-left",
+        "targetHandle": "target-bottom"
+      },
+      {
+        "id": "e-c10-lp-12",
+        "source": "c10",
+        "target": "lp-12",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "right",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-right"
+      },
+      {
+        "id": "e-lp-12-c11",
+        "source": "lp-12",
+        "target": "c11",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "left",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-left",
+        "targetHandle": "target-bottom"
+      },
+      {
+        "id": "e-c12-lp-13",
+        "source": "c12",
+        "target": "lp-13",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-13-c13",
+        "source": "lp-13",
+        "target": "c13",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      }
+    ],
+    "novak_meta": {
+      "schemaVersion": "1.0",
+      "domain": "地球科学",
+      "branchOrder": [
+        "deposition_landforms",
+        "external_forces",
+        "internal_forces",
+        "coupling_evolution"
+      ],
+      "crossingCount": 13,
+      "canvasSize": {
+        "width": 1442.2,
+        "height": 742.4
+      },
+      "parkingLot": [
+        "冰川侵蚀",
+        "风力搬运",
+        "喀斯特地貌",
+        "地壳均衡调整",
+        "沉积盆地"
+      ],
+      "isValid": true,
+      "metrics": {
+        "concept_count": 18,
+        "proposition_count": 21,
+        "hierarchy_depth": 5,
+        "mean_degree": 2.333,
+        "std_degree": 1.155,
+        "q3_degree": 3.0,
+        "max_degree": 4,
+        "cross_link_count": 4,
+        "dynamic_proposition_ratio": 0.952,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 21,
+        "hierarchy_score": 20,
+        "cross_link_score": 40,
+        "example_score": 1,
+        "total_score": 82
+      },
+      "criticRoundsUsed": 0,
+      "stagesCompleted": [
+        "focus_analyzer",
+        "parking_lot",
+        "backbone",
+        "cross_links",
+        "compile_layout"
+      ],
+      "repairSummaries": [],
+      "originalQuery": "内力作用与外力作用如何通过板块运动、风化侵蚀与沉积共同塑造地表形态？"
+    }
+  }
+}

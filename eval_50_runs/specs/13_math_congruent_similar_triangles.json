@@ -1,0 +1,1769 @@
+{
+  "meta": {
+    "index": 13,
+    "grade": "初中",
+    "subject": "数学",
+    "slug": "math_congruent_similar_triangles",
+    "focus_question": "全等三角形与相似三角形的判定定理、性质及几何证明思路有何异同？",
+    "elapsed_s": 8.62,
+    "success": true,
+    "warning": null,
+    "error": null
+  },
+  "pipeline": {
+    "critic_rounds_used": 0,
+    "stages_completed": [
+      "focus_analyzer",
+      "parking_lot",
+      "backbone",
+      "cross_links",
+      "compile_layout"
+    ],
+    "repair_summaries": [],
+    "focus_brief": {
+      "original_query": "全等三角形与相似三角形的判定定理、性质及几何证明思路有何异同？",
+      "focus_question": "全等三角形与相似三角形的判定定理、性质及几何证明思路有何异同？",
+      "root_concept": "三角形关系判定",
+      "branch_groups": [
+        "congruence_similarity_criteria",
+        "properties_and_invariants",
+        "proof_strategies",
+        "unified_transformation_view"
+      ],
+      "language": "zh",
+      "domain": "几何学"
+    },
+    "validation": {
+      "is_valid": true,
+      "metrics": {
+        "concept_count": 18,
+        "proposition_count": 20,
+        "hierarchy_depth": 5,
+        "mean_degree": 2.222,
+        "std_degree": 1.03,
+        "q3_degree": 3.0,
+        "max_degree": 4,
+        "cross_link_count": 3,
+        "dynamic_proposition_ratio": 0.8,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 20,
+        "hierarchy_score": 20,
+        "cross_link_score": 30,
+        "example_score": 4,
+        "total_score": 74
+      },
+      "issues": []
+    },
+    "layout_summary": {
+      "canvas_width": 1066.0,
+      "canvas_height": 742.4,
+      "crossing_count": 3,
+      "branch_order": [
+        "properties_and_invariants",
+        "unified_transformation_view",
+        "congruence_similarity_criteria",
+        "proof_strategies"
+      ]
+    },
+    "bipartite_summary": {
+      "concept_count": 18,
+      "linking_phrase_count": 12,
+      "edge_count": 32,
+      "cross_link_phrase_count": 3,
+      "example_count": 4,
+      "max_level": 4
+    },
+    "graph_ir": {
+      "root_concept_id": "c1",
+      "concepts": [
+        {
+          "id": "c1",
+          "label": "三角形关系判定",
+          "level": 0,
+          "branch_group": "root",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c2",
+          "label": "判定定理对比",
+          "level": 1,
+          "branch_group": "congruence_similarity_criteria",
+          "node_type": "concept",
+          "variants": [
+            "全等与相似判定条件"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c3",
+          "label": "性质与不变量",
+          "level": 1,
+          "branch_group": "properties_and_invariants",
+          "node_type": "concept",
+          "variants": [
+            "全等与相似性质比较"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c4",
+          "label": "几何证明思路",
+          "level": 1,
+          "branch_group": "proof_strategies",
+          "node_type": "concept",
+          "variants": [
+            "判定推理路径"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c5",
+          "label": "变换与统一视角",
+          "level": 1,
+          "branch_group": "unified_transformation_view",
+          "node_type": "concept",
+          "variants": [
+            "图形变换统一观"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c6",
+          "label": "全等判定条件",
+          "level": 2,
+          "branch_group": "congruence_similarity_criteria",
+          "node_type": "concept",
+          "variants": [
+            "SSS",
+            "SAS",
+            "ASA",
+            "AAS",
+            "HL"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c7",
+          "label": "相似判定条件",
+          "level": 2,
+          "branch_group": "congruence_similarity_criteria",
+          "node_type": "concept",
+          "variants": [
+            "AA",
+            "SAS相似",
+            "SSS相似"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c8",
+          "label": "对应边角关系",
+          "level": 2,
+          "branch_group": "properties_and_invariants",
+          "node_type": "concept",
+          "variants": [
+            "对应边相等或成比例",
+            "对应角相等"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c9",
+          "label": "周长面积比",
+          "level": 3,
+          "branch_group": "properties_and_invariants",
+          "node_type": "concept",
+          "variants": [
+            "周长比等于相似比",
+            "面积比等于相似比平方"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c10",
+          "label": "对应线段比例",
+          "level": 3,
+          "branch_group": "properties_and_invariants",
+          "node_type": "concept",
+          "variants": [
+            "高线中线角平分线比",
+            "相似比"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c11",
+          "label": "直接判定推理",
+          "level": 2,
+          "branch_group": "proof_strategies",
+          "node_type": "concept",
+          "variants": [
+            "条件匹配法"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c12",
+          "label": "辅助线转化",
+          "level": 3,
+          "branch_group": "proof_strategies",
+          "node_type": "concept",
+          "variants": [
+            "构造全等或相似",
+            "平行线转化"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c13",
+          "label": "相似比与缩放",
+          "level": 2,
+          "branch_group": "unified_transformation_view",
+          "node_type": "concept",
+          "variants": [
+            "位似变换",
+            "比例缩放"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c14",
+          "label": "全等作为相似特例",
+          "level": 3,
+          "branch_group": "unified_transformation_view",
+          "node_type": "concept",
+          "variants": [
+            "相似比为1",
+            "刚体变换"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c15",
+          "label": "AA判定实例",
+          "level": 4,
+          "branch_group": "congruence_similarity_criteria",
+          "node_type": "example",
+          "variants": [
+            "两角对应相等"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c16",
+          "label": "SAS判定实例",
+          "level": 4,
+          "branch_group": "congruence_similarity_criteria",
+          "node_type": "example",
+          "variants": [
+            "两边及夹角"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c17",
+          "label": "面积比平方实例",
+          "level": 4,
+          "branch_group": "properties_and_invariants",
+          "node_type": "example",
+          "variants": [
+            "相似比2则面积比4"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c18",
+          "label": "位似构造实例",
+          "level": 4,
+          "branch_group": "unified_transformation_view",
+          "node_type": "example",
+          "variants": [
+            "中心投影缩放"
+          ],
+          "source_evidence": null
+        }
+      ],
+      "propositions": [
+        {
+          "id": null,
+          "from_concept": "c1",
+          "linking_phrase": "分化为",
+          "to_concept": "c2",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c1",
+          "linking_phrase": "分化为",
+          "to_concept": "c3",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c1",
+          "linking_phrase": "分化为",
+          "to_concept": "c4",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c1",
+          "linking_phrase": "分化为",
+          "to_concept": "c5",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c2",
+          "linking_phrase": "细分为",
+          "to_concept": "c6",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c2",
+          "linking_phrase": "细分为",
+          "to_concept": "c7",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c3",
+          "linking_phrase": "刻画为",
+          "to_concept": "c8",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c3",
+          "linking_phrase": "刻画为",
+          "to_concept": "c9",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c3",
+          "linking_phrase": "刻画为",
+          "to_concept": "c10",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c4",
+          "linking_phrase": "展开为",
+          "to_concept": "c11",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c4",
+          "linking_phrase": "展开为",
+          "to_concept": "c12",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c5",
+          "linking_phrase": "统一为",
+          "to_concept": "c13",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c5",
+          "linking_phrase": "统一为",
+          "to_concept": "c14",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c7",
+          "linking_phrase": "例如",
+          "to_concept": "c15",
+          "proposition_type": "static",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c6",
+          "linking_phrase": "例如",
+          "to_concept": "c16",
+          "proposition_type": "static",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c9",
+          "linking_phrase": "例如",
+          "to_concept": "c17",
+          "proposition_type": "static",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c13",
+          "linking_phrase": "例如",
+          "to_concept": "c18",
+          "proposition_type": "static",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c7",
+          "linking_phrase": "特化为",
+          "to_concept": "c14",
+          "proposition_type": "dynamic",
+          "is_cross_link": true,
+          "layout_hint": "vertical",
+          "rationale": "相似判定条件在相似比等于1时特化为全等判定，揭示判定定理与统一视角之间的层级关系"
+        },
+        {
+          "id": null,
+          "from_concept": "c11",
+          "linking_phrase": "依赖于",
+          "to_concept": "c6",
+          "proposition_type": "dynamic",
+          "is_cross_link": true,
+          "layout_hint": "vertical",
+          "rationale": "直接判定推理必须调用全等判定条件作为推理依据，体现证明思路对判定定理的依赖"
+        },
+        {
+          "id": null,
+          "from_concept": "c10",
+          "linking_phrase": "决定",
+          "to_concept": "c13",
+          "proposition_type": "dynamic",
+          "is_cross_link": true,
+          "layout_hint": "vertical",
+          "rationale": "对应线段比例由相似比决定，将性质不变量分支与变换缩放分支直接关联"
+        }
+      ]
+    }
+  },
+  "spec": {
+    "type": "concept_map",
+    "topic": "焦点问题：全等三角形与相似三角形的判定定理、性质及几何证明思路有何异同？",
+    "focus_question": "全等三角形与相似三角形的判定定理、性质及几何证明思路有何异同？",
+    "nodes": [
+      {
+        "id": "focus-question",
+        "type": "topic",
+        "text": "焦点问题：全等三角形与相似三角形的判定定理、性质及几何证明思路有何异同？",
+        "position": {
+          "x": 349.4,
+          "y": 16.0
+        },
+        "style": {
+          "backgroundColor": "#f8fafc",
+          "borderColor": "#cbd5e1",
+          "borderWidth": 1,
+          "borderStyle": "solid",
+          "borderRadius": 6,
+          "nodeShape": "rounded",
+          "textColor": "#334155",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "focus_question",
+          "estimatedWidth": 367.4,
+          "estimatedHeight": 63.4
+        }
+      },
+      {
+        "id": "c1",
+        "type": "branch",
+        "text": "三角形关系判定",
+        "position": {
+          "x": 443.5,
+          "y": 113.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2.4,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 17,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "root",
+          "level": 0,
+          "branchGroup": "root",
+          "estimatedWidth": 179.3,
+          "estimatedHeight": 41.8
+        }
+      },
+      {
+        "id": "c2",
+        "type": "branch",
+        "text": "判定定理对比",
+        "position": {
+          "x": 571.4,
+          "y": 253.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "congruence_similarity_criteria",
+          "estimatedWidth": 142.8,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c3",
+        "type": "branch",
+        "text": "性质与不变量",
+        "position": {
+          "x": 141.0,
+          "y": 253.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "properties_and_invariants",
+          "estimatedWidth": 142.8,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c4",
+        "type": "branch",
+        "text": "几何证明思路",
+        "position": {
+          "x": 778.2,
+          "y": 253.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "proof_strategies",
+          "estimatedWidth": 142.8,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c5",
+        "type": "branch",
+        "text": "变换与统一视角",
+        "position": {
+          "x": 347.8,
+          "y": 253.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "unified_transformation_view",
+          "estimatedWidth": 159.6,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c6",
+        "type": "branch",
+        "text": "全等判定条件",
+        "position": {
+          "x": 668.4,
+          "y": 393.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "congruence_similarity_criteria",
+          "estimatedWidth": 142.8,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c7",
+        "type": "branch",
+        "text": "相似判定条件",
+        "position": {
+          "x": 461.6,
+          "y": 393.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "congruence_similarity_criteria",
+          "estimatedWidth": 142.8,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c8",
+        "type": "branch",
+        "text": "对应边角关系",
+        "position": {
+          "x": 48.0,
+          "y": 393.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "properties_and_invariants",
+          "estimatedWidth": 142.8,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c9",
+        "type": "branch",
+        "text": "周长面积比",
+        "position": {
+          "x": 89.0,
+          "y": 533.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "properties_and_invariants",
+          "estimatedWidth": 126.0,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c10",
+        "type": "branch",
+        "text": "对应线段比例",
+        "position": {
+          "x": 279.9,
+          "y": 533.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "properties_and_invariants",
+          "estimatedWidth": 142.8,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c11",
+        "type": "branch",
+        "text": "直接判定推理",
+        "position": {
+          "x": 875.2,
+          "y": 393.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "proof_strategies",
+          "estimatedWidth": 142.8,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c12",
+        "type": "branch",
+        "text": "辅助线转化",
+        "position": {
+          "x": 727.1,
+          "y": 533.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "proof_strategies",
+          "estimatedWidth": 126.0,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c13",
+        "type": "branch",
+        "text": "相似比与缩放",
+        "position": {
+          "x": 254.8,
+          "y": 393.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "unified_transformation_view",
+          "estimatedWidth": 142.8,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c14",
+        "type": "branch",
+        "text": "全等作为相似特例",
+        "position": {
+          "x": 486.7,
+          "y": 533.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "unified_transformation_view",
+          "estimatedWidth": 176.4,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c15",
+        "type": "branch",
+        "text": "AA判定实例",
+        "position": {
+          "x": 490.3,
+          "y": 673.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "example",
+          "level": 4,
+          "branchGroup": "congruence_similarity_criteria",
+          "estimatedWidth": 130.8,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c16",
+        "type": "branch",
+        "text": "SAS判定实例",
+        "position": {
+          "x": 685.1,
+          "y": 673.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "example",
+          "level": 4,
+          "branchGroup": "congruence_similarity_criteria",
+          "estimatedWidth": 141.6,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c17",
+        "type": "branch",
+        "text": "面积比平方实例",
+        "position": {
+          "x": 59.9,
+          "y": 673.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "example",
+          "level": 4,
+          "branchGroup": "properties_and_invariants",
+          "estimatedWidth": 159.6,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c18",
+        "type": "branch",
+        "text": "位似构造实例",
+        "position": {
+          "x": 283.5,
+          "y": 673.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "example",
+          "level": 4,
+          "branchGroup": "unified_transformation_view",
+          "estimatedWidth": 142.8,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "lp-1",
+        "type": "linking_phrase",
+        "text": "分化为",
+        "position": {
+          "x": 500.3,
+          "y": 190.2
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 65.7,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-2",
+        "type": "linking_phrase",
+        "text": "细分为",
+        "position": {
+          "x": 605.7,
+          "y": 327.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 65.7,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-3",
+        "type": "linking_phrase",
+        "text": "刻画为",
+        "position": {
+          "x": 176.0,
+          "y": 327.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 65.7,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-4",
+        "type": "linking_phrase",
+        "text": "展开为",
+        "position": {
+          "x": 829.3,
+          "y": 327.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 65.7,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-5",
+        "type": "linking_phrase",
+        "text": "统一为",
+        "position": {
+          "x": 410.1,
+          "y": 327.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 65.7,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-6",
+        "type": "linking_phrase",
+        "text": "例如",
+        "position": {
+          "x": 522.9,
+          "y": 588.2
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 51.1,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-7",
+        "type": "linking_phrase",
+        "text": "例如",
+        "position": {
+          "x": 725.2,
+          "y": 588.2
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 51.1,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-8",
+        "type": "linking_phrase",
+        "text": "例如",
+        "position": {
+          "x": 120.3,
+          "y": 607.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 51.1,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-9",
+        "type": "linking_phrase",
+        "text": "例如",
+        "position": {
+          "x": 320.2,
+          "y": 588.2
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 51.1,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-10",
+        "type": "linking_phrase",
+        "text": "特化为",
+        "position": {
+          "x": 521.1,
+          "y": 467.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 65.7,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-11",
+        "type": "linking_phrase",
+        "text": "依赖于",
+        "position": {
+          "x": 786.1,
+          "y": 467.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 65.7,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-12",
+        "type": "linking_phrase",
+        "text": "决定",
+        "position": {
+          "x": 313.2,
+          "y": 467.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 51.1,
+          "estimatedHeight": 28.2
+        }
+      }
+    ],
+    "connections": [
+      {
+        "id": "e-c1-lp-1",
+        "source": "c1",
+        "target": "lp-1",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-1-c2",
+        "source": "lp-1",
+        "target": "c2",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-1-c3",
+        "source": "lp-1",
+        "target": "c3",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-1-c4",
+        "source": "lp-1",
+        "target": "c4",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-1-c5",
+        "source": "lp-1",
+        "target": "c5",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c2-lp-2",
+        "source": "c2",
+        "target": "lp-2",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-2-c6",
+        "source": "lp-2",
+        "target": "c6",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-2-c7",
+        "source": "lp-2",
+        "target": "c7",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c3-lp-3",
+        "source": "c3",
+        "target": "lp-3",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-3-c10",
+        "source": "lp-3",
+        "target": "c10",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-3-c8",
+        "source": "lp-3",
+        "target": "c8",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-3-c9",
+        "source": "lp-3",
+        "target": "c9",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c4-lp-4",
+        "source": "c4",
+        "target": "lp-4",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-4-c11",
+        "source": "lp-4",
+        "target": "c11",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-4-c12",
+        "source": "lp-4",
+        "target": "c12",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c5-lp-5",
+        "source": "c5",
+        "target": "lp-5",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-5-c13",
+        "source": "lp-5",
+        "target": "c13",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-5-c14",
+        "source": "lp-5",
+        "target": "c14",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c7-lp-6",
+        "source": "c7",
+        "target": "lp-6",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-6-c15",
+        "source": "lp-6",
+        "target": "c15",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c6-lp-7",
+        "source": "c6",
+        "target": "lp-7",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-7-c16",
+        "source": "lp-7",
+        "target": "c16",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c9-lp-8",
+        "source": "c9",
+        "target": "lp-8",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-8-c17",
+        "source": "lp-8",
+        "target": "c17",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c13-lp-9",
+        "source": "c13",
+        "target": "lp-9",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-9-c18",
+        "source": "lp-9",
+        "target": "c18",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c7-lp-10",
+        "source": "c7",
+        "target": "lp-10",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-10-c14",
+        "source": "lp-10",
+        "target": "c14",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c11-lp-11",
+        "source": "c11",
+        "target": "lp-11",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "right",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-right"
+      },
+      {
+        "id": "e-lp-11-c6",
+        "source": "lp-11",
+        "target": "c6",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "left",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-left",
+        "targetHandle": "target-bottom"
+      },
+      {
+        "id": "e-c10-lp-12",
+        "source": "c10",
+        "target": "lp-12",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "top",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-top",
+        "targetHandle": "target-bottom"
+      },
+      {
+        "id": "e-lp-12-c13",
+        "source": "lp-12",
+        "target": "c13",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "top",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-top",
+        "targetHandle": "target-bottom"
+      }
+    ],
+    "novak_meta": {
+      "schemaVersion": "1.0",
+      "domain": "几何学",
+      "branchOrder": [
+        "properties_and_invariants",
+        "unified_transformation_view",
+        "congruence_similarity_criteria",
+        "proof_strategies"
+      ],
+      "crossingCount": 3,
+      "canvasSize": {
+        "width": 1066.0,
+        "height": 742.4
+      },
+      "parkingLot": [
+        "直角三角形斜边中线性质",
+        "相似三角形对应高之比",
+        "反证法在判定中的应用",
+        "黄金分割与相似比"
+      ],
+      "isValid": true,
+      "metrics": {
+        "concept_count": 18,
+        "proposition_count": 20,
+        "hierarchy_depth": 5,
+        "mean_degree": 2.222,
+        "std_degree": 1.03,
+        "q3_degree": 3.0,
+        "max_degree": 4,
+        "cross_link_count": 3,
+        "dynamic_proposition_ratio": 0.8,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 20,
+        "hierarchy_score": 20,
+        "cross_link_score": 30,
+        "example_score": 4,
+        "total_score": 74
+      },
+      "criticRoundsUsed": 0,
+      "stagesCompleted": [
+        "focus_analyzer",
+        "parking_lot",
+        "backbone",
+        "cross_links",
+        "compile_layout"
+      ],
+      "repairSummaries": [],
+      "originalQuery": "全等三角形与相似三角形的判定定理、性质及几何证明思路有何异同？"
+    }
+  }
+}

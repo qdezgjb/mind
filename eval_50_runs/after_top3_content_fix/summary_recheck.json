@@ -1,0 +1,534 @@
+{
+  "total": 2,
+  "succeeded": 2,
+  "avg_elapsed_s": 13.3,
+  "median_elapsed_s": 14.72,
+  "avg_no_critic_s": 13.3,
+  "count_no_critic": 2,
+  "avg_with_critic_s": 0,
+  "count_with_critic": 0,
+  "total_fact_audit_patches": 8,
+  "runs_with_zero_examples": 0,
+  "runs_with_dom_overlap": 0,
+  "runs": [
+    {
+      "index": 3,
+      "slug": "sci_food_chain_ecosystem",
+      "grade_expected": "小学",
+      "subject": "科学",
+      "focus_question": "生态系统中的食物链与食物网如何维持生态平衡？",
+      "success": true,
+      "elapsed_s": 11.88,
+      "target_grade": "middle",
+      "must_include_concepts": [
+        "食物链",
+        "食物网",
+        "生产者",
+        "消费者",
+        "分解者",
+        "生态平衡"
+      ],
+      "subject_artifacts_hint": "草→兔→鹰、草→鼠→蛇→鹰等具体食物链，以及\"草→兔→鹰\"中兔数量增多时草减少、鹰增多的数量变化实例",
+      "critic_rounds_used": 0,
+      "fact_audit_ran": true,
+      "fact_audit_patch_count": 0,
+      "fact_audit_summary": "未发现学科事实、因果倒置或学段硬伤",
+      "repair_summaries": [],
+      "is_valid": true,
+      "issues": [],
+      "metrics": {
+        "concept_count": 18,
+        "proposition_count": 20,
+        "hierarchy_depth": 4,
+        "mean_degree": 2.222,
+        "std_degree": 1.315,
+        "q3_degree": 3.0,
+        "max_degree": 5,
+        "cross_link_count": 3,
+        "dynamic_proposition_ratio": 0.75,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 20,
+        "hierarchy_score": 15,
+        "cross_link_score": 30,
+        "example_score": 3,
+        "total_score": 68
+      },
+      "concepts": [
+        {
+          "id": "c1",
+          "label": "生态平衡",
+          "level": 0,
+          "branch_group": "root",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c2",
+          "label": "营养结构与能量流动",
+          "level": 1,
+          "branch_group": "trophic_structure",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c3",
+          "label": "食物网的交织与稳定性",
+          "level": 1,
+          "branch_group": "food_web_network",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c4",
+          "label": "种群数量的相互制约",
+          "level": 1,
+          "branch_group": "population_regulation",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c5",
+          "label": "生态平衡的维持与破坏",
+          "level": 1,
+          "branch_group": "balance_maintenance",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c6",
+          "label": "生产者",
+          "level": 2,
+          "branch_group": "trophic_structure",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c7",
+          "label": "消费者",
+          "level": 2,
+          "branch_group": "trophic_structure",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c8",
+          "label": "分解者",
+          "level": 2,
+          "branch_group": "trophic_structure",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c9",
+          "label": "食物链",
+          "level": 2,
+          "branch_group": "trophic_structure",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c10",
+          "label": "食物网",
+          "level": 2,
+          "branch_group": "food_web_network",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c11",
+          "label": "捕食与被捕食关系",
+          "level": 2,
+          "branch_group": "population_regulation",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c12",
+          "label": "负反馈调节",
+          "level": 2,
+          "branch_group": "population_regulation",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c13",
+          "label": "自我调节能力",
+          "level": 2,
+          "branch_group": "balance_maintenance",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c14",
+          "label": "草→兔→鹰",
+          "level": 3,
+          "branch_group": "trophic_structure",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c15",
+          "label": "草→鼠→蛇→鹰",
+          "level": 3,
+          "branch_group": "food_web_network",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c16",
+          "label": "兔增多时草减少鹰增多",
+          "level": 3,
+          "branch_group": "population_regulation",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c17",
+          "label": "人类活动干扰",
+          "level": 3,
+          "branch_group": "balance_maintenance",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c18",
+          "label": "生态平衡的动态性",
+          "level": 3,
+          "branch_group": "balance_maintenance",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        }
+      ],
+      "examples": [
+        "草→兔→鹰",
+        "草→鼠→蛇→鹰",
+        "兔增多时草减少鹰增多"
+      ],
+      "propositions_text": "1. [c1:生态平衡] --(取决于)--> [c2:营养结构与能量流动] (dynamic, vertical)\n2. [c1:生态平衡] --(依赖于)--> [c3:食物网的交织与稳定性] (dynamic, vertical)\n3. [c1:生态平衡] --(受控于)--> [c4:种群数量的相互制约] (dynamic, vertical)\n4. [c1:生态平衡] --(表现为)--> [c5:生态平衡的维持与破坏] (dynamic, vertical)\n5. [c2:营养结构与能量流动] --(包括)--> [c6:生产者] (static, vertical)\n6. [c2:营养结构与能量流动] --(包括)--> [c7:消费者] (static, vertical)\n7. [c2:营养结构与能量流动] --(依赖于)--> [c8:分解者] (dynamic, vertical)\n8. [c2:营养结构与能量流动] --(通过)--> [c9:食物链] (dynamic, vertical)\n9. [c3:食物网的交织与稳定性] --(由交织形成)--> [c10:食物网] (dynamic, vertical)\n10. [c4:种群数量的相互制约] --(源于)--> [c11:捕食与被捕食关系] (dynamic, vertical)\n11. [c4:种群数量的相互制约] --(通过)--> [c12:负反馈调节] (dynamic, vertical)\n12. [c5:生态平衡的维持与破坏] --(依赖于)--> [c13:自我调节能力] (dynamic, vertical)\n13. [c5:生态平衡的维持与破坏] --(受干扰于)--> [c17:人类活动干扰] (dynamic, vertical)\n14. [c5:生态平衡的维持与破坏] --(表现为)--> [c18:生态平衡的动态性] (dynamic, vertical)\n15. [c9:食物链] --(例如)--> [c14:草→兔→鹰] (static, vertical)\n16. [c10:食物网] --(例如)--> [c15:草→鼠→蛇→鹰] (static, vertical)\n17. [c12:负反馈调节] --(例如)--> [c16:兔增多时草减少鹰增多] (static, vertical)\n18. [c9:食物链] --(构成)--> [c10:食物网] (dynamic, CROSS-LINK)\n19. [c11:捕食与被捕食关系] --(通过)--> [c12:负反馈调节] (dynamic, CROSS-LINK)\n20. [c12:负反馈调节] --(增强)--> [c13:自我调节能力] (dynamic, CROSS-LINK)",
+      "dom_audit": {
+        "zoom": 1.203,
+        "bboxWidthPx": 1840,
+        "bboxHeightPx": 717.5,
+        "aspectRatio": 2.56,
+        "minRenderedFontPx": 15.6,
+        "focusCenterOffsetFlowPx": -24.9,
+        "nodeCountDom": 38,
+        "edgeCountDom": 39,
+        "expectedEdgeCount": 39,
+        "outOfViewportNodes": [],
+        "clippedNodes": [],
+        "overlapCount": 0,
+        "overlaps": [],
+        "edgeNodePiercingCount": 0,
+        "edgeNodePiercings": [],
+        "edgeCrossingCount": 0,
+        "edgeCrossings": [],
+        "missingArrowCount": 0,
+        "missingArrowEdges": [],
+        "maxWidthUnderestPx": 0,
+        "maxWidthUnderestNode": null,
+        "maxHeightUnderestPx": 4.7,
+        "maxHeightUnderestNode": {
+          "id": "c2",
+          "text": "营养结构与能量流动",
+          "estH": 37.8,
+          "realH": 42.5
+        },
+        "guardPatchCount": 16,
+        "guardError": null
+      },
+      "png_path": "c:\\Users\\Administrator\\Desktop\\concept map\\eval_50_runs\\after_top3_content_fix\\03_sci_food_chain_ecosystem.png"
+    },
+    {
+      "index": 44,
+      "slug": "geo_atmospheric_circulation_climate",
+      "grade_expected": "高中",
+      "subject": "地理",
+      "focus_question": "气压带风带的季节移动与海陆热力性质差异如何共同塑造世界主要气候类型？",
+      "success": true,
+      "elapsed_s": 14.72,
+      "target_grade": "high",
+      "must_include_concepts": [
+        "气压带风带",
+        "季节移动",
+        "海陆热力性质差异",
+        "气候类型"
+      ],
+      "subject_artifacts_hint": "地中海气候（夏季受副热带高气压带控制炎热干燥、冬季受西风带控制温和多雨）与温带季风气候（冬季西北季风寒冷干燥、夏季东南季风高温多雨）的成因对比",
+      "critic_rounds_used": 0,
+      "fact_audit_ran": true,
+      "fact_audit_patch_count": 8,
+      "fact_audit_summary": "发现三圈环流与气压带风带因果倒置、地中海气候被误挂季风环流调节、海陆气压中心与季节移动关系倒置等硬伤",
+      "repair_summaries": [
+        "rephrase_edge(c2->c6: '驱动' -> '源于') (三圈环流是气压带风带的形成机制，气压带风带并非驱动三圈环流，改为溯因词避免因果倒置)",
+        "rephrase_edge(c2->c7: '产生' -> '随太阳直射点移动而') (气压带风带本身不产生季节移动，季节移动由太阳直射点移动引起，气压带风带随之移动，修正施动关系)",
+        "rephrase_edge(c10->c17: '例如' -> '例如') (地中海气候由副热带高气压带与西风带交替控制形成，属大气环流实例，保留但需与第18条区分)",
+        "delete_edge(c7--调节-->c17) (地中海气候受副热带高气压带与西风带季节移动控制，并非由季风环流调节，属幻觉交叉连接)",
+        "flip_edge(c8->c7 => c7--叠加于-->c8) (海陆气压中心是海陆热力性质差异叠加在气压带风带季节移动之上的结果，原方向倒置，翻转方向)",
+        "rephrase_edge(c4->c10: '取决于' -> '受控于') (气候类型受大气环流控制，改为溯因词更准确)",
+        "rephrase_edge(c5->c11: '取决于' -> '受控于') (气候分布与判读受纬度位置控制，改为溯因词更准确)",
+        "rephrase_edge(c5->c12: '取决于' -> '受控于') (气候分布与判读受海陆位置控制，改为溯因词更准确)"
+      ],
+      "is_valid": true,
+      "issues": [],
+      "metrics": {
+        "concept_count": 18,
+        "proposition_count": 19,
+        "hierarchy_depth": 4,
+        "mean_degree": 2.111,
+        "std_degree": 1.048,
+        "q3_degree": 3.0,
+        "max_degree": 4,
+        "cross_link_count": 2,
+        "dynamic_proposition_ratio": 1.0,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 19,
+        "hierarchy_score": 15,
+        "cross_link_score": 20,
+        "example_score": 2,
+        "total_score": 56
+      },
+      "concepts": [
+        {
+          "id": "c1",
+          "label": "气候形成机制",
+          "level": 0,
+          "branch_group": "root",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c2",
+          "label": "气压带风带",
+          "level": 1,
+          "branch_group": "planetary_wind_belts",
+          "node_type": "concept",
+          "variants": [
+            "全球气压带风带"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c3",
+          "label": "海陆热力性质差异",
+          "level": 1,
+          "branch_group": "land_sea_thermal",
+          "node_type": "concept",
+          "variants": [
+            "海陆比热容差异"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c4",
+          "label": "气候类型",
+          "level": 1,
+          "branch_group": "climate_mechanisms",
+          "node_type": "concept",
+          "variants": [
+            "主要气候类型"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c5",
+          "label": "气候分布与判读",
+          "level": 1,
+          "branch_group": "climate_distribution",
+          "node_type": "concept",
+          "variants": [
+            "气候类型分布规律"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c6",
+          "label": "三圈环流",
+          "level": 2,
+          "branch_group": "planetary_wind_belts",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c7",
+          "label": "季节移动",
+          "level": 2,
+          "branch_group": "planetary_wind_belts",
+          "node_type": "concept",
+          "variants": [
+            "气压带风带季节移动"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c8",
+          "label": "海陆气压中心",
+          "level": 2,
+          "branch_group": "land_sea_thermal",
+          "node_type": "concept",
+          "variants": [
+            "冬夏海陆气压中心"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c9",
+          "label": "季风环流",
+          "level": 2,
+          "branch_group": "land_sea_thermal",
+          "node_type": "concept",
+          "variants": [
+            "东亚季风",
+            "南亚季风"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c10",
+          "label": "大气环流",
+          "level": 2,
+          "branch_group": "climate_mechanisms",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c11",
+          "label": "纬度位置",
+          "level": 2,
+          "branch_group": "climate_distribution",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c12",
+          "label": "海陆位置",
+          "level": 2,
+          "branch_group": "climate_distribution",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c13",
+          "label": "副热带高气压带",
+          "level": 3,
+          "branch_group": "planetary_wind_belts",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c14",
+          "label": "西风带",
+          "level": 3,
+          "branch_group": "planetary_wind_belts",
+          "node_type": "concept",
+          "variants": [
+            "盛行西风带"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c15",
+          "label": "西北季风",
+          "level": 3,
+          "branch_group": "land_sea_thermal",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c16",
+          "label": "东南季风",
+          "level": 3,
+          "branch_group": "land_sea_thermal",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c17",
+          "label": "地中海气候",
+          "level": 3,
+          "branch_group": "climate_mechanisms",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c18",
+          "label": "温带季风气候",
+          "level": 3,
+          "branch_group": "climate_mechanisms",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        }
+      ],
+      "examples": [
+        "地中海气候",
+        "温带季风气候"
+      ],
+      "propositions_text": "1. [c1:气候形成机制] --(受控于)--> [c2:气压带风带] (dynamic, vertical)\n2. [c1:气候形成机制] --(受控于)--> [c3:海陆热力性质差异] (dynamic, vertical)\n3. [c1:气候形成机制] --(塑造)--> [c4:气候类型] (dynamic, vertical)\n4. [c1:气候形成机制] --(指导)--> [c5:气候分布与判读] (dynamic, vertical)\n5. [c2:气压带风带] --(源于)--> [c6:三圈环流] (dynamic, vertical)\n6. [c2:气压带风带] --(随太阳直射点移动而)--> [c7:季节移动] (dynamic, vertical)\n7. [c3:海陆热力性质差异] --(形成)--> [c8:海陆气压中心] (dynamic, vertical)\n8. [c3:海陆热力性质差异] --(驱动)--> [c9:季风环流] (dynamic, vertical)\n9. [c4:气候类型] --(受控于)--> [c10:大气环流] (dynamic, vertical)\n10. [c5:气候分布与判读] --(受控于)--> [c11:纬度位置] (dynamic, vertical)\n11. [c5:气候分布与判读] --(受控于)--> [c12:海陆位置] (dynamic, vertical)\n12. [c6:三圈环流] --(生成)--> [c13:副热带高气压带] (dynamic, vertical)\n13. [c6:三圈环流] --(生成)--> [c14:西风带] (dynamic, vertical)\n14. [c9:季风环流] --(生成)--> [c15:西北季风] (dynamic, vertical)\n15. [c9:季风环流] --(生成)--> [c16:东南季风] (dynamic, vertical)\n16. [c10:大气环流] --(例如)--> [c17:地中海气候] (dynamic, vertical)\n17. [c10:大气环流] --(例如)--> [c18:温带季风气候] (dynamic, vertical)\n18. [c7:季节移动] --(叠加于)--> [c8:海陆气压中心] (dynamic, CROSS-LINK)\n19. [c9:季风环流] --(塑造)--> [c18:温带季风气候] (dynamic, CROSS-LINK)",
+      "dom_audit": {
+        "zoom": 1.472,
+        "bboxWidthPx": 1802.3,
+        "bboxHeightPx": 908.3,
+        "aspectRatio": 1.98,
+        "minRenderedFontPx": 19.1,
+        "focusCenterOffsetFlowPx": 10.6,
+        "nodeCountDom": 33,
+        "edgeCountDom": 33,
+        "expectedEdgeCount": 33,
+        "outOfViewportNodes": [],
+        "clippedNodes": [],
+        "overlapCount": 0,
+        "overlaps": [],
+        "edgeNodePiercingCount": 0,
+        "edgeNodePiercings": [],
+        "edgeCrossingCount": 0,
+        "edgeCrossings": [],
+        "missingArrowCount": 0,
+        "missingArrowEdges": [],
+        "maxWidthUnderestPx": 0,
+        "maxWidthUnderestNode": null,
+        "maxHeightUnderestPx": 4.7,
+        "maxHeightUnderestNode": {
+          "id": "c6",
+          "text": "三圈环流",
+          "estH": 37.8,
+          "realH": 42.5
+        },
+        "guardPatchCount": 8,
+        "guardError": null
+      },
+      "png_path": "c:\\Users\\Administrator\\Desktop\\concept map\\eval_50_runs\\after_top3_content_fix\\44_geo_atmospheric_circulation_climate.png"
+    }
+  ]
+}

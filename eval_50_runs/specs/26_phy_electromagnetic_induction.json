@@ -1,0 +1,1796 @@
+{
+  "meta": {
+    "index": 26,
+    "grade": "高中",
+    "subject": "物理",
+    "slug": "phy_electromagnetic_induction",
+    "focus_question": "法拉第电磁感应定律与楞次定律如何共同决定感应电动势与感应电流的方向和大小？",
+    "elapsed_s": 18.94,
+    "success": true,
+    "warning": null,
+    "error": null
+  },
+  "pipeline": {
+    "critic_rounds_used": 1,
+    "stages_completed": [
+      "focus_analyzer",
+      "parking_lot",
+      "backbone",
+      "cross_links",
+      "critic_refine_r1",
+      "compile_layout"
+    ],
+    "repair_summaries": [
+      "将两条同层反向骨干边改为跨分支横向链（感应电动势→法拉第定律、右手定则→感应电流磁场），消除主干层级反转并保持网状交叉连接。"
+    ],
+    "focus_brief": {
+      "original_query": "法拉第电磁感应定律与楞次定律如何共同决定感应电动势与感应电流的方向和大小？",
+      "focus_question": "法拉第电磁感应定律与楞次定律如何共同决定感应电动势与感应电流的方向和大小？",
+      "root_concept": "电磁感应",
+      "branch_groups": [
+        "magnetic_flux_change",
+        "lenz_law_opposition",
+        "circuit_current_response",
+        "energy_conservation_unity"
+      ],
+      "language": "zh",
+      "domain": "物理学"
+    },
+    "validation": {
+      "is_valid": true,
+      "metrics": {
+        "concept_count": 17,
+        "proposition_count": 19,
+        "hierarchy_depth": 5,
+        "mean_degree": 2.235,
+        "std_degree": 1.262,
+        "q3_degree": 3.0,
+        "max_degree": 5,
+        "cross_link_count": 5,
+        "dynamic_proposition_ratio": 1.0,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 19,
+        "hierarchy_score": 20,
+        "cross_link_score": 50,
+        "example_score": 2,
+        "total_score": 91
+      },
+      "issues": []
+    },
+    "layout_summary": {
+      "canvas_width": 1349.9,
+      "canvas_height": 742.4,
+      "crossing_count": 0,
+      "branch_order": [
+        "magnetic_flux_change",
+        "circuit_current_response",
+        "lenz_law_opposition",
+        "energy_conservation_unity"
+      ]
+    },
+    "bipartite_summary": {
+      "concept_count": 17,
+      "linking_phrase_count": 16,
+      "edge_count": 35,
+      "cross_link_phrase_count": 5,
+      "example_count": 2,
+      "max_level": 4
+    },
+    "graph_ir": {
+      "root_concept_id": "c1",
+      "concepts": [
+        {
+          "id": "c1",
+          "label": "电磁感应",
+          "level": 0,
+          "branch_group": "root",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c2",
+          "label": "磁通量变化",
+          "level": 1,
+          "branch_group": "magnetic_flux_change",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c3",
+          "label": "法拉第定律",
+          "level": 1,
+          "branch_group": "magnetic_flux_change",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c4",
+          "label": "楞次定律",
+          "level": 1,
+          "branch_group": "lenz_law_opposition",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c5",
+          "label": "感应电动势",
+          "level": 1,
+          "branch_group": "circuit_current_response",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c6",
+          "label": "磁通量变化率",
+          "level": 2,
+          "branch_group": "magnetic_flux_change",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c7",
+          "label": "磁场变化",
+          "level": 3,
+          "branch_group": "magnetic_flux_change",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c8",
+          "label": "面积变化",
+          "level": 3,
+          "branch_group": "magnetic_flux_change",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c9",
+          "label": "夹角变化",
+          "level": 3,
+          "branch_group": "magnetic_flux_change",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c10",
+          "label": "阻碍磁通量变化",
+          "level": 2,
+          "branch_group": "lenz_law_opposition",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c11",
+          "label": "感应电流磁场",
+          "level": 3,
+          "branch_group": "lenz_law_opposition",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c12",
+          "label": "右手定则",
+          "level": 3,
+          "branch_group": "lenz_law_opposition",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c13",
+          "label": "感应电流",
+          "level": 2,
+          "branch_group": "circuit_current_response",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c14",
+          "label": "总电阻",
+          "level": 3,
+          "branch_group": "circuit_current_response",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c15",
+          "label": "能量守恒",
+          "level": 1,
+          "branch_group": "energy_conservation_unity",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c16",
+          "label": "涡流",
+          "level": 4,
+          "branch_group": "energy_conservation_unity",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c17",
+          "label": "电磁阻尼",
+          "level": 4,
+          "branch_group": "energy_conservation_unity",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        }
+      ],
+      "propositions": [
+        {
+          "id": null,
+          "from_concept": "c1",
+          "linking_phrase": "决定于",
+          "to_concept": "c2",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c2",
+          "linking_phrase": "定量描述为",
+          "to_concept": "c6",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c6",
+          "linking_phrase": "来源于",
+          "to_concept": "c7",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c6",
+          "linking_phrase": "来源于",
+          "to_concept": "c8",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c6",
+          "linking_phrase": "来源于",
+          "to_concept": "c9",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c1",
+          "linking_phrase": "定量表述为",
+          "to_concept": "c3",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c5",
+          "linking_phrase": "定量表述为",
+          "to_concept": "c3",
+          "proposition_type": "dynamic",
+          "is_cross_link": true,
+          "layout_hint": "horizontal_chain",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c1",
+          "linking_phrase": "方向受控于",
+          "to_concept": "c4",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c4",
+          "linking_phrase": "要求",
+          "to_concept": "c10",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c10",
+          "linking_phrase": "由",
+          "to_concept": "c11",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c12",
+          "linking_phrase": "判定",
+          "to_concept": "c11",
+          "proposition_type": "dynamic",
+          "is_cross_link": true,
+          "layout_hint": "horizontal_chain",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c5",
+          "linking_phrase": "驱动",
+          "to_concept": "c13",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c13",
+          "linking_phrase": "大小受限于",
+          "to_concept": "c14",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c1",
+          "linking_phrase": "统一于",
+          "to_concept": "c15",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c15",
+          "linking_phrase": "例如",
+          "to_concept": "c16",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c15",
+          "linking_phrase": "例如",
+          "to_concept": "c17",
+          "proposition_type": "dynamic",
+          "is_cross_link": false,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c6",
+          "linking_phrase": "共同决定",
+          "to_concept": "c5",
+          "proposition_type": "dynamic",
+          "is_cross_link": true,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c10",
+          "linking_phrase": "反向调节",
+          "to_concept": "c13",
+          "proposition_type": "dynamic",
+          "is_cross_link": true,
+          "layout_hint": "vertical",
+          "rationale": null
+        },
+        {
+          "id": null,
+          "from_concept": "c13",
+          "linking_phrase": "产生",
+          "to_concept": "c11",
+          "proposition_type": "dynamic",
+          "is_cross_link": true,
+          "layout_hint": "vertical",
+          "rationale": null
+        }
+      ]
+    }
+  },
+  "spec": {
+    "type": "concept_map",
+    "topic": "焦点问题：法拉第电磁感应定律与楞次定律如何共同决定感应电动势与感应电流的方向和大小？",
+    "focus_question": "法拉第电磁感应定律与楞次定律如何共同决定感应电动势与感应电流的方向和大小？",
+    "nodes": [
+      {
+        "id": "focus-question",
+        "type": "topic",
+        "text": "焦点问题：法拉第电磁感应定律与楞次定律如何共同决定感应电动势与感应电流的方向和大小？",
+        "position": {
+          "x": 699.0,
+          "y": 16.0
+        },
+        "style": {
+          "backgroundColor": "#f8fafc",
+          "borderColor": "#cbd5e1",
+          "borderWidth": 1,
+          "borderStyle": "solid",
+          "borderRadius": 6,
+          "nodeShape": "rounded",
+          "textColor": "#334155",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "focus_question",
+          "estimatedWidth": 417.8,
+          "estimatedHeight": 63.4
+        }
+      },
+      {
+        "id": "c1",
+        "type": "branch",
+        "text": "电磁感应",
+        "position": {
+          "x": 846.8,
+          "y": 113.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2.4,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 17,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "root",
+          "level": 0,
+          "branchGroup": "root",
+          "estimatedWidth": 122.2,
+          "estimatedHeight": 41.8
+        }
+      },
+      {
+        "id": "c2",
+        "type": "branch",
+        "text": "磁通量变化",
+        "position": {
+          "x": 354.7,
+          "y": 253.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "magnetic_flux_change",
+          "estimatedWidth": 126.0,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c3",
+        "type": "branch",
+        "text": "法拉第定律",
+        "position": {
+          "x": 829.5,
+          "y": 253.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "magnetic_flux_change",
+          "estimatedWidth": 126.0,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c4",
+        "type": "branch",
+        "text": "楞次定律",
+        "position": {
+          "x": 1019.5,
+          "y": 253.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "lenz_law_opposition",
+          "estimatedWidth": 109.2,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c5",
+        "type": "branch",
+        "text": "感应电动势",
+        "position": {
+          "x": 544.7,
+          "y": 253.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "circuit_current_response",
+          "estimatedWidth": 126.0,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c6",
+        "type": "branch",
+        "text": "磁通量变化率",
+        "position": {
+          "x": 343.6,
+          "y": 393.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "magnetic_flux_change",
+          "estimatedWidth": 142.8,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c7",
+        "type": "branch",
+        "text": "磁场变化",
+        "position": {
+          "x": 221.2,
+          "y": 533.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "magnetic_flux_change",
+          "estimatedWidth": 109.2,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c8",
+        "type": "branch",
+        "text": "面积变化",
+        "position": {
+          "x": 48.0,
+          "y": 533.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "magnetic_flux_change",
+          "estimatedWidth": 109.2,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c9",
+        "type": "branch",
+        "text": "夹角变化",
+        "position": {
+          "x": 394.4,
+          "y": 533.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "magnetic_flux_change",
+          "estimatedWidth": 109.2,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c10",
+        "type": "branch",
+        "text": "阻碍磁通量变化",
+        "position": {
+          "x": 1015.2,
+          "y": 393.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "lenz_law_opposition",
+          "estimatedWidth": 159.6,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c11",
+        "type": "branch",
+        "text": "感应电流磁场",
+        "position": {
+          "x": 948.3,
+          "y": 533.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "lenz_law_opposition",
+          "estimatedWidth": 142.8,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c12",
+        "type": "branch",
+        "text": "右手定则",
+        "position": {
+          "x": 724.0,
+          "y": 533.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "lenz_law_opposition",
+          "estimatedWidth": 109.2,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c13",
+        "type": "branch",
+        "text": "感应电流",
+        "position": {
+          "x": 745.2,
+          "y": 393.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "circuit_current_response",
+          "estimatedWidth": 109.2,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c14",
+        "type": "branch",
+        "text": "总电阻",
+        "position": {
+          "x": 567.6,
+          "y": 533.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "circuit_current_response",
+          "estimatedWidth": 92.4,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c15",
+        "type": "branch",
+        "text": "能量守恒",
+        "position": {
+          "x": 1192.7,
+          "y": 253.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "energy_conservation_unity",
+          "estimatedWidth": 109.2,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c16",
+        "type": "branch",
+        "text": "涡流",
+        "position": {
+          "x": 536.5,
+          "y": 673.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "example",
+          "level": 4,
+          "branchGroup": "energy_conservation_unity",
+          "estimatedWidth": 88.0,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "c17",
+        "type": "branch",
+        "text": "电磁阻尼",
+        "position": {
+          "x": 688.5,
+          "y": 673.4
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "example",
+          "level": 4,
+          "branchGroup": "energy_conservation_unity",
+          "estimatedWidth": 109.2,
+          "estimatedHeight": 37.0
+        }
+      },
+      {
+        "id": "lp-1",
+        "type": "linking_phrase",
+        "text": "决定于",
+        "position": {
+          "x": 629.9,
+          "y": 189.0
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 65.7,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-2",
+        "type": "linking_phrase",
+        "text": "定量描述为",
+        "position": {
+          "x": 368.9,
+          "y": 327.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 94.8,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-3",
+        "type": "linking_phrase",
+        "text": "来源于",
+        "position": {
+          "x": 249.7,
+          "y": 467.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 65.7,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-4",
+        "type": "linking_phrase",
+        "text": "定量表述为",
+        "position": {
+          "x": 852.8,
+          "y": 189.0
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 94.8,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-5",
+        "type": "linking_phrase",
+        "text": "定量表述为",
+        "position": {
+          "x": 702.7,
+          "y": 257.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 94.8,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-6",
+        "type": "linking_phrase",
+        "text": "方向受控于",
+        "position": {
+          "x": 958.1,
+          "y": 190.2
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 94.8,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-7",
+        "type": "linking_phrase",
+        "text": "要求",
+        "position": {
+          "x": 1059.0,
+          "y": 327.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 51.1,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-8",
+        "type": "linking_phrase",
+        "text": "由",
+        "position": {
+          "x": 1075.5,
+          "y": 467.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 44.0,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-9",
+        "type": "linking_phrase",
+        "text": "判定",
+        "position": {
+          "x": 865.2,
+          "y": 537.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 51.1,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-10",
+        "type": "linking_phrase",
+        "text": "驱动",
+        "position": {
+          "x": 678.2,
+          "y": 327.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 51.1,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-11",
+        "type": "linking_phrase",
+        "text": "大小受限于",
+        "position": {
+          "x": 659.4,
+          "y": 467.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 94.8,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-12",
+        "type": "linking_phrase",
+        "text": "统一于",
+        "position": {
+          "x": 1085.4,
+          "y": 205.5
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 65.7,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-13",
+        "type": "linking_phrase",
+        "text": "例如",
+        "position": {
+          "x": 1149.9,
+          "y": 537.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 51.1,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-14",
+        "type": "linking_phrase",
+        "text": "共同决定",
+        "position": {
+          "x": 482.8,
+          "y": 319.4
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 80.2,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-15",
+        "type": "linking_phrase",
+        "text": "反向调节",
+        "position": {
+          "x": 951.3,
+          "y": 467.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 80.2,
+          "estimatedHeight": 28.2
+        }
+      },
+      {
+        "id": "lp-16",
+        "type": "linking_phrase",
+        "text": "产生",
+        "position": {
+          "x": 884.2,
+          "y": 467.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 51.1,
+          "estimatedHeight": 28.2
+        }
+      }
+    ],
+    "connections": [
+      {
+        "id": "e-c1-lp-1",
+        "source": "c1",
+        "target": "lp-1",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-1-c2",
+        "source": "lp-1",
+        "target": "c2",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c2-lp-2",
+        "source": "c2",
+        "target": "lp-2",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-2-c6",
+        "source": "lp-2",
+        "target": "c6",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c6-lp-3",
+        "source": "c6",
+        "target": "lp-3",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-3-c7",
+        "source": "lp-3",
+        "target": "c7",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-3-c8",
+        "source": "lp-3",
+        "target": "c8",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-3-c9",
+        "source": "lp-3",
+        "target": "c9",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c1-lp-4",
+        "source": "c1",
+        "target": "lp-4",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-4-c3",
+        "source": "lp-4",
+        "target": "c3",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c5-lp-5",
+        "source": "c5",
+        "target": "lp-5",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "right",
+        "targetPosition": "left",
+        "sourceHandle": "source-right",
+        "targetHandle": "target-left"
+      },
+      {
+        "id": "e-lp-5-c3",
+        "source": "lp-5",
+        "target": "c3",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "right",
+        "targetPosition": "left",
+        "sourceHandle": "source-right",
+        "targetHandle": "target-left"
+      },
+      {
+        "id": "e-c1-lp-6",
+        "source": "c1",
+        "target": "lp-6",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-6-c4",
+        "source": "lp-6",
+        "target": "c4",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c4-lp-7",
+        "source": "c4",
+        "target": "lp-7",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-7-c10",
+        "source": "lp-7",
+        "target": "c10",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c10-lp-8",
+        "source": "c10",
+        "target": "lp-8",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-8-c11",
+        "source": "lp-8",
+        "target": "c11",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c12-lp-9",
+        "source": "c12",
+        "target": "lp-9",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "right",
+        "targetPosition": "left",
+        "sourceHandle": "source-right",
+        "targetHandle": "target-left"
+      },
+      {
+        "id": "e-lp-9-c11",
+        "source": "lp-9",
+        "target": "c11",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "right",
+        "targetPosition": "left",
+        "sourceHandle": "source-right",
+        "targetHandle": "target-left"
+      },
+      {
+        "id": "e-c5-lp-10",
+        "source": "c5",
+        "target": "lp-10",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-10-c13",
+        "source": "lp-10",
+        "target": "c13",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c13-lp-11",
+        "source": "c13",
+        "target": "lp-11",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-11-c14",
+        "source": "lp-11",
+        "target": "c14",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c1-lp-12",
+        "source": "c1",
+        "target": "lp-12",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-12-c15",
+        "source": "lp-12",
+        "target": "c15",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c15-lp-13",
+        "source": "c15",
+        "target": "lp-13",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "right",
+        "targetPosition": "top",
+        "sourceHandle": "source-right",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-13-c16",
+        "source": "lp-13",
+        "target": "c16",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "right",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-right"
+      },
+      {
+        "id": "e-lp-13-c17",
+        "source": "lp-13",
+        "target": "c17",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "right",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-right"
+      },
+      {
+        "id": "e-c6-lp-14",
+        "source": "c6",
+        "target": "lp-14",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "top",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-top",
+        "targetHandle": "target-bottom"
+      },
+      {
+        "id": "e-lp-14-c5",
+        "source": "lp-14",
+        "target": "c5",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "top",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-top",
+        "targetHandle": "target-bottom"
+      },
+      {
+        "id": "e-c10-lp-15",
+        "source": "c10",
+        "target": "lp-15",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "right",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-right"
+      },
+      {
+        "id": "e-lp-15-c13",
+        "source": "lp-15",
+        "target": "c13",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "left",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-left",
+        "targetHandle": "target-bottom"
+      },
+      {
+        "id": "e-c13-lp-16",
+        "source": "c13",
+        "target": "lp-16",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-16-c11",
+        "source": "lp-16",
+        "target": "c11",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      }
+    ],
+    "novak_meta": {
+      "schemaVersion": "1.0",
+      "domain": "物理学",
+      "branchOrder": [
+        "magnetic_flux_change",
+        "circuit_current_response",
+        "lenz_law_opposition",
+        "energy_conservation_unity"
+      ],
+      "crossingCount": 0,
+      "canvasSize": {
+        "width": 1349.9,
+        "height": 742.4
+      },
+      "parkingLot": [
+        "自感电动势",
+        "互感现象",
+        "动生电动势",
+        "感生电场",
+        "磁通量链"
+      ],
+      "isValid": true,
+      "metrics": {
+        "concept_count": 17,
+        "proposition_count": 19,
+        "hierarchy_depth": 5,
+        "mean_degree": 2.235,
+        "std_degree": 1.262,
+        "q3_degree": 3.0,
+        "max_degree": 5,
+        "cross_link_count": 5,
+        "dynamic_proposition_ratio": 1.0,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 19,
+        "hierarchy_score": 20,
+        "cross_link_score": 50,
+        "example_score": 2,
+        "total_score": 91
+      },
+      "criticRoundsUsed": 1,
+      "stagesCompleted": [
+        "focus_analyzer",
+        "parking_lot",
+        "backbone",
+        "cross_links",
+        "critic_refine_r1",
+        "compile_layout"
+      ],
+      "repairSummaries": [
+        "将两条同层反向骨干边改为跨分支横向链（感应电动势→法拉第定律、右手定则→感应电流磁场），消除主干层级反转并保持网状交叉连接。"
+      ],
+      "originalQuery": "法拉第电磁感应定律与楞次定律如何共同决定感应电动势与感应电流的方向和大小？"
+    }
+  }
+}

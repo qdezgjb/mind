@@ -28,6 +28,7 @@ from agents.novak_concept_map.prompts import (
     build_cross_links_prompt,
     build_focus_analyzer_prompt,
     build_parking_lot_prompt,
+    build_semantic_fact_audit_prompt,
     is_zh_language,
 )
 from agents.novak_concept_map.schema import (
@@ -39,8 +40,14 @@ from agents.novak_concept_map.schema import (
     NovakProposition,
     NovakValidationReport,
     PropositionKind,
+    SemanticAuditPatch,
+    TargetGradeKind,
 )
-from agents.novak_concept_map.validator import ValidatorConfig, validate_novak_graph
+from agents.novak_concept_map.validator import (
+    BANNED_LINKING_PHRASES,
+    ValidatorConfig,
+    validate_novak_graph,
+)
 from services.infrastructure.http.error_handler import (
     LLMAccessDeniedError,
     LLMContentFilterError,
@@ -70,11 +77,18 @@ PASSTHROUGH_LLM_ERRORS = (
 ACTIONABLE_WARNING_CODES: frozenset[str] = frozenset(
     {
         "TOO_FEW_CROSS_LINKS",
+        "TOO_MANY_CROSS_LINKS",
         "LOW_DYNAMIC_PROPOSITION_RATIO",
         "SHALLOW_HIERARCHY",
+        "OVERWIDE_ROW",
+        "EMPTY_TOP_BRANCH",
+        "BRANCH_IMBALANCE",
         "CONCEPT_COUNT_BELOW_TARGET",
         "LINKING_PHRASE_TOO_LONG",
         "HORIZONTAL_CHAIN_LEVEL_MISMATCH",
+        "MISSING_EXAMPLES",
+        "MISSING_FOCUS_KEY_CONCEPT",
+        "EXCESSIVE_ABSTRACT_JARGON",
     }
 )
 
@@ -98,11 +112,13 @@ class NovakPipelineConfig:
 
     max_critic_rounds: int = 2
     always_run_semantic_audit: bool = False
+    enable_fact_audit: bool = True
     max_json_retries_per_stage: int = 1
-    focus_max_tokens: int = 900
+    focus_max_tokens: int = 1000
     parking_lot_max_tokens: int = 2400
     backbone_max_tokens: int = 3000
     cross_links_max_tokens: int = 1500
+    fact_audit_max_tokens: int = 1000
     critic_max_tokens: int = 3800
     validator_config: ValidatorConfig = field(default_factory=ValidatorConfig)
     layout_config: LayoutConfig = field(default_factory=LayoutConfig)
@@ -152,18 +168,20 @@ async def _emit_stage_progress(
     if event_emit is None:
         return
     zh_messages = {
-        "focus_analyzer": "正在解析焦点问题与知识维度...",
+        "focus_analyzer": "正在解析焦点问题、学段与核心维度...",
         "parking_lot": "正在提炼核心概念池并划分层级...",
         "backbone": "正在构建自上而下的层级主干命题...",
         "cross_links": "正在挖掘跨分支深层交叉连接...",
+        "semantic_fact_audit": "正在进行学科事实与因果方向微审...",
         "critic_refine": "正在进行诺瓦克拓扑质检与定向优化...",
         "compile_layout": "正在折叠共享连接短语并计算零重叠排版...",
     }
     en_messages = {
-        "focus_analyzer": "Analyzing focus question and knowledge branches...",
+        "focus_analyzer": "Analyzing focus question, grade level, and knowledge branches...",
         "parking_lot": "Building and ranking the concept parking lot...",
         "backbone": "Constructing top-down hierarchical backbone propositions...",
         "cross_links": "Synthesizing cross-branch integrative cross-links...",
+        "semantic_fact_audit": "Running lightweight factual and causal-direction audit...",
         "critic_refine": "Running Novak topology audit and targeted refinement...",
         "compile_layout": "Folding shared linking phrases and computing layout...",
     }
@@ -250,6 +268,40 @@ def _clean_concept_label(raw_label: str) -> str:
     return cleaned
 
 
+def _coerce_target_grade(raw_value: Any) -> TargetGradeKind:
+    """Coerce Stage 1 target_grade string (English or Chinese) into TargetGradeKind."""
+    text = str(raw_value or "").strip().lower()
+    if text in ("primary", "elementary", "小学") or "小学" in text or "elementary" in text:
+        return "primary"
+    if text in ("middle", "junior", "初中") or "初中" in text or "middle" in text:
+        return "middle"
+    if text in ("high", "senior", "高中") or "高中" in text or "high" in text:
+        return "high"
+    if text in ("university", "college", "大学", "专业") or "大学" in text or "university" in text:
+        return "university"
+    return "general"
+
+
+def _parse_must_include_concepts(raw_terms: Any, *, max_items: int = 8) -> list[str]:
+    """Sanitize and deduplicate Stage 1 must-include core concepts."""
+    if not isinstance(raw_terms, list):
+        return []
+    result: list[str] = []
+    seen: set[str] = set()
+    for item in raw_terms:
+        cleaned = _clean_concept_label(str(item or ""))
+        if not cleaned or len(cleaned) > 20:
+            continue
+        norm = " ".join(cleaned.lower().split())
+        if norm in seen:
+            continue
+        seen.add(norm)
+        result.append(cleaned)
+        if len(result) >= max_items:
+            break
+    return result
+
+
 def _parse_focus_stage(
     data: dict[str, Any],
     *,
@@ -263,6 +315,9 @@ def _parse_focus_stage(
         fallback_root = "核心概念" if is_zh_language(language) else "Core Concept"
         root_concept = _clean_concept_label(user_prompt)[:16] or fallback_root
     domain = str(data.get("domain") or "").strip()
+    target_grade = _coerce_target_grade(data.get("target_grade"))
+    must_include_concepts = _parse_must_include_concepts(data.get("must_include_concepts"))
+    subject_artifacts_hint = " ".join(str(data.get("subject_artifacts_hint") or "").strip().split())[:240]
     resolved_lang = str(data.get("language") or language).strip().lower()
     if resolved_lang not in ("zh", "en"):
         resolved_lang = language
@@ -301,6 +356,9 @@ def _parse_focus_stage(
         branch_groups=[spec.group_id for spec in branch_specs],
         language=resolved_lang,
         domain=domain,
+        target_grade=target_grade,
+        must_include_concepts=must_include_concepts,
+        subject_artifacts_hint=subject_artifacts_hint,
     )
     return brief, branch_specs
 
@@ -515,6 +573,9 @@ def sanitize_graph_ir(
         focus_question=brief.focus_question,
         language=brief.language,
         domain=brief.domain,
+        target_grade=brief.target_grade,
+        must_include_concepts=list(brief.must_include_concepts),
+        subject_artifacts_hint=brief.subject_artifacts_hint,
         root_concept_id=root_id,
         branch_order=branch_order,
         concepts=concepts,
@@ -560,7 +621,9 @@ def _needs_critic_refinement(
     """Decide whether another Stage 5 critic refinement round is warranted."""
     if not report.is_valid:
         return True
-    if any(issue.code in ACTIONABLE_WARNING_CODES for issue in report.issues):
+    # Only run a soft-warning Critic rewrite on round 0; reserve round 1+ strictly for hard errors
+    # so balanced-tier generation never spends +10s chasing minor layout/warning nudges.
+    if round_index == 0 and any(issue.code in ACTIONABLE_WARNING_CODES for issue in report.issues):
         return True
     if always_run_semantic_audit and round_index == 0:
         return True
@@ -578,6 +641,260 @@ def _quality_rank_key(report: NovakValidationReport) -> tuple[int, int, int, int
         -error_count * 10 - warning_count,
         report.score.total_score,
     )
+
+
+def _parse_semantic_audit_patches(raw_patches: Any) -> list[SemanticAuditPatch]:
+    """Coerce Stage 5a raw patch dicts into validated SemanticAuditPatch instances."""
+    if not isinstance(raw_patches, list):
+        return []
+    parsed: list[SemanticAuditPatch] = []
+    for item in raw_patches:
+        if not isinstance(item, dict):
+            continue
+        raw_op = str(item.get("op") or "").strip().lower()
+        if raw_op not in ("rephrase_edge", "flip_edge", "delete_edge", "rename_concept"):
+            continue
+        edge_index: int | None = None
+        if item.get("edge_index") is not None:
+            try:
+                idx_val = int(item["edge_index"])
+                if idx_val >= 1:
+                    edge_index = idx_val
+            except (TypeError, ValueError):
+                edge_index = None
+        raw_prop_type = item.get("proposition_type")
+        prop_type: PropositionKind | None = (
+            _coerce_prop_type(raw_prop_type) if raw_prop_type is not None else None
+        )
+        raw_node_type = item.get("new_node_type")
+        node_type: ConceptNodeKind | None = (
+            _coerce_node_type(raw_node_type) if raw_node_type is not None else None
+        )
+        parsed.append(
+            SemanticAuditPatch(
+                op=raw_op,  # type: ignore[arg-type]
+                edge_index=edge_index,
+                from_concept=str(item["from_concept"]).strip() if item.get("from_concept") else None,
+                to_concept=str(item["to_concept"]).strip() if item.get("to_concept") else None,
+                new_from_concept=(
+                    str(item["new_from_concept"]).strip() if item.get("new_from_concept") else None
+                ),
+                new_linking_phrase=(
+                    str(item["new_linking_phrase"]).strip() if item.get("new_linking_phrase") else None
+                ),
+                proposition_type=prop_type,
+                concept_id=str(item["concept_id"]).strip() if item.get("concept_id") else None,
+                new_label=str(item["new_label"]).strip() if item.get("new_label") else None,
+                new_node_type=node_type,
+                reason=str(item.get("reason") or "").strip(),
+            )
+        )
+    return parsed
+
+
+def _build_concept_alias_map(concepts: list[NovakConcept]) -> dict[str, str]:
+    """Map concept ids, normalized labels, and variants to canonical concept ids."""
+    alias_to_id: dict[str, str] = {}
+    for concept in concepts:
+        alias_to_id[concept.id] = concept.id
+        alias_to_id[" ".join(concept.label.lower().split())] = concept.id
+        for variant in concept.variants:
+            alias_to_id[" ".join(variant.lower().split())] = concept.id
+    return alias_to_id
+
+
+def _locate_proposition_slot(
+    slotted_props: list[tuple[int, NovakProposition]],
+    patch: SemanticAuditPatch,
+    alias_to_id: dict[str, str],
+) -> int | None:
+    """Locate the live list position matching patch.edge_index (1-based) or (from, to)."""
+    src_id = _resolve_endpoint(patch.from_concept, alias_to_id) if patch.from_concept else ""
+    tgt_id = _resolve_endpoint(patch.to_concept, alias_to_id) if patch.to_concept else ""
+
+    if patch.edge_index is not None:
+        for pos, (orig_idx, prop) in enumerate(slotted_props):
+            if orig_idx == patch.edge_index:
+                if (not src_id or prop.from_concept == src_id) and (
+                    not tgt_id or prop.to_concept == tgt_id
+                ):
+                    return pos
+        # Fallback: edge_index matched even if LLM transposed/omitted ids
+        for pos, (orig_idx, _prop) in enumerate(slotted_props):
+            if orig_idx == patch.edge_index:
+                return pos
+
+    if src_id and tgt_id:
+        for pos, (_orig_idx, prop) in enumerate(slotted_props):
+            if prop.from_concept == src_id and prop.to_concept == tgt_id:
+                return pos
+    return None
+
+
+def _count_errors_and_actionable(report: NovakValidationReport) -> tuple[int, int]:
+    """Count hard errors and actionable warnings for atomic patch safety checks."""
+    errors = sum(1 for issue in report.issues if issue.severity == "error")
+    actionable = sum(
+        1
+        for issue in report.issues
+        if issue.severity == "warning" and issue.code in ACTIONABLE_WARNING_CODES
+    )
+    return errors, actionable
+
+
+def apply_semantic_audit_patches(
+    graph_ir: NovakGraphIR,
+    base_report: NovakValidationReport,
+    patches: list[SemanticAuditPatch],
+    *,
+    validator_config: ValidatorConfig,
+) -> tuple[NovakGraphIR, NovakValidationReport, list[str]]:
+    """
+    Apply Stage 5a atomic patches one by one with deterministic anti-regression rollback.
+
+    Each patch is validated immediately; any patch that introduces structural errors,
+    breaks Net topology, or adds actionable warnings is rolled back while preserving
+    all other safe patches.
+    """
+    if not patches:
+        return graph_ir, base_report, []
+
+    working_ir = graph_ir
+    working_report = base_report
+    slotted_props: list[tuple[int, NovakProposition]] = [
+        (idx, prop) for idx, prop in enumerate(graph_ir.propositions, start=1)
+    ]
+    applied_summaries: list[str] = []
+
+    for patch in patches:
+        alias_to_id = _build_concept_alias_map(working_ir.concepts)
+        concept_by_id = {c.id: c for c in working_ir.concepts}
+        candidate_concepts = list(working_ir.concepts)
+        candidate_slotted = list(slotted_props)
+        change_desc = ""
+
+        if patch.op == "rephrase_edge":
+            pos = _locate_proposition_slot(candidate_slotted, patch, alias_to_id)
+            new_phrase = " ".join((patch.new_linking_phrase or "").strip().split())
+            if pos is None or not new_phrase or new_phrase.lower() in BANNED_LINKING_PHRASES:
+                continue
+            orig_idx, old_prop = candidate_slotted[pos]
+            updates: dict[str, Any] = {"linking_phrase": new_phrase}
+            if patch.new_from_concept:
+                resolved_new_from = _resolve_endpoint(patch.new_from_concept, alias_to_id)
+                if resolved_new_from in concept_by_id and resolved_new_from != old_prop.to_concept:
+                    updates["from_concept"] = resolved_new_from
+            if patch.proposition_type is not None:
+                updates["proposition_type"] = patch.proposition_type
+            new_prop = old_prop.model_copy(update=updates)
+            candidate_slotted[pos] = (orig_idx, new_prop)
+            change_desc = (
+                f"rephrase_edge({new_prop.from_concept}->{new_prop.to_concept}: "
+                f"'{old_prop.linking_phrase}' -> '{new_phrase}')"
+            )
+
+        elif patch.op == "flip_edge":
+            pos = _locate_proposition_slot(candidate_slotted, patch, alias_to_id)
+            if pos is None:
+                continue
+            orig_idx, old_prop = candidate_slotted[pos]
+            src_node = concept_by_id.get(old_prop.from_concept)
+            tgt_node = concept_by_id.get(old_prop.to_concept)
+            if src_node is None or tgt_node is None:
+                continue
+            # Do not blindly flip a downward backbone edge into an upward backbone edge.
+            if not old_prop.is_cross_link and src_node.level < tgt_node.level:
+                continue
+            new_phrase = " ".join((patch.new_linking_phrase or old_prop.linking_phrase).strip().split())
+            if not new_phrase or new_phrase.lower() in BANNED_LINKING_PHRASES:
+                continue
+            updates = {
+                "from_concept": old_prop.to_concept,
+                "to_concept": old_prop.from_concept,
+                "linking_phrase": new_phrase,
+            }
+            if patch.proposition_type is not None:
+                updates["proposition_type"] = patch.proposition_type
+            new_prop = old_prop.model_copy(update=updates)
+            candidate_slotted[pos] = (orig_idx, new_prop)
+            change_desc = (
+                f"flip_edge({old_prop.from_concept}->{old_prop.to_concept} "
+                f"=> {new_prop.from_concept}--{new_phrase}-->{new_prop.to_concept})"
+            )
+
+        elif patch.op == "delete_edge":
+            pos = _locate_proposition_slot(candidate_slotted, patch, alias_to_id)
+            if pos is None:
+                continue
+            _orig_idx, old_prop = candidate_slotted[pos]
+            # Only permit deleting cross-links so backbone reachability is never broken.
+            if not old_prop.is_cross_link:
+                continue
+            candidate_slotted.pop(pos)
+            change_desc = (
+                f"delete_edge({old_prop.from_concept}--{old_prop.linking_phrase}-->{old_prop.to_concept})"
+            )
+
+        elif patch.op == "rename_concept":
+            cid = _resolve_endpoint(patch.concept_id, alias_to_id) if patch.concept_id else ""
+            if not cid or cid not in concept_by_id:
+                continue
+            old_concept = concept_by_id[cid]
+            new_label = _clean_concept_label(patch.new_label or old_concept.label)
+            if not new_label:
+                continue
+            norm_new = " ".join(new_label.lower().split())
+            if any(
+                c.id != cid and " ".join(c.label.lower().split()) == norm_new
+                for c in candidate_concepts
+            ):
+                continue
+            updates = {"label": new_label}
+            if patch.new_node_type is not None and old_concept.level > 0:
+                updates["node_type"] = patch.new_node_type
+            candidate_concepts = [
+                c.model_copy(update=updates) if c.id == cid else c
+                for c in candidate_concepts
+            ]
+            change_desc = f"rename_concept({cid}: '{old_concept.label}' -> '{new_label}')"
+
+        else:
+            continue
+
+        candidate_ir = working_ir.model_copy(
+            update={
+                "concepts": candidate_concepts,
+                "propositions": [prop for _, prop in candidate_slotted],
+            }
+        )
+        candidate_report = validate_novak_graph(candidate_ir, config=validator_config)
+
+        old_err, old_act = _count_errors_and_actionable(working_report)
+        new_err, new_act = _count_errors_and_actionable(candidate_report)
+        topology_regressed = (
+            working_report.metrics.topology_class == "Net"
+            and candidate_report.metrics.topology_class != "Net"
+        )
+        if new_err > old_err or new_act > old_act or topology_regressed:
+            logger.info(
+                "Rolling back unsafe Stage 5a patch %s (errors %d->%d, actionable %d->%d, topology %s->%s).",
+                change_desc,
+                old_err,
+                new_err,
+                old_act,
+                new_act,
+                working_report.metrics.topology_class,
+                candidate_report.metrics.topology_class,
+            )
+            continue
+
+        working_ir = candidate_ir
+        working_report = candidate_report
+        slotted_props = candidate_slotted
+        reason_suffix = f" ({patch.reason})" if patch.reason else ""
+        applied_summaries.append(f"{change_desc}{reason_suffix}")
+
+    return working_ir, working_report, applied_summaries
 
 
 async def run_novak_generation_pipeline(
@@ -790,6 +1107,58 @@ async def run_novak_generation_pipeline(
                 round_idx + 1,
             )
 
+    # Always-on lightweight Stage 5a: dedicated diff-only factual & causal audit.
+    # Runs even after Critic because full-JSON structural repairs often miss subtle
+    # 180-degree causal inversions or textbook misconceptions; adds only ~1.5-2.5s.
+    fact_audit_ran = False
+    fact_audit_patch_count = 0
+    fact_audit_summary = ""
+    if cfg.enable_fact_audit:
+        await _emit_stage_progress(
+            event_emit,
+            stage_key="semantic_fact_audit",
+            stage_index=5,
+            stage_total=stage_total,
+            topic=brief.focus_question,
+            language=brief.language,
+            model=model,
+        )
+        try:
+            audit_data = await _invoke_json_stage(
+                llm_caller,
+                LLMStageRequest(
+                    stage_name="semantic_fact_audit",
+                    prompt=build_semantic_fact_audit_prompt(best_ir),
+                    max_tokens=cfg.fact_audit_max_tokens,
+                    temperature=0.1,
+                ),
+                max_retries=cfg.max_json_retries_per_stage,
+                cancel_event=cancel_event,
+            )
+            fact_audit_ran = True
+            stages_completed.append("semantic_fact_audit")
+            fact_audit_summary = str(audit_data.get("audit_summary") or "").strip()
+            raw_patches = audit_data.get("patches")
+            parsed_patches = _parse_semantic_audit_patches(raw_patches)
+            if parsed_patches:
+                best_ir, best_report, applied = apply_semantic_audit_patches(
+                    best_ir,
+                    best_report,
+                    parsed_patches,
+                    validator_config=cfg.validator_config,
+                )
+                fact_audit_patch_count = len(applied)
+                repair_summaries.extend(applied)
+        except asyncio.CancelledError:
+            raise
+        except PASSTHROUGH_LLM_ERRORS:
+            raise
+        except Exception as exc:
+            logger.warning(
+                "Novak Stage 5a semantic_fact_audit failed (%s); retaining validated IR.",
+                exc,
+            )
+
     # Final deterministic compile: fold -> Sugiyama layout -> Canvas Spec + CXL
     await _emit_stage_progress(
         event_emit,
@@ -813,6 +1182,12 @@ async def run_novak_generation_pipeline(
     novak_meta["stagesCompleted"] = list(stages_completed)
     novak_meta["repairSummaries"] = list(repair_summaries)
     novak_meta["originalQuery"] = brief.original_query
+    novak_meta["targetGrade"] = brief.target_grade
+    novak_meta["mustIncludeConcepts"] = list(brief.must_include_concepts)
+    novak_meta["factAuditRan"] = fact_audit_ran
+    novak_meta["factAuditPatchCount"] = fact_audit_patch_count
+    if fact_audit_summary:
+        novak_meta["factAuditSummary"] = fact_audit_summary
 
     return NovakPipelineResult(
         focus_brief=brief,

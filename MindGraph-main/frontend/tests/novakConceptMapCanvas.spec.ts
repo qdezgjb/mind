@@ -586,4 +586,93 @@ describe('Novak bipartite concept map Vue Flow support', () => {
     if (!narrow1 || !narrow2) throw new Error('Expected spread segments')
     expect(Math.abs(narrow2.endX - narrow1.endX)).toBeGreaterThanOrEqual(15)
   })
+
+  it('centers focus-question over measured root and preserves obstacle-avoiding & bidirectional phrases', () => {
+    const nodes: DiagramNode[] = [
+      {
+        id: 'focus-question',
+        type: 'topic',
+        text: '焦点问题：一个很长的中小学重难点测试标题用来验证自动居中对齐效果？',
+        position: { x: 250, y: 16 },
+        data: { novakRole: 'focus_question', estimatedWidth: 360, estimatedHeight: 58 },
+      },
+      {
+        id: 'c1',
+        type: 'branch',
+        text: '核心概念',
+        position: { x: 380, y: 110 },
+        data: { novakRole: 'root', level: 0 },
+      },
+      {
+        id: 'c2',
+        type: 'branch',
+        text: '中层阻碍',
+        position: { x: 380, y: 250 },
+        data: { novakRole: 'concept', level: 1 },
+      },
+      {
+        id: 'c3',
+        type: 'branch',
+        text: '下层目标',
+        position: { x: 380, y: 390 },
+        data: { novakRole: 'concept', level: 2 },
+      },
+      {
+        id: 'lp-detour',
+        type: 'linking_phrase',
+        text: '绕行连接',
+        position: { x: 540, y: 255 },
+        data: { novakRole: 'linking_phrase' },
+      },
+      {
+        id: 'lp-fwd',
+        type: 'linking_phrase',
+        text: '调节',
+        position: { x: 330, y: 315 },
+        data: { novakRole: 'linking_phrase' },
+      },
+      {
+        id: 'lp-rev',
+        type: 'linking_phrase',
+        text: '反馈',
+        position: { x: 450, y: 315 },
+        data: { novakRole: 'linking_phrase' },
+      },
+    ]
+    const connections: Connection[] = [
+      { id: 'e1', source: 'c1', target: 'lp-detour' },
+      { id: 'e2', source: 'lp-detour', target: 'c3' },
+      { id: 'e3', source: 'c2', target: 'lp-fwd' },
+      { id: 'e4', source: 'lp-fwd', target: 'c3' },
+      { id: 'e5', source: 'c3', target: 'lp-rev' },
+      { id: 'e6', source: 'lp-rev', target: 'c2' },
+    ]
+    // Real measured focus banner is 610px wide (250px wider than backend estimate!).
+    const measuredDims = {
+      'focus-question': { width: 610, height: 64 },
+      c1: { width: 120, height: 42 },
+      c2: { width: 120, height: 40 },
+      c3: { width: 120, height: 40 },
+      'lp-detour': { width: 76, height: 26 },
+      'lp-fwd': { width: 48, height: 26 },
+      'lp-rev': { width: 48, height: 26 },
+    }
+    const patches = resolveNovakMeasuredOverlaps(nodes, measuredDims, connections)
+    const patchMap = new Map(patches.map((p) => [p.id, p]))
+
+    // Focus banner must be centered cleanly over root center (380 + 60 = 440 -> x = 440 - 305 = 135).
+    const fqPatch = patchMap.get('focus-question')
+    expect(fqPatch).toBeDefined()
+    expect(Math.abs((fqPatch?.x ?? 0) + 305 - 440)).toBeLessThan(1)
+    expect((fqPatch?.y ?? 0) + 64).toBeLessThanOrEqual(110 - 30)
+
+    // Bidirectional pair stays separated (not collapsed onto the same x).
+    const fwdX = patchMap.get('lp-fwd')?.x ?? 330
+    const revX = patchMap.get('lp-rev')?.x ?? 450
+    expect(Math.abs(revX - fwdX)).toBeGreaterThan(60)
+
+    // Detour phrase is NOT snapped back onto the straight vertical ray through c2!
+    const detourX = patchMap.get('lp-detour')?.x ?? 540
+    expect(detourX).toBeGreaterThan(500)
+  })
 })

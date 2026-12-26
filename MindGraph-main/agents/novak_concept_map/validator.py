@@ -27,6 +27,55 @@ from agents.novak_concept_map.schema import (
 
 _SENTENCE_PUNCT_RE = re.compile(r"[。！？?!；;]|(?<!\d)\.(?!\d)(?=\s|$)")
 _CJK_CHAR_RE = re.compile(r"[\u4e00-\u9fff\u3400-\u4dbf]")
+_COMPACT_STRIP_RE = re.compile(r"[\s《》〈〉「」『』“”\"'‘’()（）\[\]【】,，、。：:·\-—]+")
+
+_EXAMPLE_PHRASE_EXACT: frozenset[str] = frozenset(
+    {
+        "例如",
+        "如",
+        "比如",
+        "举例",
+        "实例",
+        "示例",
+        "典型例证",
+        "典型例子",
+        "e.g.",
+        "e.g",
+        "eg",
+        "for example",
+        "such as",
+    }
+)
+_PLACEHOLDER_EXAMPLE_ZH_SUFFIX_RE = re.compile(
+    r"(?:实例|示例|案例|案例分析|例题|例句|例句对比|事例|举例|样题|应用题|模型求解|建模求解|"
+    r"对比示例|辨析实例|示意图|对比图|分布图|结构图|流程图|总反应式|反应式)$"
+)
+_PLACEHOLDER_EXAMPLE_ZH_PREFIX_RE = re.compile(
+    r"^(?:具体|典型|常见|实际|若干|一般)(?:案例|实例|示例|事例|事件|例句|场景|情境|矛盾|应用|问题|题型)"
+)
+_PLACEHOLDER_EXAMPLE_EN_RE = re.compile(
+    r"(?:\b(?:example|examples|case study|instance|sample|illustration)\s*\d*$|"
+    r"^(?:typical|specific|concrete|real[- ]world|common)\s+(?:example|case|instance|sentence|scenario)s?\b)",
+    re.IGNORECASE,
+)
+_PLACEHOLDER_EXEMPT_LABELS: frozenset[str] = frozenset({"具体问题具体分析"})
+
+_ABSTRACT_JARGON_TOKENS: tuple[str, ...] = (
+    "体系",
+    "机制",
+    "整合",
+    "建构",
+    "框架",
+    "耦合",
+    "闭环",
+    "维度",
+    "范式",
+    "视角",
+    "互构",
+    "位阶",
+    "同源性",
+    "冗余路径",
+)
 
 BANNED_LINKING_PHRASES: frozenset[str] = frozenset(
     {
@@ -65,12 +114,46 @@ class ValidatorConfig:
     max_phrase_latin_words: int = 7
     min_hierarchy_depth: int = 3
     min_cross_links: int = 1
+    max_cross_links_recommended: int = 4
+    max_concepts_per_level: int = 8
+    max_single_branch_share: float = 0.65
     min_dynamic_ratio: float = 0.40
+    min_examples_recommended: int = 1
+    max_jargon_primary: int = 0
+    max_jargon_middle: int = 2
+    max_jargon_high: int = 3
 
 
 def _normalize_key(text: str) -> str:
     """Case-folded whitespace-collapsed comparison key."""
     return " ".join(text.strip().lower().split())
+
+
+def _normalize_compact(text: str) -> str:
+    """Punctuation-and-space stripped lowercase key for fuzzy term coverage checks."""
+    return _COMPACT_STRIP_RE.sub("", text.strip().lower())
+
+
+def _is_example_linking_phrase(phrase: str) -> bool:
+    """Return True when a linking phrase introduces concrete examples."""
+    norm = _normalize_key(phrase)
+    if norm in _EXAMPLE_PHRASE_EXACT:
+        return True
+    return norm.startswith(("例如", "比如", "e.g.", "for example", "such as"))
+
+
+def _is_placeholder_example_label(label: str) -> bool:
+    """Detect meta-placeholder example labels such as 'AA判定实例' or '典型例句对比'."""
+    cleaned = " ".join(label.strip().split())
+    if not cleaned or cleaned in _PLACEHOLDER_EXEMPT_LABELS:
+        return False
+    if _PLACEHOLDER_EXAMPLE_ZH_SUFFIX_RE.search(cleaned):
+        return True
+    if _PLACEHOLDER_EXAMPLE_ZH_PREFIX_RE.search(cleaned):
+        return True
+    if _PLACEHOLDER_EXAMPLE_EN_RE.search(cleaned):
+        return True
+    return False
 
 
 def _is_cjk_dominant(text: str) -> bool:
@@ -460,12 +543,19 @@ def validate_novak_graph(
 
     undirected = networkx.Graph()
     backbone_dag = networkx.DiGraph()
+    full_directed = networkx.DiGraph()
     for concept_id in concept_map:
         undirected.add_node(concept_id)
         backbone_dag.add_node(concept_id)
+        full_directed.add_node(concept_id)
 
+    chain_nodes: set[str] = set()
     for prop in valid_propositions:
         undirected.add_edge(prop.from_concept, prop.to_concept)
+        full_directed.add_edge(prop.from_concept, prop.to_concept)
+        if prop.layout_hint == "horizontal_chain":
+            chain_nodes.add(prop.from_concept)
+            chain_nodes.add(prop.to_concept)
         if not prop.is_cross_link:
             backbone_dag.add_edge(prop.from_concept, prop.to_concept)
 
@@ -487,6 +577,84 @@ def validate_novak_graph(
                 target_ids=cycle_nodes,
             )
         )
+
+    # Directed reachability from root: every concept must be reachable downward from the
+    # Level-0 root (prevents floating Level-1 subtrees detached from root like #49).
+    root_id = graph_ir.resolved_root_id()
+    if root_id and root_id in full_directed and len(concept_map) >= 2:
+        reachable = networkx.descendants(full_directed, root_id) | {root_id}
+        unreachable = sorted(cid for cid in concept_map if cid not in reachable)
+        if unreachable:
+            issues.append(
+                ValidationIssue(
+                    code="UNREACHABLE_FROM_ROOT",
+                    severity="error",
+                    message=(
+                        f"Concept(s) {', '.join(unreachable)} cannot be reached from root '{root_id}' "
+                        "along directed edges; connect top-level branch heads directly from root."
+                    ),
+                    target_ids=unreachable,
+                )
+            )
+
+    # Structural morphology guards: empty top-level stubs, overwide pancake rows, branch hoarding.
+    lvl1_concepts = [c for c in concept_map.values() if c.level == 1]
+    if len(concept_map) >= 10 and len(lvl1_concepts) >= 3:
+        empty_lvl1 = [
+            c.id
+            for c in lvl1_concepts
+            if c.id not in chain_nodes and full_directed.out_degree(c.id) == 0
+        ]
+        if empty_lvl1:
+            issues.append(
+                ValidationIssue(
+                    code="EMPTY_TOP_BRANCH",
+                    severity="warning",
+                    message=(
+                        f"Level-1 branch concept(s) {', '.join(empty_lvl1)} have no outgoing subordinate "
+                        "concepts; expand each top branch downward or merge empty stubs."
+                    ),
+                    target_ids=empty_lvl1,
+                )
+            )
+
+    level_buckets: dict[int, list[str]] = {}
+    branch_buckets: dict[str, list[str]] = {}
+    for c in concept_map.values():
+        level_buckets.setdefault(c.level, []).append(c.id)
+        if c.level > 0 and c.branch_group and c.branch_group != "root":
+            branch_buckets.setdefault(c.branch_group, []).append(c.id)
+
+    for lvl, cids in sorted(level_buckets.items()):
+        if lvl >= 1 and len(cids) > cfg.max_concepts_per_level:
+            issues.append(
+                ValidationIssue(
+                    code="OVERWIDE_ROW",
+                    severity="warning",
+                    message=(
+                        f"Level {lvl} crowds {len(cids)} concepts onto one horizontal row "
+                        f"(recommended <= {cfg.max_concepts_per_level}); redistribute into levels "
+                        f"{lvl} and {lvl + 1} for a balanced Novak pyramid."
+                    ),
+                    target_ids=cids,
+                )
+            )
+
+    non_root_count = max(1, len(concept_map) - 1)
+    if len(concept_map) >= 12 and len(branch_buckets) >= 3:
+        dominant_group, dominant_ids = max(branch_buckets.items(), key=lambda kv: len(kv[1]))
+        if len(dominant_ids) / non_root_count > cfg.max_single_branch_share:
+            issues.append(
+                ValidationIssue(
+                    code="BRANCH_IMBALANCE",
+                    severity="warning",
+                    message=(
+                        f"Branch '{dominant_group}' holds {len(dominant_ids)}/{non_root_count} non-root "
+                        "concepts; rebalance subordinate concepts across top branches."
+                    ),
+                    target_ids=dominant_ids,
+                )
+            )
 
     distinct_levels = {concept.level for concept in concept_map.values()}
     hierarchy_depth = len(distinct_levels)
@@ -529,6 +697,17 @@ def validate_novak_graph(
                 ),
             )
         )
+    elif cross_link_count > cfg.max_cross_links_recommended:
+        issues.append(
+            ValidationIssue(
+                code="TOO_MANY_CROSS_LINKS",
+                severity="warning",
+                message=(
+                    f"Found {cross_link_count} cross-links (recommended <= {cfg.max_cross_links_recommended}); "
+                    "keep only the 2-4 highest-value cross-branch links to prevent tangled crossings."
+                ),
+            )
+        )
 
     if valid_propositions and dynamic_ratio < cfg.min_dynamic_ratio:
         issues.append(
@@ -543,9 +722,119 @@ def validate_novak_graph(
         )
 
     example_count = sum(1 for concept in concept_map.values() if concept.node_type == "example")
+    example_target_ids: set[str] = {
+        concept.id for concept in concept_map.values() if concept.node_type == "example"
+    }
+    has_example_edge = False
+    for prop in valid_propositions:
+        if _is_example_linking_phrase(prop.linking_phrase):
+            has_example_edge = True
+            example_target_ids.add(prop.to_concept)
+
+    # Guard 1: Ban meta-placeholder example labels ("AA判定实例", "典型例句对比", etc.).
+    placeholder_ids: list[str] = []
+    placeholder_labels: list[str] = []
+    for cid in sorted(example_target_ids):
+        concept = concept_map.get(cid)
+        if concept is not None and _is_placeholder_example_label(concept.label):
+            placeholder_ids.append(cid)
+            placeholder_labels.append(f"{cid}='{concept.label}'")
+    if placeholder_ids:
+        issues.append(
+            ValidationIssue(
+                code="PLACEHOLDER_EXAMPLE",
+                severity="error",
+                message=(
+                    f"Meta-placeholder example label(s) detected: {', '.join(placeholder_labels)}; "
+                    "replace each with a real, concrete subject-specific example (formula, object, "
+                    "real English phrase/sentence, historical event, or textbook specimen)."
+                ),
+                target_ids=placeholder_ids,
+            )
+        )
+
+    # Guard 2: Encourage at least one concrete example on full-sized maps.
+    if (
+        len(concept_map) >= cfg.min_concepts_recommended
+        and cfg.min_examples_recommended > 0
+        and example_count == 0
+        and not has_example_edge
+    ):
+        issues.append(
+            ValidationIssue(
+                code="MISSING_EXAMPLES",
+                severity="warning",
+                message=(
+                    "Concept map has 0 concrete example nodes; add 1-2 real, grade-appropriate "
+                    "examples (node_type='example') linked via '例如'/'e.g.'."
+                ),
+            )
+        )
+
+    # Guard 3: Ensure focus-question / curriculum core concepts extracted by Stage 1 are retained.
+    if graph_ir.must_include_concepts and concept_map:
+        normalized_haystack = [
+            _normalize_compact(text)
+            for concept in concept_map.values()
+            for text in (concept.label, *concept.variants)
+            if text
+        ]
+        missing_terms: list[str] = []
+        for raw_term in graph_ir.must_include_concepts:
+            term = raw_term.strip()
+            compact_term = _normalize_compact(term)
+            if not compact_term:
+                continue
+            if len(compact_term) == 1 and _is_cjk_dominant(compact_term):
+                continue
+            if not any(compact_term in hay for hay in normalized_haystack):
+                missing_terms.append(term)
+        if missing_terms:
+            issues.append(
+                ValidationIssue(
+                    code="MISSING_FOCUS_KEY_CONCEPT",
+                    severity="warning",
+                    message=(
+                        f"Required focus-question/curriculum concept(s) omitted or over-abstracted: "
+                        f"{', '.join(missing_terms)}; restore them explicitly as concept nodes."
+                    ),
+                )
+            )
+
+    # Guard 4: Limit abstract academic meta-jargon wrappers in K-12 maps (exempting focus words).
+    if graph_ir.target_grade in ("primary", "middle", "high") and concept_map:
+        grade_limit_map = {
+            "primary": cfg.max_jargon_primary,
+            "middle": cfg.max_jargon_middle,
+            "high": cfg.max_jargon_high,
+        }
+        allowed_jargon = grade_limit_map[graph_ir.target_grade]
+        focus_text = graph_ir.focus_question or ""
+        active_tokens = [tok for tok in _ABSTRACT_JARGON_TOKENS if tok not in focus_text]
+        jargon_hits: list[tuple[str, str]] = []
+        for concept in concept_map.values():
+            if any(tok in concept.label for tok in active_tokens):
+                jargon_hits.append((concept.id, concept.label))
+        if len(jargon_hits) > allowed_jargon:
+            sample_labels = ", ".join(f"{cid}='{lbl}'" for cid, lbl in jargon_hits[:6])
+            issues.append(
+                ValidationIssue(
+                    code="EXCESSIVE_ABSTRACT_JARGON",
+                    severity="warning",
+                    message=(
+                        f"Found {len(jargon_hits)} abstract academic-jargon concept(s) for grade "
+                        f"'{graph_ir.target_grade}' (limit <= {allowed_jargon}): {sample_labels}; "
+                        "replace abstract wrappers (体系/机制/框架/整合/耦合/维度) with plain textbook terms."
+                    ),
+                    target_ids=[cid for cid, _ in jargon_hits],
+                )
+            )
+
     proposition_score = len(valid_propositions)
     hierarchy_score = max(0, hierarchy_depth - 1) * 5
-    cross_link_score = cross_link_count * 10
+    # Cap cross-link points at max_cross_links_recommended (default 4 -> 40 pts) so
+    # excessive spiderweb cross-links cannot inflate Novak score over clean layouts.
+    cross_link_score = min(cross_link_count, cfg.max_cross_links_recommended) * 10
     example_score = example_count
     total_score = proposition_score + hierarchy_score + cross_link_score + example_score
 

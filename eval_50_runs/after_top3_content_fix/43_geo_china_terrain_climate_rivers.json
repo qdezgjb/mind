@@ -1,0 +1,1761 @@
+{
+  "index": 43,
+  "slug": "geo_china_terrain_climate_rivers",
+  "grade_expected": "初中",
+  "subject": "地理",
+  "focus_question": "中国的三大阶梯地形、季风气候与主要外流河内流河分布之间有何相互影响？",
+  "success": true,
+  "elapsed_s": 32.81,
+  "target_grade": "middle",
+  "must_include_concepts": [
+    "三大阶梯",
+    "季风气候",
+    "外流河",
+    "内流河",
+    "地形",
+    "降水"
+  ],
+  "subject_artifacts_hint": "融入中国地势三级阶梯分界线（昆仑山—祁连山—横断山、大兴安岭—太行山—巫山—雪峰山）、季风区与非季风区分界线及主要外流河（长江、黄河、珠江）与内流河（塔里木河）的具体名称与流向。",
+  "critic_rounds_used": 2,
+  "fact_audit_ran": false,
+  "fact_audit_patch_count": 0,
+  "fact_audit_summary": "",
+  "repair_summaries": [
+    "将超长概念c14缩短为\"季风区与非季风区分界线\"，把倒置骨干边c6→c11改为\"取决于\"以符合地形决定地势的因果方向，并保持3条交叉连接与全部核心概念原词。",
+    "修正了c6与c11之间方向颠倒的骨干边（改为地形决定地势西高东低），缩短了c17概念标签，保持3条交叉连接与全部核心概念原词，其余正确结构稳定保留。"
+  ],
+  "is_valid": false,
+  "issues": [
+    {
+      "code": "BACKBONE_LEVEL_REVERSAL",
+      "severity": "error",
+      "message": "Backbone proposition prop-11 ('地势西高东低' L2 -> '地形' L2) must point strictly downward or be marked is_cross_link=True / layout_hint='horizontal_chain'."
+    }
+  ],
+  "metrics": {
+    "concept_count": 18,
+    "proposition_count": 21,
+    "hierarchy_depth": 5,
+    "mean_degree": 2.333,
+    "std_degree": 0.816,
+    "q3_degree": 3.0,
+    "max_degree": 4,
+    "cross_link_count": 4,
+    "dynamic_proposition_ratio": 0.524,
+    "topology_class": "Net"
+  },
+  "score": {
+    "proposition_score": 21,
+    "hierarchy_score": 20,
+    "cross_link_score": 40,
+    "example_score": 2,
+    "total_score": 83
+  },
+  "concepts": [
+    {
+      "id": "c1",
+      "label": "中国自然地理格局",
+      "level": 0,
+      "branch_group": "root",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c2",
+      "label": "三大阶梯",
+      "level": 1,
+      "branch_group": "terrain_step",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c3",
+      "label": "季风气候",
+      "level": 1,
+      "branch_group": "monsoon_climate",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c4",
+      "label": "外流河",
+      "level": 1,
+      "branch_group": "river_distribution",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c5",
+      "label": "内流河",
+      "level": 1,
+      "branch_group": "river_distribution",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c6",
+      "label": "地势西高东低",
+      "level": 2,
+      "branch_group": "terrain_step",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c7",
+      "label": "阶梯分界线",
+      "level": 2,
+      "branch_group": "terrain_step",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c8",
+      "label": "季风区与非季风区",
+      "level": 2,
+      "branch_group": "monsoon_climate",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c9",
+      "label": "降水",
+      "level": 2,
+      "branch_group": "monsoon_climate",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c10",
+      "label": "外流区与内流区",
+      "level": 2,
+      "branch_group": "river_distribution",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c11",
+      "label": "地形",
+      "level": 2,
+      "branch_group": "interaction_mechanism",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c12",
+      "label": "昆仑山—祁连山—横断山",
+      "level": 3,
+      "branch_group": "terrain_step",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c13",
+      "label": "大兴安岭—太行山—巫山—雪峰山",
+      "level": 3,
+      "branch_group": "terrain_step",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c14",
+      "label": "季风区与非季风区分界线",
+      "level": 3,
+      "branch_group": "monsoon_climate",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c15",
+      "label": "长江、黄河、珠江",
+      "level": 3,
+      "branch_group": "river_distribution",
+      "node_type": "example",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c16",
+      "label": "塔里木河",
+      "level": 3,
+      "branch_group": "river_distribution",
+      "node_type": "example",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c17",
+      "label": "阶梯地势对季风与降水的控制",
+      "level": 3,
+      "branch_group": "interaction_mechanism",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c18",
+      "label": "降水对河流类型与流量的决定",
+      "level": 4,
+      "branch_group": "interaction_mechanism",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    }
+  ],
+  "examples": [
+    "长江、黄河、珠江",
+    "塔里木河"
+  ],
+  "propositions_text": "1. [c1:中国自然地理格局] --(呈现为)--> [c2:三大阶梯] (static, vertical)\n2. [c1:中国自然地理格局] --(受控于)--> [c3:季风气候] (dynamic, vertical)\n3. [c1:中国自然地理格局] --(发育出)--> [c4:外流河] (dynamic, vertical)\n4. [c1:中国自然地理格局] --(发育出)--> [c5:内流河] (dynamic, vertical)\n5. [c2:三大阶梯] --(表现为)--> [c6:地势西高东低] (static, vertical)\n6. [c2:三大阶梯] --(由界线划分)--> [c7:阶梯分界线] (dynamic, vertical)\n7. [c3:季风气候] --(划分为)--> [c8:季风区与非季风区] (static, vertical)\n8. [c3:季风气候] --(带来)--> [c9:降水] (dynamic, vertical)\n9. [c4:外流河] --(分布于)--> [c10:外流区与内流区] (static, vertical)\n10. [c5:内流河] --(分布于)--> [c10:外流区与内流区] (static, vertical)\n11. [c6:地势西高东低] --(取决于)--> [c11:地形] (dynamic, vertical)\n12. [c7:阶梯分界线] --(例如)--> [c12:昆仑山—祁连山—横断山] (static, vertical)\n13. [c7:阶梯分界线] --(例如)--> [c13:大兴安岭—太行山—巫山—雪峰山] (static, vertical)\n14. [c8:季风区与非季风区] --(以界线划分)--> [c14:季风区与非季风区分界线] (dynamic, vertical)\n15. [c4:外流河] --(例如)--> [c15:长江、黄河、珠江] (static, vertical)\n16. [c5:内流河] --(例如)--> [c16:塔里木河] (static, vertical)\n17. [c11:地形] --(调控)--> [c17:阶梯地势对季风与降水的控制] (dynamic, vertical)\n18. [c9:降水] --(决定)--> [c18:降水对河流类型与流量的决定] (dynamic, vertical)\n19. [c17:阶梯地势对季风与降水的控制] --(调控)--> [c9:降水] (dynamic, CROSS-LINK)\n20. [c18:降水对河流类型与流量的决定] --(决定)--> [c10:外流区与内流区] (dynamic, CROSS-LINK)\n21. [c13:大兴安岭—太行山—巫山—雪峰山] --(构成)--> [c14:季风区与非季风区分界线] (static, CROSS-LINK)",
+  "spec": {
+    "type": "concept_map",
+    "topic": "焦点问题：中国的三大阶梯地形、季风气候与主要外流河内流河分布之间有何相互影响？",
+    "focus_question": "中国的三大阶梯地形、季风气候与主要外流河内流河分布之间有何相互影响？",
+    "nodes": [
+      {
+        "id": "focus-question",
+        "type": "topic",
+        "text": "焦点问题：中国的三大阶梯地形、季风气候与主要外流河内流河分布之间有何相互影响？",
+        "position": {
+          "x": 670.2,
+          "y": 16.0
+        },
+        "style": {
+          "backgroundColor": "#f8fafc",
+          "borderColor": "#cbd5e1",
+          "borderWidth": 1,
+          "borderStyle": "solid",
+          "borderRadius": 6,
+          "nodeShape": "rounded",
+          "textColor": "#334155",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "focus_question",
+          "estimatedWidth": 640.0,
+          "estimatedHeight": 66.6
+        }
+      },
+      {
+        "id": "c1",
+        "type": "branch",
+        "text": "中国自然地理格局",
+        "position": {
+          "x": 888.3,
+          "y": 116.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2.4,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 17,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "root",
+          "level": 0,
+          "branchGroup": "root",
+          "estimatedWidth": 203.8,
+          "estimatedHeight": 42.6
+        }
+      },
+      {
+        "id": "c2",
+        "type": "branch",
+        "text": "三大阶梯",
+        "position": {
+          "x": 475.5,
+          "y": 274.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "terrain_step",
+          "estimatedWidth": 111.6,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c3",
+        "type": "branch",
+        "text": "季风气候",
+        "position": {
+          "x": 844.1,
+          "y": 274.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "monsoon_climate",
+          "estimatedWidth": 111.6,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c4",
+        "type": "branch",
+        "text": "外流河",
+        "position": {
+          "x": 1151.7,
+          "y": 274.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "river_distribution",
+          "estimatedWidth": 94.2,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c5",
+        "type": "branch",
+        "text": "内流河",
+        "position": {
+          "x": 1283.9,
+          "y": 274.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "river_distribution",
+          "estimatedWidth": 94.2,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c6",
+        "type": "branch",
+        "text": "地势西高东低",
+        "position": {
+          "x": 440.9,
+          "y": 432.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "terrain_step",
+          "estimatedWidth": 146.4,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c7",
+        "type": "branch",
+        "text": "阶梯分界线",
+        "position": {
+          "x": 273.9,
+          "y": 432.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "terrain_step",
+          "estimatedWidth": 129.0,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c8",
+        "type": "branch",
+        "text": "季风区与非季风区",
+        "position": {
+          "x": 751.3,
+          "y": 432.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "monsoon_climate",
+          "estimatedWidth": 181.2,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c9",
+        "type": "branch",
+        "text": "降水",
+        "position": {
+          "x": 970.5,
+          "y": 432.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "monsoon_climate",
+          "estimatedWidth": 88.0,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c10",
+        "type": "branch",
+        "text": "外流区与内流区",
+        "position": {
+          "x": 1315.7,
+          "y": 432.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "river_distribution",
+          "estimatedWidth": 163.8,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c11",
+        "type": "branch",
+        "text": "地形",
+        "position": {
+          "x": 625.3,
+          "y": 432.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "interaction_mechanism",
+          "estimatedWidth": 88.0,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c12",
+        "type": "branch",
+        "text": "昆仑山—祁连山—横断山",
+        "position": {
+          "x": 48.0,
+          "y": 590.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "terrain_step",
+          "estimatedWidth": 217.2,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c13",
+        "type": "branch",
+        "text": "大兴安岭—太行山—巫山—雪峰山",
+        "position": {
+          "x": 303.2,
+          "y": 590.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "terrain_step",
+          "estimatedWidth": 278.7,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c14",
+        "type": "branch",
+        "text": "季风区与非季风区分界线",
+        "position": {
+          "x": 619.9,
+          "y": 590.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "monsoon_climate",
+          "estimatedWidth": 233.4,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c15",
+        "type": "branch",
+        "text": "长江、黄河、珠江",
+        "position": {
+          "x": 1096.5,
+          "y": 432.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "example",
+          "level": 2,
+          "branchGroup": "river_distribution",
+          "estimatedWidth": 181.2,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c16",
+        "type": "branch",
+        "text": "塔里木河",
+        "position": {
+          "x": 1517.5,
+          "y": 432.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "example",
+          "level": 2,
+          "branchGroup": "river_distribution",
+          "estimatedWidth": 111.6,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c17",
+        "type": "branch",
+        "text": "阶梯地势对季风与降水的控制",
+        "position": {
+          "x": 891.3,
+          "y": 590.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "interaction_mechanism",
+          "estimatedWidth": 268.2,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c18",
+        "type": "branch",
+        "text": "降水对河流类型与流量的决定",
+        "position": {
+          "x": 1197.5,
+          "y": 590.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "interaction_mechanism",
+          "estimatedWidth": 268.2,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "lp-1",
+        "type": "linking_phrase",
+        "text": "呈现为",
+        "position": {
+          "x": 725.2,
+          "y": 200.3
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 71.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-2",
+        "type": "linking_phrase",
+        "text": "受控于",
+        "position": {
+          "x": 909.5,
+          "y": 200.3
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 71.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-3",
+        "type": "linking_phrase",
+        "text": "发育出",
+        "position": {
+          "x": 1137.7,
+          "y": 201.5
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 71.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-4",
+        "type": "linking_phrase",
+        "text": "表现为",
+        "position": {
+          "x": 520.4,
+          "y": 357.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 71.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-5",
+        "type": "linking_phrase",
+        "text": "由界线划分",
+        "position": {
+          "x": 384.1,
+          "y": 357.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 101.4,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-6",
+        "type": "linking_phrase",
+        "text": "划分为",
+        "position": {
+          "x": 835.3,
+          "y": 357.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 71.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-7",
+        "type": "linking_phrase",
+        "text": "带来",
+        "position": {
+          "x": 929.1,
+          "y": 357.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-8",
+        "type": "linking_phrase",
+        "text": "分布于",
+        "position": {
+          "x": 1264.4,
+          "y": 357.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 71.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-9",
+        "type": "linking_phrase",
+        "text": "取决于",
+        "position": {
+          "x": 546.9,
+          "y": 515.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 71.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-10",
+        "type": "linking_phrase",
+        "text": "例如",
+        "position": {
+          "x": 275.2,
+          "y": 515.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-11",
+        "type": "linking_phrase",
+        "text": "例如",
+        "position": {
+          "x": 1164.9,
+          "y": 357.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-12",
+        "type": "linking_phrase",
+        "text": "例如",
+        "position": {
+          "x": 1424.1,
+          "y": 357.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-13",
+        "type": "linking_phrase",
+        "text": "以界线划分",
+        "position": {
+          "x": 738.6,
+          "y": 515.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 101.4,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-14",
+        "type": "linking_phrase",
+        "text": "调控",
+        "position": {
+          "x": 874.7,
+          "y": 515.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-15",
+        "type": "linking_phrase",
+        "text": "决定",
+        "position": {
+          "x": 1145.0,
+          "y": 515.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-16",
+        "type": "linking_phrase",
+        "text": "调控",
+        "position": {
+          "x": 991.9,
+          "y": 515.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-17",
+        "type": "linking_phrase",
+        "text": "决定",
+        "position": {
+          "x": 1336.5,
+          "y": 515.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-18",
+        "type": "linking_phrase",
+        "text": "构成",
+        "position": {
+          "x": 561.5,
+          "y": 657.0
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": true,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      }
+    ],
+    "connections": [
+      {
+        "id": "e-c1-lp-1",
+        "source": "c1",
+        "target": "lp-1",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-1-c2",
+        "source": "lp-1",
+        "target": "c2",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c1-lp-2",
+        "source": "c1",
+        "target": "lp-2",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-2-c3",
+        "source": "lp-2",
+        "target": "c3",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c1-lp-3",
+        "source": "c1",
+        "target": "lp-3",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-3-c4",
+        "source": "lp-3",
+        "target": "c4",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-3-c5",
+        "source": "lp-3",
+        "target": "c5",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c2-lp-4",
+        "source": "c2",
+        "target": "lp-4",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-4-c6",
+        "source": "lp-4",
+        "target": "c6",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c2-lp-5",
+        "source": "c2",
+        "target": "lp-5",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-5-c7",
+        "source": "lp-5",
+        "target": "c7",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c3-lp-6",
+        "source": "c3",
+        "target": "lp-6",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-6-c8",
+        "source": "lp-6",
+        "target": "c8",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c3-lp-7",
+        "source": "c3",
+        "target": "lp-7",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-7-c9",
+        "source": "lp-7",
+        "target": "c9",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c4-lp-8",
+        "source": "c4",
+        "target": "lp-8",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c5-lp-8",
+        "source": "c5",
+        "target": "lp-8",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-8-c10",
+        "source": "lp-8",
+        "target": "c10",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c6-lp-9",
+        "source": "c6",
+        "target": "lp-9",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "left",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-left"
+      },
+      {
+        "id": "e-lp-9-c11",
+        "source": "lp-9",
+        "target": "c11",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "right",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-right",
+        "targetHandle": "target-bottom"
+      },
+      {
+        "id": "e-c7-lp-10",
+        "source": "c7",
+        "target": "lp-10",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-10-c12",
+        "source": "lp-10",
+        "target": "c12",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-10-c13",
+        "source": "lp-10",
+        "target": "c13",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c4-lp-11",
+        "source": "c4",
+        "target": "lp-11",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-11-c15",
+        "source": "lp-11",
+        "target": "c15",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c5-lp-12",
+        "source": "c5",
+        "target": "lp-12",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-12-c16",
+        "source": "lp-12",
+        "target": "c16",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c8-lp-13",
+        "source": "c8",
+        "target": "lp-13",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-13-c14",
+        "source": "lp-13",
+        "target": "c14",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c11-lp-14",
+        "source": "c11",
+        "target": "lp-14",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-14-c17",
+        "source": "lp-14",
+        "target": "c17",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c9-lp-15",
+        "source": "c9",
+        "target": "lp-15",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-15-c18",
+        "source": "lp-15",
+        "target": "c18",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c17-lp-16",
+        "source": "c17",
+        "target": "lp-16",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "top",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-top",
+        "targetHandle": "target-bottom"
+      },
+      {
+        "id": "e-lp-16-c9",
+        "source": "lp-16",
+        "target": "c9",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "top",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-top",
+        "targetHandle": "target-bottom"
+      },
+      {
+        "id": "e-c18-lp-17",
+        "source": "c18",
+        "target": "lp-17",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "top",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-top",
+        "targetHandle": "target-bottom"
+      },
+      {
+        "id": "e-lp-17-c10",
+        "source": "lp-17",
+        "target": "c10",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "top",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-top",
+        "targetHandle": "target-bottom"
+      },
+      {
+        "id": "e-c13-lp-18",
+        "source": "c13",
+        "target": "lp-18",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "left",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-left"
+      },
+      {
+        "id": "e-lp-18-c14",
+        "source": "lp-18",
+        "target": "c14",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "right",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-right",
+        "targetHandle": "target-bottom"
+      }
+    ],
+    "novak_meta": {
+      "schemaVersion": "1.0",
+      "domain": "地理",
+      "branchOrder": [
+        "terrain_step",
+        "monsoon_climate",
+        "interaction_mechanism",
+        "river_distribution"
+      ],
+      "crossingCount": 1,
+      "canvasSize": {
+        "width": 1677.1,
+        "height": 719.8
+      },
+      "parkingLot": [
+        "秦岭—淮河线",
+        "河流汛期",
+        "含沙量",
+        "水能资源",
+        "海陆位置"
+      ],
+      "isValid": false,
+      "metrics": {
+        "concept_count": 18,
+        "proposition_count": 21,
+        "hierarchy_depth": 5,
+        "mean_degree": 2.333,
+        "std_degree": 0.816,
+        "q3_degree": 3.0,
+        "max_degree": 4,
+        "cross_link_count": 4,
+        "dynamic_proposition_ratio": 0.524,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 21,
+        "hierarchy_score": 20,
+        "cross_link_score": 40,
+        "example_score": 2,
+        "total_score": 83
+      },
+      "criticRoundsUsed": 2,
+      "stagesCompleted": [
+        "focus_analyzer",
+        "parking_lot",
+        "backbone",
+        "cross_links",
+        "critic_refine_r1",
+        "critic_refine_r2",
+        "compile_layout"
+      ],
+      "repairSummaries": [
+        "将超长概念c14缩短为\"季风区与非季风区分界线\"，把倒置骨干边c6→c11改为\"取决于\"以符合地形决定地势的因果方向，并保持3条交叉连接与全部核心概念原词。",
+        "修正了c6与c11之间方向颠倒的骨干边（改为地形决定地势西高东低），缩短了c17概念标签，保持3条交叉连接与全部核心概念原词，其余正确结构稳定保留。"
+      ],
+      "originalQuery": "中国的三大阶梯地形、季风气候与主要外流河内流河分布之间有何相互影响？",
+      "targetGrade": "middle",
+      "mustIncludeConcepts": [
+        "三大阶梯",
+        "季风气候",
+        "外流河",
+        "内流河",
+        "地形",
+        "降水"
+      ],
+      "factAuditRan": false,
+      "factAuditPatchCount": 0
+    }
+  },
+  "dom_audit": {
+    "zoom": 1.175,
+    "bboxWidthPx": 1840,
+    "bboxHeightPx": 783.4,
+    "aspectRatio": 2.35,
+    "minRenderedFontPx": 15.3,
+    "focusCenterOffsetFlowPx": 13.4,
+    "nodeCountDom": 37,
+    "edgeCountDom": 39,
+    "expectedEdgeCount": 39,
+    "outOfViewportNodes": [],
+    "clippedNodes": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "edgeNodePiercingCount": 0,
+    "edgeNodePiercings": [],
+    "edgeCrossingCount": 1,
+    "edgeCrossings": [
+      {
+        "e1": "c8->lp-13",
+        "e2": "c11->lp-14"
+      }
+    ],
+    "missingArrowCount": 0,
+    "missingArrowEdges": [],
+    "maxWidthUnderestPx": 0,
+    "maxWidthUnderestNode": null,
+    "maxHeightUnderestPx": 4.7,
+    "maxHeightUnderestNode": {
+      "id": "c6",
+      "text": "地势西高东低",
+      "estH": 37.8,
+      "realH": 42.5
+    },
+    "guardPatchCount": 14,
+    "guardError": null
+  },
+  "png_path": "c:\\Users\\Administrator\\Desktop\\concept map\\eval_50_runs\\after_top3_content_fix\\43_geo_china_terrain_climate_rivers.png"
+}

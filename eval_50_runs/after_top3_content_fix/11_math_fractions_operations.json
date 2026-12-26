@@ -1,0 +1,1575 @@
+{
+  "index": 11,
+  "slug": "math_fractions_operations",
+  "grade_expected": "小学",
+  "subject": "数学",
+  "focus_question": "分数的意义、基本性质与通分约分如何支撑分数的四则运算？",
+  "success": true,
+  "elapsed_s": 23.33,
+  "target_grade": "primary",
+  "must_include_concepts": [
+    "分数的意义",
+    "分数的基本性质",
+    "通分",
+    "约分",
+    "分数四则运算"
+  ],
+  "subject_artifacts_hint": "融入分数意义的具体情境（如平均分、单位\"1\"）、基本性质的等式变形（如 2/3=4/6）、通分约分的算式示例及四则运算的算理与算法对照。",
+  "critic_rounds_used": 1,
+  "fact_audit_ran": false,
+  "fact_audit_patch_count": 0,
+  "fact_audit_summary": "",
+  "repair_summaries": [
+    "将c6到c15的模糊连接词\"联系\"改为\"推广为\"，使c15从根节点c1有向可达并消除孤立分量，同时保留3条交叉连接与全部核心概念原词。"
+  ],
+  "is_valid": true,
+  "issues": [],
+  "metrics": {
+    "concept_count": 18,
+    "proposition_count": 20,
+    "hierarchy_depth": 4,
+    "mean_degree": 2.222,
+    "std_degree": 1.548,
+    "q3_degree": 3.0,
+    "max_degree": 6,
+    "cross_link_count": 3,
+    "dynamic_proposition_ratio": 0.85,
+    "topology_class": "Net"
+  },
+  "score": {
+    "proposition_score": 20,
+    "hierarchy_score": 15,
+    "cross_link_score": 30,
+    "example_score": 3,
+    "total_score": 68
+  },
+  "concepts": [
+    {
+      "id": "c1",
+      "label": "分数运算",
+      "level": 0,
+      "branch_group": "root",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c2",
+      "label": "分数的意义",
+      "level": 1,
+      "branch_group": "meaning_and_property",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c3",
+      "label": "分数的基本性质",
+      "level": 1,
+      "branch_group": "meaning_and_property",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c4",
+      "label": "约分",
+      "level": 1,
+      "branch_group": "reduction_and_common_denominator",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c5",
+      "label": "通分",
+      "level": 1,
+      "branch_group": "reduction_and_common_denominator",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c6",
+      "label": "分数四则运算",
+      "level": 1,
+      "branch_group": "arithmetic_operations",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c7",
+      "label": "分数与除法关系",
+      "level": 2,
+      "branch_group": "meaning_and_property",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c8",
+      "label": "等价分数变形",
+      "level": 2,
+      "branch_group": "meaning_and_property",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c9",
+      "label": "最简分数",
+      "level": 2,
+      "branch_group": "reduction_and_common_denominator",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c10",
+      "label": "公因数与公倍数",
+      "level": 2,
+      "branch_group": "reduction_and_common_denominator",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c11",
+      "label": "同分母分数加减",
+      "level": 2,
+      "branch_group": "arithmetic_operations",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c12",
+      "label": "异分母分数加减",
+      "level": 2,
+      "branch_group": "arithmetic_operations",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c13",
+      "label": "分数乘除法",
+      "level": 2,
+      "branch_group": "arithmetic_operations",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c14",
+      "label": "分数实际问题",
+      "level": 3,
+      "branch_group": "application_and_connection",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c15",
+      "label": "分数与整数运算联系",
+      "level": 3,
+      "branch_group": "application_and_connection",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c16",
+      "label": "1/2+1/3=5/6",
+      "level": 3,
+      "branch_group": "arithmetic_operations",
+      "node_type": "example",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c17",
+      "label": "2/3=4/6",
+      "level": 3,
+      "branch_group": "meaning_and_property",
+      "node_type": "example",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c18",
+      "label": "6/8约分为3/4",
+      "level": 3,
+      "branch_group": "reduction_and_common_denominator",
+      "node_type": "example",
+      "variants": [],
+      "source_evidence": null
+    }
+  ],
+  "examples": [
+    "1/2+1/3=5/6",
+    "2/3=4/6",
+    "6/8约分为3/4"
+  ],
+  "propositions_text": "1. [c1:分数运算] --(依赖于)--> [c2:分数的意义] (dynamic, vertical)\n2. [c1:分数运算] --(依赖于)--> [c3:分数的基本性质] (dynamic, vertical)\n3. [c1:分数运算] --(依赖于)--> [c4:约分] (dynamic, vertical)\n4. [c1:分数运算] --(依赖于)--> [c5:通分] (dynamic, vertical)\n5. [c1:分数运算] --(依赖于)--> [c6:分数四则运算] (dynamic, vertical)\n6. [c2:分数的意义] --(转化为)--> [c7:分数与除法关系] (dynamic, vertical)\n7. [c3:分数的基本性质] --(生成)--> [c8:等价分数变形] (dynamic, vertical)\n8. [c4:约分] --(生成)--> [c9:最简分数] (dynamic, vertical)\n9. [c5:通分] --(依赖于)--> [c10:公因数与公倍数] (dynamic, vertical)\n10. [c6:分数四则运算] --(生成)--> [c11:同分母分数加减] (dynamic, vertical)\n11. [c6:分数四则运算] --(生成)--> [c12:异分母分数加减] (dynamic, vertical)\n12. [c6:分数四则运算] --(生成)--> [c13:分数乘除法] (dynamic, vertical)\n13. [c8:等价分数变形] --(例如)--> [c17:2/3=4/6] (static, vertical)\n14. [c9:最简分数] --(例如)--> [c18:6/8约分为3/4] (static, vertical)\n15. [c12:异分母分数加减] --(例如)--> [c16:1/2+1/3=5/6] (static, vertical)\n16. [c6:分数四则运算] --(应用于)--> [c14:分数实际问题] (dynamic, vertical)\n17. [c6:分数四则运算] --(推广为)--> [c15:分数与整数运算联系] (dynamic, vertical)\n18. [c3:分数的基本性质] --(提供依据给)--> [c5:通分] (dynamic, CROSS-LINK)\n19. [c3:分数的基本性质] --(提供依据给)--> [c4:约分] (dynamic, CROSS-LINK)\n20. [c5:通分] --(提供条件给)--> [c12:异分母分数加减] (dynamic, CROSS-LINK)",
+  "spec": {
+    "type": "concept_map",
+    "topic": "焦点问题：分数的意义、基本性质与通分约分如何支撑分数的四则运算？",
+    "focus_question": "分数的意义、基本性质与通分约分如何支撑分数的四则运算？",
+    "nodes": [
+      {
+        "id": "focus-question",
+        "type": "topic",
+        "text": "焦点问题：分数的意义、基本性质与通分约分如何支撑分数的四则运算？",
+        "position": {
+          "x": 243.9,
+          "y": 16.0
+        },
+        "style": {
+          "backgroundColor": "#f8fafc",
+          "borderColor": "#cbd5e1",
+          "borderWidth": 1,
+          "borderStyle": "solid",
+          "borderRadius": 6,
+          "nodeShape": "rounded",
+          "textColor": "#334155",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "focus_question",
+          "estimatedWidth": 612.8,
+          "estimatedHeight": 45.8
+        }
+      },
+      {
+        "id": "c1",
+        "type": "branch",
+        "text": "分数运算",
+        "position": {
+          "x": 487.9,
+          "y": 95.8
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2.4,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 17,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "root",
+          "level": 0,
+          "branchGroup": "root",
+          "estimatedWidth": 124.9,
+          "estimatedHeight": 42.6
+        }
+      },
+      {
+        "id": "c2",
+        "type": "branch",
+        "text": "分数的意义",
+        "position": {
+          "x": 65.4,
+          "y": 281.8
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "meaning_and_property",
+          "estimatedWidth": 129.0,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c3",
+        "type": "branch",
+        "text": "分数的基本性质",
+        "position": {
+          "x": 233.1,
+          "y": 281.8
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "meaning_and_property",
+          "estimatedWidth": 163.8,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c4",
+        "type": "branch",
+        "text": "约分",
+        "position": {
+          "x": 430.0,
+          "y": 281.8
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "reduction_and_common_denominator",
+          "estimatedWidth": 88.0,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c5",
+        "type": "branch",
+        "text": "通分",
+        "position": {
+          "x": 694.6,
+          "y": 281.8
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "reduction_and_common_denominator",
+          "estimatedWidth": 88.0,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c6",
+        "type": "branch",
+        "text": "分数四则运算",
+        "position": {
+          "x": 1020.9,
+          "y": 281.8
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "arithmetic_operations",
+          "estimatedWidth": 146.4,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c7",
+        "type": "branch",
+        "text": "分数与除法关系",
+        "position": {
+          "x": 48.0,
+          "y": 439.8
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "meaning_and_property",
+          "estimatedWidth": 163.8,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c8",
+        "type": "branch",
+        "text": "等价分数变形",
+        "position": {
+          "x": 241.8,
+          "y": 439.8
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "meaning_and_property",
+          "estimatedWidth": 146.4,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c9",
+        "type": "branch",
+        "text": "最简分数",
+        "position": {
+          "x": 418.2,
+          "y": 439.8
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "reduction_and_common_denominator",
+          "estimatedWidth": 111.6,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c10",
+        "type": "branch",
+        "text": "公因数与公倍数",
+        "position": {
+          "x": 559.8,
+          "y": 439.8
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "reduction_and_common_denominator",
+          "estimatedWidth": 163.8,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c11",
+        "type": "branch",
+        "text": "同分母分数加减",
+        "position": {
+          "x": 959.4,
+          "y": 439.8
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "arithmetic_operations",
+          "estimatedWidth": 163.8,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c12",
+        "type": "branch",
+        "text": "异分母分数加减",
+        "position": {
+          "x": 753.6,
+          "y": 439.8
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "arithmetic_operations",
+          "estimatedWidth": 163.8,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c13",
+        "type": "branch",
+        "text": "分数乘除法",
+        "position": {
+          "x": 873.9,
+          "y": 525.8
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "arithmetic_operations",
+          "estimatedWidth": 129.0,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c14",
+        "type": "branch",
+        "text": "分数实际问题",
+        "position": {
+          "x": 1153.2,
+          "y": 439.8
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "application_and_connection",
+          "estimatedWidth": 146.4,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c15",
+        "type": "branch",
+        "text": "分数与整数运算联系",
+        "position": {
+          "x": 1329.6,
+          "y": 439.8
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "application_and_connection",
+          "estimatedWidth": 198.6,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c16",
+        "type": "branch",
+        "text": "1/2+1/3=5/6",
+        "position": {
+          "x": 684.1,
+          "y": 683.8
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "example",
+          "level": 3,
+          "branchGroup": "arithmetic_operations",
+          "estimatedWidth": 144.3,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c17",
+        "type": "branch",
+        "text": "2/3=4/6",
+        "position": {
+          "x": 182.2,
+          "y": 683.8
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "example",
+          "level": 3,
+          "branchGroup": "meaning_and_property",
+          "estimatedWidth": 107.1,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c18",
+        "type": "branch",
+        "text": "6/8约分为3/4",
+        "position": {
+          "x": 319.8,
+          "y": 683.8
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "example",
+          "level": 3,
+          "branchGroup": "reduction_and_common_denominator",
+          "estimatedWidth": 150.0,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "lp-1",
+        "type": "linking_phrase",
+        "text": "依赖于",
+        "position": {
+          "x": 514.7,
+          "y": 174.6
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 71.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-2",
+        "type": "linking_phrase",
+        "text": "依赖于",
+        "position": {
+          "x": 654.5,
+          "y": 364.3
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 71.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-3",
+        "type": "linking_phrase",
+        "text": "转化为",
+        "position": {
+          "x": 94.3,
+          "y": 364.3
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 71.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-4",
+        "type": "linking_phrase",
+        "text": "生成",
+        "position": {
+          "x": 286.9,
+          "y": 364.3
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-5",
+        "type": "linking_phrase",
+        "text": "生成",
+        "position": {
+          "x": 445.9,
+          "y": 364.3
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-6",
+        "type": "linking_phrase",
+        "text": "生成",
+        "position": {
+          "x": 910.3,
+          "y": 364.3
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-7",
+        "type": "linking_phrase",
+        "text": "例如",
+        "position": {
+          "x": 247.3,
+          "y": 565.3
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-8",
+        "type": "linking_phrase",
+        "text": "例如",
+        "position": {
+          "x": 406.3,
+          "y": 565.3
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-9",
+        "type": "linking_phrase",
+        "text": "例如",
+        "position": {
+          "x": 767.8,
+          "y": 565.3
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-10",
+        "type": "linking_phrase",
+        "text": "应用于",
+        "position": {
+          "x": 1124.7,
+          "y": 364.3
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 71.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-11",
+        "type": "linking_phrase",
+        "text": "推广为",
+        "position": {
+          "x": 1225.9,
+          "y": 364.3
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 71.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-12",
+        "type": "linking_phrase",
+        "text": "提供依据给",
+        "position": {
+          "x": 522.6,
+          "y": 364.3
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 101.4,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-13",
+        "type": "linking_phrase",
+        "text": "提供条件给",
+        "position": {
+          "x": 742.2,
+          "y": 373.8
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 101.4,
+          "estimatedHeight": 30.8
+        }
+      }
+    ],
+    "connections": [
+      {
+        "id": "e-c1-lp-1",
+        "source": "c1",
+        "target": "lp-1",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-1-c2",
+        "source": "lp-1",
+        "target": "c2",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-1-c3",
+        "source": "lp-1",
+        "target": "c3",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-1-c4",
+        "source": "lp-1",
+        "target": "c4",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-1-c5",
+        "source": "lp-1",
+        "target": "c5",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-1-c6",
+        "source": "lp-1",
+        "target": "c6",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c5-lp-2",
+        "source": "c5",
+        "target": "lp-2",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-2-c10",
+        "source": "lp-2",
+        "target": "c10",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c2-lp-3",
+        "source": "c2",
+        "target": "lp-3",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-3-c7",
+        "source": "lp-3",
+        "target": "c7",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c3-lp-4",
+        "source": "c3",
+        "target": "lp-4",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-4-c8",
+        "source": "lp-4",
+        "target": "c8",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c4-lp-5",
+        "source": "c4",
+        "target": "lp-5",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-5-c9",
+        "source": "lp-5",
+        "target": "c9",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c6-lp-6",
+        "source": "c6",
+        "target": "lp-6",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-6-c11",
+        "source": "lp-6",
+        "target": "c11",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-6-c12",
+        "source": "lp-6",
+        "target": "c12",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-6-c13",
+        "source": "lp-6",
+        "target": "c13",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c8-lp-7",
+        "source": "c8",
+        "target": "lp-7",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-7-c17",
+        "source": "lp-7",
+        "target": "c17",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c9-lp-8",
+        "source": "c9",
+        "target": "lp-8",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-8-c18",
+        "source": "lp-8",
+        "target": "c18",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c12-lp-9",
+        "source": "c12",
+        "target": "lp-9",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-9-c16",
+        "source": "lp-9",
+        "target": "c16",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c6-lp-10",
+        "source": "c6",
+        "target": "lp-10",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-10-c14",
+        "source": "lp-10",
+        "target": "c14",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c6-lp-11",
+        "source": "c6",
+        "target": "lp-11",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-11-c15",
+        "source": "lp-11",
+        "target": "c15",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c3-lp-12",
+        "source": "c3",
+        "target": "lp-12",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "left",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-left"
+      },
+      {
+        "id": "e-lp-12-c4",
+        "source": "lp-12",
+        "target": "c4",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "left",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-left",
+        "targetHandle": "target-bottom"
+      },
+      {
+        "id": "e-lp-12-c5",
+        "source": "lp-12",
+        "target": "c5",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "right",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-right",
+        "targetHandle": "target-bottom"
+      },
+      {
+        "id": "e-c5-lp-13",
+        "source": "c5",
+        "target": "lp-13",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-13-c12",
+        "source": "lp-13",
+        "target": "c12",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      }
+    ],
+    "novak_meta": {
+      "schemaVersion": "1.0",
+      "domain": "数学",
+      "branchOrder": [
+        "meaning_and_property",
+        "reduction_and_common_denominator",
+        "arithmetic_operations",
+        "application_and_connection"
+      ],
+      "crossingCount": 1,
+      "canvasSize": {
+        "width": 1576.2,
+        "height": 753.6
+      },
+      "parkingLot": [
+        "带分数",
+        "分数大小比较",
+        "分数与百分数互化",
+        "倒数",
+        "分数混合运算"
+      ],
+      "isValid": true,
+      "metrics": {
+        "concept_count": 18,
+        "proposition_count": 20,
+        "hierarchy_depth": 4,
+        "mean_degree": 2.222,
+        "std_degree": 1.548,
+        "q3_degree": 3.0,
+        "max_degree": 6,
+        "cross_link_count": 3,
+        "dynamic_proposition_ratio": 0.85,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 20,
+        "hierarchy_score": 15,
+        "cross_link_score": 30,
+        "example_score": 3,
+        "total_score": 68
+      },
+      "criticRoundsUsed": 1,
+      "stagesCompleted": [
+        "focus_analyzer",
+        "parking_lot",
+        "backbone",
+        "cross_links",
+        "critic_refine_r1",
+        "compile_layout"
+      ],
+      "repairSummaries": [
+        "将c6到c15的模糊连接词\"联系\"改为\"推广为\"，使c15从根节点c1有向可达并消除孤立分量，同时保留3条交叉连接与全部核心概念原词。"
+      ],
+      "originalQuery": "分数的意义、基本性质与通分约分如何支撑分数的四则运算？",
+      "targetGrade": "primary",
+      "mustIncludeConcepts": [
+        "分数的意义",
+        "分数的基本性质",
+        "通分",
+        "约分",
+        "分数四则运算"
+      ],
+      "factAuditRan": false,
+      "factAuditPatchCount": 0
+    }
+  },
+  "dom_audit": {
+    "zoom": 1.267,
+    "bboxWidthPx": 1840,
+    "bboxHeightPx": 899.7,
+    "aspectRatio": 2.05,
+    "minRenderedFontPx": 16.5,
+    "focusCenterOffsetFlowPx": -31,
+    "nodeCountDom": 32,
+    "edgeCountDom": 33,
+    "expectedEdgeCount": 33,
+    "outOfViewportNodes": [],
+    "clippedNodes": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "edgeNodePiercingCount": 0,
+    "edgeNodePiercings": [],
+    "edgeCrossingCount": 1,
+    "edgeCrossings": [
+      {
+        "e1": "c4->lp-5",
+        "e2": "c3->lp-12"
+      }
+    ],
+    "missingArrowCount": 0,
+    "missingArrowEdges": [],
+    "maxWidthUnderestPx": 0,
+    "maxWidthUnderestNode": null,
+    "maxHeightUnderestPx": 4.7,
+    "maxHeightUnderestNode": {
+      "id": "c13",
+      "text": "分数乘除法",
+      "estH": 37.8,
+      "realH": 42.5
+    },
+    "guardPatchCount": 11,
+    "guardError": null
+  },
+  "png_path": "c:\\Users\\Administrator\\Desktop\\concept map\\eval_50_runs\\after_top3_content_fix\\11_math_fractions_operations.png"
+}

@@ -90,7 +90,7 @@ const focusQuestionEditableSplit = computed(() => {
 
 /** Wide caps so Markdown/KaTeX can size the pill to real content (still bounded for canvas) */
 const conceptMapInlineMaxWidth = computed(() =>
-  isTopic.value ? 'min(560px, 94vw)' : 'min(480px, 92vw)'
+  isTopic.value ? 'min(590px, 94vw)' : 'min(480px, 92vw)'
 )
 
 const themeFallback = computed(() =>
@@ -532,6 +532,7 @@ onUnmounted(() => {
   min-height: 48px;
   padding-left: 24px;
   padding-right: 24px;
+  text-wrap: balance;
 }
 
 .concept-node.concept-node-pill {

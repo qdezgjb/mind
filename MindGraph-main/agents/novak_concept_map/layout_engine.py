@@ -56,10 +56,10 @@ def _char_visual_width(char: str, font_size: float) -> float:
     if char.isspace():
         return font_size * 0.34
     if _CJK_RE.match(char):
-        return font_size * 1.12
+        return font_size * 1.16
     if char.isupper():
-        return font_size * 0.72
-    return font_size * 0.60
+        return font_size * 0.74
+    return font_size * 0.62
 
 
 def estimate_text_box(
@@ -71,19 +71,21 @@ def estimate_text_box(
     min_width: float,
     max_width: float,
 ) -> tuple[float, float]:
-    """Estimate rendered (width, height) in px accounting for line wrapping."""
+    """Estimate rendered (width, height) in px accounting for CSS line wrapping."""
     cleaned = text.strip() or " "
     raw_text_width = sum(_char_visual_width(char, font_size) for char in cleaned)
     max_inner = max(24.0, max_width - h_pad)
     if raw_text_width <= max_inner:
         width = max(min_width, raw_text_width + h_pad)
-        height = font_size * 1.4 + v_pad
+        height = font_size * 1.45 + v_pad
         return round(width, 1), round(height, 1)
 
     lines = max(1, math.ceil(raw_text_width / max_inner))
-    avg_line_width = raw_text_width / lines
-    width = max(min_width, min(max_width, avg_line_width + h_pad + font_size * 0.6))
-    height = lines * (font_size * 1.38) + v_pad
+    # When CSS wraps text inside `max-width`, line 1 fills near `max_inner` rather
+    # than shrinking to `raw_text_width / lines`; keep box width accurate so banners
+    # stay centered and never collide with neighbors.
+    width = max(min_width, min(max_width, max_inner + h_pad))
+    height = lines * (font_size * 1.42) + v_pad
     return round(width, 1), round(height, 1)
 
 
@@ -109,9 +111,9 @@ def _build_node_dimensions(
         banner_text,
         font_size=15.0,
         h_pad=56.0,
-        v_pad=22.0,
+        v_pad=24.0,
         min_width=240.0,
-        max_width=560.0,
+        max_width=640.0,
     )
 
     for concept in bipartite.concepts:
@@ -124,17 +126,19 @@ def _build_node_dimensions(
             h_pad=46.0 if is_root else 42.0,
             v_pad=18.0 if is_root else 16.0,
             min_width=96.0 if is_root else 88.0,
-            max_width=460.0,
+            max_width=480.0,
         )
 
     for phrase in bipartite.linking_phrases:
+        # LinkingPhraseNode.vue renders single-line text; use a wide cap (400px) so
+        # long Chinese linking phrases never underestimate width and collide in export.
         dims[phrase.id] = estimate_text_box(
             phrase.label,
             font_size=13.0,
-            h_pad=22.0,
-            v_pad=10.0,
+            h_pad=26.0,
+            v_pad=12.0,
             min_width=44.0,
-            max_width=200.0,
+            max_width=400.0,
         )
 
     return dims
@@ -142,7 +146,7 @@ def _build_node_dimensions(
 
 @dataclass
 class _RowUnit:
-    """Atomic horizontal sequence on a concept row (single node or horizontal chain)."""
+    """Atomic horizontal sequence on a concept row (single node, chain, or virtual channel)."""
 
     unit_id: str
     member_ids: list[str]
@@ -150,6 +154,7 @@ class _RowUnit:
     branch_group: str
     total_width: float
     original_index: int
+    is_dummy: bool = False
 
 
 def _classify_phrases(
@@ -204,8 +209,11 @@ def _classify_phrases(
             main_half_rows[min_tgt].append(phrase)
             continue
 
-        span = max_tgt - min_src
-        if max_src >= min_tgt or span >= 3:
+        # Multi-level upward bypass links (>=2 levels up) are routed via smart
+        # corridor-vs-interior pocket selection. Pure downward edges (even span >= 3)
+        # stay in the main grid with virtual channel dummies so interior examples are
+        # never exiled to the outer margin.
+        if max_src >= min_tgt:
             corridor_phrases.append(phrase)
             continue
 
@@ -454,6 +462,79 @@ def _count_edge_crossings(
     return crossings
 
 
+def _segment_intersects_box(
+    p1: tuple[float, float],
+    p2: tuple[float, float],
+    rect: tuple[float, float, float, float],
+    shrink: float = 2.0,
+) -> bool:
+    """Liang-Barsky test: return True if segment (p1, p2) pierces rect shrunk by `shrink`."""
+    rx, ry, rw, rh = rect
+    left = rx + shrink
+    top = ry + shrink
+    right = rx + rw - shrink
+    bottom = ry + rh - shrink
+    if left >= right or top >= bottom:
+        return False
+
+    x1, y1 = p1
+    x2, y2 = p2
+    dx = x2 - x1
+    dy = y2 - y1
+    t0 = 0.0
+    t1 = 1.0
+    for p_val, q_val in (
+        (-dx, x1 - left),
+        (dx, right - x1),
+        (-dy, y1 - top),
+        (dy, bottom - y1),
+    ):
+        if abs(p_val) < 1e-9:
+            if q_val < 0.0:
+                return False
+        else:
+            ratio = q_val / p_val
+            if p_val < 0.0:
+                if ratio > t1:
+                    return False
+                if ratio > t0:
+                    t0 = ratio
+            else:
+                if ratio < t0:
+                    return False
+                if ratio < t1:
+                    t1 = ratio
+    return t0 <= t1
+
+
+def _count_edge_node_piercings(
+    edges: list[BipartiteEdge],
+    boxes: dict[str, NodeBoxLayout],
+    *,
+    concepts_only: bool = False,
+) -> int:
+    """Count how many straight edges pierce unrelated node boxes."""
+    obstacles = [
+        (nid, (box.x, box.y, box.width, box.height))
+        for nid, box in boxes.items()
+        if not concepts_only or box.kind != "linking_phrase"
+    ]
+    piercings = 0
+    for edge in edges:
+        src_box = boxes.get(edge.source)
+        tgt_box = boxes.get(edge.target)
+        if src_box is None or tgt_box is None:
+            continue
+        p1 = (src_box.x + src_box.width / 2.0, src_box.y + src_box.height / 2.0)
+        p2 = (tgt_box.x + tgt_box.width / 2.0, tgt_box.y + tgt_box.height / 2.0)
+        for obs_id, rect in obstacles:
+            if obs_id in (edge.source, edge.target):
+                continue
+            if _segment_intersects_box(p1, p2, rect, shrink=2.0):
+                piercings += 1
+    return piercings
+
+
 def _boxes_clear_2d(
     box_a: tuple[float, float, float, float],
     box_b: tuple[float, float, float, float],
@@ -467,6 +548,33 @@ def _boxes_clear_2d(
     return ox <= 0.0 or oy <= 0.0
 
 
+def _phrase_rays_piercing_count(
+    cand_rect: tuple[float, float, float, float],
+    endpoint_boxes: list[NodeBoxLayout],
+    endpoint_ids: set[str],
+    phrase_id: str,
+    concept_obstacles: list[NodeBoxLayout],
+    other_phrases: list[NodeBoxLayout],
+) -> int:
+    """Count unrelated concept/phrase boxes pierced by segments connecting cand_rect to endpoints."""
+    px = cand_rect[0] + cand_rect[2] / 2.0
+    py = cand_rect[1] + cand_rect[3] / 2.0
+    piercings = 0
+    for ep in endpoint_boxes:
+        ep_pt = (ep.x + ep.width / 2.0, ep.y + ep.height / 2.0)
+        for obs in concept_obstacles:
+            if obs.node_id in endpoint_ids or obs.node_id == phrase_id:
+                continue
+            if _segment_intersects_box(ep_pt, (px, py), (obs.x, obs.y, obs.width, obs.height), shrink=2.0):
+                piercings += 2
+        for op in other_phrases:
+            if op.node_id == phrase_id:
+                continue
+            if _segment_intersects_box(ep_pt, (px, py), (op.x, op.y, op.width, op.height), shrink=1.0):
+                piercings += 1
+    return piercings
+
+
 def _pick_collinear_phrase_box(
     p_box: NodeBoxLayout,
     s_box: NodeBoxLayout,
@@ -474,33 +582,181 @@ def _pick_collinear_phrase_box(
     fixed_obstacles: list[NodeBoxLayout],
     placed_phrases: list[NodeBoxLayout],
 ) -> NodeBoxLayout:
-    """Place a 1:1 linking phrase on the straight ray connecting source and target centers."""
+    """
+    Place a 1:1 linking phrase on the straight ray connecting source and target centers
+    whenever the ray is obstacle-free; if an unrelated box sits directly on the ray,
+    step to the nearest obstacle-free local pocket so edges bend cleanly around the box
+    instead of piercing through it.
+    """
     s_cx, s_cy = s_box.x + s_box.width / 2.0, s_box.y + s_box.height / 2.0
     t_cx, t_cy = t_box.x + t_box.width / 2.0, t_box.y + t_box.height / 2.0
-    for t_val in (0.50, 0.56, 0.44, 0.62, 0.38, 0.68, 0.32):
+    endpoint_ids = {s_box.node_id, t_box.node_id}
+    endpoint_boxes = [s_box, t_box]
+
+    def _is_box_clear(rect: tuple[float, float, float, float]) -> bool:
+        if not all(
+            _boxes_clear_2d(rect, (obs.x, obs.y, obs.width, obs.height), 14.0)
+            for obs in fixed_obstacles
+        ):
+            return False
+        return all(
+            _boxes_clear_2d(rect, (other.x, other.y, other.width, other.height), 16.0)
+            for other in placed_phrases
+        )
+
+    best_box = p_box
+    best_cost = (
+        _phrase_rays_piercing_count(
+            (p_box.x, p_box.y, p_box.width, p_box.height),
+            endpoint_boxes,
+            endpoint_ids,
+            p_box.node_id,
+            fixed_obstacles,
+            placed_phrases,
+        ),
+        1,
+        0.0,
+    )
+
+    # 1. Try strictly collinear points along the straight ray first (CmapTools ideal).
+    for idx, t_val in enumerate((0.50, 0.56, 0.44, 0.62, 0.38, 0.68, 0.32)):
         cand_x = s_cx + t_val * (t_cx - s_cx) - p_box.width / 2.0
         cand_y = s_cy + t_val * (t_cy - s_cy) - p_box.height / 2.0
         cand_rect = (cand_x, cand_y, p_box.width, p_box.height)
-        if not all(
-            _boxes_clear_2d(cand_rect, (obs.x, obs.y, obs.width, obs.height), 14.0)
-            for obs in fixed_obstacles
-        ):
+        if not _is_box_clear(cand_rect):
             continue
-        if not all(
-            _boxes_clear_2d(cand_rect, (other.x, other.y, other.width, other.height), 16.0)
-            for other in placed_phrases
-        ):
-            continue
-        return NodeBoxLayout(
-            node_id=p_box.node_id,
-            kind=p_box.kind,
-            x=cand_x,
-            y=cand_y,
-            width=p_box.width,
-            height=p_box.height,
-            corridor=p_box.corridor,
+        pierce_score = _phrase_rays_piercing_count(
+            cand_rect,
+            endpoint_boxes,
+            endpoint_ids,
+            p_box.node_id,
+            fixed_obstacles,
+            placed_phrases,
         )
-    return p_box
+        if pierce_score == 0:
+            return NodeBoxLayout(
+                node_id=p_box.node_id,
+                kind=p_box.kind,
+                x=cand_x,
+                y=cand_y,
+                width=p_box.width,
+                height=p_box.height,
+                corridor=p_box.corridor,
+            )
+        cand_cost = (pierce_score, 0, float(idx) * 10.0)
+        if cand_cost < best_cost:
+            best_cost = cand_cost
+            best_box = NodeBoxLayout(
+                node_id=p_box.node_id,
+                kind=p_box.kind,
+                x=cand_x,
+                y=cand_y,
+                width=p_box.width,
+                height=p_box.height,
+                corridor=p_box.corridor,
+            )
+
+    # 2. If straight ray pierces an unrelated node, search nearby lateral pockets to detour cleanly.
+    if best_cost[0] > 0:
+        mid_x = (s_cx + t_cx) / 2.0
+        mid_y = (s_cy + t_cy) / 2.0
+        for dx in (-48.0, 48.0, -96.0, 96.0, -148.0, 148.0, -210.0, 210.0):
+            for dy in (0.0, -28.0, 28.0, -56.0, 56.0):
+                cand_x = mid_x + dx - p_box.width / 2.0
+                cand_y = mid_y + dy - p_box.height / 2.0
+                cand_rect = (cand_x, cand_y, p_box.width, p_box.height)
+                if not _is_box_clear(cand_rect):
+                    continue
+                pierce_score = _phrase_rays_piercing_count(
+                    cand_rect,
+                    endpoint_boxes,
+                    endpoint_ids,
+                    p_box.node_id,
+                    fixed_obstacles,
+                    placed_phrases,
+                )
+                dist = math.hypot(dx, dy)
+                cand_cost = (pierce_score, 1, dist)
+                if cand_cost < best_cost:
+                    best_cost = cand_cost
+                    best_box = NodeBoxLayout(
+                        node_id=p_box.node_id,
+                        kind=p_box.kind,
+                        x=cand_x,
+                        y=cand_y,
+                        width=p_box.width,
+                        height=p_box.height,
+                        corridor=p_box.corridor,
+                    )
+                    if pierce_score == 0 and dist <= 96.0:
+                        return best_box
+
+    return best_box
+
+
+def _separate_bidirectional_phrases(
+    phrases: list[BipartiteLinkingPhrase],
+    raw_boxes: dict[str, NodeBoxLayout],
+    fixed_obstacles: list[NodeBoxLayout],
+) -> set[str]:
+    """
+    Detect opposing 1:1 phrase pairs (A -> p1 -> B and B -> p2 -> A) and separate
+    them symmetrically on opposite sides of the A-B axis so their edges form a clean
+    non-crossing lens instead of crossing at the midpoint.
+    """
+    handled: set[str] = set()
+    by_pair: dict[tuple[str, str], BipartiteLinkingPhrase] = {}
+    for phrase in phrases:
+        if len(phrase.source_ids) == 1 and len(phrase.target_ids) == 1:
+            by_pair[(phrase.source_ids[0], phrase.target_ids[0])] = phrase
+
+    for (src_id, tgt_id), p1 in by_pair.items():
+        if p1.id in handled or src_id >= tgt_id:
+            continue
+        p2 = by_pair.get((tgt_id, src_id))
+        if p2 is None or p2.id in handled:
+            continue
+        if not all(nid in raw_boxes for nid in (src_id, tgt_id, p1.id, p2.id)):
+            continue
+
+        a_box = raw_boxes[src_id]
+        b_box = raw_boxes[tgt_id]
+        a_cx, a_cy = a_box.x + a_box.width / 2.0, a_box.y + a_box.height / 2.0
+        b_cx, b_cy = b_box.x + b_box.width / 2.0, b_box.y + b_box.height / 2.0
+        dx = b_cx - a_cx
+        dy = b_cy - a_cy
+        dist = max(1.0, math.hypot(dx, dy))
+        # Unit normal perpendicular to A -> B
+        nx, ny = -dy / dist, dx / dist
+        mid_x = (a_cx + b_cx) / 2.0
+        mid_y = (a_cy + b_cy) / 2.0
+
+        b1 = raw_boxes[p1.id]
+        b2 = raw_boxes[p2.id]
+        offset = max(34.0, (b1.height + b2.height) * 0.65)
+        for sign, pb in ((1.0, b1), (-1.0, b2)):
+            for mult in (1.0, 1.4, 1.8):
+                cx = mid_x + nx * offset * sign * mult
+                cy = mid_y + ny * offset * sign * mult
+                cand = (cx - pb.width / 2.0, cy - pb.height / 2.0, pb.width, pb.height)
+                if all(
+                    _boxes_clear_2d(cand, (obs.x, obs.y, obs.width, obs.height), 12.0)
+                    for obs in fixed_obstacles
+                ):
+                    raw_boxes[pb.node_id] = NodeBoxLayout(
+                        node_id=pb.node_id,
+                        kind=pb.kind,
+                        x=cand[0],
+                        y=cand[1],
+                        width=pb.width,
+                        height=pb.height,
+                        corridor=pb.corridor,
+                    )
+                    break
+        handled.add(p1.id)
+        handled.add(p2.id)
+
+    return handled
 
 
 def _align_one_to_one_phrases_on_rays(
@@ -508,30 +764,108 @@ def _align_one_to_one_phrases_on_rays(
     raw_boxes: dict[str, NodeBoxLayout],
 ) -> None:
     """
-    Place every cross-level 1:1 linking phrase directly on the straight line connecting
-    its source and target centers so propositions read as single collinear lines.
+    Place cross-level 1:1 linking phrases on obstacle-free straight rays, separate
+    bidirectional pairs symmetrically, and gently nudge multi-endpoint hubs away
+    from unrelated concept piercings.
     """
-    one_to_one: list[BipartiteLinkingPhrase] = []
+    all_main_phrases = [p for plist in main_half_rows.values() for p in plist]
     fixed_obstacles: list[NodeBoxLayout] = [
         box for box in raw_boxes.values() if box.kind != "linking_phrase"
     ]
+    bidi_ids = _separate_bidirectional_phrases(all_main_phrases, raw_boxes, fixed_obstacles)
 
-    for phrases in main_half_rows.values():
-        for phrase in phrases:
-            if (
-                len(phrase.source_ids) == 1
-                and len(phrase.target_ids) == 1
-                and phrase.id in raw_boxes
-                and phrase.source_ids[0] in raw_boxes
-                and phrase.target_ids[0] in raw_boxes
-            ):
-                s_box = raw_boxes[phrase.source_ids[0]]
-                t_box = raw_boxes[phrase.target_ids[0]]
-                if abs((t_box.y + t_box.height / 2.0) - (s_box.y + s_box.height / 2.0)) > 36.0:
-                    one_to_one.append(phrase)
-                    continue
+    one_to_one: list[BipartiteLinkingPhrase] = []
+    multi_endpoint: list[BipartiteLinkingPhrase] = []
+
+    for phrase in all_main_phrases:
+        if phrase.id in bidi_ids:
             if phrase.id in raw_boxes:
                 fixed_obstacles.append(raw_boxes[phrase.id])
+            continue
+        if (
+            len(phrase.source_ids) == 1
+            and len(phrase.target_ids) == 1
+            and phrase.id in raw_boxes
+            and phrase.source_ids[0] in raw_boxes
+            and phrase.target_ids[0] in raw_boxes
+        ):
+            s_box = raw_boxes[phrase.source_ids[0]]
+            t_box = raw_boxes[phrase.target_ids[0]]
+            if abs((t_box.y + t_box.height / 2.0) - (s_box.y + s_box.height / 2.0)) > 36.0:
+                one_to_one.append(phrase)
+                continue
+        if phrase.id in raw_boxes:
+            if len(phrase.source_ids) + len(phrase.target_ids) >= 3:
+                multi_endpoint.append(phrase)
+            fixed_obstacles.append(raw_boxes[phrase.id])
+
+    # Refine multi-endpoint (1:N / N:1) hubs first when any fan ray pierces an unrelated box.
+    # Also test upward dy shifts (-24, -40) so shallow wide fans (e.g. L0 -> 4 L1 branches)
+    # gain a steeper takeoff angle and cleanly clear inner sibling corners.
+    concept_only_obstacles = [b for b in raw_boxes.values() if b.kind != "linking_phrase"]
+    for phrase in multi_endpoint:
+        p_box = raw_boxes[phrase.id]
+        ep_ids = set(phrase.source_ids) | set(phrase.target_ids)
+        ep_boxes = [raw_boxes[nid] for nid in ep_ids if nid in raw_boxes]
+        other_phrases = [
+            b for b in raw_boxes.values() if b.kind == "linking_phrase" and b.node_id != phrase.id
+        ]
+        cur_pierce = _phrase_rays_piercing_count(
+            (p_box.x, p_box.y, p_box.width, p_box.height),
+            ep_boxes,
+            ep_ids,
+            phrase.id,
+            concept_only_obstacles,
+            other_phrases,
+        )
+        if cur_pierce == 0:
+            continue
+        best_p = p_box
+        best_score = (cur_pierce, 0.0)
+        for dy in (0.0, -18.0, -32.0, -44.0, 18.0, 32.0):
+            for dx in (0.0, -36.0, 36.0, -76.0, 76.0, -120.0, 120.0):
+                if dx == 0.0 and dy == 0.0:
+                    continue
+                cand = (p_box.x + dx, p_box.y + dy, p_box.width, p_box.height)
+                if not all(
+                    _boxes_clear_2d(cand, (obs.x, obs.y, obs.width, obs.height), 12.0)
+                    for obs in concept_only_obstacles
+                ):
+                    continue
+                if not all(
+                    _boxes_clear_2d(cand, (op.x, op.y, op.width, op.height), 14.0)
+                    for op in other_phrases
+                ):
+                    continue
+                sc = (
+                    _phrase_rays_piercing_count(
+                        cand,
+                        ep_boxes,
+                        ep_ids,
+                        phrase.id,
+                        concept_only_obstacles,
+                        other_phrases,
+                    ),
+                    math.hypot(dx, dy),
+                )
+                if sc < best_score:
+                    best_score = sc
+                    best_p = NodeBoxLayout(
+                        node_id=p_box.node_id,
+                        kind=p_box.kind,
+                        x=cand[0],
+                        y=cand[1],
+                        width=p_box.width,
+                        height=p_box.height,
+                        corridor=p_box.corridor,
+                    )
+        raw_boxes[phrase.id] = best_p
+
+    # Rebuild fixed_obstacles after hub nudges.
+    fixed_obstacles = [box for box in raw_boxes.values() if box.kind != "linking_phrase"]
+    for phrase in all_main_phrases:
+        if phrase not in one_to_one and phrase.id in raw_boxes:
+            fixed_obstacles.append(raw_boxes[phrase.id])
 
     def _mid_x(phrase: BipartiteLinkingPhrase) -> float:
         sb = raw_boxes[phrase.source_ids[0]]
@@ -639,6 +973,175 @@ def _choose_edge_route(
     )
 
 
+def _resolve_corridor_or_pocket(
+    phrase: BipartiteLinkingPhrase,
+    raw_boxes: dict[str, NodeBoxLayout],
+    bipartite_edges: list[BipartiteEdge],
+    dims: dict[str, tuple[float, float]],
+    main_boxes: list[NodeBoxLayout],
+    corridor_pad: float,
+    right_y: float | None,
+    left_y: float | None,
+) -> NodeBoxLayout | None:
+    """
+    Choose between outer left/right corridor and obstacle-free interior pockets for a
+    multi-level upward cross-link phrase by minimizing (piercings, crossings, span).
+    Boundary feedback edges (e.g. Seasons c12 -> c3) pick the clean outer corridor,
+    while central upward links (e.g. mRNA -> 翻译) pick a compact interior pocket
+    instead of slashing across unrelated branches.
+    """
+    ep_ids = set(phrase.source_ids) | set(phrase.target_ids)
+    endpoints = [raw_boxes[cid] for cid in (*phrase.source_ids, *phrase.target_ids) if cid in raw_boxes]
+    if not endpoints:
+        return None
+
+    box_w, box_h = dims[phrase.id]
+    avg_cx = sum(box.x + box.width / 2.0 for box in endpoints) / len(endpoints)
+    avg_cy = sum(box.y + box.height / 2.0 for box in endpoints) / len(endpoints)
+    main_min_x = min(box.x for box in main_boxes)
+    main_max_x = max(box.x + box.width for box in main_boxes)
+
+    def _local_band_bounds(top_y: float, height: float) -> tuple[float, float]:
+        band_top = top_y - 36.0
+        band_bottom = top_y + height + 36.0
+        overlapping = [
+            box for box in main_boxes if box.y <= band_bottom and box.y + box.height >= band_top
+        ]
+        if not overlapping:
+            return main_min_x, main_max_x
+        return (
+            min(box.x for box in overlapping),
+            max(box.x + box.width for box in overlapping),
+        )
+
+    existing_boxes = list(raw_boxes.values())
+    concept_obstacles = [b for b in existing_boxes if b.kind != "linking_phrase"]
+    phrase_obstacles = [b for b in existing_boxes if b.kind == "linking_phrase" and b.node_id != phrase.id]
+
+    existing_segments: list[tuple[str, str, tuple[float, float], tuple[float, float]]] = []
+    for edge in bipartite_edges:
+        if edge.source == phrase.id or edge.target == phrase.id:
+            continue
+        sb = raw_boxes.get(edge.source)
+        tb = raw_boxes.get(edge.target)
+        if sb is None or tb is None:
+            continue
+        existing_segments.append(
+            (
+                edge.source,
+                edge.target,
+                (sb.x + sb.width / 2.0, sb.y + sb.height / 2.0),
+                (tb.x + tb.width / 2.0, tb.y + tb.height / 2.0),
+            )
+        )
+
+    candidates: list[tuple[float, float, str]] = []
+    # Outer right and left corridor candidates
+    ry = right_y if right_y is not None else avg_cy - box_h / 2.0
+    _rmin, rmax = _local_band_bounds(ry, box_h)
+    candidates.append((rmax + corridor_pad, ry, "right"))
+
+    ly = left_y if left_y is not None else avg_cy - box_h / 2.0
+    lmin, _lmax = _local_band_bounds(ly, box_h)
+    candidates.append((lmin - corridor_pad - box_w, ly, "left"))
+
+    # Interior local pocket candidates near the midpoint of connected endpoints
+    for dx in (0.0, -56.0, 56.0, -112.0, 112.0, -172.0, 172.0):
+        for dy in (0.0, -34.0, 34.0, -68.0, 68.0):
+            candidates.append((avg_cx + dx - box_w / 2.0, avg_cy + dy - box_h / 2.0, "main"))
+
+    best_box: NodeBoxLayout | None = None
+    best_score: tuple[float, float, float] = (float("inf"), float("inf"), float("inf"))
+
+    for cand_x, cand_y, corr in candidates:
+        rect = (cand_x, cand_y, box_w, box_h)
+        if not all(_boxes_clear_2d(rect, (obs.x, obs.y, obs.width, obs.height), 14.0) for obs in concept_obstacles):
+            continue
+        if not all(_boxes_clear_2d(rect, (op.x, op.y, op.width, op.height), 16.0) for op in phrase_obstacles):
+            continue
+
+        piercings = _phrase_rays_piercing_count(
+            rect,
+            endpoints,
+            ep_ids,
+            phrase.id,
+            concept_obstacles,
+            phrase_obstacles,
+        )
+        p_pt = (cand_x + box_w / 2.0, cand_y + box_h / 2.0)
+        crossings = 0
+        total_len = 0.0
+        for ep in endpoints:
+            ep_pt = (ep.x + ep.width / 2.0, ep.y + ep.height / 2.0)
+            total_len += math.hypot(p_pt[0] - ep_pt[0], p_pt[1] - ep_pt[1])
+            for s2, t2, q1, q2 in existing_segments:
+                if ep.node_id in (s2, t2):
+                    continue
+                if _segments_intersect(ep_pt, p_pt, q1, q2):
+                    crossings += 1
+
+        # Slight tie-break preference for outer corridor when cleanly 0-piercing & 0-crossing
+        # on boundary nodes (matching classic CmapTools feedback loops).
+        corridor_bonus = -12.0 if corr in ("left", "right") and piercings == 0 and crossings == 0 else 0.0
+        score = (float(piercings), float(crossings), total_len + corridor_bonus)
+        if score < best_score:
+            best_score = score
+            best_box = NodeBoxLayout(
+                node_id=phrase.id,
+                kind="linking_phrase",
+                x=cand_x,
+                y=cand_y,
+                width=box_w,
+                height=box_h,
+                corridor=corr,
+            )
+
+    if best_box is not None:
+        return best_box
+
+    # Guaranteed fallback outside right band if every candidate was tightly packed.
+    return NodeBoxLayout(
+        node_id=phrase.id,
+        kind="linking_phrase",
+        x=rmax + corridor_pad,
+        y=ry,
+        width=box_w,
+        height=box_h,
+        corridor="right",
+    )
+
+
+def _final_overlap_safety_sweep(raw_boxes: dict[str, NodeBoxLayout]) -> None:
+    """Guarantee zero 2D bounding-box overlaps across all non-focus backend boxes."""
+    ids = [nid for nid in raw_boxes if nid != FOCUS_NODE_ID]
+    clearance = 14.0
+    for _ in range(4):
+        moved = False
+        for i, id_a in enumerate(ids):
+            for id_b in ids[i + 1 :]:
+                a = raw_boxes[id_a]
+                b = raw_boxes[id_b]
+                ox = min(a.x + a.width, b.x + b.width) - max(a.x, b.x) + clearance
+                oy = min(a.y + a.height, b.y + b.height) - max(a.y, b.y) + clearance
+                if ox <= 0.0 or oy <= 0.0:
+                    continue
+                moved = True
+                a_cx, b_cx = a.x + a.width / 2.0, b.x + b.width / 2.0
+                a_cy, b_cy = a.y + a.height / 2.0, b.y + b.height / 2.0
+                if ox <= oy:
+                    push = ox / 2.0 + 1.0
+                    sign = -1.0 if a_cx <= b_cx else 1.0
+                    raw_boxes[id_a] = a.model_copy(update={"x": a.x + sign * push})
+                    raw_boxes[id_b] = b.model_copy(update={"x": b.x - sign * push})
+                else:
+                    push = oy / 2.0 + 1.0
+                    sign = -1.0 if a_cy <= b_cy else 1.0
+                    raw_boxes[id_a] = a.model_copy(update={"y": a.y + sign * push})
+                    raw_boxes[id_b] = b.model_copy(update={"y": b.y - sign * push})
+        if not moved:
+            break
+
+
 def compute_novak_layout(
     bipartite: BipartiteConceptMap,
     config: LayoutConfig | None = None,
@@ -646,8 +1149,12 @@ def compute_novak_layout(
     """
     Compute deterministic top-down Sugiyama layered coordinates for a bipartite map.
 
-    Guarantees zero bounding-box overlap within every row and outer corridor,
-    aligned shared linking phrases, and locked straight-line side handles.
+    Features:
+    - Virtual channel dummy nodes for skip-level downward edges (zero box piercing)
+    - Adaptive horizontal density & Novak-style 2-tier leaf staggering for wide rows
+    - Multi-pass barycenter + 2-opt crossing & piercing minimization
+    - Obstacle-aware 1:1 ray alignment, bidirectional separation, and smart corridor routing
+    - Guaranteed zero bounding-box overlap and root-centered focus banner
     """
     cfg = config or LayoutConfig()
     if not bipartite.concepts:
@@ -685,8 +1192,18 @@ def compute_novak_layout(
         )
         row_units_by_level[level] = units
 
-    # Build geometric above/below neighbor lookup among main-grid nodes so both
-    # downward edges and 1-level upward cross-links pull their endpoints together.
+    # Adaptive horizontal gap keeps wide concept maps crisp & Novak-proportioned.
+    max_real_units = max((len(units) for units in row_units_by_level.values()), default=0)
+    if max_real_units >= 9:
+        eff_h_gap = min(cfg.concept_h_gap, 30.0)
+    elif max_real_units >= 7:
+        eff_h_gap = min(cfg.concept_h_gap, 38.0)
+    else:
+        eff_h_gap = min(cfg.concept_h_gap, 52.0)
+
+    # Build geometric above/below neighbor lookup among main-grid nodes, inserting
+    # Sugiyama virtual channel dummy units on skipped intermediate levels so long
+    # downward edges carve an open corridor instead of piercing intermediate concepts.
     neighbors_above: dict[str, list[str]] = defaultdict(list)
     neighbors_below: dict[str, list[str]] = defaultdict(list)
     corridor_ids = {phrase.id for phrase in corridor_phrases}
@@ -696,10 +1213,58 @@ def compute_novak_layout(
         for phrase in phrases
     }
 
+    dummy_counter = 0
     for phrase in bipartite.linking_phrases:
         if phrase.id in corridor_ids or phrase.layout_hint == "horizontal_chain":
             continue
         half_key = half_row_of_phrase.get(phrase.id, 0)
+        src_levels = [concept_map[cid].level for cid in phrase.source_ids if cid in concept_map]
+        tgt_levels = [concept_map[cid].level for cid in phrase.target_ids if cid in concept_map]
+
+        if (
+            src_levels
+            and tgt_levels
+            and max(src_levels) < min(tgt_levels)
+            and min(tgt_levels) - max(src_levels) >= 2
+        ):
+            max_s = max(src_levels)
+            min_t = min(tgt_levels)
+            skipped_levels = [lvl for lvl in levels if max_s < lvl < min_t]
+            if skipped_levels:
+                dummy_ids: list[str] = []
+                ref_group = concept_map[phrase.source_ids[0]].branch_group
+                for s_lvl in skipped_levels:
+                    dummy_counter += 1
+                    did = f"__dummy_{dummy_counter}"
+                    dims[did] = (28.0, 24.0)
+                    row_units_by_level[s_lvl].append(
+                        _RowUnit(
+                            unit_id=did,
+                            member_ids=[did],
+                            concept_ids=[did],
+                            branch_group=ref_group,
+                            total_width=28.0,
+                            original_index=1000 + dummy_counter,
+                            is_dummy=True,
+                        )
+                    )
+                    dummy_ids.append(did)
+                # Wire dummy chain between sources -> phrase -> dummies -> targets
+                for cid in phrase.source_ids:
+                    if cid in concept_map:
+                        neighbors_above[phrase.id].append(cid)
+                        neighbors_below[cid].append(phrase.id)
+                prev_id = phrase.id
+                for did in dummy_ids:
+                    neighbors_below[prev_id].append(did)
+                    neighbors_above[did].append(prev_id)
+                    prev_id = did
+                for cid in phrase.target_ids:
+                    if cid in concept_map:
+                        neighbors_below[prev_id].append(cid)
+                        neighbors_above[cid].append(prev_id)
+                continue
+
         for endpoint_id in (*phrase.source_ids, *phrase.target_ids):
             concept = concept_map.get(endpoint_id)
             if concept is None:
@@ -731,119 +1296,6 @@ def compute_novak_layout(
             return phrase_center_x[node_id]
         return None
 
-    for level in levels:
-        units = row_units_by_level[level]
-        total_w = sum(unit.total_width for unit in units) + cfg.concept_h_gap * max(0, len(units) - 1)
-        cursor_x = -total_w / 2.0
-        init_lefts: dict[str, float] = {}
-        for unit in units:
-            init_lefts[unit.unit_id] = cursor_x
-            cursor_x += unit.total_width + cfg.concept_h_gap
-        _assign_unit_members(level, init_lefts)
-
-    sorted_half_keys = sorted(main_half_rows.keys())
-    for half_key in sorted_half_keys:
-        phrases = main_half_rows[half_key]
-        entries: list[tuple[str, float, float]] = []
-        for phrase in phrases:
-            ref_xs = [
-                cx
-                for nid in (*phrase.source_ids, *phrase.target_ids)
-                if (cx := _node_center_x(nid)) is not None
-            ]
-            desired = sum(ref_xs) / len(ref_xs) if ref_xs else 0.0
-            entries.append((phrase.id, desired, dims[phrase.id][0]))
-        entries.sort(key=lambda item: item[1])
-        resolved = _resolve_horizontal_overlaps(entries, cfg.phrase_h_gap)
-        for pid, left_x in resolved.items():
-            phrase_center_x[pid] = left_x + dims[pid][0] / 2.0
-
-    # Iterative Sugiyama barycenter ordering + centroid relaxation passes.
-    for _pass_idx in range(cfg.relaxation_passes):
-        # Top-down sweep: reorder and relax units toward parents above.
-        for level in levels[1:]:
-            units = row_units_by_level[level]
-            scored: list[tuple[float, int, _RowUnit]] = []
-            for idx, unit in enumerate(units):
-                parent_xs = [
-                    cx
-                    for cid in unit.concept_ids
-                    for pid in neighbors_above.get(cid, [])
-                    for sid in neighbors_above.get(pid, [])
-                    if (cx := _node_center_x(sid)) is not None
-                ]
-                desired = sum(parent_xs) / len(parent_xs) if parent_xs else unit_center_x[unit.unit_id]
-                scored.append((desired, idx, unit))
-            scored.sort(key=lambda item: (item[0], item[1]))
-            row_units_by_level[level] = [item[2] for item in scored]
-            entries = [(item[2].unit_id, item[0], item[2].total_width) for item in scored]
-            unit_lefts = _resolve_horizontal_overlaps(entries, cfg.concept_h_gap)
-            _assign_unit_members(level, unit_lefts)
-
-        # Bottom-up sweep: reorder & relax parent rows toward children below.
-        for level in reversed(levels[:-1]):
-            units = row_units_by_level[level]
-            scored_bu: list[tuple[float, int, _RowUnit]] = []
-            for idx, unit in enumerate(units):
-                child_xs = [
-                    cx
-                    for cid in unit.concept_ids
-                    for pid in neighbors_below.get(cid, [])
-                    for tid in neighbors_below.get(pid, [])
-                    if (cx := _node_center_x(tid)) is not None
-                ]
-                parent_xs = [
-                    cx
-                    for cid in unit.concept_ids
-                    for pid in neighbors_above.get(cid, [])
-                    for sid in neighbors_above.get(pid, [])
-                    if (cx := _node_center_x(sid)) is not None
-                ]
-                if child_xs and parent_xs:
-                    desired = 0.65 * (sum(child_xs) / len(child_xs)) + 0.35 * (sum(parent_xs) / len(parent_xs))
-                elif child_xs:
-                    desired = sum(child_xs) / len(child_xs)
-                else:
-                    desired = unit_center_x[unit.unit_id]
-                scored_bu.append((desired, idx, unit))
-            scored_bu.sort(key=lambda item: (item[0], item[1]))
-            row_units_by_level[level] = [item[2] for item in scored_bu]
-            entries_bu = [(item[2].unit_id, item[0], item[2].total_width) for item in scored_bu]
-            unit_lefts = _resolve_horizontal_overlaps(entries_bu, cfg.concept_h_gap)
-            _assign_unit_members(level, unit_lefts)
-
-        # Snap every main-grid linking phrase to the barycenter of its endpoints.
-        for half_key in sorted_half_keys:
-            phrases = main_half_rows[half_key]
-            entries_lp: list[tuple[str, float, float]] = []
-            for phrase in phrases:
-                ref_xs = [
-                    cx
-                    for nid in (*phrase.source_ids, *phrase.target_ids)
-                    if (cx := _node_center_x(nid)) is not None
-                ]
-                desired = sum(ref_xs) / len(ref_xs) if ref_xs else phrase_center_x.get(phrase.id, 0.0)
-                entries_lp.append((phrase.id, desired, dims[phrase.id][0]))
-            entries_lp.sort(key=lambda item: item[1])
-            resolved_lp = _resolve_horizontal_overlaps(entries_lp, cfg.phrase_h_gap)
-            for pid, left_x in resolved_lp.items():
-                phrase_center_x[pid] = left_x + dims[pid][0] / 2.0
-
-    # Local adjacent-swap refinement on concept rows to directly cut edge crossings.
-    def _place_row_by_order(level: int) -> None:
-        units = row_units_by_level[level]
-        old_centers = [unit_center_x[unit.unit_id] for unit in units]
-        if not old_centers:
-            return
-        span_center = sum(old_centers) / len(old_centers)
-        total_w = sum(unit.total_width for unit in units) + cfg.concept_h_gap * max(0, len(units) - 1)
-        cursor = span_center - total_w / 2.0
-        new_lefts: dict[str, float] = {}
-        for unit in units:
-            new_lefts[unit.unit_id] = cursor
-            cursor += unit.total_width + cfg.concept_h_gap
-        _assign_unit_members(level, new_lefts)
-
     def _snap_half_rows() -> None:
         for half_key in sorted_half_keys:
             phrases = main_half_rows[half_key]
@@ -861,11 +1313,90 @@ def compute_novak_layout(
             for pid, left_x in resolved_lp.items():
                 phrase_center_x[pid] = left_x + dims[pid][0] / 2.0
 
-    def _quick_main_crossings() -> int:
+    for level in levels:
+        units = row_units_by_level[level]
+        total_w = sum(unit.total_width for unit in units) + eff_h_gap * max(0, len(units) - 1)
+        cursor_x = -total_w / 2.0
+        init_lefts: dict[str, float] = {}
+        for unit in units:
+            init_lefts[unit.unit_id] = cursor_x
+            cursor_x += unit.total_width + eff_h_gap
+        _assign_unit_members(level, init_lefts)
+
+    sorted_half_keys = sorted(main_half_rows.keys())
+    _snap_half_rows()
+
+    def _unit_neighbor_xs(unit: _RowUnit, lookup: dict[str, list[str]]) -> list[float]:
+        xs: list[float] = []
+        for cid in unit.concept_ids:
+            for pid in lookup.get(cid, []):
+                if pid in concept_map or pid.startswith("__dummy_"):
+                    if (cx := _node_center_x(pid)) is not None:
+                        xs.append(cx)
+                else:
+                    for sid in lookup.get(pid, []):
+                        if (cx := _node_center_x(sid)) is not None:
+                            xs.append(cx)
+        return xs
+
+    # Iterative Sugiyama barycenter ordering + centroid relaxation passes.
+    for _pass_idx in range(cfg.relaxation_passes):
+        for level in levels[1:]:
+            units = row_units_by_level[level]
+            scored: list[tuple[float, int, _RowUnit]] = []
+            for idx, unit in enumerate(units):
+                parent_xs = _unit_neighbor_xs(unit, neighbors_above)
+                desired = sum(parent_xs) / len(parent_xs) if parent_xs else unit_center_x[unit.unit_id]
+                scored.append((desired, idx, unit))
+            scored.sort(key=lambda item: (item[0], item[1]))
+            row_units_by_level[level] = [item[2] for item in scored]
+            entries = [(item[2].unit_id, item[0], item[2].total_width) for item in scored]
+            unit_lefts = _resolve_horizontal_overlaps(entries, eff_h_gap)
+            _assign_unit_members(level, unit_lefts)
+
+        for level in reversed(levels[:-1]):
+            units = row_units_by_level[level]
+            scored_bu: list[tuple[float, int, _RowUnit]] = []
+            for idx, unit in enumerate(units):
+                child_xs = _unit_neighbor_xs(unit, neighbors_below)
+                parent_xs = _unit_neighbor_xs(unit, neighbors_above)
+                if child_xs and parent_xs:
+                    desired = 0.65 * (sum(child_xs) / len(child_xs)) + 0.35 * (sum(parent_xs) / len(parent_xs))
+                elif child_xs:
+                    desired = sum(child_xs) / len(child_xs)
+                else:
+                    desired = unit_center_x[unit.unit_id]
+                scored_bu.append((desired, idx, unit))
+            scored_bu.sort(key=lambda item: (item[0], item[1]))
+            row_units_by_level[level] = [item[2] for item in scored_bu]
+            entries_bu = [(item[2].unit_id, item[0], item[2].total_width) for item in scored_bu]
+            unit_lefts = _resolve_horizontal_overlaps(entries_bu, eff_h_gap)
+            _assign_unit_members(level, unit_lefts)
+
+        _snap_half_rows()
+
+    # Full 2-opt pairwise swap refinement minimizing (piercings, crossings, horizontal span).
+    def _place_row_by_order(level: int) -> None:
+        units = row_units_by_level[level]
+        old_centers = [unit_center_x[unit.unit_id] for unit in units]
+        if not old_centers:
+            return
+        span_center = sum(old_centers) / len(old_centers)
+        total_w = sum(unit.total_width for unit in units) + eff_h_gap * max(0, len(units) - 1)
+        cursor = span_center - total_w / 2.0
+        new_lefts: dict[str, float] = {}
+        for unit in units:
+            new_lefts[unit.unit_id] = cursor
+            cursor += unit.total_width + eff_h_gap
+        _assign_unit_members(level, new_lefts)
+
+    def _quick_main_cost() -> tuple[int, int, float]:
         level_y_preview = {level: level_index_map[level] * cfg.concept_row_step for level in levels}
         preview_boxes: dict[str, NodeBoxLayout] = {}
         for level in levels:
             for unit in row_units_by_level[level]:
+                if unit.is_dummy:
+                    continue
                 for member_id in unit.member_ids:
                     box_w, box_h = dims[member_id]
                     preview_boxes[member_id] = NodeBoxLayout(
@@ -892,52 +1423,265 @@ def compute_novak_layout(
         main_edges = [
             edge for edge in bipartite.edges if edge.source in preview_boxes and edge.target in preview_boxes
         ]
-        return _count_edge_crossings(main_edges, preview_boxes)
+        piercings = _count_edge_node_piercings(main_edges, preview_boxes, concepts_only=True)
+        crossings = _count_edge_crossings(main_edges, preview_boxes)
+        h_span = sum(
+            abs(
+                (preview_boxes[e.source].x + preview_boxes[e.source].width / 2.0)
+                - (preview_boxes[e.target].x + preview_boxes[e.target].width / 2.0)
+            )
+            for e in main_edges
+        )
+        return (piercings, crossings, round(h_span, 1))
 
-    current_crossings = _quick_main_crossings()
-    for _swap_round in range(2):
-        if current_crossings == 0:
+    current_cost = _quick_main_cost()
+    for _swap_round in range(4):
+        if current_cost[0] == 0 and current_cost[1] == 0:
             break
         improved_any = False
         for level in levels[1:]:
             units = row_units_by_level[level]
-            if len(units) < 2:
+            n_u = len(units)
+            if n_u < 2:
                 continue
-            for idx in range(len(units) - 1):
-                saved_member_lefts = dict(member_left_x)
-                saved_unit_centers = dict(unit_center_x)
-                saved_phrase_centers = dict(phrase_center_x)
+            for i in range(n_u):
+                for j in range(i + 1, n_u):
+                    saved_member_lefts = dict(member_left_x)
+                    saved_unit_centers = dict(unit_center_x)
+                    saved_phrase_centers = dict(phrase_center_x)
 
-                units[idx], units[idx + 1] = units[idx + 1], units[idx]
-                _place_row_by_order(level)
-                _snap_half_rows()
-                cand_crossings = _quick_main_crossings()
-                if cand_crossings < current_crossings:
-                    current_crossings = cand_crossings
-                    improved_any = True
-                else:
-                    units[idx], units[idx + 1] = units[idx + 1], units[idx]
-                    member_left_x.clear()
-                    member_left_x.update(saved_member_lefts)
-                    unit_center_x.clear()
-                    unit_center_x.update(saved_unit_centers)
-                    phrase_center_x.clear()
-                    phrase_center_x.update(saved_phrase_centers)
+                    units[i], units[j] = units[j], units[i]
+                    _place_row_by_order(level)
+                    _snap_half_rows()
+                    cand_cost = _quick_main_cost()
+                    if cand_cost < current_cost:
+                        current_cost = cand_cost
+                        improved_any = True
+                    else:
+                        units[i], units[j] = units[j], units[i]
+                        member_left_x.clear()
+                        member_left_x.update(saved_member_lefts)
+                        unit_center_x.clear()
+                        unit_center_x.update(saved_unit_centers)
+                        phrase_center_x.clear()
+                        phrase_center_x.update(saved_phrase_centers)
         if not improved_any:
             break
 
-    # Vertical coordinate assignment.
+    # Novak-style ZERO-PIERCING 2-tier trident staggering for overwide rows (level >= 2,
+    # >= 7 real concepts, row width > 1050px):
+    # Within each parent's sibling cluster of >= 3 consecutive concepts, drop interior
+    # pure-leaf nodes (directly beneath the shared parent phrase) to sub-tier 1 while
+    # parting their left/right tier-0 siblings by a clean open shaft. Placing same-level
+    # linked leaves on tier 1 (bottom sub-tier) keeps their V-dip cross-links unobstructed.
+    has_deeper_child: set[str] = set()
+    same_level_linked: set[str] = set()
+    parent_phrase_of: dict[str, BipartiteLinkingPhrase] = {}
+    for phrase in bipartite.linking_phrases:
+        src_lvls = [concept_map[c].level for c in phrase.source_ids if c in concept_map]
+        tgt_lvls = [concept_map[c].level for c in phrase.target_ids if c in concept_map]
+        if not src_lvls or not tgt_lvls:
+            continue
+        if max(tgt_lvls) > min(src_lvls):
+            for cid in phrase.source_ids:
+                has_deeper_child.add(cid)
+            if len(phrase.source_ids) == 1:
+                for cid in phrase.target_ids:
+                    if cid not in parent_phrase_of:
+                        parent_phrase_of[cid] = phrase
+        if min(src_lvls) == max(src_lvls) == min(tgt_lvls) == max(tgt_lvls):
+            for cid in (*phrase.source_ids, *phrase.target_ids):
+                same_level_linked.add(cid)
+
+    unit_sub_tier: dict[str, int] = {}
+    staggered_levels: set[int] = set()
+    stagger_y_step = 86.0
+    channel_gap_px = 42.0
+    shaft_locked_phrases: dict[str, float] = {}
+
+    for level in levels:
+        if level < 2:
+            continue
+        real_units = [u for u in row_units_by_level[level] if not u.is_dummy]
+        if len(real_units) < 7:
+            continue
+        row_min_x = min(member_left_x[u.member_ids[0]] for u in real_units)
+        row_max_x = max(member_left_x[u.member_ids[-1]] + dims[u.member_ids[-1]][0] for u in real_units)
+        if row_max_x - row_min_x <= 1050.0:
+            continue
+
+        # Identify consecutive sibling groups sharing the exact same single parent phrase
+        # (and having >= 3 children). Pick the single center pure-leaf child per 3-4 child
+        # cluster so the shared parent phrase sits directly over the vertical shaft.
+        tier1_ids: set[str] = set()
+        cluster_channel_anchor: dict[str, tuple[str, str]] = {}
+        idx_u = 0
+        while idx_u < len(real_units):
+            u = real_units[idx_u]
+            cid = u.concept_ids[0] if len(u.concept_ids) == 1 else ""
+            p_phrase = parent_phrase_of.get(cid)
+            if not cid or p_phrase is None:
+                idx_u += 1
+                continue
+            run_units = [u]
+            j_u = idx_u + 1
+            while j_u < len(real_units):
+                nu = real_units[j_u]
+                ncid = nu.concept_ids[0] if len(nu.concept_ids) == 1 else ""
+                if ncid and parent_phrase_of.get(ncid) is p_phrase:
+                    run_units.append(nu)
+                    j_u += 1
+                else:
+                    break
+            if len(run_units) >= 3:
+                # Choose center candidate(s): for 3 or 4 siblings pick the middle pure-leaf;
+                # for >= 5 pick alternating interior pure-leaves.
+                cand_indices = (
+                    [len(run_units) // 2]
+                    if len(run_units) <= 4
+                    else list(range(1, len(run_units) - 1, 2))
+                )
+                for k in cand_indices:
+                    cand_u = run_units[k]
+                    ccid = cand_u.concept_ids[0]
+                    left_u = run_units[k - 1]
+                    right_u = run_units[k + 1]
+                    # Avoid placing a tier-1 box directly underneath a tier-0 sibling that
+                    # has a same-level cross-link dipping below this row.
+                    left_cid = left_u.concept_ids[0] if len(left_u.concept_ids) == 1 else ""
+                    right_cid = right_u.concept_ids[0] if len(right_u.concept_ids) == 1 else ""
+                    if (
+                        ccid not in has_deeper_child
+                        and left_u.unit_id not in tier1_ids
+                        and right_u.unit_id not in tier1_ids
+                        and not (left_cid in same_level_linked and right_cid in same_level_linked)
+                    ):
+                        tier1_ids.add(cand_u.unit_id)
+                        cluster_channel_anchor[cand_u.unit_id] = (left_u.unit_id, right_u.unit_id)
+            idx_u = j_u
+
+        if not tier1_ids:
+            continue
+
+        staggered_levels.add(level)
+        tier0_units = [u for u in real_units if u.unit_id not in tier1_ids]
+        tier1_units = [u for u in real_units if u.unit_id in tier1_ids]
+        for u in tier0_units:
+            unit_sub_tier[u.unit_id] = 0
+        for u in tier1_units:
+            unit_sub_tier[u.unit_id] = 1
+
+        # Re-pack tier 0 tightly, leaving a crisp `channel_gap_px` open vertical shaft
+        # between every (left_u, right_u) pair that frames a tier-1 center leaf.
+        channel_after = {left_id for left_id, _right_id in cluster_channel_anchor.values()}
+        row_center = (row_min_x + row_max_x) / 2.0
+        lefts_t0: list[float] = []
+        for idx_t0, u in enumerate(tier0_units):
+            desired_cx = row_center + (unit_center_x[u.unit_id] - row_center) * 0.68
+            lx = desired_cx - u.total_width / 2.0
+            if idx_t0 > 0:
+                prev_u = tier0_units[idx_t0 - 1]
+                req_gap = max(eff_h_gap, channel_gap_px) if prev_u.unit_id in channel_after else eff_h_gap
+                lx = max(lx, lefts_t0[idx_t0 - 1] + prev_u.total_width + req_gap)
+            lefts_t0.append(lx)
+        if lefts_t0:
+            actual_mid = (lefts_t0[0] + lefts_t0[-1] + tier0_units[-1].total_width) / 2.0
+            shift_t0 = row_center - actual_mid
+            for idx_t0, u in enumerate(tier0_units):
+                cursor_x = lefts_t0[idx_t0] + shift_t0
+                unit_center_x[u.unit_id] = cursor_x + u.total_width / 2.0
+                for member_id in u.member_ids:
+                    member_left_x[member_id] = cursor_x
+                    cursor_x += dims[member_id][0] + cfg.chain_h_gap
+
+        # Place each tier-1 leaf centered directly in the open vertical shaft between its
+        # framing left_u and right_u tier-0 siblings (guaranteeing a straight, zero-piercing shaft!).
+        entries_t1: list[tuple[str, float, float]] = []
+        for u in tier1_units:
+            l_uid, r_uid = cluster_channel_anchor[u.unit_id]
+            l_right = member_left_x[l_uid] + dims[l_uid][0]
+            r_left = member_left_x[r_uid]
+            shaft_cx = (l_right + r_left) / 2.0
+            entries_t1.append((u.unit_id, shaft_cx, u.total_width))
+        resolved_t1 = _resolve_horizontal_overlaps(entries_t1, 32.0)
+        for u in tier1_units:
+            cursor_x = resolved_t1[u.unit_id]
+            unit_center_x[u.unit_id] = cursor_x + u.total_width / 2.0
+            for member_id in u.member_ids:
+                member_left_x[member_id] = cursor_x
+                cursor_x += dims[member_id][0] + cfg.chain_h_gap
+
+        # Lock the shared parent phrase center X directly over the open shaft!
+        for u in tier1_units:
+            p_phrase = parent_phrase_of.get(u.concept_ids[0])
+            if p_phrase is not None:
+                l_uid, r_uid = cluster_channel_anchor[u.unit_id]
+                shaft_cx = (member_left_x[l_uid] + dims[l_uid][0] + member_left_x[r_uid]) / 2.0
+                shaft_locked_phrases[p_phrase.id] = shaft_cx
+
+    if staggered_levels:
+        # Re-center upper rows gently above compacted wide rows and preserve shaft locks.
+        for level in reversed(levels):
+            if level in staggered_levels:
+                continue
+            real_units = [u for u in row_units_by_level[level] if not u.is_dummy]
+            if not real_units:
+                continue
+            entries_u: list[tuple[str, float, float]] = []
+            for u in real_units:
+                child_xs = _unit_neighbor_xs(u, neighbors_below)
+                desired = sum(child_xs) / len(child_xs) if child_xs else unit_center_x[u.unit_id]
+                entries_u.append((u.unit_id, desired, u.total_width))
+            entries_u.sort(key=lambda item: item[1])
+            resolved_u = _resolve_horizontal_overlaps(entries_u, eff_h_gap)
+            for u in real_units:
+                cursor_x = resolved_u[u.unit_id]
+                unit_center_x[u.unit_id] = cursor_x + u.total_width / 2.0
+                for member_id in u.member_ids:
+                    member_left_x[member_id] = cursor_x
+                    cursor_x += dims[member_id][0] + cfg.chain_h_gap
+        _snap_half_rows()
+        for pid, locked_cx in shaft_locked_phrases.items():
+            phrase_center_x[pid] = locked_cx
+
+    # Vertical coordinate assignment: slightly taller row rhythm on shallower maps (<=4 levels)
+    # and extra headroom under wide 1:N fans so shallow fan lines never graze inner siblings.
+    eff_row_step = cfg.concept_row_step + (18.0 if len(levels) <= 4 else 0.0)
+    wide_fan_half_rows: set[int] = set()
+    for half_key, phrases in main_half_rows.items():
+        for phrase in phrases:
+            if len(phrase.target_ids) >= 3:
+                txs = [member_left_x[tid] for tid in phrase.target_ids if tid in member_left_x]
+                if txs and (max(txs) - min(txs)) >= 520.0:
+                    wide_fan_half_rows.add(half_key)
+
     focus_w, focus_h = dims[FOCUS_NODE_ID]
     root_y = cfg.top_margin + focus_h + cfg.focus_to_root_gap
-    level_y = {level: root_y + level_index_map[level] * cfg.concept_row_step for level in levels}
+    level_y: dict[int, float] = {}
+    level_band_bottom: dict[int, float] = {}
+    cursor_y = root_y
+    for level in levels:
+        level_y[level] = cursor_y
+        row_concept_height = max(dims[c.id][1] for c in concepts_by_level[level])
+        extra_h = stagger_y_step if level in staggered_levels else 0.0
+        level_band_bottom[level] = cursor_y + row_concept_height + extra_h
+        wide_extra = 28.0 if level in wide_fan_half_rows else 0.0
+        cursor_y = (
+            level_band_bottom[level]
+            + max(96.0, eff_row_step - row_concept_height)
+            + wide_extra
+        )
 
     raw_boxes: dict[str, NodeBoxLayout] = {}
 
     for level in levels:
         row_top = level_y[level]
-        row_concept_height = max(dims[cid][1] for cid in (c.id for c in concepts_by_level[level]))
-        row_mid_y = row_top + row_concept_height / 2.0
+        row_concept_height = max(dims[c.id][1] for c in concepts_by_level[level])
         for unit in row_units_by_level[level]:
+            if unit.is_dummy:
+                continue
+            sub_y_offset = stagger_y_step if unit_sub_tier.get(unit.unit_id, 0) == 1 else 0.0
+            row_mid_y = row_top + sub_y_offset + row_concept_height / 2.0
             for member_id in unit.member_ids:
                 box_w, box_h = dims[member_id]
                 kind = "concept" if member_id in concept_map else "linking_phrase"
@@ -955,10 +1699,14 @@ def compute_novak_layout(
         upper_level = half_key if half_key in level_y else levels[0]
         upper_idx = level_index_map.get(upper_level, 0)
         next_idx = min(len(levels) - 1, upper_idx + 1)
-        upper_y = level_y[levels[upper_idx]]
+        upper_bottom = level_band_bottom[levels[upper_idx]]
         lower_y = level_y[levels[next_idx]]
-        upper_max_h = max(dims[c.id][1] for c in concepts_by_level[levels[upper_idx]])
-        gap_mid_y = (upper_y + upper_max_h + lower_y) / 2.0 if lower_y > upper_y else upper_y + upper_max_h + 44.0
+        if lower_y > upper_bottom:
+            # Place wide 1:N fan hubs slightly higher (0.36 down gap) for a steep, unobstructed fan.
+            frac = 0.36 if half_key in wide_fan_half_rows else 0.50
+            gap_mid_y = upper_bottom + (lower_y - upper_bottom) * frac
+        else:
+            gap_mid_y = upper_bottom + 44.0
         for phrase in main_half_rows[half_key]:
             box_w, box_h = dims[phrase.id]
             raw_boxes[phrase.id] = NodeBoxLayout(
@@ -971,50 +1719,46 @@ def compute_novak_layout(
                 corridor="main",
             )
 
-    # Center the Focus Question banner over the Level-0 root concept (or global center).
-    if root_id and root_id in raw_boxes:
-        root_box = raw_boxes[root_id]
-        focus_cx = root_box.x + root_box.width / 2.0
-    else:
-        all_centers = [box.x + box.width / 2.0 for box in raw_boxes.values()]
-        focus_cx = sum(all_centers) / len(all_centers) if all_centers else 0.0
-    raw_boxes[FOCUS_NODE_ID] = NodeBoxLayout(
-        node_id=FOCUS_NODE_ID,
-        kind="focus_question",
-        x=focus_cx - focus_w / 2.0,
-        y=cfg.top_margin,
-        width=focus_w,
-        height=focus_h,
-        corridor="main",
-    )
-
-    # Align cross-level 1:1 linking phrases directly onto their source-to-target rays
-    # (center t=0.50, or staggered along the exact ray) for straight CmapTools lines.
-    _align_one_to_one_phrases_on_rays(main_half_rows, raw_boxes)
-
-    # Place outer-corridor upward / long-span cross-link phrases snugly outside the
-    # local vertical band of nodes they pass beside (never drifting far past unrelated rows).
-    main_boxes = list(raw_boxes.values())
-    main_min_x = min(box.x for box in main_boxes)
-    main_max_x = max(box.x + box.width for box in main_boxes)
-    main_mid_x = (main_min_x + main_max_x) / 2.0
-    corridor_pad = cfg.corridor_h_gap * 0.7
-
-    def _local_band_bounds(top_y: float, height: float) -> tuple[float, float]:
-        band_top = top_y - 36.0
-        band_bottom = top_y + height + 36.0
-        overlapping = [
-            box for box in main_boxes if box.y <= band_bottom and box.y + box.height >= band_top
-        ]
-        if not overlapping:
-            return main_min_x, main_max_x
-        return (
-            min(box.x for box in overlapping),
-            max(box.x + box.width for box in overlapping),
+    # Center Focus Question banner over Level-0 root (re-verified again after final sweep).
+    def _place_focus_over_root() -> None:
+        if root_id and root_id in raw_boxes:
+            root_box = raw_boxes[root_id]
+            focus_cx = root_box.x + root_box.width / 2.0
+            focus_top = min(cfg.top_margin, root_box.y - focus_h - cfg.focus_to_root_gap)
+        else:
+            non_focus = [box for nid, box in raw_boxes.items() if nid != FOCUS_NODE_ID]
+            all_centers = [box.x + box.width / 2.0 for box in non_focus]
+            focus_cx = sum(all_centers) / len(all_centers) if all_centers else 0.0
+            focus_top = cfg.top_margin
+        raw_boxes[FOCUS_NODE_ID] = NodeBoxLayout(
+            node_id=FOCUS_NODE_ID,
+            kind="focus_question",
+            x=focus_cx - focus_w / 2.0,
+            y=focus_top,
+            width=focus_w,
+            height=focus_h,
+            corridor="main",
         )
 
-    left_corridor: list[tuple[str, float, float]] = []
-    right_corridor: list[tuple[str, float, float]] = []
+    _place_focus_over_root()
+
+    # Align cross-level 1:1 linking phrases onto obstacle-free rays, separate bidirectional
+    # pairs, and gently nudge multi-endpoint hubs away from unrelated piercings.
+    _align_one_to_one_phrases_on_rays(main_half_rows, raw_boxes)
+
+    # Smart routing for multi-level upward cross-links: evaluate outer left/right corridors
+    # vs obstacle-free interior pockets so boundary loops use outer corridors while central
+    # links stay compact without slashing across unrelated branches.
+    main_boxes = [box for nid, box in raw_boxes.items() if nid != FOCUS_NODE_ID]
+    corridor_pad = cfg.corridor_h_gap * 0.7
+
+    left_seeds: list[tuple[str, float, float]] = []
+    right_seeds: list[tuple[str, float, float]] = []
+    main_mid_x = (
+        (min(b.x for b in main_boxes) + max(b.x + b.width for b in main_boxes)) / 2.0
+        if main_boxes
+        else 0.0
+    )
     for phrase in corridor_phrases:
         endpoints = [raw_boxes[cid] for cid in (*phrase.source_ids, *phrase.target_ids) if cid in raw_boxes]
         if not endpoints:
@@ -1023,48 +1767,43 @@ def compute_novak_layout(
         avg_cy = sum(box.y + box.height / 2.0 for box in endpoints) / len(endpoints)
         _pw, ph = dims[phrase.id]
         if avg_cx >= main_mid_x:
-            right_corridor.append((phrase.id, avg_cy, ph))
+            right_seeds.append((phrase.id, avg_cy, ph))
         else:
-            left_corridor.append((phrase.id, avg_cy, ph))
+            left_seeds.append((phrase.id, avg_cy, ph))
 
-    right_tops = _resolve_vertical_overlaps(right_corridor, cfg.corridor_v_gap)
-    for pid, top_y in right_tops.items():
-        box_w, box_h = dims[pid]
-        _band_min, band_max = _local_band_bounds(top_y, box_h)
-        raw_boxes[pid] = NodeBoxLayout(
-            node_id=pid,
-            kind="linking_phrase",
-            x=band_max + corridor_pad,
-            y=top_y,
-            width=box_w,
-            height=box_h,
-            corridor="right",
+    right_tops = _resolve_vertical_overlaps(right_seeds, cfg.corridor_v_gap)
+    left_tops = _resolve_vertical_overlaps(left_seeds, cfg.corridor_v_gap)
+
+    for phrase in corridor_phrases:
+        chosen = _resolve_corridor_or_pocket(
+            phrase,
+            raw_boxes,
+            bipartite.edges,
+            dims,
+            main_boxes,
+            corridor_pad,
+            right_tops.get(phrase.id),
+            left_tops.get(phrase.id),
         )
+        if chosen is not None:
+            raw_boxes[phrase.id] = chosen
 
-    left_tops = _resolve_vertical_overlaps(left_corridor, cfg.corridor_v_gap)
-    for pid, top_y in left_tops.items():
-        box_w, box_h = dims[pid]
-        band_min, _band_max = _local_band_bounds(top_y, box_h)
-        raw_boxes[pid] = NodeBoxLayout(
-            node_id=pid,
-            kind="linking_phrase",
-            x=band_min - corridor_pad - box_w,
-            y=top_y,
-            width=box_w,
-            height=box_h,
-            corridor="left",
-        )
+    # Final 2D non-overlap guarantee & root-centered focus banner lock.
+    _final_overlap_safety_sweep(raw_boxes)
+    _place_focus_over_root()
 
-    # Shift coordinates into positive canvas space with clean left margin.
+    # Shift coordinates into positive canvas space with clean left & top margins.
     global_min_x = min(box.x for box in raw_boxes.values())
+    global_min_y = min(box.y for box in raw_boxes.values())
     shift_x = cfg.left_margin - global_min_x
+    shift_y = cfg.top_margin - global_min_y if global_min_y < cfg.top_margin else 0.0
     final_boxes: dict[str, NodeBoxLayout] = {}
     for node_id, box in raw_boxes.items():
         final_boxes[node_id] = NodeBoxLayout(
             node_id=box.node_id,
             kind=box.kind,
             x=round(box.x + shift_x, 1),
-            y=round(box.y, 1),
+            y=round(box.y + shift_y, 1),
             width=box.width,
             height=box.height,
             corridor=box.corridor,

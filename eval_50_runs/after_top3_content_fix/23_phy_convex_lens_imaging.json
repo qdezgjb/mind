@@ -1,0 +1,1621 @@
+{
+  "index": 23,
+  "slug": "phy_convex_lens_imaging",
+  "grade_expected": "初中",
+  "subject": "物理",
+  "focus_question": "凸透镜成像规律如何随物距变化，并应用于照相机、投影仪和放大镜？",
+  "success": true,
+  "elapsed_s": 16.58,
+  "target_grade": "middle",
+  "must_include_concepts": [
+    "凸透镜",
+    "物距",
+    "像距",
+    "实像",
+    "虚像",
+    "焦距"
+  ],
+  "subject_artifacts_hint": "融入凸透镜成像公式1/f=1/u+1/v、u与2f/f的比较判别条件，以及照相机、投影仪、放大镜对应的物距区间与成像性质。",
+  "critic_rounds_used": 0,
+  "fact_audit_ran": true,
+  "fact_audit_patch_count": 0,
+  "fact_audit_summary": "未发现学科事实、因果倒置或学段硬伤",
+  "repair_summaries": [],
+  "is_valid": true,
+  "issues": [],
+  "metrics": {
+    "concept_count": 17,
+    "proposition_count": 19,
+    "hierarchy_depth": 5,
+    "mean_degree": 2.235,
+    "std_degree": 1.113,
+    "q3_degree": 3.0,
+    "max_degree": 4,
+    "cross_link_count": 3,
+    "dynamic_proposition_ratio": 0.737,
+    "topology_class": "Net"
+  },
+  "score": {
+    "proposition_score": 19,
+    "hierarchy_score": 20,
+    "cross_link_score": 30,
+    "example_score": 3,
+    "total_score": 72
+  },
+  "concepts": [
+    {
+      "id": "c1",
+      "label": "凸透镜成像",
+      "level": 0,
+      "branch_group": "root",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c2",
+      "label": "凸透镜",
+      "level": 1,
+      "branch_group": "lens_basics",
+      "node_type": "concept",
+      "variants": [
+        "会聚透镜"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c3",
+      "label": "物距与像距",
+      "level": 1,
+      "branch_group": "imaging_rules",
+      "node_type": "concept",
+      "variants": [
+        "u与v"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c4",
+      "label": "光路图与实验探究",
+      "level": 1,
+      "branch_group": "ray_diagrams",
+      "node_type": "concept",
+      "variants": [
+        "光具座实验"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c5",
+      "label": "照相机投影仪放大镜",
+      "level": 1,
+      "branch_group": "applications",
+      "node_type": "concept",
+      "variants": [
+        "凸透镜应用"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c6",
+      "label": "焦距与焦点",
+      "level": 2,
+      "branch_group": "lens_basics",
+      "node_type": "concept",
+      "variants": [
+        "f与F"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c7",
+      "label": "三条特殊光线",
+      "level": 2,
+      "branch_group": "lens_basics",
+      "node_type": "concept",
+      "variants": [
+        "特殊光线作图"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c8",
+      "label": "u与2f、f比较",
+      "level": 2,
+      "branch_group": "imaging_rules",
+      "node_type": "concept",
+      "variants": [
+        "物距区间判别"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c9",
+      "label": "实像与虚像",
+      "level": 2,
+      "branch_group": "imaging_rules",
+      "node_type": "concept",
+      "variants": [
+        "像的虚实"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c10",
+      "label": "成像公式1/f=1/u+1/v",
+      "level": 2,
+      "branch_group": "imaging_rules",
+      "node_type": "concept",
+      "variants": [
+        "透镜成像公式"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c11",
+      "label": "u>2f成缩小实像",
+      "level": 3,
+      "branch_group": "imaging_rules",
+      "node_type": "concept",
+      "variants": [
+        "倒立缩小实像"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c12",
+      "label": "f<u<2f成放大实像",
+      "level": 3,
+      "branch_group": "imaging_rules",
+      "node_type": "concept",
+      "variants": [
+        "倒立放大实像"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c13",
+      "label": "u<f成放大虚像",
+      "level": 3,
+      "branch_group": "imaging_rules",
+      "node_type": "concept",
+      "variants": [
+        "正立放大虚像"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c14",
+      "label": "光具座实验验证",
+      "level": 3,
+      "branch_group": "ray_diagrams",
+      "node_type": "concept",
+      "variants": [
+        "蜡烛凸透镜光屏实验"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c15",
+      "label": "照相机",
+      "level": 4,
+      "branch_group": "applications",
+      "node_type": "example",
+      "variants": [
+        "u>2f照相机"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c16",
+      "label": "投影仪",
+      "level": 4,
+      "branch_group": "applications",
+      "node_type": "example",
+      "variants": [
+        "f<u<2f投影仪"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c17",
+      "label": "放大镜",
+      "level": 4,
+      "branch_group": "applications",
+      "node_type": "example",
+      "variants": [
+        "u<f放大镜"
+      ],
+      "source_evidence": null
+    }
+  ],
+  "examples": [
+    "照相机",
+    "投影仪",
+    "放大镜"
+  ],
+  "propositions_text": "1. [c1:凸透镜成像] --(依赖于)--> [c2:凸透镜] (dynamic, vertical)\n2. [c1:凸透镜成像] --(取决于)--> [c3:物距与像距] (dynamic, vertical)\n3. [c1:凸透镜成像] --(通过)--> [c4:光路图与实验探究] (dynamic, vertical)\n4. [c1:凸透镜成像] --(应用于)--> [c5:照相机投影仪放大镜] (dynamic, vertical)\n5. [c2:凸透镜] --(具有)--> [c6:焦距与焦点] (static, vertical)\n6. [c2:凸透镜] --(遵循)--> [c7:三条特殊光线] (dynamic, vertical)\n7. [c3:物距与像距] --(通过)--> [c8:u与2f、f比较] (dynamic, vertical)\n8. [c3:物距与像距] --(决定)--> [c9:实像与虚像] (dynamic, vertical)\n9. [c3:物距与像距] --(满足)--> [c10:成像公式1/f=1/u+1/v] (static, vertical)\n10. [c4:光路图与实验探究] --(通过)--> [c14:光具座实验验证] (dynamic, vertical)\n11. [c8:u与2f、f比较] --(分为)--> [c11:u>2f成缩小实像] (dynamic, vertical)\n12. [c8:u与2f、f比较] --(分为)--> [c12:f<u<2f成放大实像] (dynamic, vertical)\n13. [c8:u与2f、f比较] --(分为)--> [c13:u<f成放大虚像] (dynamic, vertical)\n14. [c5:照相机投影仪放大镜] --(例如)--> [c15:照相机] (static, vertical)\n15. [c5:照相机投影仪放大镜] --(例如)--> [c16:投影仪] (static, vertical)\n16. [c5:照相机投影仪放大镜] --(例如)--> [c17:放大镜] (static, vertical)\n17. [c11:u>2f成缩小实像] --(对应应用于)--> [c15:照相机] (dynamic, CROSS-LINK)\n18. [c12:f<u<2f成放大实像] --(对应应用于)--> [c16:投影仪] (dynamic, CROSS-LINK)\n19. [c13:u<f成放大虚像] --(对应应用于)--> [c17:放大镜] (dynamic, CROSS-LINK)",
+  "spec": {
+    "type": "concept_map",
+    "topic": "焦点问题：凸透镜成像规律如何随物距变化，并应用于照相机、投影仪和放大镜？",
+    "focus_question": "凸透镜成像规律如何随物距变化，并应用于照相机、投影仪和放大镜？",
+    "nodes": [
+      {
+        "id": "focus-question",
+        "type": "topic",
+        "text": "焦点问题：凸透镜成像规律如何随物距变化，并应用于照相机、投影仪和放大镜？",
+        "position": {
+          "x": 323.4,
+          "y": 16.0
+        },
+        "style": {
+          "backgroundColor": "#f8fafc",
+          "borderColor": "#cbd5e1",
+          "borderWidth": 1,
+          "borderStyle": "solid",
+          "borderRadius": 6,
+          "nodeShape": "rounded",
+          "textColor": "#334155",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "focus_question",
+          "estimatedWidth": 640.0,
+          "estimatedHeight": 66.6
+        }
+      },
+      {
+        "id": "c1",
+        "type": "branch",
+        "text": "凸透镜成像",
+        "position": {
+          "x": 571.1,
+          "y": 116.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2.4,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 17,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "root",
+          "level": 0,
+          "branchGroup": "root",
+          "estimatedWidth": 144.6,
+          "estimatedHeight": 42.6
+        }
+      },
+      {
+        "id": "c2",
+        "type": "branch",
+        "text": "凸透镜",
+        "position": {
+          "x": 112.3,
+          "y": 274.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "lens_basics",
+          "estimatedWidth": 94.2,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c3",
+        "type": "branch",
+        "text": "物距与像距",
+        "position": {
+          "x": 502.5,
+          "y": 274.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "imaging_rules",
+          "estimatedWidth": 129.0,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c4",
+        "type": "branch",
+        "text": "光路图与实验探究",
+        "position": {
+          "x": 970.8,
+          "y": 274.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "ray_diagrams",
+          "estimatedWidth": 181.2,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c5",
+        "type": "branch",
+        "text": "照相机投影仪放大镜",
+        "position": {
+          "x": 686.5,
+          "y": 274.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "applications",
+          "estimatedWidth": 198.6,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c6",
+        "type": "branch",
+        "text": "焦距与焦点",
+        "position": {
+          "x": 48.0,
+          "y": 432.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "lens_basics",
+          "estimatedWidth": 129.0,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c7",
+        "type": "branch",
+        "text": "三条特殊光线",
+        "position": {
+          "x": 207.0,
+          "y": 432.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "lens_basics",
+          "estimatedWidth": 146.4,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c8",
+        "type": "branch",
+        "text": "u与2f、f比较",
+        "position": {
+          "x": 910.5,
+          "y": 432.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "imaging_rules",
+          "estimatedWidth": 148.8,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c9",
+        "type": "branch",
+        "text": "实像与虚像",
+        "position": {
+          "x": 627.3,
+          "y": 432.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "imaging_rules",
+          "estimatedWidth": 129.0,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c10",
+        "type": "branch",
+        "text": "成像公式1/f=1/u+1/v",
+        "position": {
+          "x": 383.4,
+          "y": 432.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "imaging_rules",
+          "estimatedWidth": 213.9,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c11",
+        "type": "branch",
+        "text": "u>2f成缩小实像",
+        "position": {
+          "x": 429.8,
+          "y": 590.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "imaging_rules",
+          "estimatedWidth": 166.2,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c12",
+        "type": "branch",
+        "text": "f<u<2f成放大实像",
+        "position": {
+          "x": 626.0,
+          "y": 590.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "imaging_rules",
+          "estimatedWidth": 184.8,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c13",
+        "type": "branch",
+        "text": "u<f成放大虚像",
+        "position": {
+          "x": 840.8,
+          "y": 590.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "imaging_rules",
+          "estimatedWidth": 156.9,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c14",
+        "type": "branch",
+        "text": "光具座实验验证",
+        "position": {
+          "x": 1337.7,
+          "y": 432.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "ray_diagrams",
+          "estimatedWidth": 163.8,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c15",
+        "type": "branch",
+        "text": "照相机",
+        "position": {
+          "x": 786.3,
+          "y": 432.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "example",
+          "level": 2,
+          "branchGroup": "applications",
+          "estimatedWidth": 94.2,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c16",
+        "type": "branch",
+        "text": "投影仪",
+        "position": {
+          "x": 1089.3,
+          "y": 432.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "example",
+          "level": 2,
+          "branchGroup": "applications",
+          "estimatedWidth": 94.2,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c17",
+        "type": "branch",
+        "text": "放大镜",
+        "position": {
+          "x": 1213.5,
+          "y": 432.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "example",
+          "level": 2,
+          "branchGroup": "applications",
+          "estimatedWidth": 94.2,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "lp-1",
+        "type": "linking_phrase",
+        "text": "依赖于",
+        "position": {
+          "x": 365.8,
+          "y": 200.3
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 71.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-2",
+        "type": "linking_phrase",
+        "text": "取决于",
+        "position": {
+          "x": 569.6,
+          "y": 200.3
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 71.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-3",
+        "type": "linking_phrase",
+        "text": "通过",
+        "position": {
+          "x": 824.3,
+          "y": 200.3
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-4",
+        "type": "linking_phrase",
+        "text": "通过",
+        "position": {
+          "x": 747.8,
+          "y": 357.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-5",
+        "type": "linking_phrase",
+        "text": "通过",
+        "position": {
+          "x": 1212.4,
+          "y": 357.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-6",
+        "type": "linking_phrase",
+        "text": "应用于",
+        "position": {
+          "x": 679.0,
+          "y": 200.3
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 71.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-7",
+        "type": "linking_phrase",
+        "text": "具有",
+        "position": {
+          "x": 107.8,
+          "y": 357.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-8",
+        "type": "linking_phrase",
+        "text": "遵循",
+        "position": {
+          "x": 191.7,
+          "y": 357.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-9",
+        "type": "linking_phrase",
+        "text": "决定",
+        "position": {
+          "x": 601.3,
+          "y": 357.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-10",
+        "type": "linking_phrase",
+        "text": "满足",
+        "position": {
+          "x": 500.6,
+          "y": 357.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-11",
+        "type": "linking_phrase",
+        "text": "分为",
+        "position": {
+          "x": 764.8,
+          "y": 515.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-12",
+        "type": "linking_phrase",
+        "text": "例如",
+        "position": {
+          "x": 973.6,
+          "y": 357.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-13",
+        "type": "linking_phrase",
+        "text": "对应应用于",
+        "position": {
+          "x": 622.5,
+          "y": 515.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 101.4,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-14",
+        "type": "linking_phrase",
+        "text": "对应应用于",
+        "position": {
+          "x": 876.7,
+          "y": 515.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 101.4,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-15",
+        "type": "linking_phrase",
+        "text": "对应应用于",
+        "position": {
+          "x": 1039.2,
+          "y": 515.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 101.4,
+          "estimatedHeight": 30.8
+        }
+      }
+    ],
+    "connections": [
+      {
+        "id": "e-c1-lp-1",
+        "source": "c1",
+        "target": "lp-1",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-1-c2",
+        "source": "lp-1",
+        "target": "c2",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c1-lp-2",
+        "source": "c1",
+        "target": "lp-2",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-2-c3",
+        "source": "lp-2",
+        "target": "c3",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c1-lp-3",
+        "source": "c1",
+        "target": "lp-3",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-3-c4",
+        "source": "lp-3",
+        "target": "c4",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c3-lp-4",
+        "source": "c3",
+        "target": "lp-4",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-4-c8",
+        "source": "lp-4",
+        "target": "c8",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c4-lp-5",
+        "source": "c4",
+        "target": "lp-5",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-5-c14",
+        "source": "lp-5",
+        "target": "c14",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c1-lp-6",
+        "source": "c1",
+        "target": "lp-6",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-6-c5",
+        "source": "lp-6",
+        "target": "c5",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c2-lp-7",
+        "source": "c2",
+        "target": "lp-7",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-7-c6",
+        "source": "lp-7",
+        "target": "c6",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c2-lp-8",
+        "source": "c2",
+        "target": "lp-8",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-8-c7",
+        "source": "lp-8",
+        "target": "c7",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c3-lp-9",
+        "source": "c3",
+        "target": "lp-9",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-9-c9",
+        "source": "lp-9",
+        "target": "c9",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c3-lp-10",
+        "source": "c3",
+        "target": "lp-10",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-10-c10",
+        "source": "lp-10",
+        "target": "c10",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c8-lp-11",
+        "source": "c8",
+        "target": "lp-11",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-11-c11",
+        "source": "lp-11",
+        "target": "c11",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-11-c12",
+        "source": "lp-11",
+        "target": "c12",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-11-c13",
+        "source": "lp-11",
+        "target": "c13",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c5-lp-12",
+        "source": "c5",
+        "target": "lp-12",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-12-c15",
+        "source": "lp-12",
+        "target": "c15",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-12-c16",
+        "source": "lp-12",
+        "target": "c16",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-12-c17",
+        "source": "lp-12",
+        "target": "c17",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c11-lp-13",
+        "source": "c11",
+        "target": "lp-13",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "top",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-top",
+        "targetHandle": "target-bottom"
+      },
+      {
+        "id": "e-lp-13-c15",
+        "source": "lp-13",
+        "target": "c15",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "top",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-top",
+        "targetHandle": "target-bottom"
+      },
+      {
+        "id": "e-c12-lp-14",
+        "source": "c12",
+        "target": "lp-14",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "top",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-top",
+        "targetHandle": "target-bottom"
+      },
+      {
+        "id": "e-lp-14-c16",
+        "source": "lp-14",
+        "target": "c16",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "top",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-top",
+        "targetHandle": "target-bottom"
+      },
+      {
+        "id": "e-c13-lp-15",
+        "source": "c13",
+        "target": "lp-15",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "top",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-top",
+        "targetHandle": "target-bottom"
+      },
+      {
+        "id": "e-lp-15-c17",
+        "source": "lp-15",
+        "target": "c17",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "top",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-top",
+        "targetHandle": "target-bottom"
+      }
+    ],
+    "novak_meta": {
+      "schemaVersion": "1.0",
+      "domain": "物理",
+      "branchOrder": [
+        "lens_basics",
+        "imaging_rules",
+        "applications",
+        "ray_diagrams"
+      ],
+      "crossingCount": 2,
+      "canvasSize": {
+        "width": 1549.5,
+        "height": 660.4
+      },
+      "parkingLot": [
+        "光心与主光轴",
+        "u=2f成等大实像",
+        "像的移动与清晰度调节",
+        "近视眼与远视眼矫正"
+      ],
+      "isValid": true,
+      "metrics": {
+        "concept_count": 17,
+        "proposition_count": 19,
+        "hierarchy_depth": 5,
+        "mean_degree": 2.235,
+        "std_degree": 1.113,
+        "q3_degree": 3.0,
+        "max_degree": 4,
+        "cross_link_count": 3,
+        "dynamic_proposition_ratio": 0.737,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 19,
+        "hierarchy_score": 20,
+        "cross_link_score": 30,
+        "example_score": 3,
+        "total_score": 72
+      },
+      "criticRoundsUsed": 0,
+      "stagesCompleted": [
+        "focus_analyzer",
+        "parking_lot",
+        "backbone",
+        "cross_links",
+        "semantic_fact_audit",
+        "compile_layout"
+      ],
+      "repairSummaries": [],
+      "originalQuery": "凸透镜成像规律如何随物距变化，并应用于照相机、投影仪和放大镜？",
+      "targetGrade": "middle",
+      "mustIncludeConcepts": [
+        "凸透镜",
+        "物距",
+        "像距",
+        "实像",
+        "虚像",
+        "焦距"
+      ],
+      "factAuditRan": true,
+      "factAuditPatchCount": 0,
+      "factAuditSummary": "未发现学科事实、因果倒置或学段硬伤"
+    }
+  },
+  "dom_audit": {
+    "zoom": 1.286,
+    "bboxWidthPx": 1840,
+    "bboxHeightPx": 793.6,
+    "aspectRatio": 2.32,
+    "minRenderedFontPx": 16.7,
+    "focusCenterOffsetFlowPx": -13.2,
+    "nodeCountDom": 33,
+    "edgeCountDom": 34,
+    "expectedEdgeCount": 34,
+    "outOfViewportNodes": [],
+    "clippedNodes": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "edgeNodePiercingCount": 0,
+    "edgeNodePiercings": [],
+    "edgeCrossingCount": 2,
+    "edgeCrossings": [
+      {
+        "e1": "lp-4->c8",
+        "e2": "lp-12->c15"
+      },
+      {
+        "e1": "lp-11->c13",
+        "e2": "c12->lp-14"
+      }
+    ],
+    "missingArrowCount": 0,
+    "missingArrowEdges": [],
+    "maxWidthUnderestPx": 0,
+    "maxWidthUnderestNode": null,
+    "maxHeightUnderestPx": 4.7,
+    "maxHeightUnderestNode": {
+      "id": "c2",
+      "text": "凸透镜",
+      "estH": 37.8,
+      "realH": 42.5
+    },
+    "guardPatchCount": 14,
+    "guardError": null
+  },
+  "png_path": "c:\\Users\\Administrator\\Desktop\\concept map\\eval_50_runs\\after_top3_content_fix\\23_phy_convex_lens_imaging.png"
+}

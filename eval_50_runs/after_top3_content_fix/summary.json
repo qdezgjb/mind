@@ -1,0 +1,4228 @@
+{
+  "total": 15,
+  "succeeded": 15,
+  "avg_elapsed_s": 22.94,
+  "median_elapsed_s": 20.11,
+  "avg_no_critic_s": 16.23,
+  "count_no_critic": 7,
+  "avg_with_critic_s": 28.82,
+  "count_with_critic": 8,
+  "total_fact_audit_patches": 5,
+  "runs_with_zero_examples": 0,
+  "runs_with_dom_overlap": 0,
+  "runs": [
+    {
+      "index": 2,
+      "slug": "sci_plant_growth_organs",
+      "grade_expected": "小学",
+      "subject": "科学",
+      "focus_question": "绿色植物生长需要哪些条件，各器官如何协同完成生长与繁殖？",
+      "success": true,
+      "elapsed_s": 20.06,
+      "target_grade": "middle",
+      "must_include_concepts": [
+        "光合作用",
+        "根",
+        "茎",
+        "叶",
+        "花",
+        "果实"
+      ],
+      "subject_artifacts_hint": "融入光合作用反应式、蒸腾作用与运输途径、传粉与受精过程等初中生物核心机制与实验证据。",
+      "critic_rounds_used": 0,
+      "fact_audit_ran": true,
+      "fact_audit_patch_count": 2,
+      "fact_audit_summary": "发现1处因果方向倒置（蒸腾作用被写成由器官协同驱动）和1处繁殖时序错标为\"例如\"，需精准修正。",
+      "repair_summaries": [
+        "rephrase_edge(c4->c12: '驱动' -> '受控于') (蒸腾作用由器官协同与生长调控所驱动，原句\"器官协同驱动蒸腾作用\"因果方向倒置，改为溯因词以保持层级不倒置)",
+        "rephrase_edge(c14->c16: '后形成' -> '后发育形成') (传粉与受精后形成种子，种子萌发是后续发育过程，并非\"例如\"关系，改为准确时序动词)"
+      ],
+      "is_valid": true,
+      "issues": [],
+      "metrics": {
+        "concept_count": 18,
+        "proposition_count": 20,
+        "hierarchy_depth": 5,
+        "mean_degree": 2.222,
+        "std_degree": 1.083,
+        "q3_degree": 2.75,
+        "max_degree": 4,
+        "cross_link_count": 3,
+        "dynamic_proposition_ratio": 0.6,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 20,
+        "hierarchy_score": 20,
+        "cross_link_score": 30,
+        "example_score": 2,
+        "total_score": 72
+      },
+      "concepts": [
+        {
+          "id": "c1",
+          "label": "绿色植物生长",
+          "level": 0,
+          "branch_group": "root",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c2",
+          "label": "生长所需条件",
+          "level": 1,
+          "branch_group": "growth_conditions",
+          "node_type": "concept",
+          "variants": [
+            "生长条件"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c3",
+          "label": "各器官结构与功能",
+          "level": 1,
+          "branch_group": "organ_structure_function",
+          "node_type": "concept",
+          "variants": [
+            "器官结构与功能"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c4",
+          "label": "器官协同与生长调控",
+          "level": 1,
+          "branch_group": "coordination_growth",
+          "node_type": "concept",
+          "variants": [
+            "器官协同",
+            "生长调控"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c5",
+          "label": "繁殖过程与器官配合",
+          "level": 1,
+          "branch_group": "reproduction_process",
+          "node_type": "concept",
+          "variants": [
+            "繁殖过程",
+            "器官配合"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c6",
+          "label": "光合作用",
+          "level": 2,
+          "branch_group": "growth_conditions",
+          "node_type": "concept",
+          "variants": [
+            "光合作用反应式"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c7",
+          "label": "根",
+          "level": 2,
+          "branch_group": "organ_structure_function",
+          "node_type": "concept",
+          "variants": [
+            "根系",
+            "根尖"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c8",
+          "label": "茎",
+          "level": 2,
+          "branch_group": "organ_structure_function",
+          "node_type": "concept",
+          "variants": [
+            "茎的结构"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c9",
+          "label": "叶",
+          "level": 2,
+          "branch_group": "organ_structure_function",
+          "node_type": "concept",
+          "variants": [
+            "叶片"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c10",
+          "label": "花",
+          "level": 2,
+          "branch_group": "reproduction_process",
+          "node_type": "concept",
+          "variants": [
+            "花的结构"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c11",
+          "label": "果实",
+          "level": 2,
+          "branch_group": "reproduction_process",
+          "node_type": "concept",
+          "variants": [
+            "果实和种子"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c12",
+          "label": "蒸腾作用",
+          "level": 3,
+          "branch_group": "coordination_growth",
+          "node_type": "concept",
+          "variants": [
+            "蒸腾作用与运输"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c13",
+          "label": "水分和无机盐运输",
+          "level": 3,
+          "branch_group": "coordination_growth",
+          "node_type": "concept",
+          "variants": [
+            "水分运输",
+            "无机盐运输"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c14",
+          "label": "传粉与受精",
+          "level": 3,
+          "branch_group": "reproduction_process",
+          "node_type": "concept",
+          "variants": [
+            "传粉",
+            "受精"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c15",
+          "label": "光合产物分配",
+          "level": 3,
+          "branch_group": "coordination_growth",
+          "node_type": "concept",
+          "variants": [
+            "有机物运输与分配"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c16",
+          "label": "种子萌发",
+          "level": 4,
+          "branch_group": "reproduction_process",
+          "node_type": "concept",
+          "variants": [
+            "种子萌发过程"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c17",
+          "label": "6CO₂+6H₂O→C₆H₁₂O₆+6O₂",
+          "level": 4,
+          "branch_group": "growth_conditions",
+          "node_type": "example",
+          "variants": [
+            "光合作用反应式实例"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c18",
+          "label": "桃花传粉与受精",
+          "level": 4,
+          "branch_group": "reproduction_process",
+          "node_type": "example",
+          "variants": [
+            "桃花"
+          ],
+          "source_evidence": null
+        }
+      ],
+      "examples": [
+        "6CO₂+6H₂O→C₆H₁₂O₆+6O₂",
+        "桃花传粉与受精"
+      ],
+      "propositions_text": "1. [c1:绿色植物生长] --(取决于)--> [c2:生长所需条件] (dynamic, vertical)\n2. [c1:绿色植物生长] --(依赖于)--> [c3:各器官结构与功能] (dynamic, vertical)\n3. [c1:绿色植物生长] --(受控于)--> [c4:器官协同与生长调控] (dynamic, vertical)\n4. [c1:绿色植物生长] --(通过)--> [c5:繁殖过程与器官配合] (dynamic, vertical)\n5. [c2:生长所需条件] --(核心是)--> [c6:光合作用] (dynamic, vertical)\n6. [c3:各器官结构与功能] --(包括)--> [c7:根] (static, vertical)\n7. [c3:各器官结构与功能] --(包括)--> [c8:茎] (static, vertical)\n8. [c3:各器官结构与功能] --(包括)--> [c9:叶] (static, vertical)\n9. [c5:繁殖过程与器官配合] --(包括)--> [c10:花] (static, vertical)\n10. [c5:繁殖过程与器官配合] --(包括)--> [c11:果实] (static, vertical)\n11. [c6:光合作用] --(例如)--> [c17:6CO₂+6H₂O→C₆H₁₂O₆+6O₂] (static, vertical)\n12. [c4:器官协同与生长调控] --(受控于)--> [c12:蒸腾作用] (dynamic, vertical)\n13. [c4:器官协同与生长调控] --(驱动)--> [c13:水分和无机盐运输] (dynamic, vertical)\n14. [c4:器官协同与生长调控] --(调控)--> [c15:光合产物分配] (dynamic, vertical)\n15. [c5:繁殖过程与器官配合] --(包括)--> [c14:传粉与受精] (static, vertical)\n16. [c14:传粉与受精] --(例如)--> [c18:桃花传粉与受精] (static, vertical)\n17. [c14:传粉与受精] --(后发育形成)--> [c16:种子萌发] (dynamic, vertical)\n18. [c7:根] --(吸收水分和无机盐供)--> [c13:水分和无机盐运输] (dynamic, CROSS-LINK)\n19. [c9:叶] --(通过蒸腾作用驱动)--> [c12:蒸腾作用] (dynamic, CROSS-LINK)\n20. [c15:光合产物分配] --(为果实发育提供有机物)--> [c11:果实] (dynamic, CROSS-LINK)",
+      "dom_audit": {
+        "zoom": 1.091,
+        "bboxWidthPx": 1840,
+        "bboxHeightPx": 744.5,
+        "aspectRatio": 2.47,
+        "minRenderedFontPx": 14.2,
+        "focusCenterOffsetFlowPx": -29.4,
+        "nodeCountDom": 35,
+        "edgeCountDom": 36,
+        "expectedEdgeCount": 36,
+        "outOfViewportNodes": [],
+        "clippedNodes": [],
+        "overlapCount": 0,
+        "overlaps": [],
+        "edgeNodePiercingCount": 0,
+        "edgeNodePiercings": [],
+        "edgeCrossingCount": 1,
+        "edgeCrossings": [
+          {
+            "e1": "lp-4->c12",
+            "e2": "lp-7->c7"
+          }
+        ],
+        "missingArrowCount": 0,
+        "missingArrowEdges": [],
+        "maxWidthUnderestPx": 0,
+        "maxWidthUnderestNode": null,
+        "maxHeightUnderestPx": 4.7,
+        "maxHeightUnderestNode": {
+          "id": "c10",
+          "text": "花",
+          "estH": 37.8,
+          "realH": 42.5
+        },
+        "guardPatchCount": 12,
+        "guardError": null
+      },
+      "png_path": "c:\\Users\\Administrator\\Desktop\\concept map\\eval_50_runs\\after_top3_content_fix\\02_sci_plant_growth_organs.png"
+    },
+    {
+      "index": 3,
+      "slug": "sci_food_chain_ecosystem",
+      "grade_expected": "小学",
+      "subject": "科学",
+      "focus_question": "生态系统中的食物链与食物网如何维持生态平衡？",
+      "success": true,
+      "elapsed_s": 12.27,
+      "target_grade": "middle",
+      "must_include_concepts": [
+        "食物链",
+        "食物网",
+        "生产者",
+        "消费者",
+        "分解者",
+        "生态平衡"
+      ],
+      "subject_artifacts_hint": "融入食物链书写规则（箭头指向捕食者）、营养级能量传递效率（10%~20%）及典型食物网实例分析。",
+      "critic_rounds_used": 0,
+      "fact_audit_ran": true,
+      "fact_audit_patch_count": 0,
+      "fact_audit_summary": "发现1处学科事实硬错：食物链的组成不应包含分解者，需删除该边。",
+      "repair_summaries": [],
+      "is_valid": true,
+      "issues": [],
+      "metrics": {
+        "concept_count": 18,
+        "proposition_count": 20,
+        "hierarchy_depth": 5,
+        "mean_degree": 2.222,
+        "std_degree": 1.083,
+        "q3_degree": 2.75,
+        "max_degree": 4,
+        "cross_link_count": 3,
+        "dynamic_proposition_ratio": 0.65,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 20,
+        "hierarchy_score": 20,
+        "cross_link_score": 30,
+        "example_score": 2,
+        "total_score": 72
+      },
+      "concepts": [
+        {
+          "id": "c1",
+          "label": "生态平衡",
+          "level": 0,
+          "branch_group": "root",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c2",
+          "label": "食物链",
+          "level": 1,
+          "branch_group": "branch_components",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c3",
+          "label": "食物网",
+          "level": 1,
+          "branch_group": "branch_network",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c4",
+          "label": "相互制约与自我调节",
+          "level": 1,
+          "branch_group": "branch_regulation",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c5",
+          "label": "生态平衡的维持与破坏",
+          "level": 1,
+          "branch_group": "branch_balance",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c6",
+          "label": "生产者",
+          "level": 2,
+          "branch_group": "branch_components",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c7",
+          "label": "消费者",
+          "level": 2,
+          "branch_group": "branch_components",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c8",
+          "label": "分解者",
+          "level": 2,
+          "branch_group": "branch_components",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c9",
+          "label": "营养级",
+          "level": 2,
+          "branch_group": "branch_network",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c10",
+          "label": "能量流动",
+          "level": 2,
+          "branch_group": "branch_network",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c11",
+          "label": "负反馈调节",
+          "level": 2,
+          "branch_group": "branch_regulation",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c12",
+          "label": "物种多样性",
+          "level": 2,
+          "branch_group": "branch_regulation",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c13",
+          "label": "食物链书写规则",
+          "level": 3,
+          "branch_group": "branch_components",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c14",
+          "label": "能量传递效率10%~20%",
+          "level": 3,
+          "branch_group": "branch_network",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c15",
+          "label": "捕食者与猎物数量波动",
+          "level": 3,
+          "branch_group": "branch_regulation",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c16",
+          "label": "食物链断裂",
+          "level": 3,
+          "branch_group": "branch_balance",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c17",
+          "label": "草→兔→鹰",
+          "level": 4,
+          "branch_group": "branch_components",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c18",
+          "label": "外来物种入侵",
+          "level": 4,
+          "branch_group": "branch_balance",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        }
+      ],
+      "examples": [
+        "草→兔→鹰",
+        "外来物种入侵"
+      ],
+      "propositions_text": "1. [c1:生态平衡] --(依赖于)--> [c2:食物链] (dynamic, vertical)\n2. [c1:生态平衡] --(依赖于)--> [c3:食物网] (dynamic, vertical)\n3. [c1:生态平衡] --(受控于)--> [c4:相互制约与自我调节] (dynamic, vertical)\n4. [c1:生态平衡] --(表现为)--> [c5:生态平衡的维持与破坏] (dynamic, vertical)\n5. [c2:食物链] --(由以下组成)--> [c6:生产者] (static, vertical)\n6. [c2:食物链] --(由以下组成)--> [c7:消费者] (static, vertical)\n7. [c2:食物链] --(由以下组成)--> [c8:分解者] (static, vertical)\n8. [c3:食物网] --(包含多个)--> [c9:营养级] (static, vertical)\n9. [c3:食物网] --(驱动)--> [c10:能量流动] (dynamic, vertical)\n10. [c4:相互制约与自我调节] --(依赖于)--> [c11:负反馈调节] (dynamic, vertical)\n11. [c4:相互制约与自我调节] --(依赖于)--> [c12:物种多样性] (dynamic, vertical)\n12. [c5:生态平衡的维持与破坏] --(受破坏于)--> [c16:食物链断裂] (dynamic, vertical)\n13. [c6:生产者] --(遵循)--> [c13:食物链书写规则] (static, vertical)\n14. [c10:能量流动] --(受限于)--> [c14:能量传递效率10%~20%] (dynamic, vertical)\n15. [c11:负反馈调节] --(表现为)--> [c15:捕食者与猎物数量波动] (dynamic, vertical)\n16. [c13:食物链书写规则] --(例如)--> [c17:草→兔→鹰] (static, vertical)\n17. [c16:食物链断裂] --(例如)--> [c18:外来物种入侵] (static, vertical)\n18. [c10:能量流动] --(沿营养级逐级递减)--> [c9:营养级] (dynamic, CROSS-LINK)\n19. [c12:物种多样性] --(增强)--> [c3:食物网] (dynamic, CROSS-LINK)\n20. [c15:捕食者与猎物数量波动] --(维持)--> [c4:相互制约与自我调节] (dynamic, CROSS-LINK)",
+      "dom_audit": {
+        "zoom": 1.182,
+        "bboxWidthPx": 1438.6,
+        "bboxHeightPx": 908.4,
+        "aspectRatio": 1.58,
+        "minRenderedFontPx": 15.4,
+        "focusCenterOffsetFlowPx": -24.9,
+        "nodeCountDom": 35,
+        "edgeCountDom": 36,
+        "expectedEdgeCount": 36,
+        "outOfViewportNodes": [],
+        "clippedNodes": [],
+        "overlapCount": 0,
+        "overlaps": [],
+        "edgeNodePiercingCount": 1,
+        "edgeNodePiercings": [
+          {
+            "edgeId": "e-lp-16-c4",
+            "edgeSource": "lp-16",
+            "edgeTarget": "c4",
+            "piercedNodeId": "lp-2",
+            "piercedNodeText": "依赖于",
+            "piercedNodeRole": "linking_phrase"
+          }
+        ],
+        "edgeCrossingCount": 0,
+        "edgeCrossings": [],
+        "missingArrowCount": 0,
+        "missingArrowEdges": [],
+        "maxWidthUnderestPx": 0,
+        "maxWidthUnderestNode": null,
+        "maxHeightUnderestPx": 4.7,
+        "maxHeightUnderestNode": {
+          "id": "c7",
+          "text": "消费者",
+          "estH": 37.8,
+          "realH": 42.5
+        },
+        "guardPatchCount": 12,
+        "guardError": null
+      },
+      "png_path": "c:\\Users\\Administrator\\Desktop\\concept map\\eval_50_runs\\after_top3_content_fix\\03_sci_food_chain_ecosystem.png"
+    },
+    {
+      "index": 6,
+      "slug": "chn_narrative_six_elements",
+      "grade_expected": "小学",
+      "subject": "语文",
+      "focus_question": "记叙文的六要素与写人叙事手法如何共同表达文章的中心思想？",
+      "success": true,
+      "elapsed_s": 32.14,
+      "target_grade": "primary",
+      "must_include_concepts": [
+        "记叙文六要素",
+        "写人叙事手法",
+        "中心思想",
+        "时间",
+        "地点",
+        "人物"
+      ],
+      "subject_artifacts_hint": "融入具体记叙文篇目（如《背影》《我的伯父鲁迅先生》）中的六要素梳理与写人叙事手法实例，避免空泛术语堆砌。",
+      "critic_rounds_used": 2,
+      "fact_audit_ran": false,
+      "fact_audit_patch_count": 0,
+      "fact_audit_summary": "",
+      "repair_summaries": [
+        "将c13抽象套壳词改为平实教材词并下移至第3层以分散第2层拥挤，替换c18假实例为《我的伯父鲁迅先生》谈《水浒传》真实事例，保留2-4条交叉连接与全部核心概念原词。",
+        "将c14、c15下移至第3层，使第2层由9个概念减至7个，消除单层过宽警告，同时保持全部节点从c1可达、3条交叉连接与Net网状拓扑不变。"
+      ],
+      "is_valid": true,
+      "issues": [
+        {
+          "code": "OVERWIDE_ROW",
+          "severity": "warning",
+          "message": "Level 2 crowds 9 concepts onto one horizontal row (recommended <= 8); redistribute into levels 2 and 3 for a balanced Novak pyramid."
+        }
+      ],
+      "metrics": {
+        "concept_count": 18,
+        "proposition_count": 20,
+        "hierarchy_depth": 4,
+        "mean_degree": 2.222,
+        "std_degree": 1.133,
+        "q3_degree": 2.75,
+        "max_degree": 5,
+        "cross_link_count": 3,
+        "dynamic_proposition_ratio": 0.5,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 20,
+        "hierarchy_score": 15,
+        "cross_link_score": 30,
+        "example_score": 3,
+        "total_score": 68
+      },
+      "concepts": [
+        {
+          "id": "c1",
+          "label": "记叙文中心思想表达",
+          "level": 0,
+          "branch_group": "root",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c2",
+          "label": "记叙文六要素",
+          "level": 1,
+          "branch_group": "six_elements",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c3",
+          "label": "写人叙事手法",
+          "level": 1,
+          "branch_group": "writing_techniques",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c4",
+          "label": "六要素与手法协同",
+          "level": 1,
+          "branch_group": "elements_techniques_link",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c5",
+          "label": "中心思想提炼",
+          "level": 1,
+          "branch_group": "theme_expression",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c6",
+          "label": "时间",
+          "level": 2,
+          "branch_group": "six_elements",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c7",
+          "label": "地点",
+          "level": 2,
+          "branch_group": "six_elements",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c8",
+          "label": "人物",
+          "level": 2,
+          "branch_group": "six_elements",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c9",
+          "label": "起因经过结果",
+          "level": 2,
+          "branch_group": "six_elements",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c10",
+          "label": "人物描写方法",
+          "level": 2,
+          "branch_group": "writing_techniques",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c11",
+          "label": "叙述顺序",
+          "level": 2,
+          "branch_group": "writing_techniques",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c12",
+          "label": "细节描写",
+          "level": 2,
+          "branch_group": "writing_techniques",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c13",
+          "label": "事情经过写具体",
+          "level": 3,
+          "branch_group": "elements_techniques_link",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c14",
+          "label": "指向中心思想",
+          "level": 2,
+          "branch_group": "elements_techniques_link",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c15",
+          "label": "表达集中鲜明",
+          "level": 2,
+          "branch_group": "theme_expression",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c16",
+          "label": "《背影》六要素梳理",
+          "level": 3,
+          "branch_group": "six_elements",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c17",
+          "label": "《背影》动作细节描写",
+          "level": 3,
+          "branch_group": "writing_techniques",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c18",
+          "label": "《我的伯父鲁迅先生》谈《水浒传》",
+          "level": 3,
+          "branch_group": "theme_expression",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        }
+      ],
+      "examples": [
+        "《背影》六要素梳理",
+        "《背影》动作细节描写",
+        "《我的伯父鲁迅先生》谈《水浒传》"
+      ],
+      "propositions_text": "1. [c1:记叙文中心思想表达] --(依托于)--> [c2:记叙文六要素] (dynamic, vertical)\n2. [c1:记叙文中心思想表达] --(依托于)--> [c3:写人叙事手法] (dynamic, vertical)\n3. [c1:记叙文中心思想表达] --(生成于)--> [c4:六要素与手法协同] (dynamic, vertical)\n4. [c1:记叙文中心思想表达] --(落脚于)--> [c5:中心思想提炼] (dynamic, vertical)\n5. [c2:记叙文六要素] --(包含)--> [c6:时间] (static, vertical)\n6. [c2:记叙文六要素] --(包含)--> [c7:地点] (static, vertical)\n7. [c2:记叙文六要素] --(包含)--> [c8:人物] (static, vertical)\n8. [c2:记叙文六要素] --(包含)--> [c9:起因经过结果] (static, vertical)\n9. [c3:写人叙事手法] --(包含)--> [c10:人物描写方法] (static, vertical)\n10. [c3:写人叙事手法] --(包含)--> [c11:叙述顺序] (static, vertical)\n11. [c3:写人叙事手法] --(包含)--> [c12:细节描写] (static, vertical)\n12. [c4:六要素与手法协同] --(写具体为)--> [c13:事情经过写具体] (dynamic, vertical)\n13. [c4:六要素与手法协同] --(指向)--> [c14:指向中心思想] (dynamic, vertical)\n14. [c5:中心思想提炼] --(实现)--> [c15:表达集中鲜明] (dynamic, vertical)\n15. [c6:时间] --(例如)--> [c16:《背影》六要素梳理] (static, vertical)\n16. [c10:人物描写方法] --(例如)--> [c17:《背影》动作细节描写] (static, vertical)\n17. [c15:表达集中鲜明] --(例如)--> [c18:《我的伯父鲁迅先生》谈《水浒传》] (static, vertical)\n18. [c8:人物] --(承载于)--> [c10:人物描写方法] (dynamic, CROSS-LINK)\n19. [c9:起因经过结果] --(提供叙事脉络给)--> [c11:叙述顺序] (dynamic, CROSS-LINK)\n20. [c12:细节描写] --(充实)--> [c13:事情经过写具体] (dynamic, CROSS-LINK)",
+      "dom_audit": {
+        "zoom": 1.129,
+        "bboxWidthPx": 1840,
+        "bboxHeightPx": 770,
+        "aspectRatio": 2.39,
+        "minRenderedFontPx": 14.7,
+        "focusCenterOffsetFlowPx": -25.4,
+        "nodeCountDom": 33,
+        "edgeCountDom": 34,
+        "expectedEdgeCount": 34,
+        "outOfViewportNodes": [],
+        "clippedNodes": [],
+        "overlapCount": 0,
+        "overlaps": [],
+        "edgeNodePiercingCount": 1,
+        "edgeNodePiercings": [
+          {
+            "edgeId": "e-lp-9-c16",
+            "edgeSource": "lp-9",
+            "edgeTarget": "c16",
+            "piercedNodeId": "lp-12",
+            "piercedNodeText": "承载于",
+            "piercedNodeRole": "linking_phrase"
+          }
+        ],
+        "edgeCrossingCount": 2,
+        "edgeCrossings": [
+          {
+            "e1": "lp-4->c8",
+            "e2": "c6->lp-9"
+          },
+          {
+            "e1": "lp-4->c9",
+            "e2": "lp-5->c10"
+          }
+        ],
+        "missingArrowCount": 0,
+        "missingArrowEdges": [],
+        "maxWidthUnderestPx": 0,
+        "maxWidthUnderestNode": null,
+        "maxHeightUnderestPx": 4.7,
+        "maxHeightUnderestNode": {
+          "id": "c2",
+          "text": "记叙文六要素",
+          "estH": 37.8,
+          "realH": 42.5
+        },
+        "guardPatchCount": 8,
+        "guardError": null
+      },
+      "png_path": "c:\\Users\\Administrator\\Desktop\\concept map\\eval_50_runs\\after_top3_content_fix\\06_chn_narrative_six_elements.png"
+    },
+    {
+      "index": 11,
+      "slug": "math_fractions_operations",
+      "grade_expected": "小学",
+      "subject": "数学",
+      "focus_question": "分数的意义、基本性质与通分约分如何支撑分数的四则运算？",
+      "success": true,
+      "elapsed_s": 23.33,
+      "target_grade": "primary",
+      "must_include_concepts": [
+        "分数的意义",
+        "分数的基本性质",
+        "通分",
+        "约分",
+        "分数四则运算"
+      ],
+      "subject_artifacts_hint": "融入分数意义的具体情境（如平均分、单位\"1\"）、基本性质的等式变形（如 2/3=4/6）、通分约分的算式示例及四则运算的算理与算法对照。",
+      "critic_rounds_used": 1,
+      "fact_audit_ran": false,
+      "fact_audit_patch_count": 0,
+      "fact_audit_summary": "",
+      "repair_summaries": [
+        "将c6到c15的模糊连接词\"联系\"改为\"推广为\"，使c15从根节点c1有向可达并消除孤立分量，同时保留3条交叉连接与全部核心概念原词。"
+      ],
+      "is_valid": true,
+      "issues": [],
+      "metrics": {
+        "concept_count": 18,
+        "proposition_count": 20,
+        "hierarchy_depth": 4,
+        "mean_degree": 2.222,
+        "std_degree": 1.548,
+        "q3_degree": 3.0,
+        "max_degree": 6,
+        "cross_link_count": 3,
+        "dynamic_proposition_ratio": 0.85,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 20,
+        "hierarchy_score": 15,
+        "cross_link_score": 30,
+        "example_score": 3,
+        "total_score": 68
+      },
+      "concepts": [
+        {
+          "id": "c1",
+          "label": "分数运算",
+          "level": 0,
+          "branch_group": "root",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c2",
+          "label": "分数的意义",
+          "level": 1,
+          "branch_group": "meaning_and_property",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c3",
+          "label": "分数的基本性质",
+          "level": 1,
+          "branch_group": "meaning_and_property",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c4",
+          "label": "约分",
+          "level": 1,
+          "branch_group": "reduction_and_common_denominator",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c5",
+          "label": "通分",
+          "level": 1,
+          "branch_group": "reduction_and_common_denominator",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c6",
+          "label": "分数四则运算",
+          "level": 1,
+          "branch_group": "arithmetic_operations",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c7",
+          "label": "分数与除法关系",
+          "level": 2,
+          "branch_group": "meaning_and_property",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c8",
+          "label": "等价分数变形",
+          "level": 2,
+          "branch_group": "meaning_and_property",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c9",
+          "label": "最简分数",
+          "level": 2,
+          "branch_group": "reduction_and_common_denominator",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c10",
+          "label": "公因数与公倍数",
+          "level": 2,
+          "branch_group": "reduction_and_common_denominator",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c11",
+          "label": "同分母分数加减",
+          "level": 2,
+          "branch_group": "arithmetic_operations",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c12",
+          "label": "异分母分数加减",
+          "level": 2,
+          "branch_group": "arithmetic_operations",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c13",
+          "label": "分数乘除法",
+          "level": 2,
+          "branch_group": "arithmetic_operations",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c14",
+          "label": "分数实际问题",
+          "level": 3,
+          "branch_group": "application_and_connection",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c15",
+          "label": "分数与整数运算联系",
+          "level": 3,
+          "branch_group": "application_and_connection",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c16",
+          "label": "1/2+1/3=5/6",
+          "level": 3,
+          "branch_group": "arithmetic_operations",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c17",
+          "label": "2/3=4/6",
+          "level": 3,
+          "branch_group": "meaning_and_property",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c18",
+          "label": "6/8约分为3/4",
+          "level": 3,
+          "branch_group": "reduction_and_common_denominator",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        }
+      ],
+      "examples": [
+        "1/2+1/3=5/6",
+        "2/3=4/6",
+        "6/8约分为3/4"
+      ],
+      "propositions_text": "1. [c1:分数运算] --(依赖于)--> [c2:分数的意义] (dynamic, vertical)\n2. [c1:分数运算] --(依赖于)--> [c3:分数的基本性质] (dynamic, vertical)\n3. [c1:分数运算] --(依赖于)--> [c4:约分] (dynamic, vertical)\n4. [c1:分数运算] --(依赖于)--> [c5:通分] (dynamic, vertical)\n5. [c1:分数运算] --(依赖于)--> [c6:分数四则运算] (dynamic, vertical)\n6. [c2:分数的意义] --(转化为)--> [c7:分数与除法关系] (dynamic, vertical)\n7. [c3:分数的基本性质] --(生成)--> [c8:等价分数变形] (dynamic, vertical)\n8. [c4:约分] --(生成)--> [c9:最简分数] (dynamic, vertical)\n9. [c5:通分] --(依赖于)--> [c10:公因数与公倍数] (dynamic, vertical)\n10. [c6:分数四则运算] --(生成)--> [c11:同分母分数加减] (dynamic, vertical)\n11. [c6:分数四则运算] --(生成)--> [c12:异分母分数加减] (dynamic, vertical)\n12. [c6:分数四则运算] --(生成)--> [c13:分数乘除法] (dynamic, vertical)\n13. [c8:等价分数变形] --(例如)--> [c17:2/3=4/6] (static, vertical)\n14. [c9:最简分数] --(例如)--> [c18:6/8约分为3/4] (static, vertical)\n15. [c12:异分母分数加减] --(例如)--> [c16:1/2+1/3=5/6] (static, vertical)\n16. [c6:分数四则运算] --(应用于)--> [c14:分数实际问题] (dynamic, vertical)\n17. [c6:分数四则运算] --(推广为)--> [c15:分数与整数运算联系] (dynamic, vertical)\n18. [c3:分数的基本性质] --(提供依据给)--> [c5:通分] (dynamic, CROSS-LINK)\n19. [c3:分数的基本性质] --(提供依据给)--> [c4:约分] (dynamic, CROSS-LINK)\n20. [c5:通分] --(提供条件给)--> [c12:异分母分数加减] (dynamic, CROSS-LINK)",
+      "dom_audit": {
+        "zoom": 1.267,
+        "bboxWidthPx": 1840,
+        "bboxHeightPx": 899.7,
+        "aspectRatio": 2.05,
+        "minRenderedFontPx": 16.5,
+        "focusCenterOffsetFlowPx": -31,
+        "nodeCountDom": 32,
+        "edgeCountDom": 33,
+        "expectedEdgeCount": 33,
+        "outOfViewportNodes": [],
+        "clippedNodes": [],
+        "overlapCount": 0,
+        "overlaps": [],
+        "edgeNodePiercingCount": 0,
+        "edgeNodePiercings": [],
+        "edgeCrossingCount": 1,
+        "edgeCrossings": [
+          {
+            "e1": "c4->lp-5",
+            "e2": "c3->lp-12"
+          }
+        ],
+        "missingArrowCount": 0,
+        "missingArrowEdges": [],
+        "maxWidthUnderestPx": 0,
+        "maxWidthUnderestNode": null,
+        "maxHeightUnderestPx": 4.7,
+        "maxHeightUnderestNode": {
+          "id": "c13",
+          "text": "分数乘除法",
+          "estH": 37.8,
+          "realH": 42.5
+        },
+        "guardPatchCount": 11,
+        "guardError": null
+      },
+      "png_path": "c:\\Users\\Administrator\\Desktop\\concept map\\eval_50_runs\\after_top3_content_fix\\11_math_fractions_operations.png"
+    },
+    {
+      "index": 13,
+      "slug": "math_congruent_similar_triangles",
+      "grade_expected": "初中",
+      "subject": "数学",
+      "focus_question": "全等三角形与相似三角形的判定定理、性质及几何证明思路有何异同？",
+      "success": true,
+      "elapsed_s": 18.23,
+      "target_grade": "middle",
+      "must_include_concepts": [
+        "全等三角形",
+        "相似三角形",
+        "判定定理",
+        "性质",
+        "几何证明"
+      ],
+      "subject_artifacts_hint": "融入SSS/SAS/ASA/AAS/HL与AA/SAS/SSS等判定条件、对应边角比例关系及典型辅助线证明思路。",
+      "critic_rounds_used": 0,
+      "fact_audit_ran": true,
+      "fact_audit_patch_count": 2,
+      "fact_audit_summary": "发现1处因果方向倒置（相似判定被写成决定对应边角比例）及1处\"例如\"误用（证明书写规范并非3-4-5直角三角形的类别）。",
+      "repair_summaries": [
+        "flip_edge(c13->c8 => c8--依据-->c13) (相似判定定理是推出对应边角比例的依据，原方向把结果写成主动施动者，属因果倒置；改为由对应边角比例指向判定依据。)",
+        "rephrase_edge(c11->c16: '例如' -> '应用于') (3-4-5直角三角形是证明书写规范的应用对象，并非\"证明书写规范\"这一类别下的具体个体，原\"例如\"关系错乱。)"
+      ],
+      "is_valid": true,
+      "issues": [],
+      "metrics": {
+        "concept_count": 17,
+        "proposition_count": 19,
+        "hierarchy_depth": 5,
+        "mean_degree": 2.235,
+        "std_degree": 1.002,
+        "q3_degree": 3.0,
+        "max_degree": 4,
+        "cross_link_count": 3,
+        "dynamic_proposition_ratio": 1.0,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 19,
+        "hierarchy_score": 20,
+        "cross_link_score": 30,
+        "example_score": 2,
+        "total_score": 71
+      },
+      "concepts": [
+        {
+          "id": "c1",
+          "label": "三角形关系",
+          "level": 0,
+          "branch_group": "root",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c2",
+          "label": "判定定理对比",
+          "level": 1,
+          "branch_group": "congruence_similarity_criteria",
+          "node_type": "concept",
+          "variants": [
+            "全等与相似判定对比"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c3",
+          "label": "性质对应关系",
+          "level": 1,
+          "branch_group": "properties_correspondence",
+          "node_type": "concept",
+          "variants": [
+            "全等与相似性质对比"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c4",
+          "label": "几何证明思路",
+          "level": 1,
+          "branch_group": "proof_strategies",
+          "node_type": "concept",
+          "variants": [
+            "全等与相似证明思路"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c5",
+          "label": "综合应用与辨析",
+          "level": 1,
+          "branch_group": "integrated_application",
+          "node_type": "concept",
+          "variants": [
+            "全等与相似辨析"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c6",
+          "label": "全等三角形判定",
+          "level": 2,
+          "branch_group": "congruence_similarity_criteria",
+          "node_type": "concept",
+          "variants": [
+            "全等判定定理"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c7",
+          "label": "相似三角形判定",
+          "level": 2,
+          "branch_group": "congruence_similarity_criteria",
+          "node_type": "concept",
+          "variants": [
+            "相似判定定理"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c8",
+          "label": "对应边角比例",
+          "level": 2,
+          "branch_group": "properties_correspondence",
+          "node_type": "concept",
+          "variants": [
+            "对应边成比例",
+            "对应角相等"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c9",
+          "label": "周长面积比",
+          "level": 2,
+          "branch_group": "properties_correspondence",
+          "node_type": "concept",
+          "variants": [
+            "周长比等于相似比",
+            "面积比等于相似比平方"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c10",
+          "label": "辅助线转化",
+          "level": 2,
+          "branch_group": "proof_strategies",
+          "node_type": "concept",
+          "variants": [
+            "构造全等或相似"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c11",
+          "label": "证明书写规范",
+          "level": 2,
+          "branch_group": "integrated_application",
+          "node_type": "concept",
+          "variants": [
+            "推理格式规范"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c12",
+          "label": "SSS/SAS/ASA/AAS/HL",
+          "level": 3,
+          "branch_group": "congruence_similarity_criteria",
+          "node_type": "concept",
+          "variants": [
+            "SSS",
+            "SAS",
+            "ASA",
+            "AAS",
+            "HL"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c13",
+          "label": "AA/SAS/SSS相似",
+          "level": 3,
+          "branch_group": "congruence_similarity_criteria",
+          "node_type": "concept",
+          "variants": [
+            "AA",
+            "SAS相似",
+            "SSS相似"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c14",
+          "label": "对应高与中线比",
+          "level": 3,
+          "branch_group": "properties_correspondence",
+          "node_type": "concept",
+          "variants": [
+            "对应高之比等于相似比",
+            "对应中线之比等于相似比"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c15",
+          "label": "平行线截线段成比例",
+          "level": 3,
+          "branch_group": "proof_strategies",
+          "node_type": "concept",
+          "variants": [
+            "平行线分线段成比例"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c16",
+          "label": "3-4-5直角三角形",
+          "level": 4,
+          "branch_group": "integrated_application",
+          "node_type": "example",
+          "variants": [
+            "三边比3:4:5"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c17",
+          "label": "△ABC∽△DEF",
+          "level": 4,
+          "branch_group": "integrated_application",
+          "node_type": "example",
+          "variants": [
+            "对应顶点书写顺序"
+          ],
+          "source_evidence": null
+        }
+      ],
+      "examples": [
+        "3-4-5直角三角形",
+        "△ABC∽△DEF"
+      ],
+      "propositions_text": "1. [c1:三角形关系] --(取决于)--> [c2:判定定理对比] (dynamic, vertical)\n2. [c1:三角形关系] --(取决于)--> [c3:性质对应关系] (dynamic, vertical)\n3. [c1:三角形关系] --(取决于)--> [c4:几何证明思路] (dynamic, vertical)\n4. [c1:三角形关系] --(取决于)--> [c5:综合应用与辨析] (dynamic, vertical)\n5. [c2:判定定理对比] --(分为)--> [c6:全等三角形判定] (dynamic, vertical)\n6. [c2:判定定理对比] --(分为)--> [c7:相似三角形判定] (dynamic, vertical)\n7. [c3:性质对应关系] --(表现为)--> [c8:对应边角比例] (dynamic, vertical)\n8. [c3:性质对应关系] --(表现为)--> [c9:周长面积比] (dynamic, vertical)\n9. [c4:几何证明思路] --(依赖于)--> [c10:辅助线转化] (dynamic, vertical)\n10. [c4:几何证明思路] --(依赖于)--> [c15:平行线截线段成比例] (dynamic, vertical)\n11. [c5:综合应用与辨析] --(依赖于)--> [c11:证明书写规范] (dynamic, vertical)\n12. [c6:全等三角形判定] --(包括)--> [c12:SSS/SAS/ASA/AAS/HL] (dynamic, vertical)\n13. [c7:相似三角形判定] --(包括)--> [c13:AA/SAS/SSS相似] (dynamic, vertical)\n14. [c8:对应边角比例] --(表现为)--> [c14:对应高与中线比] (dynamic, vertical)\n15. [c11:证明书写规范] --(应用于)--> [c16:3-4-5直角三角形] (dynamic, vertical)\n16. [c11:证明书写规范] --(例如)--> [c17:△ABC∽△DEF] (dynamic, vertical)\n17. [c12:SSS/SAS/ASA/AAS/HL] --(为……提供判定依据)--> [c13:AA/SAS/SSS相似] (dynamic, CROSS-LINK)\n18. [c8:对应边角比例] --(依据)--> [c13:AA/SAS/SSS相似] (dynamic, CROSS-LINK)\n19. [c15:平行线截线段成比例] --(提供条件给)--> [c13:AA/SAS/SSS相似] (dynamic, CROSS-LINK)",
+      "dom_audit": {
+        "zoom": 1.294,
+        "bboxWidthPx": 1839.7,
+        "bboxHeightPx": 898.8,
+        "aspectRatio": 2.05,
+        "minRenderedFontPx": 16.8,
+        "focusCenterOffsetFlowPx": -13.2,
+        "nodeCountDom": 31,
+        "edgeCountDom": 32,
+        "expectedEdgeCount": 32,
+        "outOfViewportNodes": [],
+        "clippedNodes": [],
+        "overlapCount": 0,
+        "overlaps": [],
+        "edgeNodePiercingCount": 0,
+        "edgeNodePiercings": [],
+        "edgeCrossingCount": 1,
+        "edgeCrossings": [
+          {
+            "e1": "c6->lp-7",
+            "e2": "c8->lp-12"
+          }
+        ],
+        "missingArrowCount": 0,
+        "missingArrowEdges": [],
+        "maxWidthUnderestPx": 0,
+        "maxWidthUnderestNode": null,
+        "maxHeightUnderestPx": 4.7,
+        "maxHeightUnderestNode": {
+          "id": "c6",
+          "text": "全等三角形判定",
+          "estH": 37.8,
+          "realH": 42.5
+        },
+        "guardPatchCount": 9,
+        "guardError": null
+      },
+      "png_path": "c:\\Users\\Administrator\\Desktop\\concept map\\eval_50_runs\\after_top3_content_fix\\13_math_congruent_similar_triangles.png"
+    },
+    {
+      "index": 17,
+      "slug": "eng_four_basic_tenses",
+      "grade_expected": "小学",
+      "subject": "英语",
+      "focus_question": "英语中一般现在时、现在进行时、一般过去时和一般将来时如何通过动词变化区分？",
+      "success": true,
+      "elapsed_s": 19.75,
+      "target_grade": "primary",
+      "must_include_concepts": [
+        "一般现在时",
+        "现在进行时",
+        "一般过去时",
+        "一般将来时",
+        "动词变化"
+      ],
+      "subject_artifacts_hint": "融入英语真实动词词形变化（如第三人称单数加-s/-es、现在分词-ing、过去式-ed/不规则变化）及极短例句（如He plays./He is playing./He played./He will play.）。",
+      "critic_rounds_used": 1,
+      "fact_audit_ran": false,
+      "fact_audit_patch_count": 0,
+      "fact_audit_summary": "",
+      "repair_summaries": [
+        "将c16、c17的句子式示例改为无标点短语，把c12与c13之间的模糊连接词\"与\"改为\"对比于\"，并保持全部节点可达、交叉连接3条与核心概念原词完整。"
+      ],
+      "is_valid": true,
+      "issues": [],
+      "metrics": {
+        "concept_count": 18,
+        "proposition_count": 20,
+        "hierarchy_depth": 5,
+        "mean_degree": 2.111,
+        "std_degree": 0.936,
+        "q3_degree": 3.0,
+        "max_degree": 4,
+        "cross_link_count": 3,
+        "dynamic_proposition_ratio": 0.4,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 20,
+        "hierarchy_score": 20,
+        "cross_link_score": 30,
+        "example_score": 3,
+        "total_score": 73
+      },
+      "concepts": [
+        {
+          "id": "c1",
+          "label": "英语时态",
+          "level": 0,
+          "branch_group": "root",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c2",
+          "label": "一般现在时与现在进行时",
+          "level": 1,
+          "branch_group": "branch_a",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c3",
+          "label": "一般过去时",
+          "level": 1,
+          "branch_group": "branch_b",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c4",
+          "label": "一般将来时",
+          "level": 1,
+          "branch_group": "branch_c",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c5",
+          "label": "四种时态动词变化对比",
+          "level": 1,
+          "branch_group": "branch_d",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c6",
+          "label": "一般现在时",
+          "level": 2,
+          "branch_group": "branch_a",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c7",
+          "label": "现在进行时",
+          "level": 2,
+          "branch_group": "branch_a",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c8",
+          "label": "动词变化",
+          "level": 2,
+          "branch_group": "branch_b",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c9",
+          "label": "will+动词原形",
+          "level": 2,
+          "branch_group": "branch_c",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c10",
+          "label": "be going to+动词原形",
+          "level": 2,
+          "branch_group": "branch_c",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c11",
+          "label": "时间标志词",
+          "level": 2,
+          "branch_group": "branch_d",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c12",
+          "label": "第三人称单数加-s/-es",
+          "level": 3,
+          "branch_group": "branch_a",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c13",
+          "label": "be+现在分词-ing",
+          "level": 3,
+          "branch_group": "branch_a",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c14",
+          "label": "规则动词加-ed",
+          "level": 3,
+          "branch_group": "branch_b",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c15",
+          "label": "不规则动词过去式",
+          "level": 3,
+          "branch_group": "branch_b",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c16",
+          "label": "plays与is playing",
+          "level": 4,
+          "branch_group": "branch_a",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c17",
+          "label": "played与will play",
+          "level": 4,
+          "branch_group": "branch_b",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c18",
+          "label": "now / yesterday / tomorrow",
+          "level": 3,
+          "branch_group": "branch_d",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        }
+      ],
+      "examples": [
+        "plays与is playing",
+        "played与will play",
+        "now / yesterday / tomorrow"
+      ],
+      "propositions_text": "1. [c1:英语时态] --(分为)--> [c2:一般现在时与现在进行时] (static, vertical)\n2. [c1:英语时态] --(分为)--> [c3:一般过去时] (static, vertical)\n3. [c1:英语时态] --(分为)--> [c4:一般将来时] (static, vertical)\n4. [c1:英语时态] --(归纳为)--> [c5:四种时态动词变化对比] (static, vertical)\n5. [c2:一般现在时与现在进行时] --(包含)--> [c6:一般现在时] (static, vertical)\n6. [c2:一般现在时与现在进行时] --(包含)--> [c7:现在进行时] (static, vertical)\n7. [c3:一般过去时] --(依靠)--> [c8:动词变化] (dynamic, vertical)\n8. [c4:一般将来时] --(可用)--> [c9:will+动词原形] (dynamic, vertical)\n9. [c4:一般将来时] --(可用)--> [c10:be going to+动词原形] (dynamic, vertical)\n10. [c5:四种时态动词变化对比] --(依靠)--> [c11:时间标志词] (dynamic, vertical)\n11. [c6:一般现在时] --(变化为)--> [c12:第三人称单数加-s/-es] (dynamic, vertical)\n12. [c7:现在进行时] --(构成为)--> [c13:be+现在分词-ing] (dynamic, vertical)\n13. [c8:动词变化] --(分为)--> [c14:规则动词加-ed] (static, vertical)\n14. [c8:动词变化] --(分为)--> [c15:不规则动词过去式] (static, vertical)\n15. [c11:时间标志词] --(例如)--> [c18:now / yesterday / tomorrow] (static, vertical)\n16. [c12:第三人称单数加-s/-es] --(例如)--> [c16:plays与is playing] (static, vertical)\n17. [c14:规则动词加-ed] --(例如)--> [c17:played与will play] (static, vertical)\n18. [c11:时间标志词] --(提供判别依据给)--> [c5:四种时态动词变化对比] (dynamic, CROSS-LINK)\n19. [c12:第三人称单数加-s/-es] --(对比于)--> [c13:be+现在分词-ing] (static, CROSS-LINK)\n20. [c14:规则动词加-ed] --(提供规则变化范例给)--> [c5:四种时态动词变化对比] (dynamic, CROSS-LINK)",
+      "dom_audit": {
+        "zoom": 1.242,
+        "bboxWidthPx": 1806.3,
+        "bboxHeightPx": 908.4,
+        "aspectRatio": 1.99,
+        "minRenderedFontPx": 16.2,
+        "focusCenterOffsetFlowPx": 10.4,
+        "nodeCountDom": 34,
+        "edgeCountDom": 35,
+        "expectedEdgeCount": 35,
+        "outOfViewportNodes": [],
+        "clippedNodes": [],
+        "overlapCount": 0,
+        "overlaps": [],
+        "edgeNodePiercingCount": 1,
+        "edgeNodePiercings": [
+          {
+            "edgeId": "e-lp-1-c4",
+            "edgeSource": "lp-1",
+            "edgeTarget": "c4",
+            "piercedNodeId": "lp-3",
+            "piercedNodeText": "归纳为",
+            "piercedNodeRole": "linking_phrase"
+          }
+        ],
+        "edgeCrossingCount": 1,
+        "edgeCrossings": [
+          {
+            "e1": "lp-2->c15",
+            "e2": "c14->lp-15"
+          }
+        ],
+        "missingArrowCount": 0,
+        "missingArrowEdges": [],
+        "maxWidthUnderestPx": 0,
+        "maxWidthUnderestNode": {
+          "id": "focus-question",
+          "text": "焦点问题：英语中一般现在时、现在进行时、一般过去时和一般将来时如何通过动词变化区分？",
+          "estW": 640,
+          "realW": 640
+        },
+        "maxHeightUnderestPx": 4.7,
+        "maxHeightUnderestNode": {
+          "id": "c5",
+          "text": "四种时态动词变化对比",
+          "estH": 37.8,
+          "realH": 42.5
+        },
+        "guardPatchCount": 12,
+        "guardError": null
+      },
+      "png_path": "c:\\Users\\Administrator\\Desktop\\concept map\\eval_50_runs\\after_top3_content_fix\\17_eng_four_basic_tenses.png"
+    },
+    {
+      "index": 19,
+      "slug": "eng_non_finite_verbs",
+      "grade_expected": "高中",
+      "subject": "英语",
+      "focus_question": "英语中不定式、动名词和分词等非谓语动词在句中分别承担什么语法功能？",
+      "success": true,
+      "elapsed_s": 12.95,
+      "target_grade": "high",
+      "must_include_concepts": [
+        "不定式",
+        "动名词",
+        "分词",
+        "语法功能"
+      ],
+      "subject_artifacts_hint": "融入英语真实词形变化与极短例句（如 to do/doing/done 作主语、宾语、定语、状语、补语），突出形式与句法功能的对应。",
+      "critic_rounds_used": 0,
+      "fact_audit_ran": true,
+      "fact_audit_patch_count": 0,
+      "fact_audit_summary": "发现一处实例错配：c17\"The book is read\"为被动语态谓语，并非分词作定语的实例，需替换为真实的分词定语例句。",
+      "repair_summaries": [],
+      "is_valid": true,
+      "issues": [],
+      "metrics": {
+        "concept_count": 18,
+        "proposition_count": 20,
+        "hierarchy_depth": 5,
+        "mean_degree": 2.222,
+        "std_degree": 1.083,
+        "q3_degree": 3.0,
+        "max_degree": 4,
+        "cross_link_count": 3,
+        "dynamic_proposition_ratio": 0.4,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 20,
+        "hierarchy_score": 20,
+        "cross_link_score": 30,
+        "example_score": 3,
+        "total_score": 73
+      },
+      "concepts": [
+        {
+          "id": "c1",
+          "label": "非谓语动词",
+          "level": 0,
+          "branch_group": "root",
+          "node_type": "concept",
+          "variants": [
+            "non-finite verbs"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c2",
+          "label": "非谓语动词的形式与本质",
+          "level": 1,
+          "branch_group": "form_and_nature",
+          "node_type": "concept",
+          "variants": [
+            "形式与本质"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c3",
+          "label": "名词性功能：主语宾语表语",
+          "level": 1,
+          "branch_group": "nominal_functions",
+          "node_type": "concept",
+          "variants": [
+            "名词性功能"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c4",
+          "label": "修饰性功能：定语与状语",
+          "level": 1,
+          "branch_group": "modifying_functions",
+          "node_type": "concept",
+          "variants": [
+            "修饰性功能"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c5",
+          "label": "补足功能与易混辨析",
+          "level": 1,
+          "branch_group": "complement_and_contrast",
+          "node_type": "concept",
+          "variants": [
+            "补足与辨析"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c6",
+          "label": "不定式 to do",
+          "level": 2,
+          "branch_group": "form_and_nature",
+          "node_type": "concept",
+          "variants": [
+            "不定式",
+            "to do"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c7",
+          "label": "动名词 doing",
+          "level": 2,
+          "branch_group": "form_and_nature",
+          "node_type": "concept",
+          "variants": [
+            "动名词",
+            "doing"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c8",
+          "label": "分词 doing/done",
+          "level": 2,
+          "branch_group": "form_and_nature",
+          "node_type": "concept",
+          "variants": [
+            "分词",
+            "现在分词",
+            "过去分词"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c9",
+          "label": "语法功能",
+          "level": 2,
+          "branch_group": "nominal_functions",
+          "node_type": "concept",
+          "variants": [
+            "句法功能"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c10",
+          "label": "作主语与宾语",
+          "level": 3,
+          "branch_group": "nominal_functions",
+          "node_type": "concept",
+          "variants": [
+            "主语宾语"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c11",
+          "label": "作表语",
+          "level": 3,
+          "branch_group": "nominal_functions",
+          "node_type": "concept",
+          "variants": [
+            "表语"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c12",
+          "label": "作定语",
+          "level": 3,
+          "branch_group": "modifying_functions",
+          "node_type": "concept",
+          "variants": [
+            "定语"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c13",
+          "label": "作状语",
+          "level": 3,
+          "branch_group": "modifying_functions",
+          "node_type": "concept",
+          "variants": [
+            "状语"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c14",
+          "label": "作宾语补足语",
+          "level": 3,
+          "branch_group": "complement_and_contrast",
+          "node_type": "concept",
+          "variants": [
+            "宾补"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c15",
+          "label": "作主语补足语",
+          "level": 3,
+          "branch_group": "complement_and_contrast",
+          "node_type": "concept",
+          "variants": [
+            "主补"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c16",
+          "label": "To swim is fun",
+          "level": 4,
+          "branch_group": "nominal_functions",
+          "node_type": "example",
+          "variants": [
+            "不定式作主语"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c17",
+          "label": "The book is read",
+          "level": 4,
+          "branch_group": "modifying_functions",
+          "node_type": "example",
+          "variants": [
+            "过去分词作表语/被动"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c18",
+          "label": "I saw him go",
+          "level": 4,
+          "branch_group": "complement_and_contrast",
+          "node_type": "example",
+          "variants": [
+            "不定式作宾补"
+          ],
+          "source_evidence": null
+        }
+      ],
+      "examples": [
+        "To swim is fun",
+        "The book is read",
+        "I saw him go"
+      ],
+      "propositions_text": "1. [c1:非谓语动词] --(取决于)--> [c2:非谓语动词的形式与本质] (dynamic, vertical)\n2. [c1:非谓语动词] --(承担)--> [c3:名词性功能：主语宾语表语] (dynamic, vertical)\n3. [c1:非谓语动词] --(承担)--> [c4:修饰性功能：定语与状语] (dynamic, vertical)\n4. [c1:非谓语动词] --(涉及)--> [c5:补足功能与易混辨析] (dynamic, vertical)\n5. [c2:非谓语动词的形式与本质] --(包括)--> [c6:不定式 to do] (static, vertical)\n6. [c2:非谓语动词的形式与本质] --(包括)--> [c7:动名词 doing] (static, vertical)\n7. [c2:非谓语动词的形式与本质] --(包括)--> [c8:分词 doing/done] (static, vertical)\n8. [c3:名词性功能：主语宾语表语] --(体现为)--> [c9:语法功能] (dynamic, vertical)\n9. [c9:语法功能] --(包括)--> [c10:作主语与宾语] (static, vertical)\n10. [c9:语法功能] --(包括)--> [c11:作表语] (static, vertical)\n11. [c4:修饰性功能：定语与状语] --(包括)--> [c12:作定语] (static, vertical)\n12. [c4:修饰性功能：定语与状语] --(包括)--> [c13:作状语] (static, vertical)\n13. [c5:补足功能与易混辨析] --(包括)--> [c14:作宾语补足语] (static, vertical)\n14. [c5:补足功能与易混辨析] --(包括)--> [c15:作主语补足语] (static, vertical)\n15. [c10:作主语与宾语] --(例如)--> [c16:To swim is fun] (static, vertical)\n16. [c12:作定语] --(例如)--> [c17:The book is read] (static, vertical)\n17. [c14:作宾语补足语] --(例如)--> [c18:I saw him go] (static, vertical)\n18. [c6:不定式 to do] --(可充当)--> [c10:作主语与宾语] (dynamic, CROSS-LINK)\n19. [c7:动名词 doing] --(可充当)--> [c10:作主语与宾语] (dynamic, CROSS-LINK)\n20. [c8:分词 doing/done] --(可充当)--> [c12:作定语] (dynamic, CROSS-LINK)",
+      "dom_audit": {
+        "zoom": 1.292,
+        "bboxWidthPx": 1813.3,
+        "bboxHeightPx": 908.4,
+        "aspectRatio": 2,
+        "minRenderedFontPx": 16.8,
+        "focusCenterOffsetFlowPx": 1.8,
+        "nodeCountDom": 32,
+        "edgeCountDom": 33,
+        "expectedEdgeCount": 33,
+        "outOfViewportNodes": [],
+        "clippedNodes": [],
+        "overlapCount": 0,
+        "overlaps": [],
+        "edgeNodePiercingCount": 0,
+        "edgeNodePiercings": [],
+        "edgeCrossingCount": 1,
+        "edgeCrossings": [
+          {
+            "e1": "lp-1->c2",
+            "e2": "lp-2->c4"
+          }
+        ],
+        "missingArrowCount": 0,
+        "missingArrowEdges": [],
+        "maxWidthUnderestPx": 0,
+        "maxWidthUnderestNode": null,
+        "maxHeightUnderestPx": 4.7,
+        "maxHeightUnderestNode": {
+          "id": "c6",
+          "text": "不定式 to do",
+          "estH": 37.8,
+          "realH": 42.5
+        },
+        "guardPatchCount": 6,
+        "guardError": null
+      },
+      "png_path": "c:\\Users\\Administrator\\Desktop\\concept map\\eval_50_runs\\after_top3_content_fix\\19_eng_non_finite_verbs.png"
+    },
+    {
+      "index": 23,
+      "slug": "phy_convex_lens_imaging",
+      "grade_expected": "初中",
+      "subject": "物理",
+      "focus_question": "凸透镜成像规律如何随物距变化，并应用于照相机、投影仪和放大镜？",
+      "success": true,
+      "elapsed_s": 16.58,
+      "target_grade": "middle",
+      "must_include_concepts": [
+        "凸透镜",
+        "物距",
+        "像距",
+        "实像",
+        "虚像",
+        "焦距"
+      ],
+      "subject_artifacts_hint": "融入凸透镜成像公式1/f=1/u+1/v、u与2f/f的比较判别条件，以及照相机、投影仪、放大镜对应的物距区间与成像性质。",
+      "critic_rounds_used": 0,
+      "fact_audit_ran": true,
+      "fact_audit_patch_count": 0,
+      "fact_audit_summary": "未发现学科事实、因果倒置或学段硬伤",
+      "repair_summaries": [],
+      "is_valid": true,
+      "issues": [],
+      "metrics": {
+        "concept_count": 17,
+        "proposition_count": 19,
+        "hierarchy_depth": 5,
+        "mean_degree": 2.235,
+        "std_degree": 1.113,
+        "q3_degree": 3.0,
+        "max_degree": 4,
+        "cross_link_count": 3,
+        "dynamic_proposition_ratio": 0.737,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 19,
+        "hierarchy_score": 20,
+        "cross_link_score": 30,
+        "example_score": 3,
+        "total_score": 72
+      },
+      "concepts": [
+        {
+          "id": "c1",
+          "label": "凸透镜成像",
+          "level": 0,
+          "branch_group": "root",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c2",
+          "label": "凸透镜",
+          "level": 1,
+          "branch_group": "lens_basics",
+          "node_type": "concept",
+          "variants": [
+            "会聚透镜"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c3",
+          "label": "物距与像距",
+          "level": 1,
+          "branch_group": "imaging_rules",
+          "node_type": "concept",
+          "variants": [
+            "u与v"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c4",
+          "label": "光路图与实验探究",
+          "level": 1,
+          "branch_group": "ray_diagrams",
+          "node_type": "concept",
+          "variants": [
+            "光具座实验"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c5",
+          "label": "照相机投影仪放大镜",
+          "level": 1,
+          "branch_group": "applications",
+          "node_type": "concept",
+          "variants": [
+            "凸透镜应用"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c6",
+          "label": "焦距与焦点",
+          "level": 2,
+          "branch_group": "lens_basics",
+          "node_type": "concept",
+          "variants": [
+            "f与F"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c7",
+          "label": "三条特殊光线",
+          "level": 2,
+          "branch_group": "lens_basics",
+          "node_type": "concept",
+          "variants": [
+            "特殊光线作图"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c8",
+          "label": "u与2f、f比较",
+          "level": 2,
+          "branch_group": "imaging_rules",
+          "node_type": "concept",
+          "variants": [
+            "物距区间判别"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c9",
+          "label": "实像与虚像",
+          "level": 2,
+          "branch_group": "imaging_rules",
+          "node_type": "concept",
+          "variants": [
+            "像的虚实"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c10",
+          "label": "成像公式1/f=1/u+1/v",
+          "level": 2,
+          "branch_group": "imaging_rules",
+          "node_type": "concept",
+          "variants": [
+            "透镜成像公式"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c11",
+          "label": "u>2f成缩小实像",
+          "level": 3,
+          "branch_group": "imaging_rules",
+          "node_type": "concept",
+          "variants": [
+            "倒立缩小实像"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c12",
+          "label": "f<u<2f成放大实像",
+          "level": 3,
+          "branch_group": "imaging_rules",
+          "node_type": "concept",
+          "variants": [
+            "倒立放大实像"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c13",
+          "label": "u<f成放大虚像",
+          "level": 3,
+          "branch_group": "imaging_rules",
+          "node_type": "concept",
+          "variants": [
+            "正立放大虚像"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c14",
+          "label": "光具座实验验证",
+          "level": 3,
+          "branch_group": "ray_diagrams",
+          "node_type": "concept",
+          "variants": [
+            "蜡烛凸透镜光屏实验"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c15",
+          "label": "照相机",
+          "level": 4,
+          "branch_group": "applications",
+          "node_type": "example",
+          "variants": [
+            "u>2f照相机"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c16",
+          "label": "投影仪",
+          "level": 4,
+          "branch_group": "applications",
+          "node_type": "example",
+          "variants": [
+            "f<u<2f投影仪"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c17",
+          "label": "放大镜",
+          "level": 4,
+          "branch_group": "applications",
+          "node_type": "example",
+          "variants": [
+            "u<f放大镜"
+          ],
+          "source_evidence": null
+        }
+      ],
+      "examples": [
+        "照相机",
+        "投影仪",
+        "放大镜"
+      ],
+      "propositions_text": "1. [c1:凸透镜成像] --(依赖于)--> [c2:凸透镜] (dynamic, vertical)\n2. [c1:凸透镜成像] --(取决于)--> [c3:物距与像距] (dynamic, vertical)\n3. [c1:凸透镜成像] --(通过)--> [c4:光路图与实验探究] (dynamic, vertical)\n4. [c1:凸透镜成像] --(应用于)--> [c5:照相机投影仪放大镜] (dynamic, vertical)\n5. [c2:凸透镜] --(具有)--> [c6:焦距与焦点] (static, vertical)\n6. [c2:凸透镜] --(遵循)--> [c7:三条特殊光线] (dynamic, vertical)\n7. [c3:物距与像距] --(通过)--> [c8:u与2f、f比较] (dynamic, vertical)\n8. [c3:物距与像距] --(决定)--> [c9:实像与虚像] (dynamic, vertical)\n9. [c3:物距与像距] --(满足)--> [c10:成像公式1/f=1/u+1/v] (static, vertical)\n10. [c4:光路图与实验探究] --(通过)--> [c14:光具座实验验证] (dynamic, vertical)\n11. [c8:u与2f、f比较] --(分为)--> [c11:u>2f成缩小实像] (dynamic, vertical)\n12. [c8:u与2f、f比较] --(分为)--> [c12:f<u<2f成放大实像] (dynamic, vertical)\n13. [c8:u与2f、f比较] --(分为)--> [c13:u<f成放大虚像] (dynamic, vertical)\n14. [c5:照相机投影仪放大镜] --(例如)--> [c15:照相机] (static, vertical)\n15. [c5:照相机投影仪放大镜] --(例如)--> [c16:投影仪] (static, vertical)\n16. [c5:照相机投影仪放大镜] --(例如)--> [c17:放大镜] (static, vertical)\n17. [c11:u>2f成缩小实像] --(对应应用于)--> [c15:照相机] (dynamic, CROSS-LINK)\n18. [c12:f<u<2f成放大实像] --(对应应用于)--> [c16:投影仪] (dynamic, CROSS-LINK)\n19. [c13:u<f成放大虚像] --(对应应用于)--> [c17:放大镜] (dynamic, CROSS-LINK)",
+      "dom_audit": {
+        "zoom": 1.286,
+        "bboxWidthPx": 1840,
+        "bboxHeightPx": 793.6,
+        "aspectRatio": 2.32,
+        "minRenderedFontPx": 16.7,
+        "focusCenterOffsetFlowPx": -13.2,
+        "nodeCountDom": 33,
+        "edgeCountDom": 34,
+        "expectedEdgeCount": 34,
+        "outOfViewportNodes": [],
+        "clippedNodes": [],
+        "overlapCount": 0,
+        "overlaps": [],
+        "edgeNodePiercingCount": 0,
+        "edgeNodePiercings": [],
+        "edgeCrossingCount": 2,
+        "edgeCrossings": [
+          {
+            "e1": "lp-4->c8",
+            "e2": "lp-12->c15"
+          },
+          {
+            "e1": "lp-11->c13",
+            "e2": "c12->lp-14"
+          }
+        ],
+        "missingArrowCount": 0,
+        "missingArrowEdges": [],
+        "maxWidthUnderestPx": 0,
+        "maxWidthUnderestNode": null,
+        "maxHeightUnderestPx": 4.7,
+        "maxHeightUnderestNode": {
+          "id": "c2",
+          "text": "凸透镜",
+          "estH": 37.8,
+          "realH": 42.5
+        },
+        "guardPatchCount": 14,
+        "guardError": null
+      },
+      "png_path": "c:\\Users\\Administrator\\Desktop\\concept map\\eval_50_runs\\after_top3_content_fix\\23_phy_convex_lens_imaging.png"
+    },
+    {
+      "index": 26,
+      "slug": "phy_electromagnetic_induction",
+      "grade_expected": "高中",
+      "subject": "物理",
+      "focus_question": "法拉第电磁感应定律与楞次定律如何共同决定感应电动势与感应电流的方向和大小？",
+      "success": true,
+      "elapsed_s": 32.12,
+      "target_grade": "high",
+      "must_include_concepts": [
+        "法拉第电磁感应定律",
+        "楞次定律",
+        "感应电动势",
+        "感应电流",
+        "磁通量"
+      ],
+      "subject_artifacts_hint": "融入法拉第电磁感应定律公式 E=nΔΦ/Δt、楞次定律的\"增反减同\"方向判别口诀及右手定则/安培定则等物理判别工具。",
+      "critic_rounds_used": 2,
+      "fact_audit_ran": false,
+      "fact_audit_patch_count": 0,
+      "fact_audit_summary": "",
+      "repair_summaries": [
+        "将反向骨干边改为右手螺旋定则决定感应磁场方向，保持3条交叉连接，核心概念与真实实例完整，因果方向与拓扑均合规。",
+        "将c13→c14主干边改为水平交叉链以消除层级倒置，保持总交叉连接4条，其余概念与命题结构稳定。"
+      ],
+      "is_valid": true,
+      "issues": [],
+      "metrics": {
+        "concept_count": 18,
+        "proposition_count": 20,
+        "hierarchy_depth": 5,
+        "mean_degree": 2.222,
+        "std_degree": 0.916,
+        "q3_degree": 3.0,
+        "max_degree": 4,
+        "cross_link_count": 4,
+        "dynamic_proposition_ratio": 1.0,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 20,
+        "hierarchy_score": 20,
+        "cross_link_score": 40,
+        "example_score": 2,
+        "total_score": 82
+      },
+      "concepts": [
+        {
+          "id": "c1",
+          "label": "电磁感应",
+          "level": 0,
+          "branch_group": "root",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c2",
+          "label": "磁通量变化与感应电动势大小",
+          "level": 1,
+          "branch_group": "magnetic_flux_change",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c3",
+          "label": "楞次定律与感应电流方向",
+          "level": 1,
+          "branch_group": "lenz_direction_rule",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c4",
+          "label": "导体切割磁感线与右手定则",
+          "level": 1,
+          "branch_group": "conductor_cutting_rule",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c5",
+          "label": "能量守恒与电磁感应综合应用",
+          "level": 1,
+          "branch_group": "energy_conservation_link",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c6",
+          "label": "磁通量",
+          "level": 2,
+          "branch_group": "magnetic_flux_change",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c7",
+          "label": "法拉第电磁感应定律",
+          "level": 2,
+          "branch_group": "magnetic_flux_change",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c8",
+          "label": "增反减同",
+          "level": 2,
+          "branch_group": "lenz_direction_rule",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c9",
+          "label": "感应电动势",
+          "level": 2,
+          "branch_group": "conductor_cutting_rule",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c10",
+          "label": "安培力做功与电能转化",
+          "level": 2,
+          "branch_group": "energy_conservation_link",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c11",
+          "label": "磁通量变化率",
+          "level": 3,
+          "branch_group": "magnetic_flux_change",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c12",
+          "label": "线圈匝数n",
+          "level": 3,
+          "branch_group": "magnetic_flux_change",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c13",
+          "label": "感应磁场方向",
+          "level": 3,
+          "branch_group": "lenz_direction_rule",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c14",
+          "label": "右手螺旋定则",
+          "level": 3,
+          "branch_group": "lenz_direction_rule",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c15",
+          "label": "感应电流",
+          "level": 3,
+          "branch_group": "conductor_cutting_rule",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c16",
+          "label": "动生电动势与感生电动势",
+          "level": 3,
+          "branch_group": "conductor_cutting_rule",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c17",
+          "label": "导体棒切割磁感线",
+          "level": 4,
+          "branch_group": "conductor_cutting_rule",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c18",
+          "label": "条形磁铁插入线圈",
+          "level": 4,
+          "branch_group": "lenz_direction_rule",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        }
+      ],
+      "examples": [
+        "导体棒切割磁感线",
+        "条形磁铁插入线圈"
+      ],
+      "propositions_text": "1. [c1:电磁感应] --(取决于)--> [c2:磁通量变化与感应电动势大小] (dynamic, vertical)\n2. [c1:电磁感应] --(取决于)--> [c3:楞次定律与感应电流方向] (dynamic, vertical)\n3. [c1:电磁感应] --(取决于)--> [c4:导体切割磁感线与右手定则] (dynamic, vertical)\n4. [c1:电磁感应] --(遵循)--> [c5:能量守恒与电磁感应综合应用] (dynamic, vertical)\n5. [c2:磁通量变化与感应电动势大小] --(取决于)--> [c6:磁通量] (dynamic, vertical)\n6. [c2:磁通量变化与感应电动势大小] --(定量描述为)--> [c7:法拉第电磁感应定律] (dynamic, vertical)\n7. [c3:楞次定律与感应电流方向] --(可概括为)--> [c8:增反减同] (dynamic, vertical)\n8. [c4:导体切割磁感线与右手定则] --(产生)--> [c9:感应电动势] (dynamic, vertical)\n9. [c5:能量守恒与电磁感应综合应用] --(体现为)--> [c10:安培力做功与电能转化] (dynamic, vertical)\n10. [c6:磁通量] --(变化快慢由)--> [c11:磁通量变化率] (dynamic, vertical)\n11. [c7:法拉第电磁感应定律] --(受控于)--> [c12:线圈匝数n] (dynamic, vertical)\n12. [c8:增反减同] --(决定)--> [c13:感应磁场方向] (dynamic, vertical)\n13. [c13:感应磁场方向] --(由)--> [c14:右手螺旋定则] (dynamic, CROSS-LINK)\n14. [c9:感应电动势] --(驱动)--> [c15:感应电流] (dynamic, vertical)\n15. [c9:感应电动势] --(分为)--> [c16:动生电动势与感生电动势] (dynamic, vertical)\n16. [c16:动生电动势与感生电动势] --(例如)--> [c17:导体棒切割磁感线] (dynamic, vertical)\n17. [c8:增反减同] --(例如)--> [c18:条形磁铁插入线圈] (dynamic, vertical)\n18. [c11:磁通量变化率] --(决定)--> [c9:感应电动势] (dynamic, CROSS-LINK)\n19. [c13:感应磁场方向] --(决定)--> [c15:感应电流] (dynamic, CROSS-LINK)\n20. [c15:感应电流] --(产生)--> [c10:安培力做功与电能转化] (dynamic, CROSS-LINK)",
+      "dom_audit": {
+        "zoom": 1.242,
+        "bboxWidthPx": 1787.6,
+        "bboxHeightPx": 908.4,
+        "aspectRatio": 1.97,
+        "minRenderedFontPx": 16.2,
+        "focusCenterOffsetFlowPx": 10.4,
+        "nodeCountDom": 37,
+        "edgeCountDom": 38,
+        "expectedEdgeCount": 38,
+        "outOfViewportNodes": [],
+        "clippedNodes": [],
+        "overlapCount": 0,
+        "overlaps": [],
+        "edgeNodePiercingCount": 0,
+        "edgeNodePiercings": [],
+        "edgeCrossingCount": 2,
+        "edgeCrossings": [
+          {
+            "e1": "lp-2->c6",
+            "e2": "lp-5->c8"
+          },
+          {
+            "e1": "lp-10->c13",
+            "e2": "lp-13->c16"
+          }
+        ],
+        "missingArrowCount": 0,
+        "missingArrowEdges": [],
+        "maxWidthUnderestPx": 0,
+        "maxWidthUnderestNode": {
+          "id": "focus-question",
+          "text": "焦点问题：法拉第电磁感应定律与楞次定律如何共同决定感应电动势与感应电流的方向和大小？",
+          "estW": 640,
+          "realW": 640
+        },
+        "maxHeightUnderestPx": 4.7,
+        "maxHeightUnderestNode": {
+          "id": "c6",
+          "text": "磁通量",
+          "estH": 37.8,
+          "realH": 42.5
+        },
+        "guardPatchCount": 16,
+        "guardError": null
+      },
+      "png_path": "c:\\Users\\Administrator\\Desktop\\concept map\\eval_50_runs\\after_top3_content_fix\\26_phy_electromagnetic_induction.png"
+    },
+    {
+      "index": 28,
+      "slug": "chem_mass_conservation_equations",
+      "grade_expected": "初中",
+      "subject": "化学",
+      "focus_question": "质量守恒定律的微观实质是什么，如何指导化学方程式的书写与计算？",
+      "success": true,
+      "elapsed_s": 13.43,
+      "target_grade": "middle",
+      "must_include_concepts": [
+        "质量守恒定律",
+        "原子",
+        "化学方程式",
+        "配平",
+        "化学计量"
+      ],
+      "subject_artifacts_hint": "融入原子种类与数目守恒的微观示意图、化学方程式配平实例及依据方程式进行质量比计算的典型例题。",
+      "critic_rounds_used": 0,
+      "fact_audit_ran": true,
+      "fact_audit_patch_count": 0,
+      "fact_audit_summary": "未发现学科事实、因果倒置或学段硬伤",
+      "repair_summaries": [],
+      "is_valid": true,
+      "issues": [],
+      "metrics": {
+        "concept_count": 20,
+        "proposition_count": 24,
+        "hierarchy_depth": 5,
+        "mean_degree": 2.4,
+        "std_degree": 0.86,
+        "q3_degree": 3.0,
+        "max_degree": 4,
+        "cross_link_count": 3,
+        "dynamic_proposition_ratio": 1.0,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 24,
+        "hierarchy_score": 20,
+        "cross_link_score": 30,
+        "example_score": 3,
+        "total_score": 77
+      },
+      "concepts": [
+        {
+          "id": "c1",
+          "label": "质量守恒定律",
+          "level": 0,
+          "branch_group": "root",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c2",
+          "label": "微观实质与守恒依据",
+          "level": 1,
+          "branch_group": "microscopic_essence",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c3",
+          "label": "化学方程式的书写与配平",
+          "level": 1,
+          "branch_group": "equation_writing",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c4",
+          "label": "基于方程式的定量计算",
+          "level": 1,
+          "branch_group": "quantitative_calculation",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c5",
+          "label": "综合应用与常见误区",
+          "level": 1,
+          "branch_group": "application_and_errors",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c6",
+          "label": "原子种类不变",
+          "level": 2,
+          "branch_group": "microscopic_essence",
+          "node_type": "concept",
+          "variants": [
+            "原子种类守恒"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c7",
+          "label": "原子数目不变",
+          "level": 2,
+          "branch_group": "microscopic_essence",
+          "node_type": "concept",
+          "variants": [
+            "原子个数守恒"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c8",
+          "label": "原子质量不变",
+          "level": 2,
+          "branch_group": "microscopic_essence",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c9",
+          "label": "化学方程式",
+          "level": 2,
+          "branch_group": "equation_writing",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c10",
+          "label": "配平",
+          "level": 2,
+          "branch_group": "equation_writing",
+          "node_type": "concept",
+          "variants": [
+            "化学方程式配平"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c11",
+          "label": "化学计量",
+          "level": 2,
+          "branch_group": "quantitative_calculation",
+          "node_type": "concept",
+          "variants": [
+            "化学计量关系"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c12",
+          "label": "质量比计算",
+          "level": 2,
+          "branch_group": "quantitative_calculation",
+          "node_type": "concept",
+          "variants": [
+            "相对质量比"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c13",
+          "label": "反应前后质量守恒",
+          "level": 3,
+          "branch_group": "microscopic_essence",
+          "node_type": "concept",
+          "variants": [
+            "总质量不变"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c14",
+          "label": "配平依据与步骤",
+          "level": 3,
+          "branch_group": "equation_writing",
+          "node_type": "concept",
+          "variants": [
+            "最小公倍数法配平"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c15",
+          "label": "条件与符号标注",
+          "level": 3,
+          "branch_group": "equation_writing",
+          "node_type": "concept",
+          "variants": [
+            "反应条件标注",
+            "↑↓符号"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c16",
+          "label": "质量比列式计算",
+          "level": 3,
+          "branch_group": "quantitative_calculation",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c17",
+          "label": "未配平与漏写条件",
+          "level": 3,
+          "branch_group": "application_and_errors",
+          "node_type": "concept",
+          "variants": [
+            "常见书写错误"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c18",
+          "label": "2H₂+O₂点燃→2H₂O",
+          "level": 4,
+          "branch_group": "equation_writing",
+          "node_type": "example",
+          "variants": [
+            "氢气燃烧配平实例"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c19",
+          "label": "电解水原子数目守恒示意",
+          "level": 4,
+          "branch_group": "microscopic_essence",
+          "node_type": "example",
+          "variants": [
+            "2H₂O通电→2H₂↑+O₂↑微观示意"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c20",
+          "label": "2H₂+O₂→2H₂O质量比4:32:36",
+          "level": 4,
+          "branch_group": "quantitative_calculation",
+          "node_type": "example",
+          "variants": [
+            "氢气燃烧质量比计算"
+          ],
+          "source_evidence": null
+        }
+      ],
+      "examples": [
+        "2H₂+O₂点燃→2H₂O",
+        "电解水原子数目守恒示意",
+        "2H₂+O₂→2H₂O质量比4:32:36"
+      ],
+      "propositions_text": "1. [c1:质量守恒定律] --(取决于)--> [c2:微观实质与守恒依据] (dynamic, vertical)\n2. [c1:质量守恒定律] --(指导)--> [c3:化学方程式的书写与配平] (dynamic, vertical)\n3. [c1:质量守恒定律] --(支撑)--> [c4:基于方程式的定量计算] (dynamic, vertical)\n4. [c1:质量守恒定律] --(应用于)--> [c5:综合应用与常见误区] (dynamic, vertical)\n5. [c2:微观实质与守恒依据] --(表现为)--> [c6:原子种类不变] (dynamic, vertical)\n6. [c2:微观实质与守恒依据] --(表现为)--> [c7:原子数目不变] (dynamic, vertical)\n7. [c2:微观实质与守恒依据] --(表现为)--> [c8:原子质量不变] (dynamic, vertical)\n8. [c6:原子种类不变] --(决定)--> [c13:反应前后质量守恒] (dynamic, vertical)\n9. [c7:原子数目不变] --(决定)--> [c13:反应前后质量守恒] (dynamic, vertical)\n10. [c8:原子质量不变] --(决定)--> [c13:反应前后质量守恒] (dynamic, vertical)\n11. [c13:反应前后质量守恒] --(例如)--> [c19:电解水原子数目守恒示意] (dynamic, vertical)\n12. [c3:化学方程式的书写与配平] --(书写为)--> [c9:化学方程式] (dynamic, vertical)\n13. [c3:化学方程式的书写与配平] --(依赖于)--> [c10:配平] (dynamic, vertical)\n14. [c10:配平] --(依据)--> [c14:配平依据与步骤] (dynamic, vertical)\n15. [c9:化学方程式] --(需标注)--> [c15:条件与符号标注] (dynamic, vertical)\n16. [c9:化学方程式] --(例如)--> [c18:2H₂+O₂点燃→2H₂O] (dynamic, vertical)\n17. [c4:基于方程式的定量计算] --(依赖于)--> [c11:化学计量] (dynamic, vertical)\n18. [c4:基于方程式的定量计算] --(转化为)--> [c12:质量比计算] (dynamic, vertical)\n19. [c12:质量比计算] --(通过)--> [c16:质量比列式计算] (dynamic, vertical)\n20. [c16:质量比列式计算] --(例如)--> [c20:2H₂+O₂→2H₂O质量比4:32:36] (dynamic, vertical)\n21. [c5:综合应用与常见误区] --(警示)--> [c17:未配平与漏写条件] (dynamic, vertical)\n22. [c14:配平依据与步骤] --(提供依据给)--> [c11:化学计量] (dynamic, CROSS-LINK)\n23. [c18:2H₂+O₂点燃→2H₂O] --(转化为)--> [c20:2H₂+O₂→2H₂O质量比4:32:36] (dynamic, CROSS-LINK)\n24. [c10:配平] --(避免)--> [c17:未配平与漏写条件] (dynamic, CROSS-LINK)",
+      "dom_audit": {
+        "zoom": 1.292,
+        "bboxWidthPx": 1765.7,
+        "bboxHeightPx": 908.4,
+        "aspectRatio": 1.94,
+        "minRenderedFontPx": 16.8,
+        "focusCenterOffsetFlowPx": -11.8,
+        "nodeCountDom": 41,
+        "edgeCountDom": 44,
+        "expectedEdgeCount": 44,
+        "outOfViewportNodes": [],
+        "clippedNodes": [],
+        "overlapCount": 0,
+        "overlaps": [],
+        "edgeNodePiercingCount": 0,
+        "edgeNodePiercings": [],
+        "edgeCrossingCount": 2,
+        "edgeCrossings": [
+          {
+            "e1": "c10->lp-13",
+            "e2": "lp-20->c17"
+          },
+          {
+            "e1": "lp-13->c14",
+            "e2": "lp-17->c16"
+          }
+        ],
+        "missingArrowCount": 0,
+        "missingArrowEdges": [],
+        "maxWidthUnderestPx": 0,
+        "maxWidthUnderestNode": null,
+        "maxHeightUnderestPx": 4.7,
+        "maxHeightUnderestNode": {
+          "id": "c6",
+          "text": "原子种类不变",
+          "estH": 37.8,
+          "realH": 42.5
+        },
+        "guardPatchCount": 18,
+        "guardError": null
+      },
+      "png_path": "c:\\Users\\Administrator\\Desktop\\concept map\\eval_50_runs\\after_top3_content_fix\\28_chem_mass_conservation_equations.png"
+    },
+    {
+      "index": 30,
+      "slug": "chem_equilibrium_le_chatelier",
+      "grade_expected": "高中",
+      "subject": "化学",
+      "focus_question": "温度、压强和浓度等因素如何依据勒夏特列原理影响化学反应速率与化学平衡移动？",
+      "success": true,
+      "elapsed_s": 20.11,
+      "target_grade": "high",
+      "must_include_concepts": [
+        "温度",
+        "压强",
+        "浓度",
+        "勒夏特列原理",
+        "化学反应速率",
+        "化学平衡移动"
+      ],
+      "subject_artifacts_hint": "融入可逆反应方程式、平衡常数K与浓度商Q的判别关系、速率-时间图像及平衡移动方向判断。",
+      "critic_rounds_used": 0,
+      "fact_audit_ran": true,
+      "fact_audit_patch_count": 1,
+      "fact_audit_summary": "发现1处学科事实硬错：浓度商Q并非化学平衡状态的定量表征，需修正该边连接词。",
+      "repair_summaries": [
+        "rephrase_edge(c3->c10: '定量表征为' -> '用于判断') (浓度商Q是任意时刻的比值，并非平衡状态的定量表征；平衡状态由K定量表征，Q用于与K比较判断平衡移动方向)"
+      ],
+      "is_valid": true,
+      "issues": [],
+      "metrics": {
+        "concept_count": 18,
+        "proposition_count": 25,
+        "hierarchy_depth": 5,
+        "mean_degree": 2.778,
+        "std_degree": 0.916,
+        "q3_degree": 3.0,
+        "max_degree": 4,
+        "cross_link_count": 3,
+        "dynamic_proposition_ratio": 0.72,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 25,
+        "hierarchy_score": 20,
+        "cross_link_score": 30,
+        "example_score": 2,
+        "total_score": 77
+      },
+      "concepts": [
+        {
+          "id": "c1",
+          "label": "化学平衡",
+          "level": 0,
+          "branch_group": "root",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c2",
+          "label": "化学反应速率",
+          "level": 1,
+          "branch_group": "reaction_rate",
+          "node_type": "concept",
+          "variants": [
+            "反应速率"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c3",
+          "label": "化学平衡状态",
+          "level": 1,
+          "branch_group": "dynamic_equilibrium",
+          "node_type": "concept",
+          "variants": [
+            "动态平衡"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c4",
+          "label": "勒夏特列原理",
+          "level": 1,
+          "branch_group": "le_chatelier_principle",
+          "node_type": "concept",
+          "variants": [
+            "平衡移动原理"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c5",
+          "label": "化学平衡移动",
+          "level": 1,
+          "branch_group": "rate_equilibrium_link",
+          "node_type": "concept",
+          "variants": [
+            "平衡移动"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c6",
+          "label": "浓度对速率的影响",
+          "level": 2,
+          "branch_group": "reaction_rate",
+          "node_type": "concept",
+          "variants": [
+            "浓度影响速率"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c7",
+          "label": "温度对速率的影响",
+          "level": 2,
+          "branch_group": "reaction_rate",
+          "node_type": "concept",
+          "variants": [
+            "温度影响速率"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c8",
+          "label": "压强对速率的影响",
+          "level": 2,
+          "branch_group": "reaction_rate",
+          "node_type": "concept",
+          "variants": [
+            "压强影响速率"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c9",
+          "label": "平衡常数K",
+          "level": 2,
+          "branch_group": "dynamic_equilibrium",
+          "node_type": "concept",
+          "variants": [
+            "化学平衡常数"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c10",
+          "label": "浓度商Q",
+          "level": 2,
+          "branch_group": "dynamic_equilibrium",
+          "node_type": "concept",
+          "variants": [
+            "反应商"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c11",
+          "label": "温度对平衡的影响",
+          "level": 2,
+          "branch_group": "le_chatelier_principle",
+          "node_type": "concept",
+          "variants": [
+            "温度影响平衡"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c12",
+          "label": "压强对平衡的影响",
+          "level": 2,
+          "branch_group": "le_chatelier_principle",
+          "node_type": "concept",
+          "variants": [
+            "压强影响平衡"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c13",
+          "label": "浓度对平衡的影响",
+          "level": 2,
+          "branch_group": "le_chatelier_principle",
+          "node_type": "concept",
+          "variants": [
+            "浓度影响平衡"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c14",
+          "label": "Q与K的判别关系",
+          "level": 3,
+          "branch_group": "dynamic_equilibrium",
+          "node_type": "concept",
+          "variants": [
+            "Q<K、Q=K、Q>K"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c15",
+          "label": "速率-时间图像",
+          "level": 3,
+          "branch_group": "rate_equilibrium_link",
+          "node_type": "concept",
+          "variants": [
+            "v-t图像"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c16",
+          "label": "平衡转化率",
+          "level": 3,
+          "branch_group": "le_chatelier_principle",
+          "node_type": "concept",
+          "variants": [
+            "转化率"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c17",
+          "label": "N₂+3H₂⇌2NH₃",
+          "level": 4,
+          "branch_group": "rate_equilibrium_link",
+          "node_type": "example",
+          "variants": [
+            "合成氨可逆反应"
+          ],
+          "source_evidence": null
+        },
+        {
+          "id": "c18",
+          "label": "2NO₂⇌N₂O₄",
+          "level": 4,
+          "branch_group": "le_chatelier_principle",
+          "node_type": "example",
+          "variants": [
+            "NO₂与N₂O₄平衡体系"
+          ],
+          "source_evidence": null
+        }
+      ],
+      "examples": [
+        "N₂+3H₂⇌2NH₃",
+        "2NO₂⇌N₂O₄"
+      ],
+      "propositions_text": "1. [c1:化学平衡] --(包含)--> [c2:化学反应速率] (static, vertical)\n2. [c1:化学平衡] --(包含)--> [c3:化学平衡状态] (static, vertical)\n3. [c1:化学平衡] --(受控于)--> [c4:勒夏特列原理] (dynamic, vertical)\n4. [c1:化学平衡] --(驱动)--> [c5:化学平衡移动] (dynamic, vertical)\n5. [c2:化学反应速率] --(受控于)--> [c6:浓度对速率的影响] (dynamic, vertical)\n6. [c2:化学反应速率] --(受控于)--> [c7:温度对速率的影响] (dynamic, vertical)\n7. [c2:化学反应速率] --(受控于)--> [c8:压强对速率的影响] (dynamic, vertical)\n8. [c3:化学平衡状态] --(定量表征为)--> [c9:平衡常数K] (static, vertical)\n9. [c3:化学平衡状态] --(用于判断)--> [c10:浓度商Q] (dynamic, vertical)\n10. [c4:勒夏特列原理] --(调控)--> [c11:温度对平衡的影响] (dynamic, vertical)\n11. [c4:勒夏特列原理] --(调控)--> [c12:压强对平衡的影响] (dynamic, vertical)\n12. [c4:勒夏特列原理] --(调控)--> [c13:浓度对平衡的影响] (dynamic, vertical)\n13. [c5:化学平衡移动] --(驱动)--> [c15:速率-时间图像] (dynamic, vertical)\n14. [c5:化学平衡移动] --(例如)--> [c17:N₂+3H₂⇌2NH₃] (static, vertical)\n15. [c9:平衡常数K] --(判别)--> [c14:Q与K的判别关系] (dynamic, vertical)\n16. [c10:浓度商Q] --(判别)--> [c14:Q与K的判别关系] (dynamic, vertical)\n17. [c11:温度对平衡的影响] --(例如)--> [c18:2NO₂⇌N₂O₄] (static, vertical)\n18. [c12:压强对平衡的影响] --(例如)--> [c18:2NO₂⇌N₂O₄] (static, vertical)\n19. [c13:浓度对平衡的影响] --(例如)--> [c18:2NO₂⇌N₂O₄] (static, vertical)\n20. [c11:温度对平衡的影响] --(影响)--> [c16:平衡转化率] (dynamic, vertical)\n21. [c12:压强对平衡的影响] --(影响)--> [c16:平衡转化率] (dynamic, vertical)\n22. [c13:浓度对平衡的影响] --(影响)--> [c16:平衡转化率] (dynamic, vertical)\n23. [c7:温度对速率的影响] --(改变平衡常数K)--> [c9:平衡常数K] (dynamic, CROSS-LINK)\n24. [c14:Q与K的判别关系] --(决定移动方向)--> [c5:化学平衡移动] (dynamic, CROSS-LINK)\n25. [c15:速率-时间图像] --(反映)--> [c6:浓度对速率的影响] (dynamic, CROSS-LINK)",
+      "dom_audit": {
+        "zoom": 0.985,
+        "bboxWidthPx": 1840,
+        "bboxHeightPx": 635.7,
+        "aspectRatio": 2.89,
+        "minRenderedFontPx": 12.8,
+        "focusCenterOffsetFlowPx": 10.4,
+        "nodeCountDom": 34,
+        "edgeCountDom": 40,
+        "expectedEdgeCount": 40,
+        "outOfViewportNodes": [],
+        "clippedNodes": [],
+        "overlapCount": 0,
+        "overlaps": [],
+        "edgeNodePiercingCount": 0,
+        "edgeNodePiercings": [],
+        "edgeCrossingCount": 5,
+        "edgeCrossings": [
+          {
+            "e1": "lp-3->c6",
+            "e2": "lp-6->c9"
+          },
+          {
+            "e1": "c11->lp-10",
+            "e2": "c12->lp-12"
+          },
+          {
+            "e1": "c11->lp-10",
+            "e2": "c13->lp-12"
+          },
+          {
+            "e1": "c12->lp-10",
+            "e2": "c13->lp-12"
+          },
+          {
+            "e1": "c10->lp-11",
+            "e2": "lp-15->c6"
+          }
+        ],
+        "missingArrowCount": 0,
+        "missingArrowEdges": [],
+        "maxWidthUnderestPx": 0,
+        "maxWidthUnderestNode": null,
+        "maxHeightUnderestPx": 4.7,
+        "maxHeightUnderestNode": {
+          "id": "c2",
+          "text": "化学反应速率",
+          "estH": 37.8,
+          "realH": 42.5
+        },
+        "guardPatchCount": 7,
+        "guardError": null
+      },
+      "png_path": "c:\\Users\\Administrator\\Desktop\\concept map\\eval_50_runs\\after_top3_content_fix\\30_chem_equilibrium_le_chatelier.png"
+    },
+    {
+      "index": 33,
+      "slug": "bio_photosynthesis_respiration",
+      "grade_expected": "高中",
+      "subject": "生物",
+      "focus_question": "光合作用与细胞呼吸在场所、物质变化和能量转换上如何相互联系？",
+      "success": true,
+      "elapsed_s": 28.55,
+      "target_grade": "middle",
+      "must_include_concepts": [
+        "光合作用",
+        "细胞呼吸",
+        "叶绿体",
+        "线粒体",
+        "ATP"
+      ],
+      "subject_artifacts_hint": "融入光合作用与细胞呼吸的总反应式、物质（CO₂、O₂、葡萄糖）与能量（光能→化学能→ATP）的转化关系，以及叶绿体与线粒体的结构场所特征。",
+      "critic_rounds_used": 2,
+      "fact_audit_ran": false,
+      "fact_audit_patch_count": 0,
+      "fact_audit_summary": "",
+      "repair_summaries": [
+        "将3条同层反向骨干边改为向下或横向交叉链并删除冗余ATP跨链，交叉连接由6条降至4条，保留全部核心概念与真实反应式实例。",
+        "将交叉连接由5条精简为4条（保留场所对应与ATP生成两条高价值跨支链，删除光合作用与细胞呼吸之间两条冗余互供跨链），其余结构、核心概念与事实方向保持不变。"
+      ],
+      "is_valid": true,
+      "issues": [
+        {
+          "code": "TOO_MANY_CROSS_LINKS",
+          "severity": "warning",
+          "message": "Found 5 cross-links (recommended <= 4); keep only the 2-4 highest-value cross-branch links to prevent tangled crossings."
+        }
+      ],
+      "metrics": {
+        "concept_count": 18,
+        "proposition_count": 24,
+        "hierarchy_depth": 5,
+        "mean_degree": 2.556,
+        "std_degree": 1.802,
+        "q3_degree": 3.0,
+        "max_degree": 7,
+        "cross_link_count": 5,
+        "dynamic_proposition_ratio": 0.667,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 24,
+        "hierarchy_score": 20,
+        "cross_link_score": 40,
+        "example_score": 4,
+        "total_score": 88
+      },
+      "concepts": [
+        {
+          "id": "c1",
+          "label": "细胞能量代谢",
+          "level": 0,
+          "branch_group": "root",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c2",
+          "label": "反应场所与结构基础",
+          "level": 1,
+          "branch_group": "branch_places",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c3",
+          "label": "物质变化与相互转化",
+          "level": 1,
+          "branch_group": "branch_matter",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c4",
+          "label": "能量转换与ATP纽带",
+          "level": 1,
+          "branch_group": "branch_energy",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c5",
+          "label": "整体联系与动态平衡",
+          "level": 1,
+          "branch_group": "branch_integration",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c6",
+          "label": "叶绿体",
+          "level": 2,
+          "branch_group": "branch_places",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c7",
+          "label": "线粒体",
+          "level": 2,
+          "branch_group": "branch_places",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c8",
+          "label": "光合作用",
+          "level": 2,
+          "branch_group": "branch_matter",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c9",
+          "label": "细胞呼吸",
+          "level": 2,
+          "branch_group": "branch_matter",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c10",
+          "label": "ATP",
+          "level": 2,
+          "branch_group": "branch_energy",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c11",
+          "label": "光能→化学能",
+          "level": 3,
+          "branch_group": "branch_energy",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c12",
+          "label": "化学能→ATP",
+          "level": 3,
+          "branch_group": "branch_energy",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c13",
+          "label": "CO₂与O₂循环",
+          "level": 3,
+          "branch_group": "branch_matter",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c14",
+          "label": "葡萄糖转化",
+          "level": 3,
+          "branch_group": "branch_matter",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c15",
+          "label": "光合作用总反应式",
+          "level": 4,
+          "branch_group": "branch_matter",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c16",
+          "label": "细胞呼吸总反应式",
+          "level": 4,
+          "branch_group": "branch_matter",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c17",
+          "label": "白天光合作用强于呼吸",
+          "level": 4,
+          "branch_group": "branch_integration",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c18",
+          "label": "夜间细胞呼吸为主",
+          "level": 4,
+          "branch_group": "branch_integration",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        }
+      ],
+      "examples": [
+        "光合作用总反应式",
+        "细胞呼吸总反应式",
+        "白天光合作用强于呼吸",
+        "夜间细胞呼吸为主"
+      ],
+      "propositions_text": "1. [c1:细胞能量代谢] --(依赖于)--> [c2:反应场所与结构基础] (dynamic, vertical)\n2. [c1:细胞能量代谢] --(表现为)--> [c3:物质变化与相互转化] (dynamic, vertical)\n3. [c1:细胞能量代谢] --(由ATP驱动)--> [c4:能量转换与ATP纽带] (dynamic, vertical)\n4. [c1:细胞能量代谢] --(维持于)--> [c5:整体联系与动态平衡] (dynamic, vertical)\n5. [c2:反应场所与结构基础] --(包括)--> [c6:叶绿体] (static, vertical)\n6. [c2:反应场所与结构基础] --(包括)--> [c7:线粒体] (static, vertical)\n7. [c3:物质变化与相互转化] --(包括)--> [c8:光合作用] (static, vertical)\n8. [c3:物质变化与相互转化] --(包括)--> [c9:细胞呼吸] (static, vertical)\n9. [c4:能量转换与ATP纽带] --(以ATP为纽带)--> [c10:ATP] (dynamic, vertical)\n10. [c8:光合作用] --(在叶绿体中进行)--> [c6:叶绿体] (dynamic, CROSS-LINK)\n11. [c9:细胞呼吸] --(主要在线粒体中进行)--> [c7:线粒体] (dynamic, CROSS-LINK)\n12. [c8:光合作用] --(实现)--> [c11:光能→化学能] (dynamic, vertical)\n13. [c10:ATP] --(由细胞呼吸生成)--> [c9:细胞呼吸] (dynamic, CROSS-LINK)\n14. [c10:ATP] --(水解供能)--> [c12:化学能→ATP] (dynamic, vertical)\n15. [c8:光合作用] --(驱动)--> [c13:CO₂与O₂循环] (dynamic, vertical)\n16. [c9:细胞呼吸] --(驱动)--> [c13:CO₂与O₂循环] (dynamic, vertical)\n17. [c8:光合作用] --(合成)--> [c14:葡萄糖转化] (dynamic, vertical)\n18. [c9:细胞呼吸] --(分解)--> [c14:葡萄糖转化] (dynamic, vertical)\n19. [c8:光合作用] --(例如)--> [c15:光合作用总反应式] (static, vertical)\n20. [c9:细胞呼吸] --(例如)--> [c16:细胞呼吸总反应式] (static, vertical)\n21. [c5:整体联系与动态平衡] --(例如)--> [c17:白天光合作用强于呼吸] (static, vertical)\n22. [c5:整体联系与动态平衡] --(例如)--> [c18:夜间细胞呼吸为主] (static, vertical)\n23. [c8:光合作用] --(为细胞呼吸提供)--> [c9:细胞呼吸] (dynamic, CROSS-LINK)\n24. [c9:细胞呼吸] --(为光合作用提供)--> [c8:光合作用] (dynamic, CROSS-LINK)",
+      "dom_audit": {
+        "zoom": 1.088,
+        "bboxWidthPx": 1840,
+        "bboxHeightPx": 671.3,
+        "aspectRatio": 2.74,
+        "minRenderedFontPx": 14.1,
+        "focusCenterOffsetFlowPx": -19.4,
+        "nodeCountDom": 37,
+        "edgeCountDom": 40,
+        "expectedEdgeCount": 44,
+        "outOfViewportNodes": [],
+        "clippedNodes": [],
+        "overlapCount": 0,
+        "overlaps": [],
+        "edgeNodePiercingCount": 0,
+        "edgeNodePiercings": [],
+        "edgeCrossingCount": 2,
+        "edgeCrossings": [
+          {
+            "e1": "lp-5->c7",
+            "e2": "lp-6->c8"
+          },
+          {
+            "e1": "lp-13->c13",
+            "e2": "lp-14->c14"
+          }
+        ],
+        "missingArrowCount": 0,
+        "missingArrowEdges": [],
+        "maxWidthUnderestPx": 0,
+        "maxWidthUnderestNode": null,
+        "maxHeightUnderestPx": 4.7,
+        "maxHeightUnderestNode": {
+          "id": "c2",
+          "text": "反应场所与结构基础",
+          "estH": 37.8,
+          "realH": 42.5
+        },
+        "guardPatchCount": 12,
+        "guardError": null
+      },
+      "png_path": "c:\\Users\\Administrator\\Desktop\\concept map\\eval_50_runs\\after_top3_content_fix\\33_bio_photosynthesis_respiration.png"
+    },
+    {
+      "index": 43,
+      "slug": "geo_china_terrain_climate_rivers",
+      "grade_expected": "初中",
+      "subject": "地理",
+      "focus_question": "中国的三大阶梯地形、季风气候与主要外流河内流河分布之间有何相互影响？",
+      "success": true,
+      "elapsed_s": 32.81,
+      "target_grade": "middle",
+      "must_include_concepts": [
+        "三大阶梯",
+        "季风气候",
+        "外流河",
+        "内流河",
+        "地形",
+        "降水"
+      ],
+      "subject_artifacts_hint": "融入中国地势三级阶梯分界线（昆仑山—祁连山—横断山、大兴安岭—太行山—巫山—雪峰山）、季风区与非季风区分界线及主要外流河（长江、黄河、珠江）与内流河（塔里木河）的具体名称与流向。",
+      "critic_rounds_used": 2,
+      "fact_audit_ran": false,
+      "fact_audit_patch_count": 0,
+      "fact_audit_summary": "",
+      "repair_summaries": [
+        "将超长概念c14缩短为\"季风区与非季风区分界线\"，把倒置骨干边c6→c11改为\"取决于\"以符合地形决定地势的因果方向，并保持3条交叉连接与全部核心概念原词。",
+        "修正了c6与c11之间方向颠倒的骨干边（改为地形决定地势西高东低），缩短了c17概念标签，保持3条交叉连接与全部核心概念原词，其余正确结构稳定保留。"
+      ],
+      "is_valid": false,
+      "issues": [
+        {
+          "code": "BACKBONE_LEVEL_REVERSAL",
+          "severity": "error",
+          "message": "Backbone proposition prop-11 ('地势西高东低' L2 -> '地形' L2) must point strictly downward or be marked is_cross_link=True / layout_hint='horizontal_chain'."
+        }
+      ],
+      "metrics": {
+        "concept_count": 18,
+        "proposition_count": 21,
+        "hierarchy_depth": 5,
+        "mean_degree": 2.333,
+        "std_degree": 0.816,
+        "q3_degree": 3.0,
+        "max_degree": 4,
+        "cross_link_count": 4,
+        "dynamic_proposition_ratio": 0.524,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 21,
+        "hierarchy_score": 20,
+        "cross_link_score": 40,
+        "example_score": 2,
+        "total_score": 83
+      },
+      "concepts": [
+        {
+          "id": "c1",
+          "label": "中国自然地理格局",
+          "level": 0,
+          "branch_group": "root",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c2",
+          "label": "三大阶梯",
+          "level": 1,
+          "branch_group": "terrain_step",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c3",
+          "label": "季风气候",
+          "level": 1,
+          "branch_group": "monsoon_climate",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c4",
+          "label": "外流河",
+          "level": 1,
+          "branch_group": "river_distribution",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c5",
+          "label": "内流河",
+          "level": 1,
+          "branch_group": "river_distribution",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c6",
+          "label": "地势西高东低",
+          "level": 2,
+          "branch_group": "terrain_step",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c7",
+          "label": "阶梯分界线",
+          "level": 2,
+          "branch_group": "terrain_step",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c8",
+          "label": "季风区与非季风区",
+          "level": 2,
+          "branch_group": "monsoon_climate",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c9",
+          "label": "降水",
+          "level": 2,
+          "branch_group": "monsoon_climate",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c10",
+          "label": "外流区与内流区",
+          "level": 2,
+          "branch_group": "river_distribution",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c11",
+          "label": "地形",
+          "level": 2,
+          "branch_group": "interaction_mechanism",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c12",
+          "label": "昆仑山—祁连山—横断山",
+          "level": 3,
+          "branch_group": "terrain_step",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c13",
+          "label": "大兴安岭—太行山—巫山—雪峰山",
+          "level": 3,
+          "branch_group": "terrain_step",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c14",
+          "label": "季风区与非季风区分界线",
+          "level": 3,
+          "branch_group": "monsoon_climate",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c15",
+          "label": "长江、黄河、珠江",
+          "level": 3,
+          "branch_group": "river_distribution",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c16",
+          "label": "塔里木河",
+          "level": 3,
+          "branch_group": "river_distribution",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c17",
+          "label": "阶梯地势对季风与降水的控制",
+          "level": 3,
+          "branch_group": "interaction_mechanism",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c18",
+          "label": "降水对河流类型与流量的决定",
+          "level": 4,
+          "branch_group": "interaction_mechanism",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        }
+      ],
+      "examples": [
+        "长江、黄河、珠江",
+        "塔里木河"
+      ],
+      "propositions_text": "1. [c1:中国自然地理格局] --(呈现为)--> [c2:三大阶梯] (static, vertical)\n2. [c1:中国自然地理格局] --(受控于)--> [c3:季风气候] (dynamic, vertical)\n3. [c1:中国自然地理格局] --(发育出)--> [c4:外流河] (dynamic, vertical)\n4. [c1:中国自然地理格局] --(发育出)--> [c5:内流河] (dynamic, vertical)\n5. [c2:三大阶梯] --(表现为)--> [c6:地势西高东低] (static, vertical)\n6. [c2:三大阶梯] --(由界线划分)--> [c7:阶梯分界线] (dynamic, vertical)\n7. [c3:季风气候] --(划分为)--> [c8:季风区与非季风区] (static, vertical)\n8. [c3:季风气候] --(带来)--> [c9:降水] (dynamic, vertical)\n9. [c4:外流河] --(分布于)--> [c10:外流区与内流区] (static, vertical)\n10. [c5:内流河] --(分布于)--> [c10:外流区与内流区] (static, vertical)\n11. [c6:地势西高东低] --(取决于)--> [c11:地形] (dynamic, vertical)\n12. [c7:阶梯分界线] --(例如)--> [c12:昆仑山—祁连山—横断山] (static, vertical)\n13. [c7:阶梯分界线] --(例如)--> [c13:大兴安岭—太行山—巫山—雪峰山] (static, vertical)\n14. [c8:季风区与非季风区] --(以界线划分)--> [c14:季风区与非季风区分界线] (dynamic, vertical)\n15. [c4:外流河] --(例如)--> [c15:长江、黄河、珠江] (static, vertical)\n16. [c5:内流河] --(例如)--> [c16:塔里木河] (static, vertical)\n17. [c11:地形] --(调控)--> [c17:阶梯地势对季风与降水的控制] (dynamic, vertical)\n18. [c9:降水] --(决定)--> [c18:降水对河流类型与流量的决定] (dynamic, vertical)\n19. [c17:阶梯地势对季风与降水的控制] --(调控)--> [c9:降水] (dynamic, CROSS-LINK)\n20. [c18:降水对河流类型与流量的决定] --(决定)--> [c10:外流区与内流区] (dynamic, CROSS-LINK)\n21. [c13:大兴安岭—太行山—巫山—雪峰山] --(构成)--> [c14:季风区与非季风区分界线] (static, CROSS-LINK)",
+      "dom_audit": {
+        "zoom": 1.175,
+        "bboxWidthPx": 1840,
+        "bboxHeightPx": 783.4,
+        "aspectRatio": 2.35,
+        "minRenderedFontPx": 15.3,
+        "focusCenterOffsetFlowPx": 13.4,
+        "nodeCountDom": 37,
+        "edgeCountDom": 39,
+        "expectedEdgeCount": 39,
+        "outOfViewportNodes": [],
+        "clippedNodes": [],
+        "overlapCount": 0,
+        "overlaps": [],
+        "edgeNodePiercingCount": 0,
+        "edgeNodePiercings": [],
+        "edgeCrossingCount": 1,
+        "edgeCrossings": [
+          {
+            "e1": "c8->lp-13",
+            "e2": "c11->lp-14"
+          }
+        ],
+        "missingArrowCount": 0,
+        "missingArrowEdges": [],
+        "maxWidthUnderestPx": 0,
+        "maxWidthUnderestNode": null,
+        "maxHeightUnderestPx": 4.7,
+        "maxHeightUnderestNode": {
+          "id": "c6",
+          "text": "地势西高东低",
+          "estH": 37.8,
+          "realH": 42.5
+        },
+        "guardPatchCount": 14,
+        "guardError": null
+      },
+      "png_path": "c:\\Users\\Administrator\\Desktop\\concept map\\eval_50_runs\\after_top3_content_fix\\43_geo_china_terrain_climate_rivers.png"
+    },
+    {
+      "index": 44,
+      "slug": "geo_atmospheric_circulation_climate",
+      "grade_expected": "高中",
+      "subject": "地理",
+      "focus_question": "气压带风带的季节移动与海陆热力性质差异如何共同塑造世界主要气候类型？",
+      "success": true,
+      "elapsed_s": 33.17,
+      "target_grade": "high",
+      "must_include_concepts": [
+        "气压带风带",
+        "季节移动",
+        "海陆热力性质差异",
+        "世界主要气候类型"
+      ],
+      "subject_artifacts_hint": "需融入气压带风带季节移动示意图、海陆热力性质差异对比图及典型气候类型（如地中海气候、季风气候）的分布与成因判读。",
+      "critic_rounds_used": 2,
+      "fact_audit_ran": false,
+      "fact_audit_patch_count": 0,
+      "fact_audit_summary": "",
+      "repair_summaries": [
+        "将交叉连接由7条精简为3条高价值跨分支链（季节移动与季风环流共同决定季风气候、季风环流调节地中海气候、海陆气温气压对比为东亚季风气候提供条件），保留全部核心概念原词与真实区域实例，主干因果方向与层级结构保持不变。",
+        "将交叉连接由7条精简为3条高价值跨分支命题，保留气压带风带季节移动与海陆热力性质差异共同塑造世界主要气候类型的网状主干，并维持全部节点从根概念可达。"
+      ],
+      "is_valid": true,
+      "issues": [
+        {
+          "code": "TOO_MANY_CROSS_LINKS",
+          "severity": "warning",
+          "message": "Found 7 cross-links (recommended <= 4); keep only the 2-4 highest-value cross-branch links to prevent tangled crossings."
+        }
+      ],
+      "metrics": {
+        "concept_count": 18,
+        "proposition_count": 24,
+        "hierarchy_depth": 5,
+        "mean_degree": 2.667,
+        "std_degree": 1.247,
+        "q3_degree": 3.0,
+        "max_degree": 5,
+        "cross_link_count": 7,
+        "dynamic_proposition_ratio": 0.667,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 24,
+        "hierarchy_score": 20,
+        "cross_link_score": 40,
+        "example_score": 4,
+        "total_score": 88
+      },
+      "concepts": [
+        {
+          "id": "c1",
+          "label": "气候形成机制",
+          "level": 0,
+          "branch_group": "root",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c2",
+          "label": "气压带风带",
+          "level": 1,
+          "branch_group": "atmospheric_circulation_basics",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c3",
+          "label": "海陆热力性质差异",
+          "level": 1,
+          "branch_group": "land_sea_thermal_difference",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c4",
+          "label": "世界主要气候类型",
+          "level": 1,
+          "branch_group": "climate_type_formation",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c5",
+          "label": "区域气候判读",
+          "level": 1,
+          "branch_group": "integrated_climate_analysis",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c6",
+          "label": "三圈环流",
+          "level": 2,
+          "branch_group": "atmospheric_circulation_basics",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c7",
+          "label": "季节移动",
+          "level": 2,
+          "branch_group": "atmospheric_circulation_basics",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c8",
+          "label": "海陆气温气压对比",
+          "level": 2,
+          "branch_group": "land_sea_thermal_difference",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c9",
+          "label": "季风环流",
+          "level": 2,
+          "branch_group": "land_sea_thermal_difference",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c10",
+          "label": "气压带风带季节移动示意图",
+          "level": 3,
+          "branch_group": "atmospheric_circulation_basics",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c11",
+          "label": "海陆热力性质差异对比图",
+          "level": 3,
+          "branch_group": "land_sea_thermal_difference",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c12",
+          "label": "地中海气候",
+          "level": 3,
+          "branch_group": "climate_type_formation",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c13",
+          "label": "季风气候",
+          "level": 3,
+          "branch_group": "climate_type_formation",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c14",
+          "label": "热带雨林气候",
+          "level": 3,
+          "branch_group": "climate_type_formation",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c15",
+          "label": "温带海洋性气候",
+          "level": 3,
+          "branch_group": "climate_type_formation",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c16",
+          "label": "地中海沿岸气候",
+          "level": 4,
+          "branch_group": "integrated_climate_analysis",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c17",
+          "label": "东亚季风气候",
+          "level": 4,
+          "branch_group": "integrated_climate_analysis",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c18",
+          "label": "气候类型分布图判读",
+          "level": 4,
+          "branch_group": "integrated_climate_analysis",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        }
+      ],
+      "examples": [
+        "气压带风带季节移动示意图",
+        "海陆热力性质差异对比图",
+        "地中海沿岸气候",
+        "东亚季风气候"
+      ],
+      "propositions_text": "1. [c1:气候形成机制] --(取决于)--> [c2:气压带风带] (dynamic, vertical)\n2. [c1:气候形成机制] --(取决于)--> [c3:海陆热力性质差异] (dynamic, vertical)\n3. [c1:气候形成机制] --(生成)--> [c4:世界主要气候类型] (dynamic, vertical)\n4. [c1:气候形成机制] --(服务于)--> [c5:区域气候判读] (dynamic, vertical)\n5. [c2:气压带风带] --(驱动)--> [c6:三圈环流] (dynamic, vertical)\n6. [c2:气压带风带] --(驱动)--> [c7:季节移动] (dynamic, vertical)\n7. [c3:海陆热力性质差异] --(驱动)--> [c8:海陆气温气压对比] (dynamic, vertical)\n8. [c3:海陆热力性质差异] --(驱动)--> [c9:季风环流] (dynamic, vertical)\n9. [c4:世界主要气候类型] --(例如)--> [c12:地中海气候] (static, vertical)\n10. [c4:世界主要气候类型] --(例如)--> [c13:季风气候] (static, vertical)\n11. [c4:世界主要气候类型] --(例如)--> [c14:热带雨林气候] (static, vertical)\n12. [c4:世界主要气候类型] --(例如)--> [c15:温带海洋性气候] (static, vertical)\n13. [c5:区域气候判读] --(例如)--> [c16:地中海沿岸气候] (static, vertical)\n14. [c5:区域气候判读] --(例如)--> [c17:东亚季风气候] (static, vertical)\n15. [c5:区域气候判读] --(依赖于)--> [c18:气候类型分布图判读] (dynamic, vertical)\n16. [c6:三圈环流] --(例如)--> [c10:气压带风带季节移动示意图] (static, vertical)\n17. [c8:海陆气温气压对比] --(例如)--> [c11:海陆热力性质差异对比图] (static, vertical)\n18. [c7:季节移动] --(驱动)--> [c12:地中海气候] (dynamic, vertical)\n19. [c9:季风环流] --(驱动)--> [c13:季风气候] (dynamic, vertical)\n20. [c7:季节移动] --(驱动)--> [c14:热带雨林气候] (dynamic, vertical)\n21. [c7:季节移动] --(驱动)--> [c15:温带海洋性气候] (dynamic, vertical)\n22. [c7:季节移动] --(共同决定)--> [c13:季风气候] (dynamic, CROSS-LINK)\n23. [c9:季风环流] --(调节)--> [c12:地中海气候] (dynamic, CROSS-LINK)\n24. [c8:海陆气温气压对比] --(提供条件给)--> [c17:东亚季风气候] (dynamic, CROSS-LINK)",
+      "dom_audit": {
+        "zoom": 1.076,
+        "bboxWidthPx": 1840,
+        "bboxHeightPx": 694.3,
+        "aspectRatio": 2.65,
+        "minRenderedFontPx": 14,
+        "focusCenterOffsetFlowPx": 10.7,
+        "nodeCountDom": 34,
+        "edgeCountDom": 39,
+        "expectedEdgeCount": 39,
+        "outOfViewportNodes": [],
+        "clippedNodes": [],
+        "overlapCount": 0,
+        "overlaps": [],
+        "edgeNodePiercingCount": 3,
+        "edgeNodePiercings": [
+          {
+            "edgeId": "e-lp-8-c12",
+            "edgeSource": "lp-8",
+            "edgeTarget": "c12",
+            "piercedNodeId": "lp-13",
+            "piercedNodeText": "共同决定",
+            "piercedNodeRole": "linking_phrase"
+          },
+          {
+            "edgeId": "e-lp-8-c13",
+            "edgeSource": "lp-8",
+            "edgeTarget": "c13",
+            "piercedNodeId": "lp-14",
+            "piercedNodeText": "调节",
+            "piercedNodeRole": "linking_phrase"
+          },
+          {
+            "edgeId": "e-lp-8-c14",
+            "edgeSource": "lp-8",
+            "edgeTarget": "c14",
+            "piercedNodeId": "c7",
+            "piercedNodeText": "季节移动",
+            "piercedNodeRole": "concept"
+          }
+        ],
+        "edgeCrossingCount": 4,
+        "edgeCrossings": [
+          {
+            "e1": "c2->lp-4",
+            "e2": "c3->lp-5"
+          },
+          {
+            "e1": "c2->lp-4",
+            "e2": "c4->lp-8"
+          },
+          {
+            "e1": "lp-8->c15",
+            "e2": "c7->lp-13"
+          },
+          {
+            "e1": "lp-13->c13",
+            "e2": "lp-14->c12"
+          }
+        ],
+        "missingArrowCount": 0,
+        "missingArrowEdges": [],
+        "maxWidthUnderestPx": 0,
+        "maxWidthUnderestNode": null,
+        "maxHeightUnderestPx": 4.7,
+        "maxHeightUnderestNode": {
+          "id": "c6",
+          "text": "三圈环流",
+          "estH": 37.8,
+          "realH": 42.5
+        },
+        "guardPatchCount": 7,
+        "guardError": null
+      },
+      "png_path": "c:\\Users\\Administrator\\Desktop\\concept map\\eval_50_runs\\after_top3_content_fix\\44_geo_atmospheric_circulation_climate.png"
+    },
+    {
+      "index": 47,
+      "slug": "civ_constitution_rights_duties",
+      "grade_expected": "初中",
+      "subject": "道德与法治",
+      "focus_question": "宪法为何具有最高法律效力，公民的基本权利与基本义务之间有何统一关系？",
+      "success": true,
+      "elapsed_s": 28.65,
+      "target_grade": "middle",
+      "must_include_concepts": [
+        "宪法",
+        "最高法律效力",
+        "公民基本权利",
+        "公民基本义务",
+        "权利与义务统一"
+      ],
+      "subject_artifacts_hint": "融入宪法条文原文（如\"一切法律、行政法规和地方性法规都不得同宪法相抵触\"）及公民权利与义务的具体法条实例。",
+      "critic_rounds_used": 1,
+      "fact_audit_ran": false,
+      "fact_audit_patch_count": 0,
+      "fact_audit_summary": "",
+      "repair_summaries": [
+        "将三条超长交叉连接短语分别缩短为\"要求权利保障不抵触\"\"要求义务与权利统一\"\"体现权利与义务统一\"，保留三条交叉连接与全部核心概念原词，未改动节点与主干结构。"
+      ],
+      "is_valid": true,
+      "issues": [],
+      "metrics": {
+        "concept_count": 18,
+        "proposition_count": 20,
+        "hierarchy_depth": 6,
+        "mean_degree": 2.222,
+        "std_degree": 1.511,
+        "q3_degree": 2.75,
+        "max_degree": 6,
+        "cross_link_count": 3,
+        "dynamic_proposition_ratio": 0.65,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 20,
+        "hierarchy_score": 25,
+        "cross_link_score": 30,
+        "example_score": 2,
+        "total_score": 77
+      },
+      "concepts": [
+        {
+          "id": "c1",
+          "label": "宪法与公民",
+          "level": 0,
+          "branch_group": "root",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c2",
+          "label": "宪法",
+          "level": 1,
+          "branch_group": "branch_a",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c3",
+          "label": "公民基本权利",
+          "level": 1,
+          "branch_group": "branch_b",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c4",
+          "label": "公民基本义务",
+          "level": 1,
+          "branch_group": "branch_c",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c5",
+          "label": "权利与义务统一",
+          "level": 1,
+          "branch_group": "branch_d",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c6",
+          "label": "最高法律效力",
+          "level": 2,
+          "branch_group": "branch_a",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c7",
+          "label": "政治权利",
+          "level": 2,
+          "branch_group": "branch_b",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c8",
+          "label": "人身自由",
+          "level": 2,
+          "branch_group": "branch_b",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c9",
+          "label": "依法纳税",
+          "level": 2,
+          "branch_group": "branch_c",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c10",
+          "label": "相互依存",
+          "level": 2,
+          "branch_group": "branch_d",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c11",
+          "label": "不得同宪法相抵触",
+          "level": 3,
+          "branch_group": "branch_a",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c12",
+          "label": "社会经济文化权利",
+          "level": 3,
+          "branch_group": "branch_b",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c13",
+          "label": "维护国家统一",
+          "level": 3,
+          "branch_group": "branch_c",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c14",
+          "label": "相互促进",
+          "level": 3,
+          "branch_group": "branch_d",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c15",
+          "label": "宪法修改程序",
+          "level": 4,
+          "branch_group": "branch_a",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c16",
+          "label": "依法服兵役",
+          "level": 4,
+          "branch_group": "branch_c",
+          "node_type": "concept",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c17",
+          "label": "受教育既是权利又是义务",
+          "level": 4,
+          "branch_group": "branch_d",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        },
+        {
+          "id": "c18",
+          "label": "宪法宣誓制度",
+          "level": 5,
+          "branch_group": "branch_a",
+          "node_type": "example",
+          "variants": [],
+          "source_evidence": null
+        }
+      ],
+      "examples": [
+        "受教育既是权利又是义务",
+        "宪法宣誓制度"
+      ],
+      "propositions_text": "1. [c1:宪法与公民] --(以宪法为根本)--> [c2:宪法] (static, vertical)\n2. [c1:宪法与公民] --(保障公民基本权利)--> [c3:公民基本权利] (dynamic, vertical)\n3. [c1:宪法与公民] --(要求公民基本义务)--> [c4:公民基本义务] (dynamic, vertical)\n4. [c1:宪法与公民] --(体现权利与义务统一)--> [c5:权利与义务统一] (dynamic, vertical)\n5. [c2:宪法] --(具有最高法律效力)--> [c6:最高法律效力] (dynamic, vertical)\n6. [c6:最高法律效力] --(要求法律不得同宪法相抵触)--> [c11:不得同宪法相抵触] (dynamic, vertical)\n7. [c11:不得同宪法相抵触] --(受宪法修改程序保障)--> [c15:宪法修改程序] (dynamic, vertical)\n8. [c15:宪法修改程序] --(例如宪法宣誓制度)--> [c18:宪法宣誓制度] (static, vertical)\n9. [c3:公民基本权利] --(包括政治权利)--> [c7:政治权利] (static, vertical)\n10. [c3:公民基本权利] --(包括人身自由)--> [c8:人身自由] (static, vertical)\n11. [c3:公民基本权利] --(包括社会经济文化权利)--> [c12:社会经济文化权利] (static, vertical)\n12. [c4:公民基本义务] --(要求依法纳税)--> [c9:依法纳税] (dynamic, vertical)\n13. [c4:公民基本义务] --(要求维护国家统一)--> [c13:维护国家统一] (dynamic, vertical)\n14. [c4:公民基本义务] --(要求依法服兵役)--> [c16:依法服兵役] (dynamic, vertical)\n15. [c5:权利与义务统一] --(表现为相互依存)--> [c10:相互依存] (dynamic, vertical)\n16. [c5:权利与义务统一] --(表现为相互促进)--> [c14:相互促进] (dynamic, vertical)\n17. [c14:相互促进] --(例如受教育既是权利又是义务)--> [c17:受教育既是权利又是义务] (static, vertical)\n18. [c6:最高法律效力] --(要求权利保障不抵触)--> [c3:公民基本权利] (dynamic, CROSS-LINK)\n19. [c5:权利与义务统一] --(要求义务与权利统一)--> [c4:公民基本义务] (dynamic, CROSS-LINK)\n20. [c17:受教育既是权利又是义务] --(体现权利与义务统一)--> [c3:公民基本权利] (static, CROSS-LINK)",
+      "dom_audit": {
+        "zoom": 1.078,
+        "bboxWidthPx": 1779.4,
+        "bboxHeightPx": 908.5,
+        "aspectRatio": 1.96,
+        "minRenderedFontPx": 14,
+        "focusCenterOffsetFlowPx": 9.3,
+        "nodeCountDom": 39,
+        "edgeCountDom": 40,
+        "expectedEdgeCount": 40,
+        "outOfViewportNodes": [],
+        "clippedNodes": [],
+        "overlapCount": 0,
+        "overlaps": [],
+        "edgeNodePiercingCount": 6,
+        "edgeNodePiercings": [
+          {
+            "edgeId": "e-lp-9-c7",
+            "edgeSource": "lp-9",
+            "edgeTarget": "c7",
+            "piercedNodeId": "lp-11",
+            "piercedNodeText": "包括社会经济文化权利",
+            "piercedNodeRole": "linking_phrase"
+          },
+          {
+            "edgeId": "e-lp-10-c8",
+            "edgeSource": "lp-10",
+            "edgeTarget": "c8",
+            "piercedNodeId": "lp-9",
+            "piercedNodeText": "包括政治权利",
+            "piercedNodeRole": "linking_phrase"
+          },
+          {
+            "edgeId": "e-lp-10-c8",
+            "edgeSource": "lp-10",
+            "edgeTarget": "c8",
+            "piercedNodeId": "lp-11",
+            "piercedNodeText": "包括社会经济文化权利",
+            "piercedNodeRole": "linking_phrase"
+          },
+          {
+            "edgeId": "e-c3-lp-11",
+            "edgeSource": "c3",
+            "edgeTarget": "lp-11",
+            "piercedNodeId": "lp-9",
+            "piercedNodeText": "包括政治权利",
+            "piercedNodeRole": "linking_phrase"
+          },
+          {
+            "edgeId": "e-c17-lp-20",
+            "edgeSource": "c17",
+            "edgeTarget": "lp-20",
+            "piercedNodeId": "c6",
+            "piercedNodeText": "最高法律效力",
+            "piercedNodeRole": "concept"
+          },
+          {
+            "edgeId": "e-lp-20-c3",
+            "edgeSource": "lp-20",
+            "edgeTarget": "c3",
+            "piercedNodeId": "lp-5",
+            "piercedNodeText": "具有最高法律效力",
+            "piercedNodeRole": "linking_phrase"
+          }
+        ],
+        "edgeCrossingCount": 5,
+        "edgeCrossings": [
+          {
+            "e1": "c6->lp-6",
+            "e2": "c17->lp-20"
+          },
+          {
+            "e1": "lp-9->c7",
+            "e2": "lp-10->c8"
+          },
+          {
+            "e1": "lp-10->c8",
+            "e2": "c3->lp-11"
+          },
+          {
+            "e1": "c4->lp-13",
+            "e2": "lp-14->c16"
+          },
+          {
+            "e1": "lp-13->c13",
+            "e2": "lp-14->c16"
+          }
+        ],
+        "missingArrowCount": 0,
+        "missingArrowEdges": [],
+        "maxWidthUnderestPx": 0,
+        "maxWidthUnderestNode": null,
+        "maxHeightUnderestPx": 4.7,
+        "maxHeightUnderestNode": {
+          "id": "c6",
+          "text": "最高法律效力",
+          "estH": 37.8,
+          "realH": 42.5
+        },
+        "guardPatchCount": 19,
+        "guardError": null
+      },
+      "png_path": "c:\\Users\\Administrator\\Desktop\\concept map\\eval_50_runs\\after_top3_content_fix\\47_civ_constitution_rights_duties.png"
+    }
+  ]
+}

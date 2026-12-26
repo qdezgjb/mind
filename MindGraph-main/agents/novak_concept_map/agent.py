@@ -121,6 +121,11 @@ class NovakConceptMapAgent(BaseAgent):
                 effective_config,
                 always_run_semantic_audit=bool(kwargs["always_run_semantic_audit"]),
             )
+        if kwargs.get("enable_fact_audit") is not None:
+            effective_config = replace(
+                effective_config,
+                enable_fact_audit=bool(kwargs["enable_fact_audit"]),
+            )
 
         event_emit: EventEmitter | None = kwargs.get("event_emit")
         cancel_event: asyncio.Event | None = kwargs.get("cancel_event")

@@ -1,0 +1,1771 @@
+{
+  "index": 30,
+  "slug": "chem_equilibrium_le_chatelier",
+  "grade_expected": "高中",
+  "subject": "化学",
+  "focus_question": "温度、压强和浓度等因素如何依据勒夏特列原理影响化学反应速率与化学平衡移动？",
+  "success": true,
+  "elapsed_s": 20.11,
+  "target_grade": "high",
+  "must_include_concepts": [
+    "温度",
+    "压强",
+    "浓度",
+    "勒夏特列原理",
+    "化学反应速率",
+    "化学平衡移动"
+  ],
+  "subject_artifacts_hint": "融入可逆反应方程式、平衡常数K与浓度商Q的判别关系、速率-时间图像及平衡移动方向判断。",
+  "critic_rounds_used": 0,
+  "fact_audit_ran": true,
+  "fact_audit_patch_count": 1,
+  "fact_audit_summary": "发现1处学科事实硬错：浓度商Q并非化学平衡状态的定量表征，需修正该边连接词。",
+  "repair_summaries": [
+    "rephrase_edge(c3->c10: '定量表征为' -> '用于判断') (浓度商Q是任意时刻的比值，并非平衡状态的定量表征；平衡状态由K定量表征，Q用于与K比较判断平衡移动方向)"
+  ],
+  "is_valid": true,
+  "issues": [],
+  "metrics": {
+    "concept_count": 18,
+    "proposition_count": 25,
+    "hierarchy_depth": 5,
+    "mean_degree": 2.778,
+    "std_degree": 0.916,
+    "q3_degree": 3.0,
+    "max_degree": 4,
+    "cross_link_count": 3,
+    "dynamic_proposition_ratio": 0.72,
+    "topology_class": "Net"
+  },
+  "score": {
+    "proposition_score": 25,
+    "hierarchy_score": 20,
+    "cross_link_score": 30,
+    "example_score": 2,
+    "total_score": 77
+  },
+  "concepts": [
+    {
+      "id": "c1",
+      "label": "化学平衡",
+      "level": 0,
+      "branch_group": "root",
+      "node_type": "concept",
+      "variants": [],
+      "source_evidence": null
+    },
+    {
+      "id": "c2",
+      "label": "化学反应速率",
+      "level": 1,
+      "branch_group": "reaction_rate",
+      "node_type": "concept",
+      "variants": [
+        "反应速率"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c3",
+      "label": "化学平衡状态",
+      "level": 1,
+      "branch_group": "dynamic_equilibrium",
+      "node_type": "concept",
+      "variants": [
+        "动态平衡"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c4",
+      "label": "勒夏特列原理",
+      "level": 1,
+      "branch_group": "le_chatelier_principle",
+      "node_type": "concept",
+      "variants": [
+        "平衡移动原理"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c5",
+      "label": "化学平衡移动",
+      "level": 1,
+      "branch_group": "rate_equilibrium_link",
+      "node_type": "concept",
+      "variants": [
+        "平衡移动"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c6",
+      "label": "浓度对速率的影响",
+      "level": 2,
+      "branch_group": "reaction_rate",
+      "node_type": "concept",
+      "variants": [
+        "浓度影响速率"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c7",
+      "label": "温度对速率的影响",
+      "level": 2,
+      "branch_group": "reaction_rate",
+      "node_type": "concept",
+      "variants": [
+        "温度影响速率"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c8",
+      "label": "压强对速率的影响",
+      "level": 2,
+      "branch_group": "reaction_rate",
+      "node_type": "concept",
+      "variants": [
+        "压强影响速率"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c9",
+      "label": "平衡常数K",
+      "level": 2,
+      "branch_group": "dynamic_equilibrium",
+      "node_type": "concept",
+      "variants": [
+        "化学平衡常数"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c10",
+      "label": "浓度商Q",
+      "level": 2,
+      "branch_group": "dynamic_equilibrium",
+      "node_type": "concept",
+      "variants": [
+        "反应商"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c11",
+      "label": "温度对平衡的影响",
+      "level": 2,
+      "branch_group": "le_chatelier_principle",
+      "node_type": "concept",
+      "variants": [
+        "温度影响平衡"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c12",
+      "label": "压强对平衡的影响",
+      "level": 2,
+      "branch_group": "le_chatelier_principle",
+      "node_type": "concept",
+      "variants": [
+        "压强影响平衡"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c13",
+      "label": "浓度对平衡的影响",
+      "level": 2,
+      "branch_group": "le_chatelier_principle",
+      "node_type": "concept",
+      "variants": [
+        "浓度影响平衡"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c14",
+      "label": "Q与K的判别关系",
+      "level": 3,
+      "branch_group": "dynamic_equilibrium",
+      "node_type": "concept",
+      "variants": [
+        "Q<K、Q=K、Q>K"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c15",
+      "label": "速率-时间图像",
+      "level": 3,
+      "branch_group": "rate_equilibrium_link",
+      "node_type": "concept",
+      "variants": [
+        "v-t图像"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c16",
+      "label": "平衡转化率",
+      "level": 3,
+      "branch_group": "le_chatelier_principle",
+      "node_type": "concept",
+      "variants": [
+        "转化率"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c17",
+      "label": "N₂+3H₂⇌2NH₃",
+      "level": 4,
+      "branch_group": "rate_equilibrium_link",
+      "node_type": "example",
+      "variants": [
+        "合成氨可逆反应"
+      ],
+      "source_evidence": null
+    },
+    {
+      "id": "c18",
+      "label": "2NO₂⇌N₂O₄",
+      "level": 4,
+      "branch_group": "le_chatelier_principle",
+      "node_type": "example",
+      "variants": [
+        "NO₂与N₂O₄平衡体系"
+      ],
+      "source_evidence": null
+    }
+  ],
+  "examples": [
+    "N₂+3H₂⇌2NH₃",
+    "2NO₂⇌N₂O₄"
+  ],
+  "propositions_text": "1. [c1:化学平衡] --(包含)--> [c2:化学反应速率] (static, vertical)\n2. [c1:化学平衡] --(包含)--> [c3:化学平衡状态] (static, vertical)\n3. [c1:化学平衡] --(受控于)--> [c4:勒夏特列原理] (dynamic, vertical)\n4. [c1:化学平衡] --(驱动)--> [c5:化学平衡移动] (dynamic, vertical)\n5. [c2:化学反应速率] --(受控于)--> [c6:浓度对速率的影响] (dynamic, vertical)\n6. [c2:化学反应速率] --(受控于)--> [c7:温度对速率的影响] (dynamic, vertical)\n7. [c2:化学反应速率] --(受控于)--> [c8:压强对速率的影响] (dynamic, vertical)\n8. [c3:化学平衡状态] --(定量表征为)--> [c9:平衡常数K] (static, vertical)\n9. [c3:化学平衡状态] --(用于判断)--> [c10:浓度商Q] (dynamic, vertical)\n10. [c4:勒夏特列原理] --(调控)--> [c11:温度对平衡的影响] (dynamic, vertical)\n11. [c4:勒夏特列原理] --(调控)--> [c12:压强对平衡的影响] (dynamic, vertical)\n12. [c4:勒夏特列原理] --(调控)--> [c13:浓度对平衡的影响] (dynamic, vertical)\n13. [c5:化学平衡移动] --(驱动)--> [c15:速率-时间图像] (dynamic, vertical)\n14. [c5:化学平衡移动] --(例如)--> [c17:N₂+3H₂⇌2NH₃] (static, vertical)\n15. [c9:平衡常数K] --(判别)--> [c14:Q与K的判别关系] (dynamic, vertical)\n16. [c10:浓度商Q] --(判别)--> [c14:Q与K的判别关系] (dynamic, vertical)\n17. [c11:温度对平衡的影响] --(例如)--> [c18:2NO₂⇌N₂O₄] (static, vertical)\n18. [c12:压强对平衡的影响] --(例如)--> [c18:2NO₂⇌N₂O₄] (static, vertical)\n19. [c13:浓度对平衡的影响] --(例如)--> [c18:2NO₂⇌N₂O₄] (static, vertical)\n20. [c11:温度对平衡的影响] --(影响)--> [c16:平衡转化率] (dynamic, vertical)\n21. [c12:压强对平衡的影响] --(影响)--> [c16:平衡转化率] (dynamic, vertical)\n22. [c13:浓度对平衡的影响] --(影响)--> [c16:平衡转化率] (dynamic, vertical)\n23. [c7:温度对速率的影响] --(改变平衡常数K)--> [c9:平衡常数K] (dynamic, CROSS-LINK)\n24. [c14:Q与K的判别关系] --(决定移动方向)--> [c5:化学平衡移动] (dynamic, CROSS-LINK)\n25. [c15:速率-时间图像] --(反映)--> [c6:浓度对速率的影响] (dynamic, CROSS-LINK)",
+  "spec": {
+    "type": "concept_map",
+    "topic": "焦点问题：温度、压强和浓度等因素如何依据勒夏特列原理影响化学反应速率与化学平衡移动？",
+    "focus_question": "温度、压强和浓度等因素如何依据勒夏特列原理影响化学反应速率与化学平衡移动？",
+    "nodes": [
+      {
+        "id": "focus-question",
+        "type": "topic",
+        "text": "焦点问题：温度、压强和浓度等因素如何依据勒夏特列原理影响化学反应速率与化学平衡移动？",
+        "position": {
+          "x": 713.5,
+          "y": 16.0
+        },
+        "style": {
+          "backgroundColor": "#f8fafc",
+          "borderColor": "#cbd5e1",
+          "borderWidth": 1,
+          "borderStyle": "solid",
+          "borderRadius": 6,
+          "nodeShape": "rounded",
+          "textColor": "#334155",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "focus_question",
+          "estimatedWidth": 640.0,
+          "estimatedHeight": 66.6
+        }
+      },
+      {
+        "id": "c1",
+        "type": "branch",
+        "text": "化学平衡",
+        "position": {
+          "x": 971.1,
+          "y": 116.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2.4,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 17,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "root",
+          "level": 0,
+          "branchGroup": "root",
+          "estimatedWidth": 124.9,
+          "estimatedHeight": 42.6
+        }
+      },
+      {
+        "id": "c2",
+        "type": "branch",
+        "text": "化学反应速率",
+        "position": {
+          "x": 510.2,
+          "y": 274.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "reaction_rate",
+          "estimatedWidth": 146.4,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c3",
+        "type": "branch",
+        "text": "化学平衡状态",
+        "position": {
+          "x": 855.8,
+          "y": 274.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "dynamic_equilibrium",
+          "estimatedWidth": 146.4,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c4",
+        "type": "branch",
+        "text": "勒夏特列原理",
+        "position": {
+          "x": 1408.6,
+          "y": 274.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "le_chatelier_principle",
+          "estimatedWidth": 146.4,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c5",
+        "type": "branch",
+        "text": "化学平衡移动",
+        "position": {
+          "x": 1066.6,
+          "y": 274.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 1,
+          "branchGroup": "rate_equilibrium_link",
+          "estimatedWidth": 146.4,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c6",
+        "type": "branch",
+        "text": "浓度对速率的影响",
+        "position": {
+          "x": 623.1,
+          "y": 460.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "reaction_rate",
+          "estimatedWidth": 181.2,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c7",
+        "type": "branch",
+        "text": "温度对速率的影响",
+        "position": {
+          "x": 259.2,
+          "y": 460.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "reaction_rate",
+          "estimatedWidth": 181.2,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c8",
+        "type": "branch",
+        "text": "压强对速率的影响",
+        "position": {
+          "x": 48.0,
+          "y": 460.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "reaction_rate",
+          "estimatedWidth": 181.2,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c9",
+        "type": "branch",
+        "text": "平衡常数K",
+        "position": {
+          "x": 470.4,
+          "y": 460.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "dynamic_equilibrium",
+          "estimatedWidth": 122.7,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c10",
+        "type": "branch",
+        "text": "浓度商Q",
+        "position": {
+          "x": 834.3,
+          "y": 460.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "dynamic_equilibrium",
+          "estimatedWidth": 105.3,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c11",
+        "type": "branch",
+        "text": "温度对平衡的影响",
+        "position": {
+          "x": 1336.8,
+          "y": 460.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "le_chatelier_principle",
+          "estimatedWidth": 181.2,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c12",
+        "type": "branch",
+        "text": "压强对平衡的影响",
+        "position": {
+          "x": 1548.0,
+          "y": 460.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "le_chatelier_principle",
+          "estimatedWidth": 181.2,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c13",
+        "type": "branch",
+        "text": "浓度对平衡的影响",
+        "position": {
+          "x": 1759.2,
+          "y": 460.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "le_chatelier_principle",
+          "estimatedWidth": 181.2,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c14",
+        "type": "branch",
+        "text": "Q与K的判别关系",
+        "position": {
+          "x": 746.7,
+          "y": 618.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "dynamic_equilibrium",
+          "estimatedWidth": 168.6,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c15",
+        "type": "branch",
+        "text": "速率-时间图像",
+        "position": {
+          "x": 969.6,
+          "y": 460.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 2,
+          "branchGroup": "rate_equilibrium_link",
+          "estimatedWidth": 155.7,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c16",
+        "type": "branch",
+        "text": "平衡转化率",
+        "position": {
+          "x": 1590.1,
+          "y": 618.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "concept",
+          "level": 3,
+          "branchGroup": "le_chatelier_principle",
+          "estimatedWidth": 129.0,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c17",
+        "type": "branch",
+        "text": "N₂+3H₂⇌2NH₃",
+        "position": {
+          "x": 1155.3,
+          "y": 460.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "example",
+          "level": 2,
+          "branchGroup": "rate_equilibrium_link",
+          "estimatedWidth": 151.5,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "c18",
+        "type": "branch",
+        "text": "2NO₂⇌N₂O₄",
+        "position": {
+          "x": 1749.1,
+          "y": 618.6
+        },
+        "style": {
+          "backgroundColor": "#ffffff",
+          "borderColor": "#1B2A7A",
+          "borderWidth": 2,
+          "borderStyle": "solid",
+          "borderRadius": 4,
+          "nodeShape": "rectangle",
+          "textColor": "#0f172a",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "data": {
+          "novakRole": "example",
+          "level": 3,
+          "branchGroup": "le_chatelier_principle",
+          "estimatedWidth": 132.9,
+          "estimatedHeight": 37.8
+        }
+      },
+      {
+        "id": "lp-1",
+        "type": "linking_phrase",
+        "text": "包含",
+        "position": {
+          "x": 820.5,
+          "y": 201.5
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-2",
+        "type": "linking_phrase",
+        "text": "受控于",
+        "position": {
+          "x": 1222.0,
+          "y": 200.3
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 71.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-3",
+        "type": "linking_phrase",
+        "text": "受控于",
+        "position": {
+          "x": 409.4,
+          "y": 350.4
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 71.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-4",
+        "type": "linking_phrase",
+        "text": "驱动",
+        "position": {
+          "x": 1058.6,
+          "y": 200.3
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-5",
+        "type": "linking_phrase",
+        "text": "驱动",
+        "position": {
+          "x": 1065.5,
+          "y": 371.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-6",
+        "type": "linking_phrase",
+        "text": "定量表征为",
+        "position": {
+          "x": 679.7,
+          "y": 371.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 101.4,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-7",
+        "type": "linking_phrase",
+        "text": "用于判断",
+        "position": {
+          "x": 864.8,
+          "y": 371.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 86.3,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-8",
+        "type": "linking_phrase",
+        "text": "调控",
+        "position": {
+          "x": 1569.9,
+          "y": 350.4
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-9",
+        "type": "linking_phrase",
+        "text": "例如",
+        "position": {
+          "x": 1157.3,
+          "y": 371.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-10",
+        "type": "linking_phrase",
+        "text": "例如",
+        "position": {
+          "x": 1702.7,
+          "y": 543.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "static",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-11",
+        "type": "linking_phrase",
+        "text": "判别",
+        "position": {
+          "x": 709.8,
+          "y": 543.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-12",
+        "type": "linking_phrase",
+        "text": "影响",
+        "position": {
+          "x": 1602.5,
+          "y": 543.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": false,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-13",
+        "type": "linking_phrase",
+        "text": "改变平衡常数K",
+        "position": {
+          "x": 365.7,
+          "y": 543.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 126.1,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-14",
+        "type": "linking_phrase",
+        "text": "决定移动方向",
+        "position": {
+          "x": 1099.1,
+          "y": 518.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 116.5,
+          "estimatedHeight": 30.8
+        }
+      },
+      {
+        "id": "lp-15",
+        "type": "linking_phrase",
+        "text": "反映",
+        "position": {
+          "x": 840.5,
+          "y": 543.1
+        },
+        "data": {
+          "novakRole": "linking_phrase",
+          "propositionType": "dynamic",
+          "isCrossLink": true,
+          "estimatedWidth": 56.2,
+          "estimatedHeight": 30.8
+        }
+      }
+    ],
+    "connections": [
+      {
+        "id": "e-c1-lp-1",
+        "source": "c1",
+        "target": "lp-1",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-1-c2",
+        "source": "lp-1",
+        "target": "c2",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-1-c3",
+        "source": "lp-1",
+        "target": "c3",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c1-lp-2",
+        "source": "c1",
+        "target": "lp-2",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-2-c4",
+        "source": "lp-2",
+        "target": "c4",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c2-lp-3",
+        "source": "c2",
+        "target": "lp-3",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-3-c6",
+        "source": "lp-3",
+        "target": "c6",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-3-c7",
+        "source": "lp-3",
+        "target": "c7",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-3-c8",
+        "source": "lp-3",
+        "target": "c8",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c1-lp-4",
+        "source": "c1",
+        "target": "lp-4",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-4-c5",
+        "source": "lp-4",
+        "target": "c5",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c5-lp-5",
+        "source": "c5",
+        "target": "lp-5",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-5-c15",
+        "source": "lp-5",
+        "target": "c15",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c3-lp-6",
+        "source": "c3",
+        "target": "lp-6",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-6-c9",
+        "source": "lp-6",
+        "target": "c9",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c3-lp-7",
+        "source": "c3",
+        "target": "lp-7",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-7-c10",
+        "source": "lp-7",
+        "target": "c10",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c4-lp-8",
+        "source": "c4",
+        "target": "lp-8",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-8-c11",
+        "source": "lp-8",
+        "target": "c11",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-8-c12",
+        "source": "lp-8",
+        "target": "c12",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-8-c13",
+        "source": "lp-8",
+        "target": "c13",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c5-lp-9",
+        "source": "c5",
+        "target": "lp-9",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-9-c17",
+        "source": "lp-9",
+        "target": "c17",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c11-lp-10",
+        "source": "c11",
+        "target": "lp-10",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c12-lp-10",
+        "source": "c12",
+        "target": "lp-10",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c13-lp-10",
+        "source": "c13",
+        "target": "lp-10",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-10-c18",
+        "source": "lp-10",
+        "target": "c18",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c10-lp-11",
+        "source": "c10",
+        "target": "lp-11",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c9-lp-11",
+        "source": "c9",
+        "target": "lp-11",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-11-c14",
+        "source": "lp-11",
+        "target": "c14",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c11-lp-12",
+        "source": "c11",
+        "target": "lp-12",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c12-lp-12",
+        "source": "c12",
+        "target": "lp-12",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c13-lp-12",
+        "source": "c13",
+        "target": "lp-12",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-lp-12-c16",
+        "source": "lp-12",
+        "target": "c16",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "top",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-top"
+      },
+      {
+        "id": "e-c7-lp-13",
+        "source": "c7",
+        "target": "lp-13",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "left",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-left"
+      },
+      {
+        "id": "e-lp-13-c9",
+        "source": "lp-13",
+        "target": "c9",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "right",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-right",
+        "targetHandle": "target-bottom"
+      },
+      {
+        "id": "e-c14-lp-14",
+        "source": "c14",
+        "target": "lp-14",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "top",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-top",
+        "targetHandle": "target-bottom"
+      },
+      {
+        "id": "e-lp-14-c5",
+        "source": "lp-14",
+        "target": "c5",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "top",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-top",
+        "targetHandle": "target-bottom"
+      },
+      {
+        "id": "e-c15-lp-15",
+        "source": "c15",
+        "target": "lp-15",
+        "arrowheadDirection": "none",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "bottom",
+        "targetPosition": "right",
+        "sourceHandle": "source-bottom",
+        "targetHandle": "target-right"
+      },
+      {
+        "id": "e-lp-15-c6",
+        "source": "lp-15",
+        "target": "c6",
+        "arrowheadDirection": "target",
+        "arrowheadLocked": true,
+        "handlesLocked": false,
+        "style": {
+          "strokeColor": "#1B2A7A",
+          "strokeWidth": 1.8
+        },
+        "sourcePosition": "left",
+        "targetPosition": "bottom",
+        "sourceHandle": "source-left",
+        "targetHandle": "target-bottom"
+      }
+    ],
+    "novak_meta": {
+      "schemaVersion": "1.0",
+      "domain": "化学",
+      "branchOrder": [
+        "reaction_rate",
+        "dynamic_equilibrium",
+        "rate_equilibrium_link",
+        "le_chatelier_principle"
+      ],
+      "crossingCount": 5,
+      "canvasSize": {
+        "width": 1988.4,
+        "height": 688.4
+      },
+      "parkingLot": [
+        "催化剂对速率的影响",
+        "活化能",
+        "有效碰撞理论",
+        "平衡移动方向判断",
+        "工业合成氨条件选择"
+      ],
+      "isValid": true,
+      "metrics": {
+        "concept_count": 18,
+        "proposition_count": 25,
+        "hierarchy_depth": 5,
+        "mean_degree": 2.778,
+        "std_degree": 0.916,
+        "q3_degree": 3.0,
+        "max_degree": 4,
+        "cross_link_count": 3,
+        "dynamic_proposition_ratio": 0.72,
+        "topology_class": "Net"
+      },
+      "score": {
+        "proposition_score": 25,
+        "hierarchy_score": 20,
+        "cross_link_score": 30,
+        "example_score": 2,
+        "total_score": 77
+      },
+      "criticRoundsUsed": 0,
+      "stagesCompleted": [
+        "focus_analyzer",
+        "parking_lot",
+        "backbone",
+        "cross_links",
+        "semantic_fact_audit",
+        "compile_layout"
+      ],
+      "repairSummaries": [
+        "rephrase_edge(c3->c10: '定量表征为' -> '用于判断') (浓度商Q是任意时刻的比值，并非平衡状态的定量表征；平衡状态由K定量表征，Q用于与K比较判断平衡移动方向)"
+      ],
+      "originalQuery": "温度、压强和浓度等因素如何依据勒夏特列原理影响化学反应速率与化学平衡移动？",
+      "targetGrade": "high",
+      "mustIncludeConcepts": [
+        "温度",
+        "压强",
+        "浓度",
+        "勒夏特列原理",
+        "化学反应速率",
+        "化学平衡移动"
+      ],
+      "factAuditRan": true,
+      "factAuditPatchCount": 1,
+      "factAuditSummary": "发现1处学科事实硬错：浓度商Q并非化学平衡状态的定量表征，需修正该边连接词。"
+    }
+  },
+  "dom_audit": {
+    "zoom": 0.985,
+    "bboxWidthPx": 1840,
+    "bboxHeightPx": 635.7,
+    "aspectRatio": 2.89,
+    "minRenderedFontPx": 12.8,
+    "focusCenterOffsetFlowPx": 10.4,
+    "nodeCountDom": 34,
+    "edgeCountDom": 40,
+    "expectedEdgeCount": 40,
+    "outOfViewportNodes": [],
+    "clippedNodes": [],
+    "overlapCount": 0,
+    "overlaps": [],
+    "edgeNodePiercingCount": 0,
+    "edgeNodePiercings": [],
+    "edgeCrossingCount": 5,
+    "edgeCrossings": [
+      {
+        "e1": "lp-3->c6",
+        "e2": "lp-6->c9"
+      },
+      {
+        "e1": "c11->lp-10",
+        "e2": "c12->lp-12"
+      },
+      {
+        "e1": "c11->lp-10",
+        "e2": "c13->lp-12"
+      },
+      {
+        "e1": "c12->lp-10",
+        "e2": "c13->lp-12"
+      },
+      {
+        "e1": "c10->lp-11",
+        "e2": "lp-15->c6"
+      }
+    ],
+    "missingArrowCount": 0,
+    "missingArrowEdges": [],
+    "maxWidthUnderestPx": 0,
+    "maxWidthUnderestNode": null,
+    "maxHeightUnderestPx": 4.7,
+    "maxHeightUnderestNode": {
+      "id": "c2",
+      "text": "化学反应速率",
+      "estH": 37.8,
+      "realH": 42.5
+    },
+    "guardPatchCount": 7,
+    "guardError": null
+  },
+  "png_path": "c:\\Users\\Administrator\\Desktop\\concept map\\eval_50_runs\\after_top3_content_fix\\30_chem_equilibrium_le_chatelier.png"
+}
