@@ -454,9 +454,145 @@ def _count_edge_crossings(
     return crossings
 
 
+def _boxes_clear_2d(
+    box_a: tuple[float, float, float, float],
+    box_b: tuple[float, float, float, float],
+    clearance: float,
+) -> bool:
+    """Return True when two axis-aligned boxes stay separated by at least `clearance` px."""
+    ax, ay, aw, ah = box_a
+    bx, by, bw, bh = box_b
+    ox = min(ax + aw, bx + bw) - max(ax, bx) + clearance
+    oy = min(ay + ah, by + bh) - max(ay, by) + clearance
+    return ox <= 0.0 or oy <= 0.0
+
+
+def _pick_collinear_phrase_box(
+    p_box: NodeBoxLayout,
+    s_box: NodeBoxLayout,
+    t_box: NodeBoxLayout,
+    fixed_obstacles: list[NodeBoxLayout],
+    placed_phrases: list[NodeBoxLayout],
+) -> NodeBoxLayout:
+    """Place a 1:1 linking phrase on the straight ray connecting source and target centers."""
+    s_cx, s_cy = s_box.x + s_box.width / 2.0, s_box.y + s_box.height / 2.0
+    t_cx, t_cy = t_box.x + t_box.width / 2.0, t_box.y + t_box.height / 2.0
+    for t_val in (0.50, 0.56, 0.44, 0.62, 0.38, 0.68, 0.32):
+        cand_x = s_cx + t_val * (t_cx - s_cx) - p_box.width / 2.0
+        cand_y = s_cy + t_val * (t_cy - s_cy) - p_box.height / 2.0
+        cand_rect = (cand_x, cand_y, p_box.width, p_box.height)
+        if not all(
+            _boxes_clear_2d(cand_rect, (obs.x, obs.y, obs.width, obs.height), 14.0)
+            for obs in fixed_obstacles
+        ):
+            continue
+        if not all(
+            _boxes_clear_2d(cand_rect, (other.x, other.y, other.width, other.height), 16.0)
+            for other in placed_phrases
+        ):
+            continue
+        return NodeBoxLayout(
+            node_id=p_box.node_id,
+            kind=p_box.kind,
+            x=cand_x,
+            y=cand_y,
+            width=p_box.width,
+            height=p_box.height,
+            corridor=p_box.corridor,
+        )
+    return p_box
+
+
+def _align_one_to_one_phrases_on_rays(
+    main_half_rows: dict[int, list[BipartiteLinkingPhrase]],
+    raw_boxes: dict[str, NodeBoxLayout],
+) -> None:
+    """
+    Place every cross-level 1:1 linking phrase directly on the straight line connecting
+    its source and target centers so propositions read as single collinear lines.
+    """
+    one_to_one: list[BipartiteLinkingPhrase] = []
+    fixed_obstacles: list[NodeBoxLayout] = [
+        box for box in raw_boxes.values() if box.kind != "linking_phrase"
+    ]
+
+    for phrases in main_half_rows.values():
+        for phrase in phrases:
+            if (
+                len(phrase.source_ids) == 1
+                and len(phrase.target_ids) == 1
+                and phrase.id in raw_boxes
+                and phrase.source_ids[0] in raw_boxes
+                and phrase.target_ids[0] in raw_boxes
+            ):
+                s_box = raw_boxes[phrase.source_ids[0]]
+                t_box = raw_boxes[phrase.target_ids[0]]
+                if abs((t_box.y + t_box.height / 2.0) - (s_box.y + s_box.height / 2.0)) > 36.0:
+                    one_to_one.append(phrase)
+                    continue
+            if phrase.id in raw_boxes:
+                fixed_obstacles.append(raw_boxes[phrase.id])
+
+    def _mid_x(phrase: BipartiteLinkingPhrase) -> float:
+        sb = raw_boxes[phrase.source_ids[0]]
+        tb = raw_boxes[phrase.target_ids[0]]
+        return (sb.x + sb.width / 2.0 + tb.x + tb.width / 2.0) / 2.0
+
+    one_to_one.sort(key=_mid_x)
+    placed_phrases: list[NodeBoxLayout] = []
+    for phrase in one_to_one:
+        chosen = _pick_collinear_phrase_box(
+            raw_boxes[phrase.id],
+            raw_boxes[phrase.source_ids[0]],
+            raw_boxes[phrase.target_ids[0]],
+            fixed_obstacles,
+            placed_phrases,
+        )
+        raw_boxes[phrase.id] = chosen
+        placed_phrases.append(chosen)
+
+
+def _turn_phrase_sides(
+    edge: BipartiteEdge,
+    boxes: dict[str, NodeBoxLayout],
+    phrase_neighbors: dict[str, list[str]],
+) -> tuple[HandleSide, HandleSide] | None:
+    """For V-dip / arch same-level linking phrases, attach lines to the phrase's left/right sides."""
+    src_box = boxes[edge.source]
+    tgt_box = boxes[edge.target]
+    src_is_phrase = src_box.kind == "linking_phrase"
+    tgt_is_phrase = tgt_box.kind == "linking_phrase"
+    if src_is_phrase == tgt_is_phrase:
+        return None
+
+    phrase_id = edge.source if src_is_phrase else edge.target
+    phrase_box = src_box if src_is_phrase else tgt_box
+    concept_box = tgt_box if src_is_phrase else src_box
+    neighbor_ids = phrase_neighbors.get(phrase_id, [])
+    neighbor_boxes = [boxes[nid] for nid in neighbor_ids if nid in boxes and boxes[nid].kind != "linking_phrase"]
+    if len(neighbor_boxes) < 2:
+        return None
+
+    p_top = phrase_box.y
+    p_bottom = phrase_box.y + phrase_box.height
+    all_above = all(nb.y + nb.height <= p_top + 8.0 for nb in neighbor_boxes)
+    all_below = all(nb.y >= p_bottom - 8.0 for nb in neighbor_boxes)
+    if not (all_above or all_below):
+        return None
+
+    concept_side: HandleSide = "bottom" if all_above else "top"
+    p_cx = phrase_box.x + phrase_box.width / 2.0
+    c_cx = concept_box.x + concept_box.width / 2.0
+    phrase_side: HandleSide = "left" if c_cx < p_cx else "right"
+    if src_is_phrase:
+        return phrase_side, concept_side
+    return concept_side, phrase_side
+
+
 def _choose_edge_route(
     edge: BipartiteEdge,
     boxes: dict[str, NodeBoxLayout],
+    phrase_neighbors: dict[str, list[str]] | None = None,
 ) -> EdgeRouteLayout:
     """Pick clean facing or corridor handle sides for a straight bipartite edge."""
     src_box = boxes[edge.source]
@@ -470,29 +606,29 @@ def _choose_edge_route(
     source_side: HandleSide
     target_side: HandleSide
 
-    if edge.layout_hint == "horizontal_chain" and abs(src_cy - tgt_cy) < 40.0:
-        if tgt_cx >= src_cx:
-            source_side, target_side = "right", "left"
-        else:
-            source_side, target_side = "left", "right"
+    turn_sides = (
+        _turn_phrase_sides(edge, boxes, phrase_neighbors) if phrase_neighbors is not None else None
+    )
+    down_gap = tgt_box.y - (src_box.y + src_box.height)
+    up_gap = src_box.y - (tgt_box.y + tgt_box.height)
+    dx_abs = abs(tgt_cx - src_cx)
+
+    if turn_sides is not None:
+        source_side, target_side = turn_sides
     elif tgt_box.corridor in ("left", "right"):
         source_side = tgt_box.corridor
         target_side = "bottom" if src_cy > tgt_cy else "top"
     elif src_box.corridor in ("left", "right"):
         source_side = "top" if tgt_cy < src_cy else "bottom"
         target_side = src_box.corridor
+    elif down_gap >= 10.0 and (dx_abs <= 1.0 or down_gap / dx_abs >= 0.08):
+        source_side, target_side = "bottom", "top"
+    elif up_gap >= 10.0 and (dx_abs <= 1.0 or up_gap / dx_abs >= 0.08):
+        source_side, target_side = "top", "bottom"
+    elif tgt_cx >= src_cx:
+        source_side, target_side = "right", "left"
     else:
-        delta_x = tgt_cx - src_cx
-        delta_y = tgt_cy - src_cy
-        if abs(delta_y) >= abs(delta_x) * 0.35:
-            if delta_y >= 0:
-                source_side, target_side = "bottom", "top"
-            else:
-                source_side, target_side = "top", "bottom"
-        elif delta_x >= 0:
-            source_side, target_side = "right", "left"
-        else:
-            source_side, target_side = "left", "right"
+        source_side, target_side = "left", "right"
 
     return EdgeRouteLayout(
         edge_id=edge.id,
@@ -852,6 +988,10 @@ def compute_novak_layout(
         corridor="main",
     )
 
+    # Align cross-level 1:1 linking phrases directly onto their source-to-target rays
+    # (center t=0.50, or staggered along the exact ray) for straight CmapTools lines.
+    _align_one_to_one_phrases_on_rays(main_half_rows, raw_boxes)
+
     # Place outer-corridor upward / long-span cross-link phrases snugly outside the
     # local vertical band of nodes they pass beside (never drifting far past unrelated rows).
     main_boxes = list(raw_boxes.values())
@@ -930,10 +1070,14 @@ def compute_novak_layout(
             corridor=box.corridor,
         )
 
+    phrase_neighbors: dict[str, list[str]] = {
+        phrase.id: [*phrase.source_ids, *phrase.target_ids]
+        for phrase in bipartite.linking_phrases
+    }
     edge_routes: dict[str, EdgeRouteLayout] = {}
     for edge in bipartite.edges:
         if edge.source in final_boxes and edge.target in final_boxes:
-            edge_routes[edge.id] = _choose_edge_route(edge, final_boxes)
+            edge_routes[edge.id] = _choose_edge_route(edge, final_boxes, phrase_neighbors)
 
     crossings = _count_edge_crossings(bipartite.edges, final_boxes)
     canvas_width = max(box.x + box.width for box in final_boxes.values()) + cfg.left_margin

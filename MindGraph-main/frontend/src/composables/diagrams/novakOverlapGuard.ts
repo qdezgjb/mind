@@ -166,7 +166,8 @@ export function resolveNovakMeasuredOverlaps(
   }
 
   // Pass 1b: Pull drifted same-row linking phrases back under the midpoint of their
-  // two connected concepts, and re-center inline phrases when concept rows shifted.
+  // two connected concepts (forming a clean V-shaped polyline), and re-center phrases
+  // when concept rows shifted.
   if (neighborsByPhrase.size > 0) {
     for (const phrase of phraseBoxesOnly) {
       const neighborIds = neighborsByPhrase.get(phrase.id)
@@ -223,6 +224,80 @@ export function resolveNovakMeasuredOverlaps(
       const deltaX = desiredMeanCenterX - newMeanCenterX
       for (const item of row) {
         item.x = Math.round((item.x + deltaX) * 10) / 10
+      }
+    }
+  }
+
+  // Pass 1d: Snap cross-level 1:1 main-grid linking phrases onto the exact straight ray
+  // between their source and target centers (trying t=0.50 first, then staggered points
+  // along the same ray) so propositions stay razor-straight and collinear without elbows.
+  if (neighborsByPhrase.size > 0) {
+    const isClearAt = (
+      phraseId: string,
+      candX: number,
+      candY: number,
+      w: number,
+      h: number,
+      otherBoxes: readonly MeasuredBox[],
+      clearance: number
+    ): boolean => {
+      for (const other of otherBoxes) {
+        if (other.id === phraseId) continue
+        const ox = Math.min(candX + w, other.x + other.width) - Math.max(candX, other.x) + clearance
+        const oy =
+          Math.min(candY + h, other.y + other.height) - Math.max(candY, other.y) + clearance
+        if (ox > 0 && oy > 0) return false
+      }
+      return true
+    }
+
+    const rayCandidates = [0.5, 0.56, 0.44, 0.62, 0.38, 0.68, 0.32]
+    const crossLevelPhrases: Array<{ phrase: MeasuredBox; a: MeasuredBox; b: MeasuredBox }> = []
+
+    for (const phrase of phraseBoxesOnly) {
+      const neighborIds = neighborsByPhrase.get(phrase.id)
+      if (!neighborIds || neighborIds.length !== 2) continue
+      const a = boxById.get(neighborIds[0])
+      const b = boxById.get(neighborIds[1])
+      if (!a || !b) continue
+      const aCy = a.y + a.height / 2
+      const bCy = b.y + b.height / 2
+      if (Math.abs(bCy - aCy) <= 36) continue
+
+      // Keep outer-corridor bypass phrases outside the main bounding span untouched.
+      const minSpanX = Math.min(a.x, b.x) - 48
+      const maxSpanX = Math.max(a.x + a.width, b.x + b.width) + 48
+      const origCx = phrase.origX + phrase.width / 2
+      if (origCx < minSpanX || origCx > maxSpanX) continue
+
+      crossLevelPhrases.push({ phrase, a, b })
+    }
+
+    crossLevelPhrases.sort((left, right) => {
+      const lMid = (left.a.x + left.a.width / 2 + left.b.x + left.b.width / 2) / 2
+      const rMid = (right.a.x + right.a.width / 2 + right.b.x + right.b.width / 2) / 2
+      return lMid - rMid
+    })
+
+    for (const { phrase, a, b } of crossLevelPhrases) {
+      const aCx = a.x + a.width / 2
+      const aCy = a.y + a.height / 2
+      const bCx = b.x + b.width / 2
+      const bCy = b.y + b.height / 2
+      for (const t of rayCandidates) {
+        const candX = Math.round((aCx + t * (bCx - aCx) - phrase.width / 2) * 10) / 10
+        const candY = Math.round((aCy + t * (bCy - aCy) - phrase.height / 2) * 10) / 10
+        if (
+          !isClearAt(phrase.id, candX, candY, phrase.width, phrase.height, conceptBoxesOnly, 14)
+        ) {
+          continue
+        }
+        if (!isClearAt(phrase.id, candX, candY, phrase.width, phrase.height, phraseBoxesOnly, 16)) {
+          continue
+        }
+        phrase.x = candX
+        phrase.y = candY
+        break
       }
     }
   }

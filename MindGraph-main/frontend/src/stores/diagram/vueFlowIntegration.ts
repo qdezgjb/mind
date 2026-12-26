@@ -429,7 +429,12 @@ export function useVueFlowIntegrationSlice(ctx: DiagramContext) {
         const isAssoc = isMindMapAssociationConnection(conn)
         let effectiveConn =
           diagramType === 'concept_map'
-            ? augmentConnectionWithOptimalHandles(conn, nodes, ctx.nodeDimensions.value)
+            ? augmentConnectionWithOptimalHandles(
+                conn,
+                nodes,
+                ctx.nodeDimensions.value,
+                connections
+              )
             : conn
         if (flowHandles) effectiveConn = flowHandles(effectiveConn)
 

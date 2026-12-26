@@ -470,3 +470,12 @@ def test_same_level_cross_link_phrases_stay_between_their_two_connected_nodes() 
         lp_cx = lp_box.x + lp_box.width / 2.0
         assert min_x <= lp_cx <= max_x
         assert lp_box.y > max(src_box.y, tgt_box.y)
+
+        # V-dip same-level phrase attaches edges to its LEFT and RIGHT sides (Novak Figure 1 style).
+        in_edge = next(e for e in compiled.bipartite.edges if e.source == src_id and e.target == phrase.id)
+        out_edge = next(e for e in compiled.bipartite.edges if e.source == phrase.id and e.target == tgt_id)
+        in_route = compiled.layout.edges[in_edge.id]
+        out_route = compiled.layout.edges[out_edge.id]
+        assert {in_route.target_side, out_route.source_side} == {"left", "right"}
+        assert in_route.source_side == "bottom"
+        assert out_route.target_side == "bottom"

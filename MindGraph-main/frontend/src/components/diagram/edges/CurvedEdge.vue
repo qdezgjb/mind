@@ -18,6 +18,12 @@ import { useLanguage } from '@/composables/core/useLanguage'
 import { useTheme } from '@/composables/core/useTheme'
 import { useDiagramSession } from '@/composables/diagram/useDiagramSession'
 import { getPositionsFromAngle } from '@/composables/diagramCanvas/conceptMapLinkPreviewGeometry'
+import {
+  type FloatingEdgeLink,
+  type FloatingNodeBox,
+  clipRayToRect,
+  computeConceptMapFloatingSegment,
+} from '@/composables/diagrams/conceptMapFloatingEdge'
 import { CONCEPT_MAP_GENERATING_KEY } from '@/composables/editor/useConceptMapRelationship'
 import {
   associationCurveOffsetForEdge,
@@ -318,12 +324,102 @@ const path = computed(() => {
 
   const linked = linkedSourcePos.value
   if (isConceptMap.value) {
-    const startX = linked ? linked.x : props.sourceX
-    const startY = linked ? linked.y : props.sourceY
+    const storeNodes = diagramStore.data?.nodes ?? []
+    const dims = diagramStore.nodeDimensions
+    const vfById = new Map(vueFlowNodes.value.map((n) => [n.id, n]))
+    const storeById = new Map(storeNodes.map((n) => [n.id, n]))
+
+    const resolveFloatingBox = (nodeId: string): FloatingNodeBox | null => {
+      const vf = vfById.get(nodeId)
+      const sn = storeById.get(nodeId)
+      if (!vf && !sn) return null
+      const isPhrase =
+        vf?.type === 'linking_phrase' ||
+        sn?.type === 'linking_phrase' ||
+        sn?.data?.novakRole === 'linking_phrase'
+      const pos = vf?.computedPosition ?? vf?.position ?? sn?.position ?? { x: 0, y: 0 }
+      const vfW = vf?.dimensions?.width
+      const vfH = vf?.dimensions?.height
+      const measured = dims[nodeId]
+      const estW = typeof sn?.data?.estimatedWidth === 'number' ? sn.data.estimatedWidth : undefined
+      const estH =
+        typeof sn?.data?.estimatedHeight === 'number' ? sn.data.estimatedHeight : undefined
+      const width =
+        (vfW && vfW > 0 ? vfW : undefined) ??
+        measured?.width ??
+        sn?.style?.width ??
+        estW ??
+        (isPhrase ? 80 : 120)
+      const height =
+        (vfH && vfH > 0 ? vfH : undefined) ??
+        measured?.height ??
+        sn?.style?.height ??
+        estH ??
+        (isPhrase ? 26 : 40)
+      return {
+        id: nodeId,
+        x: pos.x,
+        y: pos.y,
+        width,
+        height,
+        isLinkingPhrase: isPhrase,
+      }
+    }
+
+    if (linked) {
+      const tgtBox = resolveFloatingBox(props.target)
+      const endPt = tgtBox
+        ? clipRayToRect(
+            tgtBox,
+            linked.x,
+            linked.y,
+            tgtBox.isLinkingPhrase ? 4 : 0,
+            tgtBox.isLinkingPhrase ? 3 : 0
+          )
+        : { x: props.targetX, y: props.targetY }
+      return {
+        edgePath: `M${linked.x},${linked.y} L${endPt.x},${endPt.y}`,
+        labelX: (linked.x + endPt.x) / 2,
+        labelY: (linked.y + endPt.y) / 2,
+      }
+    }
+
+    const allLinks: FloatingEdgeLink[] = vueFlowEdges.value.map((e) => {
+      const dir = normalizeDirection(e.data?.arrowheadDirection ?? e.data?.arrowheadSegments)
+      return {
+        id: e.id,
+        source: e.source,
+        target: e.target,
+        hasSourceArrow: dir === 'source' || dir === 'both',
+        hasTargetArrow: dir === 'target' || dir === 'both',
+      }
+    })
+    const currentDir = normalizeDirection(
+      props.data?.arrowheadDirection ?? props.data?.arrowheadSegments
+    )
+    const seg = computeConceptMapFloatingSegment(
+      {
+        id: props.id,
+        source: props.source,
+        target: props.target,
+        hasSourceArrow: currentDir === 'source' || currentDir === 'both',
+        hasTargetArrow: currentDir === 'target' || currentDir === 'both',
+      },
+      resolveFloatingBox,
+      allLinks
+    )
+    if (seg) {
+      return {
+        edgePath: `M${seg.startX},${seg.startY} L${seg.endX},${seg.endY}`,
+        labelX: (seg.startX + seg.endX) / 2,
+        labelY: (seg.startY + seg.endY) / 2,
+      }
+    }
+
     return {
-      edgePath: `M${startX},${startY} L${props.targetX},${props.targetY}`,
-      labelX: (startX + props.targetX) / 2,
-      labelY: (startY + props.targetY) / 2,
+      edgePath: `M${props.sourceX},${props.sourceY} L${props.targetX},${props.targetY}`,
+      labelX: (props.sourceX + props.targetX) / 2,
+      labelY: (props.sourceY + props.targetY) / 2,
     }
   }
 
@@ -771,15 +867,15 @@ const targetMarkerEnd = computed(() =>
 }
 
 .edge-label.edge-label-concept-map {
-  background: #f5f5f5;
-  padding: 4px 8px;
+  background: transparent;
+  padding: 2px 6px;
   min-width: 28px;
   min-height: 22px;
   border-radius: 2px;
 }
 
 .dark .edge-label-concept-map {
-  background: #1f2937;
+  background: transparent;
 }
 
 .concept-rel-link-icon {

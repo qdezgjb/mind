@@ -3,6 +3,11 @@ import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import {
+  type FloatingEdgeLink,
+  type FloatingNodeBox,
+  computeConceptMapFloatingSegment,
+} from '@/composables/diagrams/conceptMapFloatingEdge'
+import {
   augmentConnectionWithOptimalHandles,
   getConceptMapNodeCenter,
   splitMixedArrowHandleGroups,
@@ -110,6 +115,56 @@ describe('Novak bipartite concept map Vue Flow support', () => {
     )
     expect(afterDragRight.sourceHandle).toBe('source-right')
     expect(afterDragRight.targetHandle).toBe('target-left')
+
+    // Diagonally offset upper/lower hierarchical layers always connect upper-bottom -> lower-top.
+    const layeredNodes: DiagramNode[] = [
+      { id: 'lp-top', type: 'linking_phrase', text: '决定于', position: { x: 340, y: 200 } },
+      { id: 'c-left', type: 'branch', text: '白昼长度', position: { x: 150, y: 265 } },
+      { id: 'lp-bot', type: 'linking_phrase', text: '共同决定于', position: { x: 330, y: 345 } },
+    ]
+    const layeredDims = {
+      'lp-top': { width: 64, height: 26 },
+      'c-left': { width: 110, height: 42 },
+      'lp-bot': { width: 90, height: 26 },
+    }
+    const downLeft = augmentConnectionWithOptimalHandles(
+      { id: 'e-dl', source: 'lp-top', target: 'c-left', arrowheadDirection: 'target' },
+      layeredNodes,
+      layeredDims
+    )
+    expect(downLeft.sourceHandle).toBe('source-bottom')
+    expect(downLeft.targetHandle).toBe('target-top')
+
+    const downRight = augmentConnectionWithOptimalHandles(
+      { id: 'e-dr', source: 'c-left', target: 'lp-bot', arrowheadDirection: 'none' },
+      layeredNodes,
+      layeredDims
+    )
+    expect(downRight.sourceHandle).toBe('source-bottom')
+    expect(downRight.targetHandle).toBe('target-top')
+
+    // Same-level V-dip polyline attaches lines to the linking phrase's LEFT and RIGHT sides
+    // so the linking word sits cleanly in the middle (Novak Figure 1 style).
+    const vDipNodes: DiagramNode[] = [
+      { id: 'ps', type: 'branch', text: '光系统', position: { x: 160, y: 300 } },
+      { id: 'wl', type: 'branch', text: '水的光解', position: { x: 340, y: 300 } },
+      { id: 'lp-v', type: 'linking_phrase', text: '驱动', position: { x: 265, y: 380 } },
+    ]
+    const vDipDims = {
+      ps: { width: 96, height: 40 },
+      wl: { width: 108, height: 40 },
+      'lp-v': { width: 56, height: 24 },
+    }
+    const vDipConns: Connection[] = [
+      { id: 'e-in', source: 'ps', target: 'lp-v', arrowheadDirection: 'none' },
+      { id: 'e-out', source: 'lp-v', target: 'wl', arrowheadDirection: 'target' },
+    ]
+    const vIn = augmentConnectionWithOptimalHandles(vDipConns[0], vDipNodes, vDipDims, vDipConns)
+    const vOut = augmentConnectionWithOptimalHandles(vDipConns[1], vDipNodes, vDipDims, vDipConns)
+    expect(vIn.sourceHandle).toBe('source-bottom')
+    expect(vIn.targetHandle).toBe('target-left')
+    expect(vOut.sourceHandle).toBe('source-right')
+    expect(vOut.targetHandle).toBe('target-bottom')
   })
 
   it('does not double-suffix already split handles in splitMixedArrowHandleGroups', () => {
@@ -467,5 +522,68 @@ describe('Novak bipartite concept map Vue Flow support', () => {
     expect(specNodes[1].style?.borderColor).toBe(orangePreset.borderColor)
     expect(specNodes[2].style?.backgroundColor).toBeUndefined()
     expect(specConns[0].style?.strokeColor).toBe(orangePreset.borderColor)
+  })
+
+  it('computes CmapTools-style collinear floating ray-clipped edges and separates colliding border endpoints', () => {
+    const boxes: Record<string, FloatingNodeBox> = {
+      root: { id: 'root', x: 300, y: 0, width: 120, height: 44, isLinkingPhrase: false },
+      lpLeft: { id: 'lpLeft', x: 180, y: 80, width: 60, height: 24, isLinkingPhrase: true },
+      childLeft: { id: 'childLeft', x: 0, y: 150, width: 120, height: 44, isLinkingPhrase: false },
+      childRight: {
+        id: 'childRight',
+        x: 600,
+        y: 150,
+        width: 120,
+        height: 44,
+        isLinkingPhrase: false,
+      },
+      lpRight: { id: 'lpRight', x: 480, y: 80, width: 60, height: 24, isLinkingPhrase: true },
+    }
+    const lookup = (id: string) => boxes[id] ?? null
+
+    // Place lpLeft at exact midpoint between root center (360,22) and childLeft center (60,172) -> (210,97)
+    boxes.lpLeft.x = 210 - boxes.lpLeft.width / 2
+    boxes.lpLeft.y = 97 - boxes.lpLeft.height / 2
+
+    const links: FloatingEdgeLink[] = [
+      { id: 'e1', source: 'root', target: 'lpLeft' },
+      { id: 'e2', source: 'lpLeft', target: 'childLeft', hasTargetArrow: true },
+      { id: 'e3', source: 'root', target: 'lpRight' },
+    ]
+    const seg1 = computeConceptMapFloatingSegment(links[0], lookup, links)
+    const seg2 = computeConceptMapFloatingSegment(links[1], lookup, links)
+    const seg3 = computeConceptMapFloatingSegment(links[2], lookup, links)
+    if (!seg1 || !seg2 || !seg3) throw new Error('Expected floating segments')
+
+    // Segment 1 and Segment 2 share the exact same slope (collinear across lpLeft, zero elbow!).
+    const slope1 = (seg1.endY - seg1.startY) / (seg1.endX - seg1.startX)
+    const slope2 = (seg2.endY - seg2.startY) / (seg2.endX - seg2.startX)
+    expect(Math.abs(slope1 - slope2)).toBeLessThan(0.02)
+
+    // Left and right fan-out rays exit different positions on root's border (never bunched at 1 pixel).
+    expect(seg1.startX).toBeLessThan(seg3.startX - 40)
+
+    // Two nearly-parallel incoming arrows to the same concept border are spread apart cleanly.
+    const narrowBoxes: Record<string, FloatingNodeBox> = {
+      srcA: { id: 'srcA', x: 195, y: 0, width: 60, height: 24, isLinkingPhrase: true },
+      srcB: { id: 'srcB', x: 205, y: 0, width: 60, height: 24, isLinkingPhrase: true },
+      tgt: { id: 'tgt', x: 170, y: 150, width: 120, height: 40, isLinkingPhrase: false },
+    }
+    const narrowLinks: FloatingEdgeLink[] = [
+      { id: 'a1', source: 'srcA', target: 'tgt', hasTargetArrow: true },
+      { id: 'a2', source: 'srcB', target: 'tgt', hasTargetArrow: true },
+    ]
+    const narrow1 = computeConceptMapFloatingSegment(
+      narrowLinks[0],
+      (id) => narrowBoxes[id] ?? null,
+      narrowLinks
+    )
+    const narrow2 = computeConceptMapFloatingSegment(
+      narrowLinks[1],
+      (id) => narrowBoxes[id] ?? null,
+      narrowLinks
+    )
+    if (!narrow1 || !narrow2) throw new Error('Expected spread segments')
+    expect(Math.abs(narrow2.endX - narrow1.endX)).toBeGreaterThanOrEqual(15)
   })
 })

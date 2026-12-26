@@ -89,24 +89,185 @@ function getSideMidpoints(box: NodeBox): SideAnchor[] {
 }
 
 const MIN_OUTWARD_COS = 0.35
+const VERTICAL_LAYER_GAP_PX = 10
+const MIN_VERTICAL_LAYER_SLOPE = 0.08
+const SAME_SIDE_CLEARANCE_PX = 8
+
+function isLinkingPhraseNode(node: DiagramNode): boolean {
+  return node.type === 'linking_phrase' || node.data?.novakRole === 'linking_phrase'
+}
 
 /**
- * Compute optimal handle positions for an edge by finding the closest pair of
- * side midpoints between source and target boxes that point outward (never
- * piercing through either node box or grazing corners).
+ * When a linking_phrase sits below (V-dip) or above (^-arch) all of its connected
+ * concept nodes — or acts as a staggered horizontal bridge like Novak Figure 1's
+ * "begins with" / "needed to see" — attach its connecting lines to the phrase's
+ * LEFT and RIGHT sides so the linking text sits cleanly in the middle of the line
+ * instead of pinching both lines onto its top or bottom midpoint.
+ */
+function resolveTurnLinkingPhraseHandles(
+  nodes: DiagramNode[],
+  connections: readonly Connection[] | undefined,
+  sourceNode: DiagramNode,
+  targetNode: DiagramNode,
+  sourceBox: NodeBox,
+  targetBox: NodeBox,
+  nodeDimensions?: NodeDimensionsMap
+): HandleResult | null {
+  if (!connections?.length) return null
+  const srcIsPhrase = isLinkingPhraseNode(sourceNode)
+  const tgtIsPhrase = isLinkingPhraseNode(targetNode)
+  if (srcIsPhrase === tgtIsPhrase) return null
+
+  const phraseNode = srcIsPhrase ? sourceNode : targetNode
+  const conceptNode = srcIsPhrase ? targetNode : sourceNode
+  const phraseBox = srcIsPhrase ? sourceBox : targetBox
+  const conceptBox = srcIsPhrase ? targetBox : sourceBox
+
+  const neighborIds = new Set<string>()
+  for (const conn of connections) {
+    if (conn.source === phraseNode.id && conn.target !== phraseNode.id) {
+      neighborIds.add(conn.target)
+    } else if (conn.target === phraseNode.id && conn.source !== phraseNode.id) {
+      neighborIds.add(conn.source)
+    }
+  }
+  if (neighborIds.size < 2) return null
+
+  const neighborBoxes: Array<{ id: string; box: NodeBox }> = []
+  for (const id of neighborIds) {
+    const node = nodes.find((n) => n.id === id)
+    if (!node || isLinkingPhraseNode(node)) continue
+    neighborBoxes.push({ id, box: getNodeBox(node, nodeDimensions) })
+  }
+  if (neighborBoxes.length < 2) return null
+
+  const pTop = phraseBox.y
+  const pBottom = phraseBox.y + phraseBox.height
+  const pCx = phraseBox.x + phraseBox.width / 2
+  const conceptCx = conceptBox.x + conceptBox.width / 2
+
+  const allAbove = neighborBoxes.every(
+    (n) => n.box.y + n.box.height <= pTop + SAME_SIDE_CLEARANCE_PX
+  )
+  const allBelow = neighborBoxes.every((n) => n.box.y >= pBottom - SAME_SIDE_CLEARANCE_PX)
+
+  const pickPhraseHorizontalSide = (): 'left' | 'right' => {
+    if (Math.abs(conceptCx - pCx) > 1) {
+      return conceptCx < pCx ? 'left' : 'right'
+    }
+    const others = neighborBoxes.filter((n) => n.id !== conceptNode.id)
+    const otherMeanCx =
+      others.reduce((acc, n) => acc + n.box.x + n.box.width / 2, 0) / Math.max(1, others.length)
+    return otherMeanCx >= pCx ? 'left' : 'right'
+  }
+
+  if (allAbove || allBelow) {
+    const conceptSide: Position = allAbove ? 'bottom' : 'top'
+    const phraseSide: Position = pickPhraseHorizontalSide()
+    const sourcePosition = srcIsPhrase ? phraseSide : conceptSide
+    const targetPosition = srcIsPhrase ? conceptSide : phraseSide
+    return {
+      sourcePosition,
+      targetPosition,
+      sourceHandle: `source-${sourcePosition}`,
+      targetHandle: `target-${targetPosition}`,
+    }
+  }
+
+  // Staggered horizontal bridge (e.g. one concept beside the phrase on the same row,
+  // the other concept slightly above/below on the opposite horizontal side).
+  if (neighborBoxes.length === 2) {
+    const other = neighborBoxes.find((n) => n.id !== conceptNode.id)
+    if (other) {
+      const otherSameRow =
+        other.box.y + other.box.height > pTop + SAME_SIDE_CLEARANCE_PX &&
+        other.box.y < pBottom - SAME_SIDE_CLEARANCE_PX
+      const conceptAbove = conceptBox.y + conceptBox.height <= pTop + SAME_SIDE_CLEARANCE_PX
+      const conceptBelow = conceptBox.y >= pBottom - SAME_SIDE_CLEARANCE_PX
+      const otherCx = other.box.x + other.box.width / 2
+      const oppositeSides = (conceptCx - pCx) * (otherCx - pCx) < 0
+      if (otherSameRow && oppositeSides && (conceptAbove || conceptBelow)) {
+        const conceptSide: Position = conceptAbove ? 'bottom' : 'top'
+        const phraseSide: Position = conceptCx < pCx ? 'left' : 'right'
+        const sourcePosition = srcIsPhrase ? phraseSide : conceptSide
+        const targetPosition = srcIsPhrase ? conceptSide : phraseSide
+        return {
+          sourcePosition,
+          targetPosition,
+          sourceHandle: `source-${sourcePosition}`,
+          targetHandle: `target-${targetPosition}`,
+        }
+      }
+    }
+  }
+
+  return null
+}
+
+/**
+ * Compute optimal handle positions for an edge:
+ * 1. Same-level V-dip / arch / staggered linking phrases attach lines to their
+ *    LEFT and RIGHT sides so the phrase text sits cleanly in the middle of the polyline.
+ * 2. When two nodes occupy distinct upper/lower hierarchical layers (clear vertical
+ *    separation without extreme near-horizontal span), connect the upper node's
+ *    bottom midpoint to the lower node's top midpoint (`bottom ↔ top`).
+ * 3. Otherwise (same-row / horizontally adjacent nodes, or when dragged side-by-side),
+ *    pick the closest outward-facing pair of side midpoints so lines never pierce boxes.
  */
 export function computeOptimalConnectionHandles(
   nodes: DiagramNode[],
   sourceId: string,
   targetId: string,
-  nodeDimensions?: NodeDimensionsMap
+  nodeDimensions?: NodeDimensionsMap,
+  connections?: readonly Connection[]
 ): HandleResult | null {
   const sourceNode = nodes.find((n) => n.id === sourceId)
   const targetNode = nodes.find((n) => n.id === targetId)
   if (!sourceNode || !targetNode) return null
 
-  const sourceAnchors = getSideMidpoints(getNodeBox(sourceNode, nodeDimensions))
-  const targetAnchors = getSideMidpoints(getNodeBox(targetNode, nodeDimensions))
+  const sourceBox = getNodeBox(sourceNode, nodeDimensions)
+  const targetBox = getNodeBox(targetNode, nodeDimensions)
+
+  const turnHandles = resolveTurnLinkingPhraseHandles(
+    nodes,
+    connections,
+    sourceNode,
+    targetNode,
+    sourceBox,
+    targetBox,
+    nodeDimensions
+  )
+  if (turnHandles) return turnHandles
+
+  const dxCenter = Math.abs(targetBox.x + targetBox.width / 2 - (sourceBox.x + sourceBox.width / 2))
+  const downGap = targetBox.y - (sourceBox.y + sourceBox.height)
+  if (
+    downGap >= VERTICAL_LAYER_GAP_PX &&
+    (dxCenter <= 1 || downGap / dxCenter >= MIN_VERTICAL_LAYER_SLOPE)
+  ) {
+    return {
+      sourcePosition: 'bottom',
+      targetPosition: 'top',
+      sourceHandle: 'source-bottom',
+      targetHandle: 'target-top',
+    }
+  }
+
+  const upGap = sourceBox.y - (targetBox.y + targetBox.height)
+  if (
+    upGap >= VERTICAL_LAYER_GAP_PX &&
+    (dxCenter <= 1 || upGap / dxCenter >= MIN_VERTICAL_LAYER_SLOPE)
+  ) {
+    return {
+      sourcePosition: 'top',
+      targetPosition: 'bottom',
+      sourceHandle: 'source-top',
+      targetHandle: 'target-bottom',
+    }
+  }
+
+  const sourceAnchors = getSideMidpoints(sourceBox)
+  const targetAnchors = getSideMidpoints(targetBox)
 
   let bestClean: { source: Position; target: Position; dist: number } | null = null
   let bestOutward: { source: Position; target: Position; dist: number } | null = null
@@ -156,9 +317,16 @@ export function computeOptimalConnectionHandles(
 export function augmentConnectionWithOptimalHandles(
   conn: Connection,
   nodes: DiagramNode[],
-  nodeDimensions?: NodeDimensionsMap
+  nodeDimensions?: NodeDimensionsMap,
+  connections?: readonly Connection[]
 ): Connection {
-  const handles = computeOptimalConnectionHandles(nodes, conn.source, conn.target, nodeDimensions)
+  const handles = computeOptimalConnectionHandles(
+    nodes,
+    conn.source,
+    conn.target,
+    nodeDimensions,
+    connections
+  )
   if (!handles) return conn
 
   return {

@@ -35,7 +35,7 @@ const isTextReadonly = useDiagramNodeTextReadonly(() => props.data.hidden === tr
 const phraseStyle = computed(() => {
   const s = props.data.style
   return {
-    backgroundColor: s?.backgroundColor || 'rgba(255, 255, 255, 0.94)',
+    backgroundColor: s?.backgroundColor || 'transparent',
     color: s?.textColor || '#111827',
     fontFamily: diagramPaintFontFamily(s?.fontFamily, DIAGRAM_NODE_FONT_STACK),
     fontSize: `${s?.fontSize ?? 13}px`,
@@ -107,7 +107,7 @@ onUnmounted(() => {
 
     <div
       ref="phraseNodeRef"
-      class="linking-phrase-node flex items-center justify-center px-2 py-0.5 cursor-grab select-none"
+      class="linking-phrase-node flex items-center justify-center px-1.5 py-0.5 cursor-grab select-none"
       :class="{ 'is-selected': selected }"
       :style="[phraseStyle, blankFrame]"
     >
