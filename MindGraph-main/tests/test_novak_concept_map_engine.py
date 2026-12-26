@@ -387,10 +387,12 @@ def test_long_cjk_labels_and_one_level_upward_cross_links_stay_inline_without_ov
     )
     assert compiled.validation.is_valid is True
 
-    # All Level-1 concepts share the exact same single-line Y height and never overlap.
+    # All Level-1 concepts stay single-line height, never overlap, and exhibit gentle organic Y stagger.
     lvl1_boxes = [compiled.layout.nodes[cid] for cid in ("c2", "c3", "c4", "c5")]
+    lvl1_ys = [box.y for box in lvl1_boxes]
+    assert max(lvl1_ys) - min(lvl1_ys) >= 18.0
+    assert max(lvl1_ys) - min(lvl1_ys) <= 55.0
     for box in lvl1_boxes:
-        assert abs(box.y - lvl1_boxes[0].y) < 0.5
         assert box.height < 42.0
     for idx, box_a in enumerate(lvl1_boxes):
         for box_b in lvl1_boxes[idx + 1 :]:
@@ -398,6 +400,23 @@ def test_long_cjk_labels_and_one_level_upward_cross_links_stay_inline_without_ov
                 (box_a.x, box_a.y, box_a.width, box_a.height),
                 (box_b.x, box_b.y, box_b.width, box_b.height),
             )
+
+    # Every cross-level 1:1 linking phrase sits centered between visible borders (balanced stems, no tiny stubs).
+    for phrase in compiled.bipartite.linking_phrases:
+        if len(phrase.source_ids) != 1 or len(phrase.target_ids) != 1:
+            continue
+        p_box = compiled.layout.nodes[phrase.id]
+        s_box = compiled.layout.nodes[phrase.source_ids[0]]
+        t_box = compiled.layout.nodes[phrase.target_ids[0]]
+        if abs((t_box.y + t_box.height / 2.0) - (s_box.y + s_box.height / 2.0)) <= 40.0:
+            continue
+        from agents.novak_concept_map.layout_engine import _visible_segment_lengths_for_phrase
+
+        seg1, seg2 = _visible_segment_lengths_for_phrase(p_box, s_box, t_box)
+        assert min(seg1, seg2) >= 20.0, f"Cramped stub on {phrase.id} ('{phrase.label}'): {seg1:.1f} vs {seg2:.1f}"
+        assert max(seg1, seg2) / max(1.0, min(seg1, seg2)) <= 2.2, (
+            f"Lopsided segments on {phrase.id} ('{phrase.label}'): {seg1:.1f} vs {seg2:.1f}"
+        )
 
     # 1-level upward cross-link (L2 -> L1) places cleanly inline ('main'), not far corridor.
     upward_lp = next(

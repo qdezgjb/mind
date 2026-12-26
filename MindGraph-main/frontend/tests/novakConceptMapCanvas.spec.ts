@@ -470,6 +470,62 @@ describe('Novak bipartite concept map Vue Flow support', () => {
     expect(lpPatch.y).toBeGreaterThan(340)
   })
 
+  it('preserves intentional organic vertical stagger and centers 1:1 phrases between visible borders', () => {
+    const nodes: DiagramNode[] = [
+      {
+        id: 'c1',
+        type: 'branch',
+        text: '三角形基本构成与边角关系',
+        position: { x: 80, y: 120 },
+        data: { novakRole: 'concept', level: 1 },
+      },
+      {
+        id: 'c2',
+        type: 'branch',
+        text: '相似三角形',
+        position: { x: 360, y: 158 },
+        data: { novakRole: 'concept', level: 1 },
+      },
+      {
+        id: 'c3',
+        type: 'branch',
+        text: '内角和',
+        position: { x: 220, y: 310 },
+        data: { novakRole: 'concept', level: 2 },
+      },
+      {
+        id: 'lp1',
+        type: 'linking_phrase',
+        text: '决定',
+        position: { x: 200, y: 290 },
+      },
+    ]
+    const connections: Connection[] = [
+      { id: 'e1', source: 'c1', target: 'lp1', arrowheadDirection: 'none' },
+      { id: 'e2', source: 'lp1', target: 'c3', arrowheadDirection: 'target' },
+    ]
+    const dims = {
+      c1: { width: 220, height: 40 },
+      c2: { width: 110, height: 40 },
+      c3: { width: 84, height: 40 },
+      lp1: { width: 52, height: 26 },
+    }
+    const patches = resolveNovakMeasuredOverlaps(nodes, dims, connections)
+    const updated = new Map(nodes.map((n) => [n.id, { ...n.position }]))
+    for (const p of patches) {
+      updated.set(p.id, { x: p.x, y: p.y })
+    }
+    // Intentional 38px organic stagger between c1 (120) and c2 (158) is preserved (not flattened).
+    expect(
+      Math.abs((updated.get('c2')?.y ?? 0) - (updated.get('c1')?.y ?? 0))
+    ).toBeGreaterThanOrEqual(30)
+    // lp1 moves off the cramped bottom stub (y=290) to the visual border midpoint between c1 bottom (160) and c3 top (310).
+    const lpY = updated.get('lp1')?.y ?? 0
+    const lpCy = lpY + dims.lp1.height / 2
+    expect(lpCy).toBeGreaterThan(215)
+    expect(lpCy).toBeLessThan(255)
+  })
+
   it('propagates selected theme color to existing lines, new nodes, new edges, and AI-generated specs', () => {
     const session = createDiagramSession({ mode: 'edit', emitDiagramEvents: false })
     expect(session.loadDefaultTemplate('concept_map')).toBe(true)

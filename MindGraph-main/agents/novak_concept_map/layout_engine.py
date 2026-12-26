@@ -42,13 +42,15 @@ class LayoutConfig:
     top_margin: float = 16.0
     left_margin: float = 48.0
     focus_to_root_gap: float = 34.0
-    concept_row_step: float = 140.0
+    concept_row_step: float = 148.0
     concept_h_gap: float = 64.0
     chain_h_gap: float = 32.0
     phrase_h_gap: float = 44.0
     corridor_h_gap: float = 84.0
     corridor_v_gap: float = 32.0
     relaxation_passes: int = 4
+    enable_organic_stagger: bool = True
+    organic_stagger_max_px: float = 46.0
 
 
 def _char_visual_width(char: str, font_size: float) -> float:
@@ -575,6 +577,129 @@ def _phrase_rays_piercing_count(
     return piercings
 
 
+def _ray_box_border_point(
+    box: NodeBoxLayout,
+    target_x: float,
+    target_y: float,
+) -> tuple[float, float]:
+    """Compute exact intersection of the ray from box center toward (target_x, target_y) with box border."""
+    cx = box.x + box.width / 2.0
+    cy = box.y + box.height / 2.0
+    dx = target_x - cx
+    dy = target_y - cy
+    hw = max(1.0, box.width / 2.0)
+    hh = max(1.0, box.height / 2.0)
+    scale_x = abs(dx) / hw
+    scale_y = abs(dy) / hh
+    denom = max(scale_x, scale_y)
+    if denom <= 1e-6:
+        return cx, cy
+    t = min(1.0, 1.0 / denom)
+    return cx + dx * t, cy + dy * t
+
+
+def _visible_segment_lengths_for_phrase(
+    cand_box: NodeBoxLayout,
+    s_box: NodeBoxLayout,
+    t_box: NodeBoxLayout,
+) -> tuple[float, float]:
+    """Measure visible (border-to-border) segment lengths on source side and target side of phrase."""
+    p_cx = cand_box.x + cand_box.width / 2.0
+    p_cy = cand_box.y + cand_box.height / 2.0
+    s_border = _ray_box_border_point(s_box, p_cx, p_cy)
+    p_in = _ray_box_border_point(cand_box, s_border[0], s_border[1])
+    t_border = _ray_box_border_point(t_box, p_cx, p_cy)
+    p_out = _ray_box_border_point(cand_box, t_border[0], t_border[1])
+    seg1 = math.hypot(p_in[0] - s_border[0], p_in[1] - s_border[1])
+    seg2 = math.hypot(t_border[0] - p_out[0], t_border[1] - p_out[1])
+    return seg1, seg2
+
+
+def _segment_balance_penalty(seg1: float, seg2: float) -> float:
+    """Penalize lopsided phrase placement where one connecting segment is tiny compared to the other."""
+    short_seg = min(seg1, seg2)
+    long_seg = max(seg1, seg2)
+    penalty = 0.0
+    if short_seg < 20.0:
+        penalty += (20.0 - short_seg) * 18.0
+    ratio = long_seg / max(8.0, short_seg)
+    if ratio > 1.85:
+        penalty += (ratio - 1.85) * 45.0
+    return penalty
+
+
+def _compute_organic_unit_y_offsets(
+    levels: list[int],
+    row_units_by_level: dict[int, list[_RowUnit]],
+    staggered_levels: set[int],
+    max_offset: float,
+) -> dict[str, float]:
+    """
+    Assign gentle, hand-drawn-feeling vertical offsets per row unit so same-level
+    concept nodes flow organically instead of sitting on a rigid horizontal ruler.
+
+    - Level 0 (root): fixed at 0px.
+    - Level 1: subtle downward cradle/arc (outer branches high, middle dips gently)
+      so wide radial fans from root have naturally balanced ray lengths.
+    - Level 2+: smooth non-repeating organic wave ensuring no two adjacent units
+      share the exact same Y coordinate (minimum adjacent step >= 18px).
+    - Wide rows already using 2-tier trident staggering keep a mild ripple only.
+    """
+    offsets: dict[str, float] = {}
+    if max_offset <= 1.0:
+        return offsets
+
+    # Hand-tuned normalized wave presets (values in [0.0, 1.0]) inspired by CmapTools layouts.
+    lvl1_presets: dict[int, tuple[float, ...]] = {
+        1: (0.0,),
+        2: (0.0, 0.56),
+        3: (0.0, 0.84, 0.18),
+        4: (0.0, 0.72, 0.96, 0.20),
+        5: (0.0, 0.42, 0.98, 0.58, 0.12),
+        6: (0.0, 0.48, 0.96, 0.72, 0.34, 0.08),
+    }
+    wave_seq: tuple[float, ...] = (0.16, 0.96, 0.38, 0.78, 0.0, 0.64, 0.24, 0.92, 0.48)
+
+    for lvl_idx, level in enumerate(levels):
+        real_units = [u for u in row_units_by_level[level] if not u.is_dummy]
+        n = len(real_units)
+        if level == 0 or n <= 1:
+            for u in real_units:
+                offsets[u.unit_id] = 0.0
+            continue
+
+        if level in staggered_levels:
+            # Gentle subtle ripple only so 2-tier trident shaft geometry stays crisp.
+            for idx, u in enumerate(real_units):
+                offsets[u.unit_id] = round(((idx % 2) * 0.28) * max_offset, 1)
+            continue
+
+        if lvl_idx == 1:
+            preset = lvl1_presets.get(n)
+            if preset is not None:
+                for idx, u in enumerate(real_units):
+                    offsets[u.unit_id] = round(preset[idx] * max_offset, 1)
+            else:
+                for idx, u in enumerate(real_units):
+                    pos = idx / max(1, n - 1)
+                    arch = math.sin(pos * math.pi)
+                    ripple = 0.18 if idx % 2 == 1 else -0.06
+                    val = max(0.0, min(1.0, arch * 0.82 + ripple))
+                    offsets[u.unit_id] = round(val * max_offset, 1)
+            continue
+
+        phase = (lvl_idx * 2) % len(wave_seq)
+        prev_val = -1.0
+        for idx, u in enumerate(real_units):
+            raw_frac = wave_seq[(phase + idx) % len(wave_seq)]
+            if prev_val >= 0.0 and abs(raw_frac - prev_val) < 0.36:
+                raw_frac = 0.94 if prev_val < 0.5 else 0.08
+            prev_val = raw_frac
+            offsets[u.unit_id] = round(raw_frac * max_offset, 1)
+
+    return offsets
+
+
 def _pick_collinear_phrase_box(
     p_box: NodeBoxLayout,
     s_box: NodeBoxLayout,
@@ -583,13 +708,17 @@ def _pick_collinear_phrase_box(
     placed_phrases: list[NodeBoxLayout],
 ) -> NodeBoxLayout:
     """
-    Place a 1:1 linking phrase on the straight ray connecting source and target centers
-    whenever the ray is obstacle-free; if an unrelated box sits directly on the ray,
-    step to the nearest obstacle-free local pocket so edges bend cleanly around the box
-    instead of piercing through it.
+    Place a 1:1 linking phrase at the exact border-to-border visual midpoint of the
+    straight ray connecting source and target whenever obstacle-free, ensuring both
+    visible line segments have balanced lengths (never one long leg and one tiny stub).
+    If an unrelated box sits directly on the ray, detour to the nearest balanced pocket.
     """
     s_cx, s_cy = s_box.x + s_box.width / 2.0, s_box.y + s_box.height / 2.0
     t_cx, t_cy = t_box.x + t_box.width / 2.0, t_box.y + t_box.height / 2.0
+    # Anchor the collinear ray on visible box borders so wide vs narrow boxes still
+    # yield equal visible connecting line lengths on both sides of the phrase!
+    s_exit_x, s_exit_y = _ray_box_border_point(s_box, t_cx, t_cy)
+    t_enter_x, t_enter_y = _ray_box_border_point(t_box, s_cx, s_cy)
     endpoint_ids = {s_box.node_id, t_box.node_id}
     endpoint_boxes = [s_box, t_box]
 
@@ -604,91 +733,71 @@ def _pick_collinear_phrase_box(
             for other in placed_phrases
         )
 
-    best_box = p_box
-    best_cost = (
-        _phrase_rays_piercing_count(
-            (p_box.x, p_box.y, p_box.width, p_box.height),
+    def _eval_candidate(cand: NodeBoxLayout, is_detour: int, tie_dist: float) -> tuple[int, float, int, float]:
+        pierce = _phrase_rays_piercing_count(
+            (cand.x, cand.y, cand.width, cand.height),
             endpoint_boxes,
             endpoint_ids,
-            p_box.node_id,
-            fixed_obstacles,
-            placed_phrases,
-        ),
-        1,
-        0.0,
-    )
-
-    # 1. Try strictly collinear points along the straight ray first (CmapTools ideal).
-    for idx, t_val in enumerate((0.50, 0.56, 0.44, 0.62, 0.38, 0.68, 0.32)):
-        cand_x = s_cx + t_val * (t_cx - s_cx) - p_box.width / 2.0
-        cand_y = s_cy + t_val * (t_cy - s_cy) - p_box.height / 2.0
-        cand_rect = (cand_x, cand_y, p_box.width, p_box.height)
-        if not _is_box_clear(cand_rect):
-            continue
-        pierce_score = _phrase_rays_piercing_count(
-            cand_rect,
-            endpoint_boxes,
-            endpoint_ids,
-            p_box.node_id,
+            cand.node_id,
             fixed_obstacles,
             placed_phrases,
         )
-        if pierce_score == 0:
-            return NodeBoxLayout(
-                node_id=p_box.node_id,
-                kind=p_box.kind,
-                x=cand_x,
-                y=cand_y,
-                width=p_box.width,
-                height=p_box.height,
-                corridor=p_box.corridor,
-            )
-        cand_cost = (pierce_score, 0, float(idx) * 10.0)
+        seg1, seg2 = _visible_segment_lengths_for_phrase(cand, s_box, t_box)
+        bal_pen = round(_segment_balance_penalty(seg1, seg2), 1)
+        return (pierce, bal_pen, is_detour, round(tie_dist, 1))
+
+    best_box = p_box
+    best_cost = _eval_candidate(p_box, 1, 500.0)
+
+    # 1. Try strictly collinear points anchored between visible box borders, centered tightly around 0.50.
+    for idx, t_val in enumerate((0.50, 0.54, 0.46, 0.58, 0.42, 0.62, 0.38)):
+        cand_x = s_exit_x + t_val * (t_enter_x - s_exit_x) - p_box.width / 2.0
+        cand_y = s_exit_y + t_val * (t_enter_y - s_exit_y) - p_box.height / 2.0
+        cand_rect = (cand_x, cand_y, p_box.width, p_box.height)
+        if not _is_box_clear(cand_rect):
+            continue
+        cand_box = NodeBoxLayout(
+            node_id=p_box.node_id,
+            kind=p_box.kind,
+            x=cand_x,
+            y=cand_y,
+            width=p_box.width,
+            height=p_box.height,
+            corridor=p_box.corridor,
+        )
+        cand_cost = _eval_candidate(cand_box, 0, float(idx) * 10.0)
         if cand_cost < best_cost:
             best_cost = cand_cost
-            best_box = NodeBoxLayout(
-                node_id=p_box.node_id,
-                kind=p_box.kind,
-                x=cand_x,
-                y=cand_y,
-                width=p_box.width,
-                height=p_box.height,
-                corridor=p_box.corridor,
-            )
+            best_box = cand_box
+        if cand_cost[0] == 0 and cand_cost[1] == 0.0 and idx == 0:
+            return cand_box
 
-    # 2. If straight ray pierces an unrelated node, search nearby lateral pockets to detour cleanly.
-    if best_cost[0] > 0:
-        mid_x = (s_cx + t_cx) / 2.0
-        mid_y = (s_cy + t_cy) / 2.0
-        for dx in (-48.0, 48.0, -96.0, 96.0, -148.0, 148.0, -210.0, 210.0):
-            for dy in (0.0, -28.0, 28.0, -56.0, 56.0):
+    # 2. If straight ray pierces an unrelated node or is severely cramped, search balanced local pockets.
+    if best_cost[0] > 0 or best_cost[1] > 0.0:
+        mid_x = (s_exit_x + t_enter_x) / 2.0
+        mid_y = (s_exit_y + t_enter_y) / 2.0
+        for dx in (-44.0, 44.0, -88.0, 88.0, -136.0, 136.0, -196.0, 196.0):
+            for dy in (0.0, -24.0, 24.0, -48.0, 48.0):
                 cand_x = mid_x + dx - p_box.width / 2.0
                 cand_y = mid_y + dy - p_box.height / 2.0
                 cand_rect = (cand_x, cand_y, p_box.width, p_box.height)
                 if not _is_box_clear(cand_rect):
                     continue
-                pierce_score = _phrase_rays_piercing_count(
-                    cand_rect,
-                    endpoint_boxes,
-                    endpoint_ids,
-                    p_box.node_id,
-                    fixed_obstacles,
-                    placed_phrases,
+                cand_box = NodeBoxLayout(
+                    node_id=p_box.node_id,
+                    kind=p_box.kind,
+                    x=cand_x,
+                    y=cand_y,
+                    width=p_box.width,
+                    height=p_box.height,
+                    corridor=p_box.corridor,
                 )
                 dist = math.hypot(dx, dy)
-                cand_cost = (pierce_score, 1, dist)
+                cand_cost = _eval_candidate(cand_box, 1, dist)
                 if cand_cost < best_cost:
                     best_cost = cand_cost
-                    best_box = NodeBoxLayout(
-                        node_id=p_box.node_id,
-                        kind=p_box.kind,
-                        x=cand_x,
-                        y=cand_y,
-                        width=p_box.width,
-                        height=p_box.height,
-                        corridor=p_box.corridor,
-                    )
-                    if pierce_score == 0 and dist <= 96.0:
+                    best_box = cand_box
+                    if cand_cost[0] == 0 and cand_cost[1] == 0.0 and dist <= 92.0:
                         return best_box
 
     return best_box
@@ -762,11 +871,13 @@ def _separate_bidirectional_phrases(
 def _align_one_to_one_phrases_on_rays(
     main_half_rows: dict[int, list[BipartiteLinkingPhrase]],
     raw_boxes: dict[str, NodeBoxLayout],
+    concept_map: dict[str, NovakConcept] | None = None,
 ) -> None:
     """
-    Place cross-level 1:1 linking phrases on obstacle-free straight rays, separate
-    bidirectional pairs symmetrically, and gently nudge multi-endpoint hubs away
-    from unrelated concept piercings.
+    Place cross-level 1:1 linking phrases at border-to-border visual midpoints,
+    separate bidirectional pairs symmetrically, keep same-level V-dip phrases
+    evenly centered below their two nodes, and gently nudge multi-endpoint hubs
+    only when balanced clearance is preserved.
     """
     all_main_phrases = [p for plist in main_half_rows.values() for p in plist]
     fixed_obstacles: list[NodeBoxLayout] = [
@@ -789,9 +900,17 @@ def _align_one_to_one_phrases_on_rays(
             and phrase.source_ids[0] in raw_boxes
             and phrase.target_ids[0] in raw_boxes
         ):
-            s_box = raw_boxes[phrase.source_ids[0]]
-            t_box = raw_boxes[phrase.target_ids[0]]
-            if abs((t_box.y + t_box.height / 2.0) - (s_box.y + s_box.height / 2.0)) > 36.0:
+            src_id = phrase.source_ids[0]
+            tgt_id = phrase.target_ids[0]
+            is_same_level = (
+                concept_map is not None
+                and src_id in concept_map
+                and tgt_id in concept_map
+                and concept_map[src_id].level == concept_map[tgt_id].level
+            )
+            s_box = raw_boxes[src_id]
+            t_box = raw_boxes[tgt_id]
+            if not is_same_level and abs((t_box.y + t_box.height / 2.0) - (s_box.y + s_box.height / 2.0)) > 36.0:
                 one_to_one.append(phrase)
                 continue
         if phrase.id in raw_boxes:
@@ -799,17 +918,42 @@ def _align_one_to_one_phrases_on_rays(
                 multi_endpoint.append(phrase)
             fixed_obstacles.append(raw_boxes[phrase.id])
 
-    # Refine multi-endpoint (1:N / N:1) hubs first when any fan ray pierces an unrelated box.
-    # Also test upward dy shifts (-24, -40) so shallow wide fans (e.g. L0 -> 4 L1 branches)
-    # gain a steeper takeoff angle and cleanly clear inner sibling corners.
+    # Refine multi-endpoint (1:N / N:1 / M:N) hubs when any fan ray pierces an unrelated box,
+    # keeping vertical balance so neither the upper stem nor the shortest lower arrow collapses.
     concept_only_obstacles = [b for b in raw_boxes.values() if b.kind != "linking_phrase"]
     for phrase in multi_endpoint:
         p_box = raw_boxes[phrase.id]
+        src_boxes = [raw_boxes[nid] for nid in phrase.source_ids if nid in raw_boxes]
+        tgt_boxes = [raw_boxes[nid] for nid in phrase.target_ids if nid in raw_boxes]
         ep_ids = set(phrase.source_ids) | set(phrase.target_ids)
-        ep_boxes = [raw_boxes[nid] for nid in ep_ids if nid in raw_boxes]
+        ep_boxes = [*src_boxes, *tgt_boxes]
         other_phrases = [
             b for b in raw_boxes.values() if b.kind == "linking_phrase" and b.node_id != phrase.id
         ]
+
+        def _hub_stem_penalty(cand_b: NodeBoxLayout) -> float:
+            if not src_boxes or not tgt_boxes:
+                return 0.0
+            min_src_len = min(
+                math.hypot(
+                    _ray_box_border_point(cand_b, s.x + s.width / 2.0, s.y + s.height / 2.0)[0]
+                    - _ray_box_border_point(s, cand_b.x + cand_b.width / 2.0, cand_b.y + cand_b.height / 2.0)[0],
+                    _ray_box_border_point(cand_b, s.x + s.width / 2.0, s.y + s.height / 2.0)[1]
+                    - _ray_box_border_point(s, cand_b.x + cand_b.width / 2.0, cand_b.y + cand_b.height / 2.0)[1],
+                )
+                for s in src_boxes
+            )
+            min_tgt_len = min(
+                math.hypot(
+                    _ray_box_border_point(t, cand_b.x + cand_b.width / 2.0, cand_b.y + cand_b.height / 2.0)[0]
+                    - _ray_box_border_point(cand_b, t.x + t.width / 2.0, t.y + t.height / 2.0)[0],
+                    _ray_box_border_point(t, cand_b.x + cand_b.width / 2.0, cand_b.y + cand_b.height / 2.0)[1]
+                    - _ray_box_border_point(cand_b, t.x + t.width / 2.0, t.y + t.height / 2.0)[1],
+                )
+                for t in tgt_boxes
+            )
+            return round(_segment_balance_penalty(min_src_len, min_tgt_len), 1)
+
         cur_pierce = _phrase_rays_piercing_count(
             (p_box.x, p_box.y, p_box.width, p_box.height),
             ep_boxes,
@@ -818,11 +962,12 @@ def _align_one_to_one_phrases_on_rays(
             concept_only_obstacles,
             other_phrases,
         )
-        if cur_pierce == 0:
+        cur_bal = _hub_stem_penalty(p_box)
+        if cur_pierce == 0 and cur_bal == 0.0:
             continue
         best_p = p_box
-        best_score = (cur_pierce, 0.0)
-        for dy in (0.0, -18.0, -32.0, -44.0, 18.0, 32.0):
+        best_score = (cur_pierce, cur_bal, 0.0)
+        for dy in (0.0, -16.0, 16.0, -28.0, 28.0, -40.0, 40.0):
             for dx in (0.0, -36.0, 36.0, -76.0, 76.0, -120.0, 120.0):
                 if dx == 0.0 and dy == 0.0:
                     continue
@@ -837,6 +982,15 @@ def _align_one_to_one_phrases_on_rays(
                     for op in other_phrases
                 ):
                     continue
+                cand_box = NodeBoxLayout(
+                    node_id=p_box.node_id,
+                    kind=p_box.kind,
+                    x=cand[0],
+                    y=cand[1],
+                    width=p_box.width,
+                    height=p_box.height,
+                    corridor=p_box.corridor,
+                )
                 sc = (
                     _phrase_rays_piercing_count(
                         cand,
@@ -846,19 +1000,12 @@ def _align_one_to_one_phrases_on_rays(
                         concept_only_obstacles,
                         other_phrases,
                     ),
+                    _hub_stem_penalty(cand_box),
                     math.hypot(dx, dy),
                 )
                 if sc < best_score:
                     best_score = sc
-                    best_p = NodeBoxLayout(
-                        node_id=p_box.node_id,
-                        kind=p_box.kind,
-                        x=cand[0],
-                        y=cand[1],
-                        width=p_box.width,
-                        height=p_box.height,
-                        corridor=p_box.corridor,
-                    )
+                    best_p = cand_box
         raw_boxes[phrase.id] = best_p
 
     # Rebuild fixed_obstacles after hub nudges.
@@ -1644,9 +1791,24 @@ def compute_novak_layout(
         for pid, locked_cx in shaft_locked_phrases.items():
             phrase_center_x[pid] = locked_cx
 
-    # Vertical coordinate assignment: slightly taller row rhythm on shallower maps (<=4 levels)
-    # and extra headroom under wide 1:N fans so shallow fan lines never graze inner siblings.
-    eff_row_step = cfg.concept_row_step + (18.0 if len(levels) <= 4 else 0.0)
+    # Gentle organic vertical staggering per unit so nodes look naturally staggered
+    # (错落有致) rather than lined up on a rigid horizontal ruler, while keeping strict
+    # top-down hierarchy separation between consecutive levels.
+    organic_y_offsets = (
+        _compute_organic_unit_y_offsets(
+            levels,
+            row_units_by_level,
+            staggered_levels,
+            cfg.organic_stagger_max_px,
+        )
+        if cfg.enable_organic_stagger
+        else {}
+    )
+
+    # Vertical coordinate assignment: reserve each level's organic vertical band height
+    # plus generous inter-level breathing room so EVERY linking phrase sits evenly centered
+    # between its own connected nodes with visible stems on both ends.
+    eff_row_step = cfg.concept_row_step + (16.0 if len(levels) <= 4 else 0.0)
     wide_fan_half_rows: set[int] = set()
     for half_key, phrases in main_half_rows.items():
         for phrase in phrases:
@@ -1663,12 +1825,17 @@ def compute_novak_layout(
     for level in levels:
         level_y[level] = cursor_y
         row_concept_height = max(dims[c.id][1] for c in concepts_by_level[level])
-        extra_h = stagger_y_step if level in staggered_levels else 0.0
+        level_max_organic = max(
+            (organic_y_offsets.get(u.unit_id, 0.0) for u in row_units_by_level[level] if not u.is_dummy),
+            default=0.0,
+        )
+        extra_h = (stagger_y_step + level_max_organic) if level in staggered_levels else level_max_organic
         level_band_bottom[level] = cursor_y + row_concept_height + extra_h
-        wide_extra = 28.0 if level in wide_fan_half_rows else 0.0
+        wide_extra = 22.0 if level in wide_fan_half_rows else 0.0
+        min_inter_gap = 88.0 if cfg.enable_organic_stagger else 96.0
         cursor_y = (
             level_band_bottom[level]
-            + max(96.0, eff_row_step - row_concept_height)
+            + max(min_inter_gap, eff_row_step - row_concept_height - level_max_organic * 0.45)
             + wide_extra
         )
 
@@ -1681,7 +1848,8 @@ def compute_novak_layout(
             if unit.is_dummy:
                 continue
             sub_y_offset = stagger_y_step if unit_sub_tier.get(unit.unit_id, 0) == 1 else 0.0
-            row_mid_y = row_top + sub_y_offset + row_concept_height / 2.0
+            org_y_offset = organic_y_offsets.get(unit.unit_id, 0.0)
+            row_mid_y = row_top + sub_y_offset + org_y_offset + row_concept_height / 2.0
             for member_id in unit.member_ids:
                 box_w, box_h = dims[member_id]
                 kind = "concept" if member_id in concept_map else "linking_phrase"
@@ -1695,25 +1863,100 @@ def compute_novak_layout(
                     corridor="main",
                 )
 
+    # Place each main-grid linking phrase using its OWN connected endpoints' actual
+    # staggered Y coordinates (not a single global row midpoint!) so neither the upper
+    # line nor the lower arrow ever collapses into a tiny barely-visible stub.
     for half_key in sorted_half_keys:
         upper_level = half_key if half_key in level_y else levels[0]
         upper_idx = level_index_map.get(upper_level, 0)
         next_idx = min(len(levels) - 1, upper_idx + 1)
         upper_bottom = level_band_bottom[levels[upper_idx]]
         lower_y = level_y[levels[next_idx]]
-        if lower_y > upper_bottom:
-            # Place wide 1:N fan hubs slightly higher (0.36 down gap) for a steep, unobstructed fan.
-            frac = 0.36 if half_key in wide_fan_half_rows else 0.50
-            gap_mid_y = upper_bottom + (lower_y - upper_bottom) * frac
-        else:
-            gap_mid_y = upper_bottom + 44.0
+        fallback_mid_y = (
+            (upper_bottom + lower_y) / 2.0 if lower_y > upper_bottom else upper_bottom + 44.0
+        )
+
         for phrase in main_half_rows[half_key]:
             box_w, box_h = dims[phrase.id]
+            src_boxes = [raw_boxes[cid] for cid in phrase.source_ids if cid in raw_boxes]
+            tgt_boxes = [raw_boxes[cid] for cid in phrase.target_ids if cid in raw_boxes]
+            ep_boxes = [*src_boxes, *tgt_boxes]
+
+            src_lvls = [concept_map[cid].level for cid in phrase.source_ids if cid in concept_map]
+            tgt_lvls = [concept_map[cid].level for cid in phrase.target_ids if cid in concept_map]
+            is_same_level_link = (
+                bool(src_lvls)
+                and bool(tgt_lvls)
+                and min(src_lvls) == max(src_lvls) == min(tgt_lvls) == max(tgt_lvls)
+            )
+
+            cx = phrase_center_x[phrase.id]
+            cy = fallback_mid_y
+
+            if src_boxes and tgt_boxes:
+                if is_same_level_link:
+                    # V-dip phrase centered horizontally between its two endpoints and comfortably
+                    # below the lower of the two boxes so both V legs are clearly visible.
+                    cx = sum(b.x + b.width / 2.0 for b in ep_boxes) / len(ep_boxes)
+                    max_ep_bottom = max(b.y + b.height for b in ep_boxes)
+                    cy = max_ep_bottom + 36.0 + box_h / 2.0
+                else:
+                    src_max_bottom = max(b.y + b.height for b in src_boxes)
+                    src_mean_bottom = sum(b.y + b.height for b in src_boxes) / len(src_boxes)
+                    tgt_min_top = min(b.y for b in tgt_boxes)
+                    tgt_mean_top = sum(b.y for b in tgt_boxes) / len(tgt_boxes)
+                    tgt_max_bottom = max(b.y + b.height for b in tgt_boxes)
+                    src_min_top = min(b.y for b in src_boxes)
+
+                    if src_max_bottom < tgt_min_top:
+                        # Standard downward 1:1, 1:N, N:1, M:N proposition:
+                        # Anchor strictly between the closest borders (with a slight pull toward
+                        # the average target/source) so BOTH top stem and shortest bottom arrow
+                        # stay visually balanced and >= 24px whenever space permits!
+                        if len(src_boxes) == 1 and len(tgt_boxes) >= 2:
+                            upper_y = src_max_bottom
+                            lower_y_eff = 0.65 * tgt_min_top + 0.35 * tgt_mean_top
+                            cy = (upper_y + lower_y_eff) / 2.0
+                            min_cy = upper_y + box_h / 2.0 + 26.0
+                            max_cy = tgt_min_top - box_h / 2.0 - 26.0
+                            if min_cy <= max_cy:
+                                cy = max(min_cy, min(max_cy, cy))
+                            else:
+                                cy = (upper_y + tgt_min_top) / 2.0
+                            if phrase.id not in shaft_locked_phrases:
+                                s_cx = src_boxes[0].x + src_boxes[0].width / 2.0
+                                t_mean_cx = sum(b.x + b.width / 2.0 for b in tgt_boxes) / len(tgt_boxes)
+                                cx = 0.42 * s_cx + 0.58 * t_mean_cx
+                        elif len(src_boxes) >= 2 and len(tgt_boxes) == 1:
+                            upper_y_eff = 0.65 * src_max_bottom + 0.35 * src_mean_bottom
+                            lower_y_eff = tgt_min_top
+                            cy = (upper_y_eff + lower_y_eff) / 2.0
+                            min_cy = src_max_bottom + box_h / 2.0 + 26.0
+                            max_cy = lower_y_eff - box_h / 2.0 - 26.0
+                            if min_cy <= max_cy:
+                                cy = max(min_cy, min(max_cy, cy))
+                            else:
+                                cy = (src_max_bottom + lower_y_eff) / 2.0
+                            t_cx = tgt_boxes[0].x + tgt_boxes[0].width / 2.0
+                            s_mean_cx = sum(b.x + b.width / 2.0 for b in src_boxes) / len(src_boxes)
+                            cx = 0.58 * s_mean_cx + 0.42 * t_cx
+                        else:
+                            # 1:1 or M:N exact border-to-border vertical midpoint
+                            cy = (src_max_bottom + tgt_min_top) / 2.0
+                            cx = sum(b.x + b.width / 2.0 for b in ep_boxes) / len(ep_boxes)
+                    elif tgt_max_bottom < src_min_top:
+                        # Short 1-level upward cross-link: exact border-to-border vertical midpoint
+                        cy = (tgt_max_bottom + src_min_top) / 2.0
+                        cx = sum(b.x + b.width / 2.0 for b in ep_boxes) / len(ep_boxes)
+                    else:
+                        cy = sum(b.y + b.height / 2.0 for b in ep_boxes) / len(ep_boxes)
+                        cx = sum(b.x + b.width / 2.0 for b in ep_boxes) / len(ep_boxes)
+
             raw_boxes[phrase.id] = NodeBoxLayout(
                 node_id=phrase.id,
                 kind="linking_phrase",
-                x=phrase_center_x[phrase.id] - box_w / 2.0,
-                y=gap_mid_y - box_h / 2.0,
+                x=cx - box_w / 2.0,
+                y=cy - box_h / 2.0,
                 width=box_w,
                 height=box_h,
                 corridor="main",
@@ -1742,9 +1985,9 @@ def compute_novak_layout(
 
     _place_focus_over_root()
 
-    # Align cross-level 1:1 linking phrases onto obstacle-free rays, separate bidirectional
-    # pairs, and gently nudge multi-endpoint hubs away from unrelated piercings.
-    _align_one_to_one_phrases_on_rays(main_half_rows, raw_boxes)
+    # Align cross-level 1:1 linking phrases onto obstacle-free border-midpoint rays,
+    # separate bidirectional pairs, and gently refine multi-endpoint hubs.
+    _align_one_to_one_phrases_on_rays(main_half_rows, raw_boxes, concept_map)
 
     # Smart routing for multi-level upward cross-links: evaluate outer left/right corridors
     # vs obstacle-free interior pockets so boundary loops use outer corridors while central

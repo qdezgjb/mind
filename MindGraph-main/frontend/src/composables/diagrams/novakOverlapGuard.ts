@@ -21,6 +21,7 @@ interface MeasuredBox {
   type: DiagramNode['type']
   isFocus: boolean
   isRoot: boolean
+  level: number | null
   x: number
   y: number
   width: number
@@ -30,10 +31,50 @@ interface MeasuredBox {
 }
 
 const ROW_CLUSTER_TOLERANCE_PX = 24
+const SAME_BASELINE_SNAP_TOLERANCE_PX = 12
 const CONCEPT_MIN_H_GAP_PX = 30
 const PHRASE_MIN_H_GAP_PX = 22
 const PAIRWISE_CLEARANCE_PX = 14
 const FOCUS_TO_ROOT_MIN_GAP_PX = 30
+
+function rayBoxBorderPoint(
+  box: Pick<MeasuredBox, 'x' | 'y' | 'width' | 'height'>,
+  targetX: number,
+  targetY: number
+): { x: number; y: number } {
+  const cx = box.x + box.width / 2
+  const cy = box.y + box.height / 2
+  const dx = targetX - cx
+  const dy = targetY - cy
+  const hw = Math.max(1, box.width / 2)
+  const hh = Math.max(1, box.height / 2)
+  const denom = Math.max(Math.abs(dx) / hw, Math.abs(dy) / hh)
+  if (denom <= 1e-6) return { x: cx, y: cy }
+  const t = Math.min(1, 1 / denom)
+  return { x: cx + dx * t, y: cy + dy * t }
+}
+
+function visibleSegmentBalancePenalty(
+  cand: Pick<MeasuredBox, 'x' | 'y' | 'width' | 'height'>,
+  a: MeasuredBox,
+  b: MeasuredBox
+): number {
+  const pCx = cand.x + cand.width / 2
+  const pCy = cand.y + cand.height / 2
+  const aExit = rayBoxBorderPoint(a, pCx, pCy)
+  const pInA = rayBoxBorderPoint(cand, aExit.x, aExit.y)
+  const bExit = rayBoxBorderPoint(b, pCx, pCy)
+  const pInB = rayBoxBorderPoint(cand, bExit.x, bExit.y)
+  const seg1 = Math.hypot(pInA.x - aExit.x, pInA.y - aExit.y)
+  const seg2 = Math.hypot(bExit.x - pInB.x, bExit.y - pInB.y)
+  const shortSeg = Math.min(seg1, seg2)
+  const longSeg = Math.max(seg1, seg2)
+  let penalty = 0
+  if (shortSeg < 20) penalty += (20 - shortSeg) * 18
+  const ratio = longSeg / Math.max(8, shortSeg)
+  if (ratio > 1.85) penalty += (ratio - 1.85) * 45
+  return penalty
+}
 
 function segmentIntersectsBox(
   x1: number,
@@ -159,11 +200,14 @@ export function resolveNovakMeasuredOverlaps(
       !isFocus &&
       (node.data?.novakRole === 'root' ||
         (node.type !== 'linking_phrase' && node.data?.level === 0))
+    const rawLevel = node.data?.level
+    const level = typeof rawLevel === 'number' && Number.isFinite(rawLevel) ? rawLevel : null
     return {
       id: node.id,
       type: node.type,
       isFocus,
       isRoot,
+      level,
       x,
       y,
       width,
@@ -218,13 +262,28 @@ export function resolveNovakMeasuredOverlaps(
     }
   }
 
-  // Pass 1: Resolve non-focus concept rows first so all concept boxes sit on crisp baselines.
+  // Pass 1: Resolve non-focus concept rows cleanly while preserving intentional organic
+  // vertical staggering (only snap tiny accidental <= 12px jitter back onto one baseline).
   const focusBox = boxes.find((b) => b.isFocus)
   const rootBox = boxes.find((b) => b.isRoot)
   const conceptBoxesOnly = boxes.filter((b) => b.type !== 'linking_phrase')
   const nonFocusConceptBoxes = conceptBoxesOnly.filter((b) => !b.isFocus)
   const phraseBoxesOnly = boxes.filter((b) => b.type === 'linking_phrase')
-  const conceptRows = clusterByRow(nonFocusConceptBoxes)
+
+  const hasExplicitLevels = nonFocusConceptBoxes.every((b) => b.level !== null)
+  const conceptRows: MeasuredBox[][] = hasExplicitLevels
+    ? Array.from(
+        nonFocusConceptBoxes
+          .reduce((acc, box) => {
+            const key = box.level as number
+            const list = acc.get(key) ?? []
+            list.push(box)
+            acc.set(key, list)
+            return acc
+          }, new Map<number, MeasuredBox[]>())
+          .values()
+      )
+    : clusterByRow(nonFocusConceptBoxes)
 
   const alignFocusOverRoot = (): void => {
     if (!focusBox) return
@@ -245,10 +304,14 @@ export function resolveNovakMeasuredOverlaps(
 
     const nonFocus = row.filter((b) => !b.isFocus)
     if (nonFocus.length >= 2) {
-      const avgCenterY =
-        nonFocus.reduce((acc, item) => acc + item.y + item.height / 2, 0) / nonFocus.length
-      for (const cb of nonFocus) {
-        cb.y = Math.round((avgCenterY - cb.height / 2) * 10) / 10
+      const cys = nonFocus.map((item) => item.y + item.height / 2)
+      const spreadY = Math.max(...cys) - Math.min(...cys)
+      // Preserve intentional organic stagger (> 12px vertical rhythm); only flatten micro-jitter.
+      if (spreadY <= SAME_BASELINE_SNAP_TOLERANCE_PX) {
+        const avgCenterY = cys.reduce((acc, v) => acc + v, 0) / nonFocus.length
+        for (const cb of nonFocus) {
+          cb.y = Math.round((avgCenterY - cb.height / 2) * 10) / 10
+        }
       }
     }
 
@@ -257,6 +320,8 @@ export function resolveNovakMeasuredOverlaps(
     for (let i = 1; i < row.length; i += 1) {
       const prev = row[i - 1]
       const curr = row[i]
+      // Skip horizontal pushing between two sub-tiers separated by a full 2-tier trident drop (> 65px).
+      if (Math.abs(curr.y + curr.height / 2 - (prev.y + prev.height / 2)) > 65) continue
       const minX = prev.x + prev.width + requiredHorizontalGap(prev, curr)
       if (curr.x < minX) {
         curr.x = minX
@@ -294,7 +359,10 @@ export function resolveNovakMeasuredOverlaps(
 
       const minCy = Math.min(...neighborBoxes.map((b) => b.y + b.height / 2))
       const maxCy = Math.max(...neighborBoxes.map((b) => b.y + b.height / 2))
-      const endpointsSameRow = maxCy - minCy <= ROW_CLUSTER_TOLERANCE_PX
+      const sameExplicitLevel =
+        neighborBoxes.every((b) => b.level !== null) &&
+        neighborBoxes.every((b) => b.level === neighborBoxes[0].level)
+      const endpointsSameRow = sameExplicitLevel || maxCy - minCy <= ROW_CLUSTER_TOLERANCE_PX
 
       if (endpointsSameRow && (origPhraseCx < minEndX - 50 || origPhraseCx > maxEndX + 50)) {
         const maxBottom = Math.max(...neighborBoxes.map((b) => b.y + b.height))
@@ -304,7 +372,19 @@ export function resolveNovakMeasuredOverlaps(
         const origMinX = Math.min(...neighborBoxes.map((b) => b.origX))
         const origMaxX = Math.max(...neighborBoxes.map((b) => b.origX + b.width))
         if (origPhraseCx >= origMinX - 48 && origPhraseCx <= origMaxX + 48) {
-          phrase.x = Math.round((avgCx - phrase.width / 2) * 10) / 10
+          const srcs = (sourcesByPhrase.get(phrase.id) ?? [])
+            .map((id) => boxById.get(id))
+            .filter((b): b is MeasuredBox => b !== undefined)
+          const tgts = (targetsByPhrase.get(phrase.id) ?? [])
+            .map((id) => boxById.get(id))
+            .filter((b): b is MeasuredBox => b !== undefined)
+          if (srcs.length === 1 && tgts.length >= 2) {
+            const sCx = srcs[0].x + srcs[0].width / 2
+            const tMeanCx = tgts.reduce((acc, b) => acc + b.x + b.width / 2, 0) / tgts.length
+            phrase.x = Math.round((0.42 * sCx + 0.58 * tMeanCx - phrase.width / 2) * 10) / 10
+          } else {
+            phrase.x = Math.round((avgCx - phrase.width / 2) * 10) / 10
+          }
         }
       }
     }
@@ -360,7 +440,7 @@ export function resolveNovakMeasuredOverlaps(
       return true
     }
 
-    const rayCandidates = [0.5, 0.56, 0.44, 0.62, 0.38, 0.68, 0.32]
+    const rayCandidates = [0.5, 0.54, 0.46, 0.58, 0.42, 0.62, 0.38]
     const crossLevelPhrases: Array<{ phrase: MeasuredBox; a: MeasuredBox; b: MeasuredBox }> = []
 
     for (const phrase of phraseBoxesOnly) {
@@ -370,6 +450,8 @@ export function resolveNovakMeasuredOverlaps(
       const a = boxById.get(neighborIds[0])
       const b = boxById.get(neighborIds[1])
       if (!a || !b) continue
+      // Skip same-level V-dip cross-links so they remain centered below both boxes.
+      if (a.level !== null && b.level !== null && a.level === b.level) continue
       const aCy = a.y + a.height / 2
       const bCy = b.y + b.height / 2
       if (Math.abs(bCy - aCy) <= 36) continue
@@ -394,6 +476,9 @@ export function resolveNovakMeasuredOverlaps(
       const aCy = a.y + a.height / 2
       const bCx = b.x + b.width / 2
       const bCy = b.y + b.height / 2
+      // Anchor ray endpoints on the exact visible box borders so both stems match in length!
+      const aExit = rayBoxBorderPoint(a, bCx, bCy)
+      const bEnter = rayBoxBorderPoint(b, aCx, aCy)
       const currentPiercings = countPhraseRayPiercings(
         phrase.x + phrase.width / 2,
         phrase.y + phrase.height / 2,
@@ -401,9 +486,15 @@ export function resolveNovakMeasuredOverlaps(
         b,
         nonFocusConceptBoxes
       )
+      let bestX = phrase.x
+      let bestY = phrase.y
+      let bestPiercings = currentPiercings
+      let bestBalance = visibleSegmentBalancePenalty(phrase, a, b)
+      let foundBetter = false
+
       for (const t of rayCandidates) {
-        const candX = Math.round((aCx + t * (bCx - aCx) - phrase.width / 2) * 10) / 10
-        const candY = Math.round((aCy + t * (bCy - aCy) - phrase.height / 2) * 10) / 10
+        const candX = Math.round((aExit.x + t * (bEnter.x - aExit.x) - phrase.width / 2) * 10) / 10
+        const candY = Math.round((aExit.y + t * (bEnter.y - aExit.y) - phrase.height / 2) * 10) / 10
         if (
           !isClearAt(phrase.id, candX, candY, phrase.width, phrase.height, conceptBoxesOnly, 14)
         ) {
@@ -423,9 +514,29 @@ export function resolveNovakMeasuredOverlaps(
         if (candPiercings > currentPiercings) {
           continue
         }
-        phrase.x = candX
-        phrase.y = candY
-        break
+        const candBalance = visibleSegmentBalancePenalty(
+          { x: candX, y: candY, width: phrase.width, height: phrase.height },
+          a,
+          b
+        )
+        if (
+          !foundBetter ||
+          candPiercings < bestPiercings ||
+          (candPiercings === bestPiercings && candBalance < bestBalance - 0.5)
+        ) {
+          bestX = candX
+          bestY = candY
+          bestPiercings = candPiercings
+          bestBalance = candBalance
+          foundBetter = true
+        }
+        if (candPiercings === 0 && candBalance === 0 && t === 0.5) {
+          break
+        }
+      }
+      if (foundBetter) {
+        phrase.x = bestX
+        phrase.y = bestY
       }
     }
   }
