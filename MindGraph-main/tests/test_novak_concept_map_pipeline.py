@@ -27,6 +27,10 @@ from agents.novak_concept_map import (
     sanitize_graph_ir,
     validate_novak_graph,
 )
+from agents.novak_concept_map.pipeline import (
+    normalize_linking_phrase,
+    preserve_user_focus_question,
+)
 from services.diagram.semantic_spec_validation import (
     is_canvas_persist_spec,
     validate_semantic_spec,
@@ -173,6 +177,9 @@ async def test_novak_agent_happy_path_emits_progress_and_valid_canvas_spec() -> 
     assert ok is True
     assert not issues
     assert normalized == "concept_map"
+    assert spec["focus_question"] == "光合作用"
+    assert spec["topic"] == "焦点问题：光合作用"
+    assert spec["novak_meta"]["originalQuery"] == "光合作用"
     assert spec["novak_meta"]["isValid"] is True
     assert spec["novak_meta"]["criticRoundsUsed"] == 0
     assert spec["novak_meta"]["factAuditRan"] is True
@@ -498,3 +505,108 @@ async def test_fact_audit_json_failure_gracefully_retains_validated_ir() -> None
     assert result["success"] is True
     assert result["spec"]["novak_meta"]["isValid"] is True
     assert result["spec"]["novak_meta"]["factAuditRan"] is False
+
+
+def test_normalize_linking_phrase_inserts_missing_chinese_preposition_ellipsis() -> None:
+    """Missing object slots in Chinese prepositional frames get standard '……' without false positives."""
+    # Exact broken patterns observed on generated concept maps
+    assert normalize_linking_phrase("为确立提供思想基础") == "为……确立提供思想基础"
+    assert normalize_linking_phrase("为确立提供制度前提") == "为……确立提供制度前提"
+    assert normalize_linking_phrase("为提供社会基础") == "为……提供社会基础"
+    assert normalize_linking_phrase("为发展创造条件") == "为……发展创造条件"
+    assert normalize_linking_phrase("由主导") == "由……主导"
+    assert normalize_linking_phrase("由激化") == "由……激化"
+    assert normalize_linking_phrase("对产生影响") == "对……产生影响"
+    assert normalize_linking_phrase("给带来影响") == "给……带来影响"
+    assert normalize_linking_phrase("向输送能量") == "向……输送能量"
+    assert normalize_linking_phrase("把转化为") == "把……转化为"
+
+    # Normalize ASCII ellipsis in Chinese phrases to standard '……'
+    assert normalize_linking_phrase("为...提供条件") == "为……提供条件"
+    assert normalize_linking_phrase("由…决定") == "由……决定"
+    assert normalize_linking_phrase("为……提供外部条件") == "为……提供外部条件"
+
+    # Zero false positives on valid Chinese and English linking phrases
+    assert normalize_linking_phrase("为了") == "为了"
+    assert normalize_linking_phrase("作为") == "作为"
+    assert normalize_linking_phrase("表现为") == "表现为"
+    assert normalize_linking_phrase("转化为") == "转化为"
+    assert normalize_linking_phrase("由于") == "由于"
+    assert normalize_linking_phrase("对应") == "对应"
+    assert normalize_linking_phrase("给予") == "给予"
+    assert normalize_linking_phrase("提供能量给") == "提供能量给"
+    assert normalize_linking_phrase("为民族资本主义发展创造条件") == "为民族资本主义发展创造条件"
+    assert normalize_linking_phrase("e.g.") == "e.g."
+    assert normalize_linking_phrase("is determined by") == "is determined by"
+
+
+def test_preserve_user_focus_question_keeps_wording_and_strips_only_wrappers() -> None:
+    """User wording and punctuation stay verbatim while duplicate prefixes and router suffixes strip."""
+    assert preserve_user_focus_question("初中物理电路答题的解题思路") == "初中物理电路答题的解题思路"
+    assert preserve_user_focus_question("  面向初中生的电路分析  ") == "面向初中生的电路分析"
+    assert preserve_user_focus_question("为什么地球上会有四季变化？") == "为什么地球上会有四季变化？"
+    assert preserve_user_focus_question("焦点问题：辛亥革命的历史意义") == "辛亥革命的历史意义"
+    assert preserve_user_focus_question("焦点问题: 光合作用") == "光合作用"
+    assert (
+        preserve_user_focus_question("Focus question: How does photosynthesis work?")
+        == "How does photosynthesis work?"
+    )
+    assert (
+        preserve_user_focus_question(
+            "光合作用\n\n【用户要求】\n请按「小学」专业程度生成内容。\n深度：不要原理、分类框架或因果链。"
+        )
+        == "光合作用"
+    )
+    assert (
+        preserve_user_focus_question(
+            "Photosynthesis\n\nUser requirements:\nWrite this content for a primary-school classroom."
+        )
+        == "Photosynthesis"
+    )
+
+
+@pytest.mark.asyncio
+async def test_focus_question_preserves_verbatim_user_input_and_propagates_downstream() -> None:
+    """Even if Stage-1 LLM rewrites focus_question, the user's exact input stays locked end-to-end."""
+    user_input = "初中物理电路答题的解题思路"
+    rewritten_by_llm = "初中物理电路题如何依据电路结构、电学规律与已知条件，系统地选择公式并完成求解？"
+    focus_payload = {
+        **_focus_payload_photosynthesis(),
+        "original_query": user_input,
+        "focus_question": rewritten_by_llm,
+    }
+    captured_prompts: dict[str, str] = {}
+
+    async def fake_llm(request: LLMStageRequest) -> str:
+        captured_prompts[request.stage_name] = request.prompt
+        if request.stage_name == "focus_analyzer":
+            return json.dumps(focus_payload, ensure_ascii=False)
+        if request.stage_name == "parking_lot":
+            return json.dumps(_concepts_payload_photosynthesis(), ensure_ascii=False)
+        if request.stage_name == "backbone":
+            return json.dumps(_backbone_payload_photosynthesis(), ensure_ascii=False)
+        if request.stage_name == "cross_links":
+            return json.dumps(_cross_links_payload_photosynthesis(), ensure_ascii=False)
+        if request.stage_name == "semantic_fact_audit":
+            return json.dumps(_fact_audit_clean_payload(), ensure_ascii=False)
+        raise AssertionError(f"Unexpected stage {request.stage_name}")
+
+    agent = NovakConceptMapAgent(model="deepseek", llm_caller=fake_llm)
+    result = await agent.generate_graph(user_input, language="zh")
+
+    assert result["success"] is True
+    assert agent.last_pipeline_result is not None
+    assert agent.last_pipeline_result.focus_brief.focus_question == user_input
+    assert agent.last_pipeline_result.graph_ir.focus_question == user_input
+
+    spec = result["spec"]
+    assert spec["focus_question"] == user_input
+    assert spec["topic"] == f"焦点问题：{user_input}"
+    focus_node = next(n for n in spec["nodes"] if n["id"] == "focus-question")
+    assert focus_node["text"] == f"焦点问题：{user_input}"
+
+    for stage in ("parking_lot", "backbone", "cross_links", "semantic_fact_audit"):
+        assert f"焦点问题：{user_input}" in captured_prompts[stage]
+        assert rewritten_by_llm not in captured_prompts[stage]
+
+

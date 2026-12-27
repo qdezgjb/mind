@@ -71,13 +71,14 @@ const conceptMapSyncBaselineOnTab = computed(
 const defaultStyle = computed(() => getNodeStyle(isTopic.value ? 'topic' : 'branch'))
 
 const resolvedBorderRadius = computed(() => {
+  const shape = props.data.style?.nodeShape
+  if (shape && shape !== 'rounded') {
+    return nodeShapeBorderRadius(shape, false)
+  }
   if (props.data.style?.borderRadius !== undefined) {
     return `${props.data.style.borderRadius}px`
   }
-  if (props.data.style?.nodeShape) {
-    return nodeShapeBorderRadius(props.data.style.nodeShape, false)
-  }
-  return '9999px'
+  return '10px'
 })
 
 const isPillShape = computed(() => resolvedBorderRadius.value === '9999px')
@@ -85,7 +86,12 @@ const isPillShape = computed(() => resolvedBorderRadius.value === '9999px')
 const focusQuestionEditableSplit = computed(() => {
   if (!isConceptMapFocusTopic.value) return null
   const label = props.data.label ?? ''
-  return getConceptMapFocusQuestionEditableSplit(label, uiStore.language)
+  const data = diagramStore.data as {
+    languages?: { primary?: string }
+    novak_meta?: { language?: string }
+  } | null
+  const contentLangHint = data?.novak_meta?.language ?? data?.languages?.primary ?? null
+  return getConceptMapFocusQuestionEditableSplit(label, uiStore.language, contentLangHint)
 })
 
 /** Wide caps so Markdown/KaTeX can size the pill to real content (still bounded for canvas) */
@@ -104,14 +110,14 @@ const nodeStyle = computed(() => {
     s?.borderColor ||
     painted?.borderColor ||
     defaultStyle.value.borderColor ||
-    (isTopic.value ? '#35506b' : '#4e79a7')
-  const borderWidth = s?.borderWidth ?? defaultStyle.value.borderWidth ?? (isTopic.value ? 3 : 2)
+    (isTopic.value ? '#3B5BDB' : '#4A72D4')
+  const borderWidth = s?.borderWidth ?? defaultStyle.value.borderWidth ?? (isTopic.value ? 1.5 : 2)
   const borderStyle = s?.borderStyle || 'solid'
   const backgroundColor =
     s?.backgroundColor ||
     painted?.backgroundColor ||
     defaultStyle.value.backgroundColor ||
-    '#e3f2fd'
+    (isTopic.value ? '#3B5BDB' : '#e9eefa')
   const borderProps =
     borderWidth > 0
       ? getBorderStyleProps(borderColor, borderWidth, borderStyle, {
@@ -125,7 +131,7 @@ const nodeStyle = computed(() => {
       s?.textColor ||
       painted?.textColor ||
       defaultStyle.value.textColor ||
-      (isTopic.value ? '#000000' : '#333333'),
+      (isTopic.value ? '#ffffff' : '#2a3d66'),
     fontFamily: diagramPaintFontFamily(s?.fontFamily, DIAGRAM_NODE_FONT_STACK),
     fontSize: `${s?.fontSize ?? defaultStyle.value.fontSize ?? (isTopic.value ? 18 : 16)}px`,
     fontWeight:
@@ -177,6 +183,7 @@ function onConceptLinkHandlePointerDown(e: PointerEvent) {
     pointerId: e.pointerId,
     clientX: e.clientX,
     clientY: e.clientY,
+    ctrlKey: e.ctrlKey,
     sourceId: props.id,
   })
 }
@@ -190,6 +197,11 @@ const showConceptLinkMenuIcon = computed(
     !isConceptMapRootConceptNode.value
 )
 
+const unsubEditorClosed = eventBus.on('node_editor:closed', (payload: { nodeId?: string }) => {
+  if (payload.nodeId !== props.id) return
+  isEditing.value = false
+})
+
 const unsubInlineRecommendationApplied = eventBus.on(
   'inline_recommendation:applied',
   (payload: { nodeId?: string }) => {
@@ -199,6 +211,7 @@ const unsubInlineRecommendationApplied = eventBus.on(
 )
 
 onUnmounted(() => {
+  unsubEditorClosed()
   unsubInlineRecommendationApplied()
 })
 </script>
@@ -483,6 +496,7 @@ onUnmounted(() => {
         render-markdown
         @save="handleTextSave"
         @cancel="handleEditCancel"
+        @close="handleEditCancel"
         @edit-start="isEditing = true"
       />
     </div>
@@ -492,8 +506,8 @@ onUnmounted(() => {
 <style scoped>
 .concept-node-wrapper {
   transform: translate(0, 0);
-  /* Match inner pill so workshop collab ants (::before on vue-flow > *) inherit the same shape */
-  border-radius: 9999px;
+  /* Match inner rounded rectangle so workshop collab ants (::before on vue-flow > *) inherit the same shape */
+  border-radius: 10px;
 }
 
 .concept-link-icon {

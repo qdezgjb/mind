@@ -3,7 +3,7 @@
  * LinkingPhraseNode - Borderless draggable linking phrase node for Novak bipartite concept maps.
  * Supports 1:N fan-out, N:1 convergence, M:N shared phrases, inline editing, KaTeX, and link dragging.
  */
-import { computed, onUnmounted, ref } from 'vue'
+import { computed, onUnmounted, ref, watch } from 'vue'
 
 import { Handle, Position } from '@vue-flow/core'
 
@@ -12,6 +12,7 @@ import { ElIcon } from 'element-plus'
 import { Menu } from '@element-plus/icons-vue'
 
 import { eventBus } from '@/composables/core/useEventBus'
+import { useLanguage } from '@/composables/core/useLanguage'
 import { useDiagramNodeTextReadonly } from '@/composables/diagram/useDiagramNodeTextReadonly'
 import { useNodeDimensions } from '@/composables/editor/useNodeDimensions'
 import { useLearningSheetBlankFrame } from '@/composables/mindMap/useLearningSheetBlankFrame'
@@ -61,6 +62,14 @@ function handleEditCancel() {
   isEditing.value = false
 }
 
+const { currentLanguage } = useLanguage()
+
+const linkHandleTitle = computed(() => {
+  if (currentLanguage.value === 'zh') return '拖拽创建分支连接'
+  if (currentLanguage.value === 'zh-tw') return '拖曳建立分支連線'
+  return 'Drag to create a branch link'
+})
+
 function onLinkHandlePointerDown(e: PointerEvent) {
   if (e.button !== 0 || !e.isPrimary) return
   e.preventDefault()
@@ -69,11 +78,26 @@ function onLinkHandlePointerDown(e: PointerEvent) {
     pointerId: e.pointerId,
     clientX: e.clientX,
     clientY: e.clientY,
+    ctrlKey: e.ctrlKey,
     sourceId: props.id,
   })
 }
 
 const showLinkMenuIcon = computed(() => Boolean(props.selected) && !isEditing.value)
+
+watch(
+  () => props.selected,
+  (selected) => {
+    if (!selected) {
+      isEditing.value = false
+    }
+  }
+)
+
+const unsubEditorClosed = eventBus.on('node_editor:closed', (payload: { nodeId?: string }) => {
+  if (payload.nodeId !== props.id) return
+  isEditing.value = false
+})
 
 const unsubInlineRecommendationApplied = eventBus.on(
   'inline_recommendation:applied',
@@ -84,6 +108,7 @@ const unsubInlineRecommendationApplied = eventBus.on(
 )
 
 onUnmounted(() => {
+  unsubEditorClosed()
   unsubInlineRecommendationApplied()
 })
 </script>
@@ -94,6 +119,7 @@ onUnmounted(() => {
       v-show="showLinkMenuIcon"
       class="linking-phrase-link-icon concept-link-handle absolute nodrag"
       data-mg-concept-link-handle
+      :title="linkHandleTitle"
       @pointerdown.capture="onLinkHandlePointerDown"
     >
       <ElIcon
@@ -262,6 +288,7 @@ onUnmounted(() => {
         render-markdown
         @save="handleTextSave"
         @cancel="handleEditCancel"
+        @close="handleEditCancel"
         @edit-start="isEditing = true"
       />
     </div>

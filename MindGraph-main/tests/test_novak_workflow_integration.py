@@ -16,6 +16,8 @@ from typing import Any
 
 import pytest
 
+from fastapi import Request
+
 import agents
 from agents.core import workflow
 from agents.core.generate_events import GenerateGraphEvent
@@ -24,6 +26,8 @@ from agents.core.prompt_to_diagram_result import (
     normalize_prompt_to_diagram_result,
 )
 from agents.novak_concept_map import LLMStageRequest, NovakConceptMapAgent
+from models import DiagramType, GenerateRequest
+from routers.api import diagram_generation as diagram_generation_router
 from services.diagram.generation_result_cache import CACHE_SCHEMA_VERSION
 from services.diagram.semantic_spec_validation import (
     is_canvas_persist_spec,
@@ -41,7 +45,7 @@ def test_agent_registry_uses_novak_concept_map_agent() -> None:
     """Central agent registry routes concept_map to NovakConceptMapAgent."""
     assert agents.AGENT_REGISTRY["concept_map"] is NovakConceptMapAgent
     assert isinstance(agents.get_agent("concept_map"), NovakConceptMapAgent)
-    assert CACHE_SCHEMA_VERSION == "v5"
+    assert CACHE_SCHEMA_VERSION == "v6"
 
 
 def test_prompt_to_diagram_result_preserves_canvas_persist_spec() -> None:
@@ -134,3 +138,47 @@ async def test_workflow_routes_concept_map_through_novak_agent_skipping_legacy_r
         "semantic_fact_audit",
         "compile_layout",
     ]
+
+
+@pytest.mark.asyncio
+async def test_prepare_generate_graph_keeps_concept_map_prompt_verbatim(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Router prep does not strip audience phrases or splice mind-map instructions for concept_map."""
+
+    async def noop_rate_limit(*_args: Any, **_kwargs: Any) -> None:
+        return None
+
+    async def noop_collab(*_args: Any, **_kwargs: Any) -> None:
+        return None
+
+    monkeypatch.setattr(diagram_generation_router, "check_endpoint_rate_limit", noop_rate_limit)
+    monkeypatch.setattr(diagram_generation_router, "assert_collab_blocks_canvas_ai", noop_collab)
+    monkeypatch.setattr(
+        diagram_generation_router,
+        "_reject_closed_concept_map_generation",
+        lambda _req: None,
+    )
+
+    raw_prompt = "面向初中生的电路答题学习单设计思路"
+    req = GenerateRequest(prompt=raw_prompt, diagram_type=DiagramType.CONCEPT_MAP, language="zh")
+    scope = {
+        "type": "http",
+        "method": "POST",
+        "path": "/api/generate_graph/stream",
+        "headers": [],
+        "client": ("127.0.0.1", 12345),
+    }
+    prepared = await diagram_generation_router._prepare_generate_graph(
+        req,
+        Request(scope),
+        current_user=None,
+        x_language="zh",
+        endpoint_path="/api/generate_graph/stream",
+    )
+
+    assert prepared["prompt"] == raw_prompt
+    assert prepared["workflow_kwargs"]["user_prompt"] == raw_prompt
+    assert prepared["is_learning_sheet"] is False
+    assert prepared["generation_instructions"] is None
+

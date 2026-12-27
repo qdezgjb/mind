@@ -28,6 +28,7 @@ type AddConnectionExtra = Partial<
     | 'arrowheadDirection'
     | 'arrowheadLocked'
     | 'handlesLocked'
+    | 'noLinkingPhrase'
     | 'curveOffset'
     | 'edgeType'
     | 'style'
@@ -214,6 +215,35 @@ export function useConnectionManagementSlice(ctx: DiagramContext) {
     return true
   }
 
+  function updateConceptMapConnectionCurveOffset(
+    connectionId: string,
+    curveOffset?: { x: number; y: number }
+  ): boolean {
+    if (isDiagramPresentationReadOnly(ctx)) return false
+    if (ctx.type.value !== 'concept_map' || !ctx.data.value?.connections) return false
+    const conn = ctx.data.value.connections.find((item) => item.id === connectionId)
+    if (!conn) return false
+
+    const hasCurve =
+      curveOffset != null &&
+      Number.isFinite(curveOffset.x) &&
+      Number.isFinite(curveOffset.y) &&
+      Math.hypot(curveOffset.x, curveOffset.y) >= 4
+
+    if (hasCurve && curveOffset) {
+      conn.curveOffset = {
+        x: Math.round(curveOffset.x * 10) / 10,
+        y: Math.round(curveOffset.y * 10) / 10,
+      }
+      ctx.pushHistory('Adjust curve')
+    } else {
+      if (!conn.curveOffset) return false
+      delete conn.curveOffset
+      ctx.pushHistory('Reset curve')
+    }
+    return true
+  }
+
   return {
     addConnection,
     updateConnectionLabel,
@@ -221,5 +251,6 @@ export function useConnectionManagementSlice(ctx: DiagramContext) {
     updateConnectionArrowheadsForNode,
     toggleConnectionArrowhead,
     updateConnectionChrome,
+    updateConceptMapConnectionCurveOffset,
   }
 }

@@ -1,10 +1,15 @@
+import { createApp, defineComponent, h, nextTick } from 'vue'
+
 import { createPinia, setActivePinia } from 'pinia'
 
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { eventBus } from '@/composables/core/useEventBus'
+import { useDiagramCanvasConceptMapLink } from '@/composables/diagramCanvas/useDiagramCanvasConceptMapLink'
 import {
   type FloatingEdgeLink,
   type FloatingNodeBox,
+  computeConceptMapEdgePath,
   computeConceptMapFloatingSegment,
 } from '@/composables/diagrams/conceptMapFloatingEdge'
 import {
@@ -15,6 +20,7 @@ import {
 import { resolveNovakMeasuredOverlaps } from '@/composables/diagrams/novakOverlapGuard'
 import { getMindMapThemeById } from '@/config/mindMapThemes'
 import { applyThemeToConceptMapSpec } from '@/config/novakConceptMapStyle'
+import { useDiagramStore } from '@/stores/diagram'
 import { createDiagramSession } from '@/stores/diagram/createDiagramSession'
 import type { Connection, DiagramNode, MindGraphEdge } from '@/types'
 import {
@@ -22,7 +28,11 @@ import {
   diagramNodeToVueFlowNode,
   vueFlowNodeToDiagramNode,
 } from '@/types/vueflow'
-import { pointOnCubicBezierPath, splitBezierPathAtMidpoint } from '@/utils/bezierSplit'
+import {
+  parseCubicBezierPath,
+  pointOnCubicBezierPath,
+  splitBezierPathAtMidpoint,
+} from '@/utils/bezierSplit'
 import { defaultDisplayedNodeShape } from '@/utils/nodeShapeStyle'
 
 describe('Novak bipartite concept map Vue Flow support', () => {
@@ -338,9 +348,27 @@ describe('Novak bipartite concept map Vue Flow support', () => {
     expect(nodes.some((n) => n.type === 'linking_phrase')).toBe(true)
     expect(nodes.some((n) => n.data?.novakRole === 'root')).toBe(true)
     expect(nodes.some((n) => n.data?.novakRole === 'example')).toBe(true)
+    expect(
+      nodes
+        .filter((n) => n.type === 'branch')
+        .every((n) => n.style?.nodeShape === 'rounded' && n.style?.borderRadius === 10)
+    ).toBe(true)
     expect(connections.every((c) => !c.curveOffset)).toBe(true)
     expect(connections.every((c) => !c.style?.strokeDasharray)).toBe(true)
-    expect(connections.every((c) => c.style?.strokeColor === '#1B2A7A')).toBe(true)
+    expect(connections.every((c) => c.style?.strokeColor === '#4A72D4')).toBe(true)
+    expect(
+      nodes
+        .filter((n) => n.type === 'branch')
+        .every(
+          (n) =>
+            n.style?.backgroundColor === '#e9eefa' &&
+            n.style?.borderColor === '#4A72D4' &&
+            n.style?.textColor === '#2a3d66'
+        )
+    ).toBe(true)
+    const focusNode = nodes.find((n) => n.type === 'topic')
+    expect(focusNode?.style?.backgroundColor).toBe('#3B5BDB')
+    expect(focusNode?.style?.textColor).toBe('#ffffff')
 
     // Both edges converging on c10 (太阳) must attach to distinct closest handles and BOTH show arrowheads.
     const toSunLeft = session.vueFlowEdges.value.find((e) => e.id === 'e-lp9-c10')
@@ -364,7 +392,7 @@ describe('Novak bipartite concept map Vue Flow support', () => {
     const addedConnId = session.addConnection('c1', 'c3', '')
     expect(addedConnId).toBeTruthy()
     const addedConn = session.data.value?.connections.find((c) => c.id === addedConnId)
-    expect(addedConn?.style?.strokeColor).toBe('#1B2A7A')
+    expect(addedConn?.style?.strokeColor).toBe('#4A72D4')
     expect(addedConn?.style?.strokeDasharray).toBeUndefined()
 
     // Two connections added in the same synchronous tick (bipartite upper + lower legs) must have unique IDs.
@@ -730,5 +758,458 @@ describe('Novak bipartite concept map Vue Flow support', () => {
     // Detour phrase is NOT snapped back onto the straight vertical ray through c2!
     const detourX = patchMap.get('lp-detour')?.x ?? 540
     expect(detourX).toBeGreaterThan(500)
+  })
+
+  it('creates direct connections without linking phrases when holding Ctrl during link drag', async () => {
+    const pinia = createPinia()
+    setActivePinia(pinia)
+    const diagramStore = useDiagramStore()
+    diagramStore.setDiagramType('concept_map')
+    diagramStore.addNode({
+      id: 'c1',
+      type: 'branch',
+      text: '光合作用',
+      position: { x: 100, y: 100 },
+    })
+    diagramStore.addNode({
+      id: 'c2',
+      type: 'branch',
+      text: '细胞呼吸',
+      position: { x: 360, y: 100 },
+    })
+
+    const container = document.createElement('div')
+    document.body.appendChild(container)
+    const targetNodeEl = document.createElement('div')
+    targetNodeEl.className = 'vue-flow__node'
+    targetNodeEl.setAttribute('data-id', 'c2')
+    container.appendChild(targetNodeEl)
+
+    let linkApi: ReturnType<typeof useDiagramCanvasConceptMapLink> | null = null
+    const Harness = defineComponent({
+      setup() {
+        linkApi = useDiagramCanvasConceptMapLink({
+          diagramStore: diagramStore as unknown as Parameters<
+            typeof useDiagramCanvasConceptMapLink
+          >[0]['diagramStore'],
+          screenToFlowCoordinate: (pos) => ({ x: pos.x, y: pos.y }),
+          t: (key) => (key === 'diagram.defaultNewConcept' ? '新概念' : '输入关系...'),
+          generateRelationship: vi.fn(),
+        })
+        return () => h('div')
+      },
+    })
+    const app = createApp(Harness)
+    app.use(pinia)
+    app.mount(container)
+
+    const origElementFromPoint = document.elementFromPoint
+    const mockElementFromPoint = vi.fn((x: number, y: number) =>
+      x === 380 && y === 120 ? targetNodeEl : null
+    )
+    Object.defineProperty(document, 'elementFromPoint', {
+      configurable: true,
+      writable: true,
+      value: mockElementFromPoint,
+    })
+
+    const makePointerEvent = (
+      type: string,
+      opts: { clientX: number; clientY: number; ctrlKey?: boolean }
+    ) => {
+      const evt = new MouseEvent(type, {
+        bubbles: true,
+        cancelable: true,
+        button: 0,
+        clientX: opts.clientX,
+        clientY: opts.clientY,
+        ctrlKey: opts.ctrlKey ?? false,
+      })
+      Object.defineProperty(evt, 'pointerId', { value: 7 })
+      Object.defineProperty(evt, 'pointerType', { value: 'mouse' })
+      return evt
+    }
+
+    const editRequests: string[] = []
+    const unsubEdit = eventBus.on('node:edit_requested', (p: { nodeId: string }) => {
+      editRequests.push(p.nodeId)
+    })
+
+    try {
+      // 1. Ctrl+drag from c1 to existing concept c2 -> direct edge, NO linking_phrase node.
+      eventBus.emit('concept_map:link_handle_pointer_start', {
+        pointerId: 7,
+        clientX: 160,
+        clientY: 100,
+        ctrlKey: true,
+        sourceId: 'c1',
+      })
+      expect(linkApi?.linkPreviewNoLinkingPhrase.value).toBe(true)
+
+      window.dispatchEvent(
+        makePointerEvent('pointermove', { clientX: 380, clientY: 120, ctrlKey: true })
+      )
+      expect(linkApi?.linkPreviewNoLinkingPhrase.value).toBe(true)
+
+      window.dispatchEvent(
+        makePointerEvent('pointerup', { clientX: 380, clientY: 120, ctrlKey: true })
+      )
+      expect(linkApi?.linkPreviewNoLinkingPhrase.value).toBe(false)
+
+      const nodesAfterDirect = diagramStore.data?.nodes ?? []
+      const connsAfterDirect = diagramStore.data?.connections ?? []
+      expect(nodesAfterDirect.filter((n) => n.type === 'linking_phrase')).toHaveLength(0)
+      expect(connsAfterDirect).toHaveLength(1)
+      expect(connsAfterDirect[0]).toMatchObject({
+        source: 'c1',
+        target: 'c2',
+        label: '',
+        arrowheadDirection: 'target',
+        arrowheadLocked: true,
+        noLinkingPhrase: true,
+      })
+
+      // Ensure noLinkingPhrase survives Vue Flow mapping, syncFromVueFlow, and save.
+      const vfDirectEdge = diagramStore.vueFlowEdges.find((e) => e.id === connsAfterDirect[0].id)
+      expect(vfDirectEdge?.data?.noLinkingPhrase).toBe(true)
+      diagramStore.syncFromVueFlow(diagramStore.vueFlowNodes, diagramStore.vueFlowEdges)
+      expect(diagramStore.data?.connections[0]?.noLinkingPhrase).toBe(true)
+
+      // 2. Press Ctrl mid-drag and drop on blank canvas -> new concept + direct edge, NO phrase.
+      eventBus.emit('concept_map:link_handle_pointer_start', {
+        pointerId: 7,
+        clientX: 160,
+        clientY: 100,
+        ctrlKey: false,
+        sourceId: 'c1',
+      })
+      expect(linkApi?.linkPreviewNoLinkingPhrase.value).toBe(false)
+
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Control', ctrlKey: true }))
+      expect(linkApi?.linkPreviewNoLinkingPhrase.value).toBe(true)
+
+      window.dispatchEvent(new KeyboardEvent('keyup', { key: 'Control', ctrlKey: false }))
+      expect(linkApi?.linkPreviewNoLinkingPhrase.value).toBe(false)
+
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Control', ctrlKey: true }))
+      window.dispatchEvent(
+        makePointerEvent('pointerup', { clientX: 520, clientY: 260, ctrlKey: true })
+      )
+      await nextTick()
+
+      const nodesAfterBlank = diagramStore.data?.nodes ?? []
+      const connsAfterBlank = diagramStore.data?.connections ?? []
+      expect(nodesAfterBlank.filter((n) => n.type === 'linking_phrase')).toHaveLength(0)
+      const createdConcept = nodesAfterBlank.find((n) => n.id !== 'c1' && n.id !== 'c2')
+      expect(createdConcept?.type).toBe('branch')
+      expect(editRequests).toContain(createdConcept?.id)
+
+      const blankDirectConn = connsAfterBlank.find(
+        (c) => c.source === 'c1' && c.target === createdConcept?.id
+      )
+      expect(blankDirectConn).toMatchObject({
+        label: '',
+        arrowheadDirection: 'target',
+        arrowheadLocked: true,
+        noLinkingPhrase: true,
+      })
+
+      // 3. Normal drag (without Ctrl) from c2 to c1 still creates a linking_phrase + 2 bipartite legs.
+      eventBus.emit('concept_map:link_drop', { sourceId: 'c2', targetId: 'c1' })
+      const phrasesAfterNormal = (diagramStore.data?.nodes ?? []).filter(
+        (n) => n.type === 'linking_phrase'
+      )
+      expect(phrasesAfterNormal).toHaveLength(1)
+      const phraseId = phrasesAfterNormal[0].id
+      expect(
+        diagramStore.data?.connections.some((c) => c.source === 'c2' && c.target === phraseId)
+      ).toBe(true)
+      expect(
+        diagramStore.data?.connections.some((c) => c.source === phraseId && c.target === 'c1')
+      ).toBe(true)
+    } finally {
+      unsubEdit()
+      Object.defineProperty(document, 'elementFromPoint', {
+        configurable: true,
+        writable: true,
+        value: origElementFromPoint,
+      })
+      app.unmount()
+      container.remove()
+    }
+  })
+
+  it('keeps standard hierarchical edges straight while curving cross-links, bidirectional pairs, and manual drags (Scheme B)', () => {
+    const boxes: Record<string, FloatingNodeBox> = {
+      cTop: { id: 'cTop', x: 300, y: 40, width: 120, height: 40, isLinkingPhrase: false },
+      cMid: { id: 'cMid', x: 300, y: 240, width: 120, height: 40, isLinkingPhrase: false },
+      cBot: { id: 'cBot', x: 300, y: 380, width: 120, height: 40, isLinkingPhrase: false },
+      lpHier: {
+        id: 'lpHier',
+        x: 330,
+        y: 145,
+        width: 60,
+        height: 24,
+        isLinkingPhrase: true,
+        isCrossLink: false,
+      },
+      lpCross: {
+        id: 'lpCross',
+        x: 520,
+        y: 205,
+        width: 90,
+        height: 24,
+        isLinkingPhrase: true,
+        isCrossLink: true,
+      },
+      cLeft: { id: 'cLeft', x: 40, y: 500, width: 100, height: 40, isLinkingPhrase: false },
+      cRight: { id: 'cRight', x: 260, y: 500, width: 100, height: 40, isLinkingPhrase: false },
+      lpFwd: {
+        id: 'lpFwd',
+        x: 165,
+        y: 445,
+        width: 50,
+        height: 24,
+        isLinkingPhrase: true,
+        isCrossLink: false,
+      },
+      lpRev: {
+        id: 'lpRev',
+        x: 165,
+        y: 570,
+        width: 50,
+        height: 24,
+        isLinkingPhrase: true,
+        isCrossLink: false,
+      },
+      dA: { id: 'dA', x: 520, y: 500, width: 100, height: 40, isLinkingPhrase: false },
+      dB: { id: 'dB', x: 740, y: 500, width: 100, height: 40, isLinkingPhrase: false },
+    }
+    const lookup = (id: string) => boxes[id] ?? null
+    const allEdges: FloatingEdgeLink[] = [
+      // Standard hierarchical proposition (cTop -> lpHier -> cMid)
+      { id: 'hier-1', source: 'cTop', target: 'lpHier' },
+      { id: 'hier-2', source: 'lpHier', target: 'cMid', hasTargetArrow: true },
+      // Multi-level off-axis outer-corridor cross-link proposition (cBot -> lpCross -> cTop)
+      { id: 'cross-1', source: 'cBot', target: 'lpCross' },
+      { id: 'cross-2', source: 'lpCross', target: 'cTop', hasTargetArrow: true },
+      // Bidirectional bipartite pair (cLeft -> lpFwd -> cRight AND cRight -> lpRev -> cLeft)
+      { id: 'bi-f1', source: 'cLeft', target: 'lpFwd' },
+      { id: 'bi-f2', source: 'lpFwd', target: 'cRight', hasTargetArrow: true },
+      { id: 'bi-r1', source: 'cRight', target: 'lpRev' },
+      { id: 'bi-r2', source: 'lpRev', target: 'cLeft', hasTargetArrow: true },
+      // Bidirectional direct edges without linking phrase (dA <-> dB)
+      { id: 'dir-fwd', source: 'dA', target: 'dB', hasTargetArrow: true },
+      { id: 'dir-rev', source: 'dB', target: 'dA', hasTargetArrow: true },
+    ]
+
+    // 1. Standard hierarchical edges remain straight lines.
+    const hier1 = computeConceptMapEdgePath(allEdges[0], lookup, allEdges)
+    const hier2 = computeConceptMapEdgePath(allEdges[1], lookup, allEdges)
+    expect(hier1?.isCurved).toBe(false)
+    expect(hier1?.curveMode).toBe('straight')
+    expect(hier1?.edgePath).toMatch(/^M[\d.-]+,[\d.-]+ L[\d.-]+,[\d.-]+$/)
+    expect(hier2?.isCurved).toBe(false)
+
+    // 2. Cross-link arch produces smooth C1-continuous cubic Bézier legs across lpCross.
+    const cross1 = computeConceptMapEdgePath(allEdges[2], lookup, allEdges)
+    const cross2 = computeConceptMapEdgePath(allEdges[3], lookup, allEdges)
+    expect(cross1?.isCurved).toBe(true)
+    expect(cross1?.curveMode).toBe('cross_link')
+    expect(cross2?.isCurved).toBe(true)
+    expect(cross2?.curveMode).toBe('cross_link')
+    const c1Pts = parseCubicBezierPath(cross1?.edgePath ?? '')
+    const c2Pts = parseCubicBezierPath(cross2?.edgePath ?? '')
+    expect(c1Pts).not.toBeNull()
+    expect(c2Pts).not.toBeNull()
+    expect(splitBezierPathAtMidpoint(cross1?.edgePath ?? '')).not.toBeNull()
+    if (c1Pts && c2Pts) {
+      // Arrival tangent into lpCross smoothly aligns with departure tangent out of lpCross
+      // (a straight-line polyline elbow here would have dot ~ -0.19; the C1 Bézier arch stays > 0.9).
+      const inDx = c1Pts[3].x - c1Pts[2].x
+      const inDy = c1Pts[3].y - c1Pts[2].y
+      const outDx = c2Pts[1].x - c2Pts[0].x
+      const outDy = c2Pts[1].y - c2Pts[0].y
+      const dot =
+        (inDx * outDx + inDy * outDy) / (Math.hypot(inDx, inDy) * Math.hypot(outDx, outDy))
+      expect(dot).toBeGreaterThan(0.9)
+    }
+
+    // 3. Bidirectional bipartite pair auto-curves smoothly through both linking phrases.
+    const biF1 = computeConceptMapEdgePath(allEdges[4], lookup, allEdges)
+    const biR2 = computeConceptMapEdgePath(allEdges[7], lookup, allEdges)
+    expect(biF1?.isCurved).toBe(true)
+    expect(biF1?.curveMode).toBe('bidirectional')
+    expect(biR2?.isCurved).toBe(true)
+    expect(biR2?.curveMode).toBe('bidirectional')
+
+    // 4. Bidirectional direct edges (Ctrl+drag) bow cleanly to opposite sides.
+    const dirFwd = computeConceptMapEdgePath(allEdges[8], lookup, allEdges)
+    const dirRev = computeConceptMapEdgePath(allEdges[9], lookup, allEdges)
+    expect(dirFwd?.isCurved).toBe(true)
+    expect(dirFwd?.curveMode).toBe('bidirectional')
+    expect(dirRev?.isCurved).toBe(true)
+    expect(Math.abs((dirFwd?.midY ?? 0) - (dirRev?.midY ?? 0))).toBeGreaterThanOrEqual(30)
+
+    // 5. Manual curveOffset overrides any straight edge and persists/resets via store action.
+    const manualHier = computeConceptMapEdgePath(
+      { ...allEdges[0], curveOffset: { x: 45, y: 0 } },
+      lookup,
+      allEdges
+    )
+    expect(manualHier?.isCurved).toBe(true)
+    expect(manualHier?.curveMode).toBe('manual')
+    expect(parseCubicBezierPath(manualHier?.edgePath ?? '')).not.toBeNull()
+
+    const session = createDiagramSession({ mode: 'edit', emitDiagramEvents: false })
+    session.setDiagramType('concept_map')
+    session.addNode({ id: 'a', type: 'branch', text: 'A', position: { x: 100, y: 100 } })
+    session.addNode({ id: 'b', type: 'branch', text: 'B', position: { x: 100, y: 280 } })
+    const connId = session.addConnection('a', 'b', '', {
+      arrowheadDirection: 'target',
+      arrowheadLocked: true,
+      noLinkingPhrase: true,
+    })
+    expect(connId).toBeTruthy()
+    if (!connId) throw new Error('Expected connection id')
+    expect(session.updateConceptMapConnectionCurveOffset(connId, { x: 42.34, y: -12.86 })).toBe(
+      true
+    )
+    expect(session.data.value?.connections[0]?.curveOffset).toEqual({ x: 42.3, y: -12.9 })
+    expect(session.vueFlowEdges.value[0]?.data?.curveOffset).toEqual({ x: 42.3, y: -12.9 })
+
+    // Resetting clears curveOffset cleanly.
+    expect(session.updateConceptMapConnectionCurveOffset(connId, undefined)).toBe(true)
+    expect(session.data.value?.connections[0]?.curveOffset).toBeUndefined()
+  })
+
+  it('automatically bows and curves 1-level upward cross-links and wide crossing diagonals while keeping vertical parent-child stems straight', () => {
+    // Reproduces the exact Shang Yang Reform cluster:
+    // - 富国强兵 (L2) -> 增强 -> 秦国军事力量增强 (L3): wide diagonal crossing 秦国 -> 例如 -> 秦国由弱变强
+    // - 秦国 (L2) -> 例如 -> 秦国由弱变强 (L3): short vertical stem (must stay straight!)
+    // - 秦国军事力量增强 (L3) -> 提供条件给 -> 为秦统一六国奠定基础 (L2): 1-level upward cross-link
+    const nodes: DiagramNode[] = [
+      {
+        id: 'fgqb',
+        type: 'branch',
+        text: '富国强兵',
+        position: { x: 460, y: 280 },
+        data: { novakRole: 'concept', level: 2, branchGroup: 'military' },
+      },
+      {
+        id: 'qg',
+        type: 'branch',
+        text: '秦国',
+        position: { x: 580, y: 268 },
+        data: { novakRole: 'concept', level: 2, branchGroup: 'military' },
+      },
+      {
+        id: 'tylg',
+        type: 'branch',
+        text: '为秦统一六国奠定基础',
+        position: { x: 690, y: 280 },
+        data: { novakRole: 'concept', level: 2, branchGroup: 'impact' },
+      },
+      {
+        id: 'qgyrbq',
+        type: 'branch',
+        text: '秦国由弱变强',
+        position: { x: 575, y: 400 },
+        data: { novakRole: 'example', level: 3, branchGroup: 'military' },
+      },
+      {
+        id: 'qgjs',
+        type: 'branch',
+        text: '秦国军事力量增强',
+        position: { x: 720, y: 420 },
+        data: { novakRole: 'concept', level: 3, branchGroup: 'military' },
+      },
+      {
+        id: 'lp-eg',
+        type: 'linking_phrase',
+        text: '例如',
+        position: { x: 600, y: 340 },
+        data: { novakRole: 'linking_phrase', isCrossLink: false },
+      },
+      {
+        id: 'lp-zq',
+        type: 'linking_phrase',
+        text: '增强',
+        position: { x: 630, y: 350 },
+        data: { novakRole: 'linking_phrase', isCrossLink: false },
+      },
+      {
+        id: 'lp-up',
+        type: 'linking_phrase',
+        text: '提供条件给',
+        position: { x: 745, y: 350 },
+        data: { novakRole: 'linking_phrase', isCrossLink: true },
+      },
+    ]
+    const connections: Connection[] = [
+      { id: 'e-eg-1', source: 'qg', target: 'lp-eg', arrowheadDirection: 'none' },
+      { id: 'e-eg-2', source: 'lp-eg', target: 'qgyrbq', arrowheadDirection: 'target' },
+      { id: 'e-zq-1', source: 'fgqb', target: 'lp-zq', arrowheadDirection: 'none' },
+      { id: 'e-zq-2', source: 'lp-zq', target: 'qgjs', arrowheadDirection: 'target' },
+      { id: 'e-up-1', source: 'qgjs', target: 'lp-up', arrowheadDirection: 'none' },
+      { id: 'e-up-2', source: 'lp-up', target: 'tylg', arrowheadDirection: 'target' },
+    ]
+    const dims: Record<string, { width: number; height: number }> = {
+      fgqb: { width: 92, height: 38 },
+      qg: { width: 64, height: 38 },
+      tylg: { width: 170, height: 38 },
+      qgyrbq: { width: 112, height: 38 },
+      qgjs: { width: 140, height: 38 },
+      'lp-eg': { width: 38, height: 22 },
+      'lp-zq': { width: 38, height: 22 },
+      'lp-up': { width: 72, height: 22 },
+    }
+
+    const patches = resolveNovakMeasuredOverlaps(nodes, dims, connections)
+    const posById = new Map(nodes.map((n) => [n.id, { ...n.position }]))
+    for (const p of patches) {
+      posById.set(p.id, { x: p.x, y: p.y })
+    }
+
+    const floatingBoxes: Record<string, FloatingNodeBox> = {}
+    for (const n of nodes) {
+      const pos = posById.get(n.id) ?? n.position
+      const d = dims[n.id]
+      floatingBoxes[n.id] = {
+        id: n.id,
+        x: pos.x,
+        y: pos.y,
+        width: d.width,
+        height: d.height,
+        isLinkingPhrase: n.type === 'linking_phrase',
+        isCrossLink: n.data?.isCrossLink === true,
+        branchGroup: typeof n.data?.branchGroup === 'string' ? n.data.branchGroup : undefined,
+      }
+    }
+    const floatingLinks: FloatingEdgeLink[] = connections.map((c) => ({
+      id: c.id,
+      source: c.source,
+      target: c.target,
+      hasTargetArrow: c.arrowheadDirection === 'target',
+    }))
+    const lookup = (id: string) => floatingBoxes[id] ?? null
+
+    // Vertical parent-child stem (秦国 -> 例如 -> 秦国由弱变强) stays crisp and straight!
+    const eg1 = computeConceptMapEdgePath(floatingLinks[0], lookup, floatingLinks)
+    const eg2 = computeConceptMapEdgePath(floatingLinks[1], lookup, floatingLinks)
+    expect(eg1?.isCurved).toBe(false)
+    expect(eg2?.isCurved).toBe(false)
+
+    // Wide crossing diagonal (富国强兵 -> 增强 -> 秦国军事力量增强) bows cleanly into a smooth curve!
+    const zq1 = computeConceptMapEdgePath(floatingLinks[2], lookup, floatingLinks)
+    const zq2 = computeConceptMapEdgePath(floatingLinks[3], lookup, floatingLinks)
+    expect(zq1?.isCurved).toBe(true)
+    expect(zq2?.isCurved).toBe(true)
+
+    // 1-level upward cross-link (秦国军事力量增强 -> 提供条件给 -> 为秦统一六国奠定基础) bows cleanly into a smooth curve!
+    const up1 = computeConceptMapEdgePath(floatingLinks[4], lookup, floatingLinks)
+    const up2 = computeConceptMapEdgePath(floatingLinks[5], lookup, floatingLinks)
+    expect(up1?.isCurved).toBe(true)
+    expect(up2?.isCurved).toBe(true)
   })
 })

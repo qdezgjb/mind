@@ -121,11 +121,26 @@ describe('floating toolbar template audit', () => {
         }
 
         if (diagramType === 'concept_map') {
+          if (node.type === 'linking_phrase') {
+            expect(display.nodeShape).toBeNull()
+            continue
+          }
+          if (node.type === 'topic') {
+            expect(display).toMatchObject({
+              nodeShape: 'rounded',
+              backgroundColor: MIND_MAP_RAINBOW_TOPIC_COLORS.topicBackgroundColor,
+              textColor: MIND_MAP_RAINBOW_TOPIC_COLORS.topicTextColor,
+              borderColor: MIND_MAP_RAINBOW_TOPIC_COLORS.topicBorderColor,
+              fontWeight: 'bold',
+              fontFamily: DIAGRAM_NODE_FONT_STACK,
+            })
+            continue
+          }
           expect(display).toMatchObject({
-            nodeShape: 'oval',
-            backgroundColor: '#e3f2fd',
-            textColor: '#000000',
-            borderColor: '#35506b',
+            nodeShape: 'rounded',
+            backgroundColor: '#e9eefa',
+            textColor: '#2a3d66',
+            borderColor: '#4A72D4',
             fontWeight: 'bold',
             fontFamily: DIAGRAM_NODE_FONT_STACK,
           })
@@ -162,6 +177,8 @@ describe('floating toolbar template audit', () => {
       'circle_map:boundary',
       'circle_map:bubble',
       'circle_map:center',
+      'concept_map:branch',
+      'concept_map:linking_phrase',
       'concept_map:topic',
       'double_bubble_map:bubble',
       'double_bubble_map:topic',
@@ -224,7 +241,7 @@ describe('floating toolbar mounts after selection on every template type', () =>
     ['flow_map', 'topic', 'oval', MIND_MAP_RAINBOW_TOPIC_COLORS.topicBackgroundColor],
     ['multi_flow_map', 'topic', 'oval', MIND_MAP_RAINBOW_TOPIC_COLORS.topicBackgroundColor],
     ['bridge_map', 'branch', null, 'transparent'],
-    ['concept_map', 'topic', 'oval', '#e3f2fd'],
+    ['concept_map', 'topic', 'rounded', MIND_MAP_RAINBOW_TOPIC_COLORS.topicBackgroundColor],
   ] as const)(
     'mounts on a %s %s with the painted fill',
     async (diagramType, nodeType, shape, fill) => {

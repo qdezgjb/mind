@@ -3,7 +3,7 @@ Bilingual (Chinese / English) 5-stage prompt builders for Novak concept maps.
 
 Each stage enforces a focused pedagogical contract aligned with Novak & Canas
 (2008), Falke & Gurevych (2017), and Vossen et al. (2025):
-1. Focus Analyzer: dynamic focus question, unique Level-0 root, 3-4 branches.
+1. Focus Analyzer: preserve the user's verbatim input, unique Level-0 root, 3-4 branches.
 2. Parking Lot & Ranker: 14-24 concise noun concepts ranked across Levels 0-5.
 3. Backbone Builder: top-down DAG propositions with specific dynamic verbs.
 4. Cross-Link Synthesizer: 2-4 high-value adjacent-branch cross-links.
@@ -188,8 +188,9 @@ def build_focus_analyzer_prompt(
             f"用户输入：{user_prompt}\n"
             f"{ref_section}\n"
             "请严格完成以下任务并只输出合法 JSON：\n"
-            "1. focus_question：如果用户输入本身已经是以问号结尾的清晰问题（如“为什么地球上会有四季变化？”），请原样忠实保留，不要画蛇添足改长；"
-            "如果只是一个词或静态主题（如“光合作用”），才将其升华为一个简短且具有因果/机制解释力的动态焦点问题（如“植物如何通过光合作用将光能转化为化学能？”）。\n"
+            "1. focus_question：【必须原样保留】请一字不差地原样复制上方「用户输入」作为 focus_question"
+            "（保持原有措辞、语序和标点，严禁改写、扩写、润色、自行补加或删除问号，也绝不允许替换成另一个问题）；"
+            "请完全忠实于用户输入的原始内容来确定根概念、必含核心词和知识分支，切勿擅自更改焦点问题或偏离用户意图。\n"
             "2. root_concept：确定最宏观、最具包容性的唯一顶层核心概念（Level 0），必须是 2-8 字的精炼名词短语，不要句子或标点。\n"
             "3. domain：简短学科领域名称（如“小学科学”“语文”“数学”“英语”“物理”“化学”“生物”“历史”“地理”“道德与法治”“思想政治”“计算机科学”）。\n"
             "4. target_grade：严格从 \"primary\"（小学）、\"middle\"（初中）、\"high\"（高中）、\"university\"（大学/专业）、\"general\"（通用）中选一：\n"
@@ -234,9 +235,10 @@ def build_focus_analyzer_prompt(
         f"User input: {user_prompt}\n"
         f"{ref_section}\n"
         "Complete these tasks and output ONLY valid JSON:\n"
-        "1. focus_question: If the user already supplied a clear question ending in '?', keep it verbatim without "
-        "making it longer. Only when the input is a bare topic phrase (e.g. 'Photosynthesis'), elevate it into a "
-        "concise dynamic focus question (e.g. 'How does photosynthesis convert light energy into chemical energy?').\n"
+        "1. focus_question: [VERBATIM ONLY] Copy the exact 'User input' above character-for-character as "
+        "focus_question (keep the user's exact wording and punctuation; NEVER rephrase, expand, polish, "
+        "add/remove question marks, or rewrite it into a different question). Ground the root concept, "
+        "must-include concepts, and branches strictly in what the user actually entered.\n"
         "2. root_concept: Pick ONE most inclusive top-level root concept (Level 0) as a concise noun "
         "phrase (1-4 words, no sentence punctuation).\n"
         "3. domain: Concise discipline name (e.g. 'Earth Science', 'Biology', 'Education').\n"
@@ -449,6 +451,8 @@ def build_backbone_prompt(
             "严禁把时序后继步骤（如传粉受精→种子萌发）或解题方法（如一词多义→语境定词义）误标为“例如”！\n"
             "5. 精准动词连接词：\n"
             "   - linking_phrase 限 2-8 个汉字，必须含明确动词或因果/功能谓词（如“取决于”“驱动”“转化为”“依赖于”“促进”“生成”“调控”“例如”）；\n"
+            "   - 若使用介词框式短语（如“为……提供”“由……主导”“对……产生影响”），**必须保留中间省略号“……”**代表目标概念槽位，"
+            "严禁漏掉“……”写成残缺语病（如“为确立提供思想基础”“为提供社会基础”），更推荐直接用通顺顺读谓词（如“提供思想基础给”“促成”“受控于”）；\n"
             "   - 严禁使用空泛废词：有关、相关、有关系、联系、关系、和、与、以及、的；\n"
             "   - 避免反复滥用“包括/包含”（全图最多出现 2 次），动态因果/过程类命题（proposition_type='dynamic'）占比必须 >= 60%。\n"
             "6. 共享连接词意识（前提：逻辑同向！）：当同一个上位概念以**完全相同的逻辑方向**指向多个同级下位概念（1:N），或多个同级概念以相同关系"
@@ -569,7 +573,8 @@ def build_cross_links_prompt(
             "3. 禁止重复已有 (from_concept, to_concept) 边，禁止使用空泛连接词（有关/相关/联系/和/与）。\n"
             "4. 【宁缺毋滥、严禁幻觉跨链】：每条跨链必须有教科书级真实因果/条件/转化机理支撑，且顺读「[from] + linking_phrase + [to]」"
             "因果方向绝对正确、无事实硬伤；绝不允许为了凑数把两个并列结果错连成“反馈影响”，或把无直接制约关系的语法/知识点硬拉连线！\n"
-            "5. 优先动态机制关系（按当前学科准确选词，如“共同决定”“调节”“抑制”“依赖于”“提供条件给”“反馈影响”），每条附简短 rationale。\n\n"
+            "5. 优先动态机制关系（按当前学科准确选词，如“共同决定”“调节”“抑制”“依赖于”“提供条件给”“为……提供基础”“反馈影响”），"
+            "若使用“为/由/对/向/把”等框式连接词必须带“……”（如“为……提供制度前提”，严禁写成缺省宾语的“为确立提供制度前提”或“为提供社会基础”），每条附简短 rationale。\n\n"
             "只输出合法 JSON：\n"
             "{\n"
             '  "cross_links": [\n'

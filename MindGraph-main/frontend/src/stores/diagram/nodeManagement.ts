@@ -59,6 +59,7 @@ import { isLearningSheetBlankedNode } from '../specLoader/mindMapLearningSheet'
 import { applyTreeMapTopicLayoutToNodes } from '../specLoader/treeMapTopicLayout'
 import { collabForeignLockBlocksAnyId, emitCollabDeleteBlocked } from './collabHelpers'
 import { commitDeleteLayout } from './commitDeleteLayout'
+import { stripConceptMapFocusQuestionPrefix } from './diagramDefaultLabels'
 import { emitCtxEvent } from './events'
 import { syncMindMapSummaryNodeText } from './mindMapSummaryOps'
 import { applyMindMapTextEditBox } from './mindMapTextEditSize'
@@ -148,10 +149,18 @@ export function useNodeManagementSlice(ctx: DiagramContext) {
       ctx.commitLearningSheetNodeContent(nodeId, nextText, nextSecondary)
     }
 
-    if (ctx.type.value === 'concept_map' && nodeId === 'topic' && 'text' in updates) {
+    const isNovakFocusNode =
+      ctx.type.value === 'concept_map' &&
+      (nodeId === 'focus-question' ||
+        (merged.data as { novakRole?: unknown } | undefined)?.novakRole === 'focus_question')
+    if (
+      ctx.type.value === 'concept_map' &&
+      (nodeId === 'topic' || isNovakFocusNode) &&
+      'text' in updates
+    ) {
       const dr = ctx.data.value as Record<string, unknown>
-      const raw = updates.text
-      dr.focus_question = typeof raw === 'string' ? raw.trim() : ''
+      const raw = typeof updates.text === 'string' ? updates.text.trim() : ''
+      dr.focus_question = isNovakFocusNode ? stripConceptMapFocusQuestionPrefix(raw) : raw
     }
 
     // Sync dimension-label text to data.dimension for brace_map, tree_map, bridge_map

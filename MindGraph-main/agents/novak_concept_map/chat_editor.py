@@ -37,7 +37,12 @@ from agents.novak_concept_map.mindgraph_adapter import (
     CONCEPT_NODE_STYLE,
     UNIFIED_EDGE_STYLE,
 )
-from agents.novak_concept_map.pipeline import LLMStageCaller, LLMStageRequest, detect_prompt_language
+from agents.novak_concept_map.pipeline import (
+    LLMStageCaller,
+    LLMStageRequest,
+    detect_prompt_language,
+    normalize_linking_phrase,
+)
 from agents.novak_concept_map.prompts import is_zh_language
 from services.utils.error_types import JSON_PARSE_ERRORS
 
@@ -597,7 +602,7 @@ class _NovakSpecMutator:
     ) -> bool:
         if src_id == tgt_id:
             return False
-        cleaned_phrase = phrase_label.strip() or self._default_phrase()
+        cleaned_phrase = normalize_linking_phrase(phrase_label) or self._default_phrase()
         if self._proposition_exists(src_id, tgt_id, _norm_text(cleaned_phrase)):
             return False
         src_box = self.boxes.get(src_id)
@@ -780,7 +785,7 @@ class _NovakSpecMutator:
         return True
 
     def _op_update_linking_phrase(self, op: dict[str, Any]) -> bool:
-        new_label = str(op.get("new_label") or "").strip()
+        new_label = normalize_linking_phrase(str(op.get("new_label") or ""))
         if not new_label:
             return False
         phrase = self._resolve_node(op.get("target"), kind="phrase")

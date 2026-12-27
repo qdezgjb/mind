@@ -314,15 +314,22 @@ def test_layout_and_mindgraph_adapter_produce_zero_overlap_valid_canvas_spec() -
         assert not issues
         assert normalized_type == "concept_map"
 
-        # Verify unified visual style: all solid straight #1B2A7A edges & boxed nodes.
-        assert any(node["id"] == FOCUS_NODE_ID for node in spec["nodes"])
+        # Verify unified visual style: platform default palette (#3B5BDB topic, #4A72D4 borders/edges, #e9eefa fill).
+        assert spec["_mindmap_theme"] == "rainbow"
+        focus_node = next((node for node in spec["nodes"] if node["id"] == FOCUS_NODE_ID), None)
+        assert focus_node is not None
+        assert focus_node["style"]["backgroundColor"] == "#3B5BDB"
+        assert focus_node["style"]["textColor"] == "#ffffff"
         for node in spec["nodes"]:
             if node["type"] == "branch":
-                assert node["style"]["borderColor"] == "#1B2A7A"
+                assert node["style"]["backgroundColor"] == "#e9eefa"
+                assert node["style"]["borderColor"] == "#4A72D4"
+                assert node["style"]["textColor"] == "#2a3d66"
                 assert node["style"]["borderWidth"] >= 2
-                assert node["style"]["nodeShape"] == "rectangle"
+                assert node["style"]["nodeShape"] == "rounded"
+                assert node["style"]["borderRadius"] == 10
         for conn in spec["connections"]:
-            assert conn["style"]["strokeColor"] == "#1B2A7A"
+            assert conn["style"]["strokeColor"] == "#4A72D4"
             assert "strokeDasharray" not in conn["style"]
             assert "curveOffset" not in conn
             assert conn["handlesLocked"] is False

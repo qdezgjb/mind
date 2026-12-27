@@ -114,6 +114,8 @@ export interface Connection {
   arrowheadLocked?: boolean
   /** When true, explicit sourceHandle/targetHandle are preserved instead of recomputed by angle heuristics */
   handlesLocked?: boolean
+  /** Concept map: direct concept-to-concept edge without any linking phrase node or inline label */
+  noLinkingPhrase?: boolean
   /**
    * Concept map: when this connection was created by dragging from a relationship label,
    * stores the id of that parent relationship edge so `CurvedEdge` can route the bezier

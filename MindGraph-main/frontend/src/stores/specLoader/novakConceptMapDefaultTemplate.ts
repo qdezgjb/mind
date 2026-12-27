@@ -3,6 +3,7 @@
  * Loaded immediately when opening a new concept map canvas so users see a
  * publication-grade editable Novak hierarchy right away, with unified solid lines.
  */
+import { DEFAULT_MIND_MAP_THEME_ID } from '@/config/mindMapThemes'
 import {
   NOVAK_CONCEPT_NODE_STYLE,
   NOVAK_EDGE_STYLE,
@@ -273,6 +274,7 @@ export function buildNovakConceptMapDefaultTemplate(lang: LocaleCode): Record<st
 
   return {
     type: 'concept_map',
+    _mindmap_theme: DEFAULT_MIND_MAP_THEME_ID,
     topic: focusBannerText,
     focus_question: focusQuestion,
     nodes,

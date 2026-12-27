@@ -830,6 +830,7 @@ const {
   linkDragCursor,
   linkDragTargetNodeId,
   linkPreviewShowArrow,
+  linkPreviewNoLinkingPhrase,
   handleConceptMapDragOver,
   handleConceptMapDrop,
 } = conceptMapLink
@@ -1174,6 +1175,7 @@ defineExpose({
             :link-drag-target-node-id="linkDragTargetNodeId"
             :show-concept-link-preview="diagramStore.type === 'concept_map'"
             :link-preview-show-arrow="linkPreviewShowArrow"
+            :link-preview-no-linking-phrase="linkPreviewNoLinkingPhrase"
           />
         </template>
       </VueFlow>

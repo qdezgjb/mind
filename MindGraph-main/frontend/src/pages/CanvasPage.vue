@@ -54,6 +54,8 @@ import CanvasTranslateProgressBanner from '@/components/canvas/CanvasTranslatePr
 import DiagramShareReadonlyBar from '@/components/canvas/DiagramShareReadonlyBar.vue'
 import DragPracticePanel from '@/components/canvas/DragPracticePanel.vue'
 import DragPracticeSetupModal from '@/components/canvas/DragPracticeSetupModal.vue'
+import ExpertSkeletonPanel from '@/components/canvas/ExpertSkeletonPanel.vue'
+import HanddrawnFocusQuestionPrompt from '@/components/canvas/HanddrawnFocusQuestionPrompt.vue'
 import LearningSheetExportNudge from '@/components/canvas/LearningSheetExportNudge.vue'
 import LearningSheetFloatBar from '@/components/canvas/LearningSheetFloatBar.vue'
 import NovakConceptMapGenerateModal from '@/components/canvas/NovakConceptMapGenerateModal.vue'
@@ -161,6 +163,10 @@ import { useMindMapSlidePresentation } from '@/composables/mindMap/useMindMapSli
 import { useMindMapV2Chrome } from '@/composables/mindMap/useMindMapV2Chrome'
 import { useSlideRemote } from '@/composables/mindMap/useSlideRemote'
 import {
+  resetExpertSkeletonSession,
+  useExpertSkeletonMap,
+} from '@/composables/novakConceptMap/useExpertSkeletonMap'
+import {
   setPresentationDiagramEditLocked,
   setPresentationFullscreenRoot,
 } from '@/composables/presentation/presentationDiagramEdit'
@@ -247,6 +253,20 @@ const learningAssignmentCanvas = useLearningAssignmentCanvasStore()
 useHomeworkCanvasRoute()
 const llmResultsStore = useLLMResultsStore()
 const panelsStore = usePanelsStore()
+const expertSkeleton = useExpertSkeletonMap()
+
+watch(
+  () => panelsStore.diagramBrainstormPanel.isOpen,
+  (open) => {
+    if (open && expertSkeleton.isOpen.value) {
+      expertSkeleton.closePanel()
+    }
+  }
+)
+
+onUnmounted(() => {
+  resetExpertSkeletonSession()
+})
 const { promptLanguage, t, currentLanguage } = useLanguage()
 const notify = useNotifications()
 const { canUsePresentationTools } = useSchoolTierFeatures()
@@ -1818,6 +1838,31 @@ onUnmounted(() => {
         </div>
       </Transition>
 
+      <!-- Expert skeleton concept palette (专家骨架图概念库) - same split layout as AI Brainstorm -->
+      <Transition name="diagram-brainstorm-slide">
+        <div
+          v-if="
+            !dragPracticeSplitOpen &&
+            expertSkeleton.isOpen.value &&
+            diagramStore.type === 'concept_map' &&
+            !panelsStore.diagramBrainstormPanel.isOpen &&
+            !isViewer &&
+            !mindClassroomSlideDeck
+          "
+          class="diagram-brainstorm-panel-split shrink-0 flex flex-col bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-xl overflow-hidden ml-4 mr-2 self-stretch"
+          :style="{
+            width: '50%',
+            minWidth: `${PANEL.DIAGRAM_BRAINSTORM_MIN_WIDTH}px`,
+            maxWidth: `${PANEL.DIAGRAM_BRAINSTORM_MAX_WIDTH}px`,
+            marginTop: `${PANEL_INSET.TOP}px`,
+            marginBottom: `${PANEL_INSET.BOTTOM}px`,
+            maxHeight: `calc(var(--mg-vvh, 100dvh) - ${PANEL_INSET.VERTICAL_TOTAL}px)`,
+          }"
+        >
+          <ExpertSkeletonPanel @close="expertSkeleton.closePanel" />
+        </div>
+      </Transition>
+
       <!-- Diagram column — fills the left grid cell while drag practice is open -->
       <div
         class="canvas-page__diagram min-w-0 relative min-h-0 overflow-hidden"
@@ -1858,6 +1903,7 @@ onUnmounted(() => {
             @node-double-click="handleNodeDoubleClick"
           />
 
+          <HanddrawnFocusQuestionPrompt v-if="diagramStore.type === 'concept_map'" />
           <MindMapSidePanel
             v-if="showMindMapSidePanel && activeTool && !dragPracticeSplitOpen"
             :tool="activeTool"

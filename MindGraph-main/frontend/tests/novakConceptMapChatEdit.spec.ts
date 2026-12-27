@@ -43,7 +43,7 @@ describe('Novak concept-map conversational edit', () => {
       {
         type: 'concept_map',
         focus_question: '为什么地球上会有四季变化？',
-        _mindmap_theme: 'emerald',
+        _mindmap_theme: 'vibrantGreen',
         nodes: [
           {
             id: 'focus-question',
@@ -156,11 +156,10 @@ describe('Novak concept-map conversational edit', () => {
     expect(diagramStore.data?.nodes?.length).toBe(6)
     expect(diagramStore.selectedNodes).toEqual(['c-new-1', 'c-new-2', 'c-new-3'])
 
-    // Newly added concept inherits active emerald theme; linking_phrase stays borderless/unfilled.
+    // Newly added concept inherits active vibrantGreen theme; linking_phrase stays borderless/unfilled.
     const addedConcept = diagramStore.data?.nodes?.find((n) => n.id === 'c-new-1')
     const addedPhrase = diagramStore.data?.nodes?.find((n) => n.id === 'lp-new-1')
-    expect(addedConcept?.style?.borderColor).toBeTruthy()
-    expect(addedConcept?.style?.borderColor).not.toBe('#1B2A7A')
+    expect(addedConcept?.style?.borderColor).toBe('#B5C62A')
     expect(addedPhrase?.style?.backgroundColor).toBeUndefined()
 
     // Undo cleanly reverts to the 2-node baseline.

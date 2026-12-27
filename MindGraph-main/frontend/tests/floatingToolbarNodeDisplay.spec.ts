@@ -85,17 +85,17 @@ describe('resolveFloatingToolbarNodeDisplay', () => {
     }
   )
 
-  it('reads a concept-map topic as the painted pill, not thinking-map chrome', () => {
+  it('reads a concept-map topic as the painted rounded rectangle, not thinking-map chrome', () => {
     const display = resolveFloatingToolbarNodeDisplay({
       diagramType: 'concept_map',
       node: topicNode(),
       style: {},
     })
     expect(display).toMatchObject({
-      nodeShape: 'oval',
-      backgroundColor: '#e3f2fd',
-      textColor: '#000000',
-      borderColor: '#35506b',
+      nodeShape: 'rounded',
+      backgroundColor: '#3B5BDB',
+      textColor: '#ffffff',
+      borderColor: '#3B5BDB',
       fontWeight: 'bold',
     })
   })

@@ -88,6 +88,7 @@ export function useDiagramCanvasFit(options: {
       maxZoom?: number
       transitionLane?: string
       occludeRightPx?: number
+      topRatio?: number
     }
   ) => Promise<void>
   ensureNodeVisibleInSafeFraction: (
@@ -452,6 +453,7 @@ export function useDiagramCanvasFit(options: {
       maxZoom?: number
       transitionLane?: string
       occludeRightPx?: number
+      topRatio?: number
     }
   ): Promise<void> {
     if (!nodeIds.length || getNodes().length === 0) return
@@ -471,11 +473,23 @@ export function useDiagramCanvasFit(options: {
       includeHiddenNodes: false,
     } as Parameters<FitViewFn>[0]
     const occludeRightPx = options?.occludeRightPx ?? 0
+    const topRatio = options?.topRatio
 
     if (!animate) {
       cancelViewportTransition(lane)
       void fitView({ ...fitOptions, duration: 0 })
       placeFittedNodesInOpenCanvas(nodeIds, occludeRightPx, maxZoom)
+      if (topRatio !== undefined) {
+        const container = canvasContainer.value
+        const height = container?.clientHeight ?? 0
+        const picked = (getNodes() as GraphNode[]).filter((node) => nodeIds.includes(node.id))
+        const bounds = picked.length > 0 ? getRectOfNodes(picked) : null
+        if (bounds && height >= 80) {
+          const vp = { ...getViewport() }
+          const targetScreenTop = Math.max(88, Math.round(height * topRatio))
+          setViewport({ ...vp, y: targetScreenTop - bounds.y * vp.zoom }, { duration: 0 })
+        }
+      }
       viewBus.emit('view:fit_completed', { mode: 'nodes', animate: false })
       return
     }
@@ -501,6 +515,10 @@ export function useDiagramCanvasFit(options: {
       setViewport(from, { duration: 0 })
     }
     placeFittedNodesInOpenCanvas(nodeIds, occludeRightPx, maxZoom, to)
+    if (topRatio !== undefined && bounds && height >= 80) {
+      const targetScreenTop = Math.max(88, Math.round(height * topRatio))
+      to.y = targetScreenTop - bounds.y * to.zoom
+    }
     const focusX = occludeRightPx > 0 ? (width - occludeRightPx) / 2 : width / 2
 
     await animateViewportTransition(

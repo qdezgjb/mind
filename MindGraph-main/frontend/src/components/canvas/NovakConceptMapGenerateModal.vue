@@ -245,8 +245,8 @@ function handleClose(): void {
   width: fit-content;
   padding: 2px 10px;
   border-radius: 999px;
-  background: rgba(27, 42, 122, 0.08);
-  color: #1b2a7a;
+  background: rgba(59, 91, 219, 0.08);
+  color: #3b5bdb;
   font-size: 12px;
   font-weight: 600;
 }
@@ -306,8 +306,8 @@ function handleClose(): void {
 
 .novak-modal__input:focus {
   outline: none;
-  border-color: #1b2a7a;
-  box-shadow: 0 0 0 3px rgba(27, 42, 122, 0.12);
+  border-color: #4a72d4;
+  box-shadow: 0 0 0 3px rgba(74, 114, 212, 0.14);
 }
 
 .novak-modal__input:disabled {
@@ -342,9 +342,9 @@ function handleClose(): void {
 }
 
 .novak-modal__chip:hover {
-  background: #eef2ff;
-  border-color: #1b2a7a;
-  color: #1b2a7a;
+  background: #e9eefa;
+  border-color: #4a72d4;
+  color: #2a3d66;
 }
 
 .novak-modal__progress {
@@ -363,7 +363,7 @@ function handleClose(): void {
   justify-content: space-between;
   gap: 8px;
   font-size: 13px;
-  color: #1b2a7a;
+  color: #3b5bdb;
   font-weight: 500;
 }
 
@@ -390,7 +390,7 @@ function handleClose(): void {
 .novak-modal__progress-bar {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #1b2a7a 0%, #2563eb 100%);
+  background: linear-gradient(90deg, #3b5bdb 0%, #4a72d4 100%);
   transition: width 0.3s ease;
 }
 
@@ -438,12 +438,12 @@ function handleClose(): void {
 }
 
 .novak-modal__btn--primary {
-  background: linear-gradient(180deg, #2563eb 0%, #1b2a7a 100%);
+  background: linear-gradient(180deg, #4a72d4 0%, #3b5bdb 100%);
   color: #fff;
 }
 
 .novak-modal__btn--primary:hover:not(:disabled) {
-  background: linear-gradient(180deg, #1d4ed8 0%, #152263 100%);
+  background: linear-gradient(180deg, #3b5bdb 0%, #2f4cc0 100%);
 }
 
 .novak-modal__btn--primary:disabled {

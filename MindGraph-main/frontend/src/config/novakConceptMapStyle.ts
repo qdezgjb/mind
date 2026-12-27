@@ -1,14 +1,20 @@
 /**
  * Shared visual tokens and active-theme resolvers for Novak concept maps.
  *
- * Defaults to unified solid #1B2A7A lines & white rectangular concept boxes,
- * and seamlessly inherits the active `_mindmap_theme` when the user picks a
- * theme color in「主题风格 → 主题颜色」.
+ * Defaults to MindGraph's unified platform default theme (`DEFAULT_MIND_MAP_THEME_ID` = `rainbow`:
+ * #3B5BDB topic banner, #e9eefa / #4A72D4 / #2a3d66 rounded-rectangle concept boxes, #4A72D4 lines),
+ * and seamlessly inherits any user-chosen `_mindmap_theme` from「主题风格 → 主题颜色」.
  */
-import { getMindMapThemeById, resolveMindMapThemeId } from '@/config/mindMapThemes'
+import {
+  getDefaultMindMapTheme,
+  getMindMapThemeById,
+  resolveMindMapThemeId,
+} from '@/config/mindMapThemes'
 import type { Connection, DiagramNode, NodeStyle } from '@/types'
 
-export const NOVAK_CONCEPT_STROKE_COLOR = '#1B2A7A'
+const DEFAULT_CONCEPT_THEME = getDefaultMindMapTheme()
+
+export const NOVAK_CONCEPT_STROKE_COLOR = DEFAULT_CONCEPT_THEME.borderColor
 export const NOVAK_CONCEPT_EDGE_WIDTH = 1.8
 
 export const NOVAK_EDGE_STYLE: NonNullable<Connection['style']> = {
@@ -17,13 +23,13 @@ export const NOVAK_EDGE_STYLE: NonNullable<Connection['style']> = {
 }
 
 export const NOVAK_CONCEPT_NODE_STYLE: NodeStyle = {
-  backgroundColor: '#ffffff',
-  borderColor: NOVAK_CONCEPT_STROKE_COLOR,
+  backgroundColor: DEFAULT_CONCEPT_THEME.backgroundColor,
+  borderColor: DEFAULT_CONCEPT_THEME.borderColor,
   borderWidth: 2,
   borderStyle: 'solid',
-  borderRadius: 4,
-  nodeShape: 'rectangle',
-  textColor: '#0f172a',
+  borderRadius: 10,
+  nodeShape: 'rounded',
+  textColor: DEFAULT_CONCEPT_THEME.textColor,
   fontSize: 15,
   fontWeight: 'bold',
 }
@@ -39,13 +45,13 @@ export const NOVAK_EXAMPLE_NODE_STYLE: NodeStyle = {
 }
 
 export const NOVAK_FOCUS_BANNER_STYLE: NodeStyle = {
-  backgroundColor: '#f8fafc',
-  borderColor: '#cbd5e1',
-  borderWidth: 1,
+  backgroundColor: DEFAULT_CONCEPT_THEME.topicBackgroundColor,
+  borderColor: DEFAULT_CONCEPT_THEME.topicBorderColor,
+  borderWidth: 1.5,
   borderStyle: 'solid',
   borderRadius: 6,
   nodeShape: 'rounded',
-  textColor: '#334155',
+  textColor: DEFAULT_CONCEPT_THEME.topicTextColor,
   fontSize: 15,
   fontWeight: 'bold',
 }

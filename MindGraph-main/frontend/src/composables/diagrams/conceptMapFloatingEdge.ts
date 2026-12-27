@@ -23,6 +23,9 @@ export interface FloatingNodeBox {
   width: number
   height: number
   isLinkingPhrase: boolean
+  isCrossLink?: boolean
+  isRoot?: boolean
+  branchGroup?: string
 }
 
 export interface FloatingEdgeLink {
@@ -31,6 +34,7 @@ export interface FloatingEdgeLink {
   target: string
   hasSourceArrow?: boolean
   hasTargetArrow?: boolean
+  curveOffset?: { x: number; y: number }
 }
 
 export interface ClippedBorderPoint {
@@ -44,6 +48,24 @@ export interface FloatingEdgeSegment {
   startY: number
   endX: number
   endY: number
+}
+
+export type ConceptMapCurveMode = 'straight' | 'manual' | 'cross_link' | 'bidirectional'
+
+export interface ConceptMapEdgePathResult {
+  edgePath: string
+  midX: number
+  midY: number
+  isCurved: boolean
+  curveMode: ConceptMapCurveMode
+  /** Straight chord midpoint between source and target centers (manual drag anchor). */
+  chordMidX: number
+  chordMidY: number
+}
+
+interface Pt {
+  x: number
+  y: number
 }
 
 const PHRASE_PAD_X = 4
@@ -270,5 +292,451 @@ export function computeConceptMapFloatingSegment(
     startY: Math.round(resolvedStart.y * 10) / 10,
     endX: Math.round(resolvedEnd.x * 10) / 10,
     endY: Math.round(resolvedEnd.y * 10) / 10,
+  }
+}
+
+const MANUAL_CURVE_MIN_OFFSET_PX = 2
+const CROSS_LINK_MIN_PERP_OFFSET_PX = 6
+
+function round1(v: number): number {
+  return Math.round(v * 10) / 10
+}
+
+function boxCenter(box: FloatingNodeBox): Pt {
+  return { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+}
+
+function lerpPt(a: Pt, b: Pt, t: number): Pt {
+  return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t }
+}
+
+function evalCubic(c0: Pt, c1: Pt, c2: Pt, c3: Pt, t: number): Pt {
+  const mt = 1 - t
+  const mt2 = mt * mt
+  const t2 = t * t
+  return {
+    x: mt2 * mt * c0.x + 3 * mt2 * t * c1.x + 3 * mt * t2 * c2.x + t2 * t * c3.x,
+    y: mt2 * mt * c0.y + 3 * mt2 * t * c1.y + 3 * mt * t2 * c2.y + t2 * t * c3.y,
+  }
+}
+
+function splitCubicAt(
+  c0: Pt,
+  c1: Pt,
+  c2: Pt,
+  c3: Pt,
+  t: number
+): [[Pt, Pt, Pt, Pt], [Pt, Pt, Pt, Pt]] {
+  const p01 = lerpPt(c0, c1, t)
+  const p12 = lerpPt(c1, c2, t)
+  const p23 = lerpPt(c2, c3, t)
+  const p012 = lerpPt(p01, p12, t)
+  const p123 = lerpPt(p12, p23, t)
+  const p0123 = lerpPt(p012, p123, t)
+  return [
+    [c0, p01, p012, p0123],
+    [p0123, p123, p23, c3],
+  ]
+}
+
+function extractCubicSubcurve(
+  c0: Pt,
+  c1: Pt,
+  c2: Pt,
+  c3: Pt,
+  tStart: number,
+  tEnd: number
+): [Pt, Pt, Pt, Pt] {
+  const safeEnd = Math.max(0.01, Math.min(1, tEnd))
+  const safeStart = Math.max(0, Math.min(safeEnd - 0.005, tStart))
+  const [left] = splitCubicAt(c0, c1, c2, c3, safeEnd)
+  const localStart = safeStart / safeEnd
+  const [, sub] = splitCubicAt(left[0], left[1], left[2], left[3], localStart)
+  return sub
+}
+
+function quadraticToCubic(q0: Pt, q1: Pt, q2: Pt): [Pt, Pt, Pt, Pt] {
+  return [
+    q0,
+    { x: q0.x + (2 / 3) * (q1.x - q0.x), y: q0.y + (2 / 3) * (q1.y - q0.y) },
+    { x: q2.x + (2 / 3) * (q1.x - q2.x), y: q2.y + (2 / 3) * (q1.y - q2.y) },
+    q2,
+  ]
+}
+
+function pointInsideBox(pt: Pt, box: FloatingNodeBox, padX: number, padY: number): boolean {
+  return (
+    pt.x >= box.x - padX &&
+    pt.x <= box.x + box.width + padX &&
+    pt.y >= box.y - padY &&
+    pt.y <= box.y + box.height + padY
+  )
+}
+
+function findCurveExitParam(
+  c0: Pt,
+  c1: Pt,
+  c2: Pt,
+  c3: Pt,
+  box: FloatingNodeBox,
+  padX: number,
+  padY: number
+): number {
+  let tIn = 0
+  let tOut = 1
+  let foundOutside = false
+  for (let i = 1; i <= 20; i += 1) {
+    const t = i / 20
+    if (!pointInsideBox(evalCubic(c0, c1, c2, c3, t), box, padX, padY)) {
+      tOut = t
+      tIn = (i - 1) / 20
+      foundOutside = true
+      break
+    }
+  }
+  if (!foundOutside) return 1
+  for (let iter = 0; iter < 12; iter += 1) {
+    const mid = (tIn + tOut) / 2
+    if (pointInsideBox(evalCubic(c0, c1, c2, c3, mid), box, padX, padY)) {
+      tIn = mid
+    } else {
+      tOut = mid
+    }
+  }
+  return tOut
+}
+
+function findCurveEntryParam(
+  c0: Pt,
+  c1: Pt,
+  c2: Pt,
+  c3: Pt,
+  box: FloatingNodeBox,
+  padX: number,
+  padY: number
+): number {
+  let tIn = 1
+  let tOut = 0
+  let foundOutside = false
+  for (let i = 19; i >= 0; i -= 1) {
+    const t = i / 20
+    if (!pointInsideBox(evalCubic(c0, c1, c2, c3, t), box, padX, padY)) {
+      tOut = t
+      tIn = (i + 1) / 20
+      foundOutside = true
+      break
+    }
+  }
+  if (!foundOutside) return 0
+  for (let iter = 0; iter < 12; iter += 1) {
+    const mid = (tOut + tIn) / 2
+    if (pointInsideBox(evalCubic(c0, c1, c2, c3, mid), box, padX, padY)) {
+      tIn = mid
+    } else {
+      tOut = mid
+    }
+  }
+  return tOut
+}
+
+function buildClippedCubicResult(
+  cubic: [Pt, Pt, Pt, Pt],
+  srcBox: FloatingNodeBox,
+  tgtBox: FloatingNodeBox,
+  curveMode: ConceptMapCurveMode,
+  chordMid: Pt
+): ConceptMapEdgePathResult | null {
+  const srcPadX = srcBox.isLinkingPhrase ? PHRASE_PAD_X : 0
+  const srcPadY = srcBox.isLinkingPhrase ? PHRASE_PAD_Y : 0
+  const tgtPadX = tgtBox.isLinkingPhrase ? PHRASE_PAD_X : 0
+  const tgtPadY = tgtBox.isLinkingPhrase ? PHRASE_PAD_Y : 0
+
+  const tStart = findCurveExitParam(
+    cubic[0],
+    cubic[1],
+    cubic[2],
+    cubic[3],
+    srcBox,
+    srcPadX,
+    srcPadY
+  )
+  const tEnd = findCurveEntryParam(cubic[0], cubic[1], cubic[2], cubic[3], tgtBox, tgtPadX, tgtPadY)
+  if (tStart >= tEnd - 0.02) {
+    return null
+  }
+
+  const [p0, p1, p2, p3] = extractCubicSubcurve(
+    cubic[0],
+    cubic[1],
+    cubic[2],
+    cubic[3],
+    tStart,
+    tEnd
+  )
+  const mid = evalCubic(p0, p1, p2, p3, 0.5)
+  const edgePath = `M${round1(p0.x)},${round1(p0.y)} C${round1(p1.x)},${round1(p1.y)} ${round1(p2.x)},${round1(p2.y)} ${round1(p3.x)},${round1(p3.y)}`
+  return {
+    edgePath,
+    midX: round1(mid.x),
+    midY: round1(mid.y),
+    isCurved: true,
+    curveMode,
+    chordMidX: round1(chordMid.x),
+    chordMidY: round1(chordMid.y),
+  }
+}
+
+function segmentsProperlyIntersectPts(a1: Pt, a2: Pt, b1: Pt, b2: Pt): boolean {
+  const cross = (o: Pt, p: Pt, q: Pt): number =>
+    (p.x - o.x) * (q.y - o.y) - (p.y - o.y) * (q.x - o.x)
+  const d1 = cross(b1, b2, a1)
+  const d2 = cross(b1, b2, a2)
+  const d3 = cross(a1, a2, b1)
+  const d4 = cross(a1, a2, b2)
+  return (
+    ((d1 > 1e-6 && d2 < -1e-6) || (d1 < -1e-6 && d2 > 1e-6)) &&
+    ((d3 > 1e-6 && d4 < -1e-6) || (d3 < -1e-6 && d4 > 1e-6))
+  )
+}
+
+/**
+ * Resolve a 1:1 bipartite proposition `(A -> lp -> B)` touching `edge`, if it qualifies
+ * for automatic smooth Bézier curving:
+ * - explicit cross-link (`lp.isCrossLink === true`),
+ * - bidirectional pair (`A -> lp1 -> B` and `B -> lp2 -> A`),
+ * - upward or same-level proposition (`A.cy >= B.cy - 36`),
+ * - cross-branch proposition between non-root concepts, or
+ * - wide diagonal proposition whose chord crosses another non-incident proposition.
+ */
+function resolveAutoCurvedBipartiteProposition(
+  edge: FloatingEdgeLink,
+  srcBox: FloatingNodeBox,
+  tgtBox: FloatingNodeBox,
+  boxLookup: (nodeId: string) => FloatingNodeBox | null,
+  allEdges: readonly FloatingEdgeLink[] | undefined
+): {
+  mode: 'cross_link' | 'bidirectional'
+  leg: 'incoming' | 'outgoing'
+  conceptA: FloatingNodeBox
+  phraseBox: FloatingNodeBox
+  conceptB: FloatingNodeBox
+} | null {
+  if (!allEdges || allEdges.length < 2) return null
+  if (srcBox.isLinkingPhrase === tgtBox.isLinkingPhrase) return null
+
+  const phraseBox = srcBox.isLinkingPhrase ? srcBox : tgtBox
+  const leg: 'incoming' | 'outgoing' = tgtBox.isLinkingPhrase ? 'incoming' : 'outgoing'
+
+  const incomingToPhrase = allEdges.filter((l) => l.target === phraseBox.id)
+  const outgoingFromPhrase = allEdges.filter((l) => l.source === phraseBox.id)
+  if (incomingToPhrase.length !== 1 || outgoingFromPhrase.length !== 1) {
+    return null
+  }
+
+  const conceptAId = incomingToPhrase[0].source
+  const conceptBId = outgoingFromPhrase[0].target
+  if (conceptAId === conceptBId) return null
+
+  const conceptA = boxLookup(conceptAId)
+  const conceptB = boxLookup(conceptBId)
+  if (!conceptA || !conceptB || conceptA.isLinkingPhrase || conceptB.isLinkingPhrase) {
+    return null
+  }
+
+  // Check whether there is a reverse bipartite proposition `B -> lp2 -> A`.
+  let isBidirectional = false
+  for (const otherOut of allEdges) {
+    if (otherOut.source !== conceptBId || otherOut.target === phraseBox.id) continue
+    const otherPhrase = boxLookup(otherOut.target)
+    if (!otherPhrase?.isLinkingPhrase) continue
+    if (allEdges.some((l) => l.source === otherPhrase.id && l.target === conceptAId)) {
+      isBidirectional = true
+      break
+    }
+  }
+
+  if (isBidirectional) {
+    return {
+      mode: 'bidirectional',
+      leg,
+      conceptA,
+      phraseBox,
+      conceptB,
+    }
+  }
+
+  const pA = boxCenter(conceptA)
+  const pB = boxCenter(conceptB)
+  const isUpwardOrSameLevel = pA.y >= pB.y - 36
+  const isCrossBranch = Boolean(
+    conceptA.branchGroup &&
+    conceptB.branchGroup &&
+    conceptA.branchGroup !== conceptB.branchGroup &&
+    !conceptA.isRoot &&
+    !conceptB.isRoot
+  )
+
+  let isWideCrossingDiagonal = false
+  if (
+    !phraseBox.isCrossLink &&
+    !isUpwardOrSameLevel &&
+    !isCrossBranch &&
+    Math.abs(pB.x - pA.x) >= 60
+  ) {
+    const chordLen = Math.hypot(pB.x - pA.x, pB.y - pA.y)
+    const checkedPhrases = new Set<string>([phraseBox.id])
+    for (const candidateEdge of allEdges) {
+      const otherPhraseId = candidateEdge.source
+      if (checkedPhrases.has(otherPhraseId)) continue
+      const otherPhrase = boxLookup(otherPhraseId)
+      if (!otherPhrase?.isLinkingPhrase) continue
+      checkedPhrases.add(otherPhraseId)
+      const otherIn = allEdges.filter((l) => l.target === otherPhraseId)
+      const otherOut = allEdges.filter((l) => l.source === otherPhraseId)
+      if (otherIn.length !== 1 || otherOut.length !== 1) continue
+      const oAId = otherIn[0].source
+      const oBId = otherOut[0].target
+      if (
+        oAId === conceptAId ||
+        oAId === conceptBId ||
+        oBId === conceptAId ||
+        oBId === conceptBId
+      ) {
+        continue
+      }
+      const oA = boxLookup(oAId)
+      const oB = boxLookup(oBId)
+      if (!oA || !oB || oA.isLinkingPhrase || oB.isLinkingPhrase) continue
+      const opA = boxCenter(oA)
+      const opB = boxCenter(oB)
+      const otherChordLen = Math.hypot(opB.x - opA.x, opB.y - opA.y)
+      if (chordLen >= otherChordLen * 0.95 && segmentsProperlyIntersectPts(pA, pB, opA, opB)) {
+        isWideCrossingDiagonal = true
+        break
+      }
+    }
+  }
+
+  if (!phraseBox.isCrossLink && !isUpwardOrSameLevel && !isCrossBranch && !isWideCrossingDiagonal) {
+    return null
+  }
+
+  return {
+    mode: 'cross_link',
+    leg,
+    conceptA,
+    phraseBox,
+    conceptB,
+  }
+}
+
+/**
+ * Hybrid CmapTools-style path solver for Novak concept maps (Scheme B):
+ * 1. Manual curve (`edge.curveOffset`): cubic Bézier controlled by user drag handle.
+ * 2. Bidirectional direct edge (`A <-> B` without phrase): twin opposing smooth arcs.
+ * 3. Cross-link or bidirectional bipartite proposition (`A -> lp -> B`): unified C1-smooth
+ *    quadratic-to-cubic arch passing seamlessly through `lp` with zero elbow.
+ * 4. Standard hierarchical propositions: crisp collinear floating straight segments.
+ */
+export function computeConceptMapEdgePath(
+  edge: FloatingEdgeLink,
+  boxLookup: (nodeId: string) => FloatingNodeBox | null,
+  allEdges?: readonly FloatingEdgeLink[]
+): ConceptMapEdgePathResult | null {
+  const srcBox = boxLookup(edge.source)
+  const tgtBox = boxLookup(edge.target)
+  if (!srcBox || !tgtBox) return null
+
+  const srcCenter = boxCenter(srcBox)
+  const tgtCenter = boxCenter(tgtBox)
+  const chordMid: Pt = {
+    x: (srcCenter.x + tgtCenter.x) / 2,
+    y: (srcCenter.y + tgtCenter.y) / 2,
+  }
+
+  // 1. Manual curve offset (highest priority — works on any concept-map edge).
+  const offset = edge.curveOffset
+  if (
+    offset &&
+    Number.isFinite(offset.x) &&
+    Number.isFinite(offset.y) &&
+    Math.hypot(offset.x, offset.y) >= MANUAL_CURVE_MIN_OFFSET_PX
+  ) {
+    const q1: Pt = {
+      x: chordMid.x + offset.x * 2,
+      y: chordMid.y + offset.y * 2,
+    }
+    const cubic = quadraticToCubic(srcCenter, q1, tgtCenter)
+    const curved = buildClippedCubicResult(cubic, srcBox, tgtBox, 'manual', chordMid)
+    if (curved) return curved
+  }
+
+  // 2. Bidirectional direct edge (`A -> B` and `B -> A` without linking phrase).
+  if (
+    !srcBox.isLinkingPhrase &&
+    !tgtBox.isLinkingPhrase &&
+    allEdges?.some((l) => l.id !== edge.id && l.source === edge.target && l.target === edge.source)
+  ) {
+    const dx = tgtCenter.x - srcCenter.x
+    const dy = tgtCenter.y - srcCenter.y
+    const len = Math.hypot(dx, dy)
+    if (len > 1) {
+      const nx = -dy / len
+      const ny = dx / len
+      const bow = Math.min(34, Math.max(18, len * 0.14))
+      const q1: Pt = {
+        x: chordMid.x + nx * bow * 2,
+        y: chordMid.y + ny * bow * 2,
+      }
+      const cubic = quadraticToCubic(srcCenter, q1, tgtCenter)
+      const curved = buildClippedCubicResult(cubic, srcBox, tgtBox, 'bidirectional', chordMid)
+      if (curved) return curved
+    }
+  }
+
+  // 3. Cross-link or bidirectional bipartite proposition (`A -> lp -> B`):
+  //    single C1-smooth quadratic arch Q(t) with Q(u) = phraseCenter so both legs share
+  //    the exact same tangent across `lp` (zero elbow, zero double-S bend).
+  const autoProp = resolveAutoCurvedBipartiteProposition(edge, srcBox, tgtBox, boxLookup, allEdges)
+  if (autoProp) {
+    const pA = boxCenter(autoProp.conceptA)
+    const pB = boxCenter(autoProp.conceptB)
+    const pM = boxCenter(autoProp.phraseBox)
+    const vx = pB.x - pA.x
+    const vy = pB.y - pA.y
+    const chordLen = Math.hypot(vx, vy)
+    if (chordLen > 1) {
+      const perpDist = Math.abs((pM.x - pA.x) * vy - (pM.y - pA.y) * vx) / chordLen
+      if (perpDist >= CROSS_LINK_MIN_PERP_OFFSET_PX) {
+        const projT = ((pM.x - pA.x) * vx + (pM.y - pA.y) * vy) / (chordLen * chordLen)
+        const u = Math.max(0.25, Math.min(0.75, projT))
+        const denom = 2 * u * (1 - u)
+        // Exact unique quadratic control point P1 such that Q(u) === pM, guaranteeing
+        // exact C1 collinear tangency between incoming (pA -> pM) and outgoing (pM -> pB) legs.
+        const p1: Pt = {
+          x: (pM.x - (1 - u) * (1 - u) * pA.x - u * u * pB.x) / denom,
+          y: (pM.y - (1 - u) * (1 - u) * pA.y - u * u * pB.y) / denom,
+        }
+
+        const legQuadratic: [Pt, Pt, Pt] =
+          autoProp.leg === 'incoming' ? [pA, lerpPt(pA, p1, u), pM] : [pM, lerpPt(p1, pB, u), pB]
+        const cubic = quadraticToCubic(legQuadratic[0], legQuadratic[1], legQuadratic[2])
+        const curved = buildClippedCubicResult(cubic, srcBox, tgtBox, autoProp.mode, chordMid)
+        if (curved) return curved
+      }
+    }
+  }
+
+  // 4. Default: collinear floating straight segment (unchanged for hierarchical propositions).
+  const seg = computeConceptMapFloatingSegment(edge, boxLookup, allEdges)
+  if (!seg) return null
+  return {
+    edgePath: `M${seg.startX},${seg.startY} L${seg.endX},${seg.endY}`,
+    midX: round1((seg.startX + seg.endX) / 2),
+    midY: round1((seg.startY + seg.endY) / 2),
+    isCurved: false,
+    curveMode: 'straight',
+    chordMidX: round1(chordMid.x),
+    chordMidY: round1(chordMid.y),
   }
 }

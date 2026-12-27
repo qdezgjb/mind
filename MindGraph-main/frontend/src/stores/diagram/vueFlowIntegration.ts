@@ -612,6 +612,7 @@ export function useVueFlowIntegrationSlice(ctx: DiagramContext) {
         })(),
         arrowheadLocked: existing?.arrowheadLocked ?? edge.data?.arrowheadLocked,
         handlesLocked: existing?.handlesLocked ?? edge.data?.handlesLocked,
+        noLinkingPhrase: existing?.noLinkingPhrase ?? edge.data?.noLinkingPhrase,
         curveOffset: edge.data?.curveOffset ?? existing?.curveOffset,
         edgeType: edge.data?.isAssociation ? 'association' : existing?.edgeType,
       }

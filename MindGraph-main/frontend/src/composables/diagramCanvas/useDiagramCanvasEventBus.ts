@@ -38,6 +38,7 @@ type FitApi = {
       maxZoom?: number
       transitionLane?: string
       occludeRightPx?: number
+      topRatio?: number
     }
   ) => Promise<void>
   ensureNodeVisibleInSafeFraction: (
@@ -203,6 +204,7 @@ export function useDiagramCanvasEventBus(): {
           maxZoom: data.maxZoom,
           transitionLane: data.transitionLane,
           occludeRightPx: data.occludeRightPx,
+          topRatio: data.topRatio,
         })
       })
     )

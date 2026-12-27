@@ -3,9 +3,9 @@ Adapter translating compiled Novak concept maps into MindGraph Canvas Persist Sp
 
 Emits MindGraph's native `{type, focus_question, nodes, connections}` format using
 the unified visual style locked in M1:
-- All concept and example nodes use crisp rectangular solid #1B2A7A boxes
+- All concept and example nodes use CmapTools-style rounded-rectangle boxes aligned to MindGraph's default theme palette
 - Shared linking phrases use independent borderless `linking_phrase` nodes
-- All edges are unified solid straight #1B2A7A lines with locked handles & arrowheads
+- All edges are unified solid straight #4A72D4 lines with locked handles & arrowheads
 """
 
 from __future__ import annotations
@@ -27,17 +27,18 @@ from agents.novak_concept_map.schema import (
 )
 from agents.novak_concept_map.validator import ValidatorConfig, validate_novak_graph
 
-NOVAK_STROKE_COLOR = "#1B2A7A"
+NOVAK_DEFAULT_THEME_ID = "rainbow"
+NOVAK_STROKE_COLOR = "#4A72D4"
 NOVAK_EDGE_WIDTH = 1.8
 
 CONCEPT_NODE_STYLE: dict[str, Any] = {
-    "backgroundColor": "#ffffff",
+    "backgroundColor": "#e9eefa",
     "borderColor": NOVAK_STROKE_COLOR,
     "borderWidth": 2,
     "borderStyle": "solid",
-    "borderRadius": 4,
-    "nodeShape": "rectangle",
-    "textColor": "#0f172a",
+    "borderRadius": 10,
+    "nodeShape": "rounded",
+    "textColor": "#2a3d66",
     "fontSize": 15,
     "fontWeight": "bold",
 }
@@ -49,13 +50,13 @@ ROOT_NODE_STYLE: dict[str, Any] = {
 }
 
 FOCUS_BANNER_STYLE: dict[str, Any] = {
-    "backgroundColor": "#f8fafc",
-    "borderColor": "#cbd5e1",
-    "borderWidth": 1,
+    "backgroundColor": "#3B5BDB",
+    "borderColor": "#3B5BDB",
+    "borderWidth": 1.5,
     "borderStyle": "solid",
     "borderRadius": 6,
     "nodeShape": "rounded",
-    "textColor": "#334155",
+    "textColor": "#ffffff",
     "fontSize": 15,
     "fontWeight": "bold",
 }
@@ -195,6 +196,7 @@ def to_mindgraph_canvas_spec(
 
     return {
         "type": "concept_map",
+        "_mindmap_theme": NOVAK_DEFAULT_THEME_ID,
         "topic": banner_label,
         "focus_question": bipartite.focus_question,
         "nodes": nodes,

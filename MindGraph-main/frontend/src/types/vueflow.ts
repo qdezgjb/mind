@@ -93,6 +93,8 @@ export interface MindGraphEdgeData {
   handlesLocked?: boolean
   /** When true, arrowhead direction is locked against drag-time auto-flipping. */
   arrowheadLocked?: boolean
+  /** Concept map: direct concept-to-concept edge without any linking phrase node or inline label. */
+  noLinkingPhrase?: boolean
   /** Bezier curve apex offset from endpoint midpoint (flow coords). */
   curveOffset?: { x: number; y: number }
   // Allow additional custom properties
@@ -246,6 +248,7 @@ export function connectionToVueFlowEdge(
       arrowheadDirection: connection.arrowheadDirection,
       arrowheadLocked: connection.arrowheadLocked,
       handlesLocked: connection.handlesLocked,
+      noLinkingPhrase: connection.noLinkingPhrase,
       linkedFromConnectionId: connection.linkedFromConnectionId,
       isAssociation: connection.edgeType === 'association',
       curveOffset: connection.curveOffset,

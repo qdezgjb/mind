@@ -63,6 +63,61 @@ logger = logging.getLogger(__name__)
 _CJK_DETECT_RE = re.compile(r"[\u4e00-\u9fff\u3400-\u4dbf]")
 _TRAILING_SENTENCE_PUNCT_RE = re.compile(r"[。！？?!；;]+$")
 _NON_SLUG_RE = re.compile(r"[^a-z0-9_]+")
+_ROUTER_INSTRUCTIONS_MARKERS: tuple[str, ...] = (
+    "\n\n【用户要求】\n",
+    "\n\nUser requirements:\n",
+)
+_FOCUS_PREFIX_RE = re.compile(r"^(?:焦点问题\s*[：:]\s*|focus\s+question\s*:\s*)", re.IGNORECASE)
+_ZH_ELLIPSIS_RE = re.compile(r"(?:\.{2,}|…+)")
+_ZH_DISCONTINUOUS_PREP_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(
+        r"^(为)("
+        r"提供|奠定|奠基|创造|开辟|铺平|打下|准备|储备|积蓄|输送|供给|供应|赋予|注入|带来|"
+        r"确立|建立|形成|产生|发展|成长|演化|演变|转化|过渡|实现|推进|推动|促进|构建|搭建|"
+        r"争取|赢得|保障|支撑|支持|服务|作准备|做准备|作铺垫|做铺垫|埋下|留下|指明|开启|打开|"
+        r"扫清|扫除|清除|消除|解除|破除|打破|积累|筹集|补充|补给|奉献|贡献|树立|打造|培育"
+        r")"
+    ),
+    re.compile(
+        r"^(由)("
+        r"主导|决定|控制|驱动|引发|引起|构成|组成|产生|激化|促成|推动|调节|调控|制约|支配|"
+        r"催化|合成|分泌|运输|吸收|转化|影响|造成|导致|发动|领导|制定|颁布|提出|创立|发现|发明"
+        r")"
+    ),
+    re.compile(r"^(对)(产生|起到|起|具有|造成|施加|进行|发挥|形成|构成)"),
+    re.compile(r"^(给)(带来|提供|造成|赋予|注入|留下)"),
+    re.compile(r"^(向)(提供|输送|传递|输出|供应|转化|过渡|演变|演化|发展|扩展|扩散|辐射|转移)"),
+    re.compile(r"^([把将])(转化为|转化成|变成|变为|分解为|划分为|分为|归为|视作|视为|引入|输入|输出|输送)"),
+)
+
+
+def normalize_linking_phrase(raw_phrase: str) -> str:
+    """Normalize whitespace, Chinese ellipsis style, and missing object slots in linking phrases.
+
+    Repairs objectless Chinese discontinuous prepositional frames emitted by LLMs, e.g.:
+    - '为确立提供思想基础' -> '为……确立提供思想基础'
+    - '为提供社会基础' -> '为……提供社会基础'
+    - '由主导' -> '由……主导'
+    - '为...提供条件' -> '为……提供条件'
+    """
+    cleaned = " ".join((raw_phrase or "").strip().split())
+    if not cleaned:
+        return ""
+    if not _CJK_DETECT_RE.search(cleaned):
+        return cleaned
+
+    cleaned = _ZH_ELLIPSIS_RE.sub("……", cleaned)
+    if "……" in cleaned:
+        return cleaned
+
+    for pattern in _ZH_DISCONTINUOUS_PREP_PATTERNS:
+        match = pattern.match(cleaned)
+        if match:
+            prep = match.group(1)
+            rest = cleaned[len(prep) :]
+            return f"{prep}……{rest}"
+
+    return cleaned
 
 PASSTHROUGH_LLM_ERRORS = (
     UserDailyTokenCapExceededError,
@@ -134,6 +189,24 @@ class NovakPipelineResult:
     critic_rounds_used: int
     stages_completed: list[str]
     repair_summaries: list[str]
+
+
+def preserve_user_focus_question(user_prompt: str) -> str:
+    """Return the user's verbatim input for concept-map generation.
+
+    Strips only router-appended generation_instructions suffixes (if present from
+    auto-detected landing requests) and an accidental duplicate '焦点问题：' /
+    'Focus question:' prefix so the user's exact wording and punctuation are
+    never rewritten by the router or Stage-1 LLM.
+    """
+    text = (user_prompt or "").strip()
+    if not text:
+        return ""
+    for marker in _ROUTER_INSTRUCTIONS_MARKERS:
+        if marker in text:
+            text = text.split(marker, 1)[0].strip()
+    stripped = _FOCUS_PREFIX_RE.sub("", text, count=1).strip()
+    return stripped or text
 
 
 def detect_prompt_language(user_prompt: str, fallback: str = "zh") -> str:
@@ -309,11 +382,12 @@ def _parse_focus_stage(
     language: str,
 ) -> tuple[FocusBrief, list[BranchGroupSpec]]:
     """Coerce Stage 1 JSON into a typed FocusBrief and ordered branch specs."""
-    focus_question = str(data.get("focus_question") or user_prompt).strip() or user_prompt.strip()
+    preserved_input = preserve_user_focus_question(user_prompt)
+    focus_question = preserved_input or user_prompt.strip()
     root_concept = _clean_concept_label(str(data.get("root_concept") or ""))
     if not root_concept:
         fallback_root = "核心概念" if is_zh_language(language) else "Core Concept"
-        root_concept = _clean_concept_label(user_prompt)[:16] or fallback_root
+        root_concept = _clean_concept_label(focus_question)[:16] or fallback_root
     domain = str(data.get("domain") or "").strip()
     target_grade = _coerce_target_grade(data.get("target_grade"))
     must_include_concepts = _parse_must_include_concepts(data.get("must_include_concepts"))
@@ -350,7 +424,7 @@ def _parse_focus_stage(
         ]
 
     brief = FocusBrief(
-        original_query=user_prompt.strip(),
+        original_query=focus_question,
         focus_question=focus_question,
         root_concept=root_concept,
         branch_groups=[spec.group_id for spec in branch_specs],
@@ -511,7 +585,7 @@ def _parse_propositions_payload(
             continue
         src = _resolve_endpoint(item.get("from_concept") or item.get("source"), alias_to_id)
         tgt = _resolve_endpoint(item.get("to_concept") or item.get("target"), alias_to_id)
-        phrase = str(item.get("linking_phrase") or item.get("label") or "").strip()
+        phrase = normalize_linking_phrase(str(item.get("linking_phrase") or item.get("label") or ""))
         if not src or not tgt or not phrase or src == tgt:
             continue
         triple_key = (src, " ".join(phrase.lower().split()), tgt)
@@ -775,7 +849,7 @@ def apply_semantic_audit_patches(
 
         if patch.op == "rephrase_edge":
             pos = _locate_proposition_slot(candidate_slotted, patch, alias_to_id)
-            new_phrase = " ".join((patch.new_linking_phrase or "").strip().split())
+            new_phrase = normalize_linking_phrase(patch.new_linking_phrase or "")
             if pos is None or not new_phrase or new_phrase.lower() in BANNED_LINKING_PHRASES:
                 continue
             orig_idx, old_prop = candidate_slotted[pos]
@@ -805,7 +879,7 @@ def apply_semantic_audit_patches(
             # Do not blindly flip a downward backbone edge into an upward backbone edge.
             if not old_prop.is_cross_link and src_node.level < tgt_node.level:
                 continue
-            new_phrase = " ".join((patch.new_linking_phrase or old_prop.linking_phrase).strip().split())
+            new_phrase = normalize_linking_phrase(patch.new_linking_phrase or old_prop.linking_phrase)
             if not new_phrase or new_phrase.lower() in BANNED_LINKING_PHRASES:
                 continue
             updates = {
@@ -920,7 +994,8 @@ async def run_novak_generation_pipeline(
     6. Compile -> M2 validate + fold + Sugiyama layout + MindGraph Canvas Spec + CXL
     """
     cfg = config or NovakPipelineConfig()
-    resolved_lang = detect_prompt_language(user_prompt, fallback=language or "zh")
+    verbatim_prompt = preserve_user_focus_question(user_prompt)
+    resolved_lang = detect_prompt_language(verbatim_prompt, fallback=language or "zh")
     stage_total = 5
     stages_completed: list[str] = []
     repair_summaries: list[str] = []
@@ -931,7 +1006,7 @@ async def run_novak_generation_pipeline(
         stage_key="focus_analyzer",
         stage_index=1,
         stage_total=stage_total,
-        topic=user_prompt.strip()[:80],
+        topic=verbatim_prompt[:80],
         language=resolved_lang,
         model=model,
     )
@@ -940,7 +1015,7 @@ async def run_novak_generation_pipeline(
         LLMStageRequest(
             stage_name="focus_analyzer",
             prompt=build_focus_analyzer_prompt(
-                user_prompt,
+                verbatim_prompt,
                 language=resolved_lang,
                 reference_text=reference_text,
             ),
@@ -952,7 +1027,7 @@ async def run_novak_generation_pipeline(
     )
     brief, branch_specs = _parse_focus_stage(
         focus_data,
-        user_prompt=user_prompt,
+        user_prompt=verbatim_prompt,
         language=resolved_lang,
     )
     stages_completed.append("focus_analyzer")

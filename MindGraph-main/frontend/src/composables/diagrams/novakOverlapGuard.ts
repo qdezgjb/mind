@@ -21,6 +21,8 @@ interface MeasuredBox {
   type: DiagramNode['type']
   isFocus: boolean
   isRoot: boolean
+  isCrossLink: boolean
+  branchGroup: string | null
   level: number | null
   x: number
   y: number
@@ -137,6 +139,73 @@ function countPhraseRayPiercings(
   return count
 }
 
+function segmentsProperlyIntersect(
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+  x3: number,
+  y3: number,
+  x4: number,
+  y4: number
+): boolean {
+  const cross = (ox: number, oy: number, ax: number, ay: number, bx: number, by: number): number =>
+    (ax - ox) * (by - oy) - (ay - oy) * (bx - ox)
+  const d1 = cross(x3, y3, x4, y4, x1, y1)
+  const d2 = cross(x3, y3, x4, y4, x2, y2)
+  const d3 = cross(x1, y1, x2, y2, x3, y3)
+  const d4 = cross(x1, y1, x2, y2, x4, y4)
+  return (
+    ((d1 > 1e-6 && d2 < -1e-6) || (d1 < -1e-6 && d2 > 1e-6)) &&
+    ((d3 > 1e-6 && d4 < -1e-6) || (d3 < -1e-6 && d4 > 1e-6))
+  )
+}
+
+function countArchBoxPiercings(
+  pCx: number,
+  pCy: number,
+  a: MeasuredBox,
+  b: MeasuredBox,
+  conceptBoxes: readonly MeasuredBox[]
+): number {
+  const aCx = a.x + a.width / 2
+  const aCy = a.y + a.height / 2
+  const bCx = b.x + b.width / 2
+  const bCy = b.y + b.height / 2
+  const vx = bCx - aCx
+  const vy = bCy - aCy
+  const lenSq = vx * vx + vy * vy
+  if (lenSq < 1) return 0
+  const projT = ((pCx - aCx) * vx + (pCy - aCy) * vy) / lenSq
+  const u = Math.max(0.25, Math.min(0.75, projT))
+  const denom = 2 * u * (1 - u)
+  const ctrlX = (pCx - (1 - u) * (1 - u) * aCx - u * u * bCx) / denom
+  const ctrlY = (pCy - (1 - u) * (1 - u) * aCy - u * u * bCy) / denom
+
+  // Sample the quadratic arch Q(t) into 8 polyline chords for accurate box-piercing checks.
+  const pts: Array<{ x: number; y: number }> = []
+  const steps = 8
+  for (let i = 0; i <= steps; i += 1) {
+    const t = i / steps
+    const mt = 1 - t
+    pts.push({
+      x: mt * mt * aCx + 2 * mt * t * ctrlX + t * t * bCx,
+      y: mt * mt * aCy + 2 * mt * t * ctrlY + t * t * bCy,
+    })
+  }
+  let pierced = 0
+  for (const box of conceptBoxes) {
+    if (box.id === a.id || box.id === b.id || box.isFocus) continue
+    for (let i = 0; i < steps; i += 1) {
+      if (segmentIntersectsBox(pts[i].x, pts[i].y, pts[i + 1].x, pts[i + 1].y, box, 2)) {
+        pierced += 1
+        break
+      }
+    }
+  }
+  return pierced
+}
+
 function resolveBoxSize(
   node: DiagramNode,
   nodeDimensions?: NodeDimensionsMap
@@ -202,11 +271,16 @@ export function resolveNovakMeasuredOverlaps(
         (node.type !== 'linking_phrase' && node.data?.level === 0))
     const rawLevel = node.data?.level
     const level = typeof rawLevel === 'number' && Number.isFinite(rawLevel) ? rawLevel : null
+    const rawBranch = node.data?.branchGroup
+    const branchGroup =
+      typeof rawBranch === 'string' && rawBranch.trim().length > 0 ? rawBranch.trim() : null
     return {
       id: node.id,
       type: node.type,
       isFocus,
       isRoot,
+      isCrossLink: node.data?.isCrossLink === true,
+      branchGroup,
       level,
       x,
       y,
@@ -441,7 +515,100 @@ export function resolveNovakMeasuredOverlaps(
     }
 
     const rayCandidates = [0.5, 0.54, 0.46, 0.58, 0.42, 0.62, 0.38]
-    const crossLevelPhrases: Array<{ phrase: MeasuredBox; a: MeasuredBox; b: MeasuredBox }> = []
+    const crossLevelPhrases: Array<{
+      phrase: MeasuredBox
+      a: MeasuredBox
+      b: MeasuredBox
+      shouldCurve: boolean
+    }> = []
+
+    // Collect directed 1:1 propositions to detect cross-links, upward/cross-branch links,
+    // and wide diagonal edges that cross another proposition's chord.
+    const directedOneToOne: Array<{
+      phrase: MeasuredBox
+      src: MeasuredBox
+      tgt: MeasuredBox
+      srcCx: number
+      srcCy: number
+      tgtCx: number
+      tgtCy: number
+      chordLen: number
+    }> = []
+    for (const phrase of phraseBoxesOnly) {
+      const srcs = sourcesByPhrase.get(phrase.id)
+      const tgts = targetsByPhrase.get(phrase.id)
+      if (!srcs || !tgts || srcs.length !== 1 || tgts.length !== 1) continue
+      const src = boxById.get(srcs[0])
+      const tgt = boxById.get(tgts[0])
+      if (!src || !tgt || src.id === tgt.id) continue
+      const srcCx = src.x + src.width / 2
+      const srcCy = src.y + src.height / 2
+      const tgtCx = tgt.x + tgt.width / 2
+      const tgtCy = tgt.y + tgt.height / 2
+      directedOneToOne.push({
+        phrase,
+        src,
+        tgt,
+        srcCx,
+        srcCy,
+        tgtCx,
+        tgtCy,
+        chordLen: Math.hypot(tgtCx - srcCx, tgtCy - srcCy),
+      })
+    }
+
+    const autoCurvePhraseIds = new Set<string>()
+    for (const prop of directedOneToOne) {
+      if (
+        prop.phrase.isCrossLink ||
+        bidirectionalPhraseIds.has(prop.phrase.id) ||
+        (prop.src.level !== null && prop.tgt.level !== null && prop.src.level >= prop.tgt.level) ||
+        prop.srcCy >= prop.tgtCy - 36 ||
+        (prop.src.branchGroup &&
+          prop.tgt.branchGroup &&
+          prop.src.branchGroup !== prop.tgt.branchGroup &&
+          !prop.src.isRoot &&
+          !prop.tgt.isRoot)
+      ) {
+        autoCurvePhraseIds.add(prop.phrase.id)
+        continue
+      }
+      if (Math.abs(prop.tgtCx - prop.srcCx) >= 60) {
+        for (const other of directedOneToOne) {
+          if (other.phrase.id === prop.phrase.id) continue
+          if (
+            other.src.id === prop.src.id ||
+            other.src.id === prop.tgt.id ||
+            other.tgt.id === prop.src.id ||
+            other.tgt.id === prop.tgt.id
+          ) {
+            continue
+          }
+          if (
+            prop.chordLen >= other.chordLen * 0.95 &&
+            segmentsProperlyIntersect(
+              prop.srcCx,
+              prop.srcCy,
+              prop.tgtCx,
+              prop.tgtCy,
+              other.srcCx,
+              other.srcCy,
+              other.tgtCx,
+              other.tgtCy
+            )
+          ) {
+            autoCurvePhraseIds.add(prop.phrase.id)
+            break
+          }
+        }
+      }
+    }
+
+    const mapCenterX =
+      nonFocusConceptBoxes.length > 0
+        ? nonFocusConceptBoxes.reduce((acc, b) => acc + b.x + b.width / 2, 0) /
+          nonFocusConceptBoxes.length
+        : 0
 
     for (const phrase of phraseBoxesOnly) {
       if (bidirectionalPhraseIds.has(phrase.id)) continue
@@ -462,7 +629,12 @@ export function resolveNovakMeasuredOverlaps(
       const origCx = phrase.origX + phrase.width / 2
       if (origCx < minSpanX || origCx > maxSpanX) continue
 
-      crossLevelPhrases.push({ phrase, a, b })
+      crossLevelPhrases.push({
+        phrase,
+        a,
+        b,
+        shouldCurve: autoCurvePhraseIds.has(phrase.id),
+      })
     }
 
     crossLevelPhrases.sort((left, right) => {
@@ -471,7 +643,7 @@ export function resolveNovakMeasuredOverlaps(
       return lMid - rMid
     })
 
-    for (const { phrase, a, b } of crossLevelPhrases) {
+    for (const { phrase, a, b, shouldCurve } of crossLevelPhrases) {
       const aCx = a.x + a.width / 2
       const aCy = a.y + a.height / 2
       const bCx = b.x + b.width / 2
@@ -479,6 +651,91 @@ export function resolveNovakMeasuredOverlaps(
       // Anchor ray endpoints on the exact visible box borders so both stems match in length!
       const aExit = rayBoxBorderPoint(a, bCx, bCy)
       const bEnter = rayBoxBorderPoint(b, aCx, aCy)
+
+      if (shouldCurve) {
+        const vx = bCx - aCx
+        const vy = bCy - aCy
+        const chordLen = Math.hypot(vx, vy)
+        if (chordLen > 1) {
+          const curCx = phrase.x + phrase.width / 2
+          const curCy = phrase.y + phrase.height / 2
+          const currentPerp = Math.abs((curCx - aCx) * vy - (curCy - aCy) * vx) / chordLen
+          // Already cleanly arched off the straight chord -> preserve its smooth curve.
+          if (currentPerp >= 22) {
+            continue
+          }
+
+          const nx = -vy / chordLen
+          const ny = vx / chordLen
+          const midX = (aExit.x + bEnter.x) / 2
+          const outwardDirX = midX >= mapCenterX ? 1 : -1
+          const preferredSign =
+            Math.abs(nx) >= 0.25 ? (nx * outwardDirX >= 0 ? 1 : -1) : ny <= 0 ? 1 : -1
+          const idealBow = Math.max(28, Math.min(46, chordLen * 0.17))
+          const bowLevels = [idealBow, 24, 52]
+          const tLevels = [0.5, 0.45, 0.55]
+
+          let bestX = phrase.x
+          let bestY = phrase.y
+          let bestScore = Number.POSITIVE_INFINITY
+          let foundArch = false
+
+          for (const sign of [preferredSign, -preferredSign]) {
+            for (const bow of bowLevels) {
+              for (const t of tLevels) {
+                const candCx = aExit.x + t * (bEnter.x - aExit.x) + sign * nx * bow
+                const candCy = aExit.y + t * (bEnter.y - aExit.y) + sign * ny * bow
+                const candX = Math.round((candCx - phrase.width / 2) * 10) / 10
+                const candY = Math.round((candCy - phrase.height / 2) * 10) / 10
+                if (
+                  !isClearAt(
+                    phrase.id,
+                    candX,
+                    candY,
+                    phrase.width,
+                    phrase.height,
+                    conceptBoxesOnly,
+                    14
+                  )
+                ) {
+                  continue
+                }
+                if (
+                  !isClearAt(
+                    phrase.id,
+                    candX,
+                    candY,
+                    phrase.width,
+                    phrase.height,
+                    phraseBoxesOnly,
+                    16
+                  )
+                ) {
+                  continue
+                }
+                const piercings = countArchBoxPiercings(candCx, candCy, a, b, nonFocusConceptBoxes)
+                const score =
+                  piercings * 1000 +
+                  Math.abs(bow - idealBow) * 0.4 +
+                  Math.abs(t - 0.5) * 40 +
+                  (sign === preferredSign ? 0 : 18)
+                if (score < bestScore) {
+                  bestScore = score
+                  bestX = candX
+                  bestY = candY
+                  foundArch = true
+                }
+              }
+            }
+          }
+          if (foundArch) {
+            phrase.x = bestX
+            phrase.y = bestY
+          }
+        }
+        continue
+      }
+
       const currentPiercings = countPhraseRayPiercings(
         phrase.x + phrase.width / 2,
         phrase.y + phrase.height / 2,
