@@ -1,6 +1,10 @@
 import type { Ref } from 'vue'
 import { ref } from 'vue'
 
+import {
+  addCausalVariableNode,
+  clearCldSpotlight,
+} from '@/composables/causalLoop/useCausalLoopState'
 import { eventBus } from '@/composables/core/useEventBus'
 import { diagramInsertLabel, insertLabelFields } from '@/diagramBilingual/insertLabel'
 import type { DiagramNode, MindGraphNode } from '@/types'
@@ -90,6 +94,15 @@ export function useDiagramCanvasContextMenu(options: {
       diagramStore.pushHistory('Add concept')
       lastPaneClickTime.value = 0
       lastPaneClickPosition.value = null
+    } else if (isDoubleClick && event && diagramStore.type === 'causal_loop_diagram') {
+      const flowPos = screenToFlowCoordinate({
+        x: event.clientX,
+        y: event.clientY,
+      })
+      addCausalVariableNode({ x: Math.round(flowPos.x - 74), y: Math.round(flowPos.y - 24) })
+      diagramStore.pushHistory('Add variable')
+      lastPaneClickTime.value = 0
+      lastPaneClickPosition.value = null
     } else if (isDoubleClick && canFitOnPaneDoubleClick?.()) {
       lastPaneClickTime.value = 0
       lastPaneClickPosition.value = null
@@ -101,6 +114,9 @@ export function useDiagramCanvasContextMenu(options: {
           x: event.clientX,
           y: event.clientY,
         }
+      }
+      if (diagramStore.type === 'causal_loop_diagram') {
+        clearCldSpotlight()
       }
       if (shouldSuppressPaneClear?.()) {
         return

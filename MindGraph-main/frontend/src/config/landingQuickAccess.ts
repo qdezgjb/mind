@@ -70,6 +70,11 @@ export const advancedDiagramCards: readonly LandingDiagramCard[] = [
     descKey: 'landing.diagramGrid.concept_map.desc',
     type: 'concept_map',
   },
+  {
+    titleKey: 'landing.diagramGrid.causal_loop_diagram.title',
+    descKey: 'landing.diagramGrid.causal_loop_diagram.desc',
+    type: 'causal_loop_diagram',
+  },
 ]
 
 /** Eight thinking maps plus mind map and concept map. */

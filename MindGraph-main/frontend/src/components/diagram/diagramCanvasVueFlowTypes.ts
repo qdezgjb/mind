@@ -4,6 +4,7 @@
 import { markRaw } from 'vue'
 
 import BraceEdge from './edges/BraceEdge.vue'
+import CldCausalArcEdge from './edges/CldCausalArcEdge.vue'
 import CurvedEdge from './edges/CurvedEdge.vue'
 import HorizontalStepEdge from './edges/HorizontalStepEdge.vue'
 import MindMapOrthogonalEdge from './edges/MindMapOrthogonalEdge.vue'
@@ -15,6 +16,8 @@ import BoundaryNode from './nodes/BoundaryNode.vue'
 import BraceNode from './nodes/BraceNode.vue'
 import BranchNode from './nodes/BranchNode.vue'
 import CircleNode from './nodes/CircleNode.vue'
+import CldLoopBadgeNode from './nodes/CldLoopBadgeNode.vue'
+import CldVariableNode from './nodes/CldVariableNode.vue'
 import ConceptNode from './nodes/ConceptNode.vue'
 import FlowNode from './nodes/FlowNode.vue'
 import FlowSubstepNode from './nodes/FlowSubstepNode.vue'
@@ -36,12 +39,15 @@ export const diagramCanvasNodeTypes = {
   circle: markRaw(CircleNode),
   concept: markRaw(ConceptNode),
   linking_phrase: markRaw(LinkingPhraseNode),
+  cld_variable: markRaw(CldVariableNode),
+  cld_loop_badge: markRaw(CldLoopBadgeNode),
   tree: markRaw(BranchNode),
   bridge: markRaw(BranchNode),
 }
 
 export const diagramCanvasEdgeTypes = {
   curved: markRaw(CurvedEdge),
+  cldArc: markRaw(CldCausalArcEdge),
   mindmapOrthogonal: markRaw(MindMapOrthogonalEdge),
   straight: markRaw(StraightEdge),
   step: markRaw(StepEdge),

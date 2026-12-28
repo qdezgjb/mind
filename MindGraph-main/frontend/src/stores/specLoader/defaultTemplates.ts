@@ -10,6 +10,7 @@ import { matchedPromptLanguageForUiLocale } from '@/i18n/locales'
 import { translateForUiLocale } from '@/i18n/translateForUiLocale'
 import type { DiagramType } from '@/types'
 
+import { buildCausalLoopDefaultTemplate } from './causalLoopDefaultTemplate'
 import { buildNovakConceptMapDefaultTemplate } from './novakConceptMapDefaultTemplate'
 
 function lt(key: string, lang: LocaleCode, params?: Record<string, unknown>): string {
@@ -122,6 +123,7 @@ function templatesForLocale(lang: LocaleCode): Record<string, Record<string, unk
       })),
     },
     concept_map: buildNovakConceptMapDefaultTemplate(lang),
+    causal_loop_diagram: buildCausalLoopDefaultTemplate(lang),
   }
 }
 

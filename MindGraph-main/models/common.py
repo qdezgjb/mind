@@ -27,6 +27,7 @@ class DiagramType(str, Enum):
     FLOW_MAP = "flow_map"
     BRACE_MAP = "brace_map"
     CONCEPT_MAP = "concept_map"
+    CAUSAL_LOOP_DIAGRAM = "causal_loop_diagram"
     MIND_MAP = "mind_map"
 
 

@@ -17,6 +17,7 @@ export const DIAGRAM_TYPE_KEY_TO_TYPE: Record<string, DiagramType> = {
   桥形图: 'bridge_map',
   思维导图: 'mindmap',
   概念图: 'concept_map',
+  因果循环图: 'causal_loop_diagram',
 }
 
 export const DIAGRAM_TYPE_TO_KEY: Record<DiagramType, string> = {
@@ -31,6 +32,7 @@ export const DIAGRAM_TYPE_TO_KEY: Record<DiagramType, string> = {
   mindmap: '思维导图',
   mind_map: '思维导图',
   concept_map: '概念图',
+  causal_loop_diagram: '因果循环图',
   diagram: '图表',
 }
 
@@ -46,6 +48,7 @@ export const VALID_DIAGRAM_TYPES: DiagramType[] = [
   'mindmap',
   'mind_map',
   'concept_map',
+  'causal_loop_diagram',
 ]
 
 export function diagramTypeFromKey(key: string | null | undefined): DiagramType | null {

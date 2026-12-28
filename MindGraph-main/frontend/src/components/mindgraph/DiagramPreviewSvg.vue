@@ -760,6 +760,89 @@ defineProps<{
         fill="#ef5350"
       />
     </svg>
+
+    <!-- Causal Loop Diagram (Figure-8 Feedback Loops: R + B) -->
+    <svg
+      v-else-if="type === 'causal_loop_diagram'"
+      viewBox="0 0 200 150"
+      class="diagram-svg"
+    >
+      <defs>
+        <marker
+          id="cld-prev-pos"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="5"
+          markerHeight="5"
+          orient="auto"
+        >
+          <path d="M 1 1 L 9 5 L 1 9 z" fill="#0d9488" />
+        </marker>
+        <marker
+          id="cld-prev-neg"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="5"
+          markerHeight="5"
+          orient="auto"
+        >
+          <path d="M 1 1 L 9 5 L 1 9 z" fill="#e11d48" />
+        </marker>
+      </defs>
+      <!-- Left Loop (R) outward arcs -->
+      <path
+        class="anim-line"
+        d="M 88 64 Q 56 20 34 62"
+        fill="none"
+        stroke="#0d9488"
+        stroke-width="2.6"
+        marker-end="url(#cld-prev-pos)"
+      />
+      <path
+        class="anim-line"
+        d="M 34 88 Q 56 130 88 86"
+        fill="none"
+        stroke="#0d9488"
+        stroke-width="2.6"
+        marker-end="url(#cld-prev-pos)"
+      />
+      <!-- Right Loop (B) outward arcs -->
+      <path
+        class="anim-line"
+        d="M 112 64 Q 144 20 166 62"
+        fill="none"
+        stroke="#0d9488"
+        stroke-width="2.6"
+        marker-end="url(#cld-prev-pos)"
+      />
+      <path
+        class="anim-line"
+        d="M 166 88 Q 144 130 112 86"
+        fill="none"
+        stroke="#e11d48"
+        stroke-width="2.6"
+        marker-end="url(#cld-prev-neg)"
+      />
+      <!-- Delay mark || on bottom-right arc -->
+      <line x1="138" y1="103" x2="144" y2="115" stroke="#e11d48" stroke-width="2.2" />
+      <line x1="144" y1="101" x2="150" y2="113" stroke="#e11d48" stroke-width="2.2" />
+      <!-- Polarity labels -->
+      <text x="41" y="42" font-size="11" font-weight="700" fill="#0d9488">+</text>
+      <text x="73" y="119" font-size="11" font-weight="700" fill="#0d9488">+</text>
+      <text x="150" y="42" font-size="11" font-weight="700" fill="#0d9488">+</text>
+      <text x="118" y="119" font-size="13" font-weight="700" fill="#e11d48">−</text>
+      <!-- Center Loop Badges R & B -->
+      <circle cx="62" cy="75" r="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.6" />
+      <text x="62" y="79" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">R</text>
+      <circle cx="138" cy="75" r="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6" />
+      <text x="138" y="79" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">B</text>
+      <!-- Variable Nodes -->
+      <rect class="anim-node" x="80" y="64" width="40" height="22" rx="7" fill="#0d9488" />
+      <rect class="anim-node" x="14" y="65" width="32" height="20" rx="6" fill="#14b8a6" />
+      <rect class="anim-node" x="154" y="65" width="32" height="20" rx="6" fill="#14b8a6" />
+    </svg>
   </div>
 </template>
 

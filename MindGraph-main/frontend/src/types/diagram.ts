@@ -15,6 +15,7 @@ export type DiagramType =
   | 'multi_flow_map'
   | 'bridge_map'
   | 'concept_map'
+  | 'causal_loop_diagram'
   | 'mindmap'
   | 'mind_map'
   | 'diagram'
@@ -36,6 +37,8 @@ export type NodeType =
   | 'whole' // Brace-map whole node
   | 'event' // Multi-flow event node
   | 'linking_phrase' // Concept map shared linking phrase node (bipartite model)
+  | 'cld_variable' // Causal loop diagram neutral variable node
+  | 'cld_loop_badge' // Causal loop diagram center R/B loop identifier badge
 
 export interface NodeStyle {
   backgroundColor?: string
@@ -127,6 +130,20 @@ export interface Connection {
    * The curve passes through midpoint + offset.
    */
   curveOffset?: { x: number; y: number }
+  /** Causal Loop Diagram: link polarity ('+' same direction, '-' opposite direction). */
+  polarity?: '+' | '-'
+  /** Causal Loop Diagram: whether a significant time delay mark (||) is present. */
+  hasDelay?: boolean
+  /** Causal Loop Diagram: Daniel H. Kim 4-type delay classification. */
+  delayType?: 'none' | 'physical' | 'transactional' | 'informational' | 'perceptual'
+  /** Causal Loop Diagram: short human-readable delay duration/hint. */
+  delayLabel?: string
+  /** Causal Loop Diagram: concise causal mechanism explanation shown on hover/inspect. */
+  mechanism?: string
+  /** Causal Loop Diagram: qualitative simulation strength multiplier. */
+  strength?: number
+  /** Causal Loop Diagram: IDs of primary loops containing this link. */
+  loopIds?: string[]
 }
 
 /** Styles keyed by stable mind-map path (`topic`, `r/0`, `l/1/2`, …). */

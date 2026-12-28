@@ -4,6 +4,7 @@ import { computed, toValue } from 'vue'
 import type { GraphNode } from '@vue-flow/core'
 
 import { useLanguage } from '@/composables/core/useLanguage'
+import { useCausalLoopState } from '@/composables/causalLoop/useCausalLoopState'
 import { useDiagramSession } from '@/composables/diagram/useDiagramSession'
 import {
   getBranchMoveCircleStyle,
@@ -39,6 +40,22 @@ const props = defineProps<{
 
 const diagramStore = useDiagramSession()
 const { currentLanguage } = useLanguage()
+const { dragLinkState: cldDragLink } = useCausalLoopState()
+const cldDragPreviewPath = computed(() => {
+  const s = cldDragLink.value
+  if (!s) return null
+  const mx = (s.startX + s.cursorX) / 2
+  const my = (s.startY + s.cursorY) / 2
+  const dx = s.cursorX - s.startX
+  const dy = s.cursorY - s.startY
+  const len = Math.hypot(dx, dy) || 1
+  const nx = -dy / len
+  const ny = dx / len
+  const bend = Math.min(72, Math.max(24, len * 0.22))
+  const cx = mx + nx * bend
+  const cy = my + ny * bend
+  return `M ${s.startX.toFixed(1)} ${s.startY.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${s.cursorX.toFixed(1)} ${s.cursorY.toFixed(1)}`
+})
 const linkPreviewStroke = computed(() =>
   resolveConceptMapEdgeStrokeColor(diagramStore.data?._mindmap_theme)
 )
@@ -257,6 +274,36 @@ const dropTargetShapeClass = computed((): string => {
       stroke-width="2"
       class="concept-map-link-preview-pill"
       opacity="0.7"
+    />
+  </svg>
+
+  <!-- Causal Loop Diagram live drag-to-connect curved arc preview -->
+  <svg
+    v-if="diagramStore.type === 'causal_loop_diagram' && cldDragLink && cldDragPreviewPath"
+    class="cld-link-preview-svg"
+    style="position: absolute; inset: 0; overflow: visible; pointer-events: none; z-index: 1002"
+  >
+    <defs>
+      <marker
+        id="cld-drag-preview-arrow"
+        markerWidth="10"
+        markerHeight="10"
+        refX="8"
+        refY="5"
+        orient="auto"
+        markerUnits="userSpaceOnUse"
+      >
+        <path d="M 1 1 L 9 5 L 1 9 z" fill="#0d9488" />
+      </marker>
+    </defs>
+    <path
+      :d="cldDragPreviewPath"
+      fill="none"
+      stroke="#0d9488"
+      stroke-width="2.6"
+      stroke-dasharray="6,4"
+      stroke-linecap="round"
+      marker-end="url(#cld-drag-preview-arrow)"
     />
   </svg>
 </template>

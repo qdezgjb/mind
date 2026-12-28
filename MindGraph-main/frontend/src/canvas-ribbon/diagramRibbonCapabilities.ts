@@ -30,6 +30,7 @@ export type DiagramRibbonCapabilities = {
   /** Substep row/stack structure switch (flow map only). */
   flowSubstepArrangement: boolean
   conceptMap: boolean
+  causalLoopDiagram: boolean
   waterfall: boolean
   oneSentence: boolean
   topicGenerate: boolean
@@ -73,7 +74,7 @@ export function isDiagramRibbonFamily(
   mindMapV2: boolean
 ): boolean {
   const caps = diagramRibbonCapabilities(type, mindMapV2)
-  return caps.mindMapV2 || caps.thinkingMapChrome || caps.conceptMap
+  return caps.mindMapV2 || caps.thinkingMapChrome || caps.conceptMap || caps.causalLoopDiagram
 }
 
 export function diagramRibbonCapabilities(
@@ -84,20 +85,22 @@ export function diagramRibbonCapabilities(
   const thinkingMap = isThinkingMapDiagramType(type)
   const v2 = mindMap && mindMapV2
   const conceptMap = type === 'concept_map'
+  const causalLoopDiagram = type === 'causal_loop_diagram'
   const caps: DiagramRibbonCapabilities = {
     mindMapTree: mindMap,
     mindMapV2: v2,
-    mindMapFormat: v2 || thinkingMap || conceptMap,
+    mindMapFormat: v2 || thinkingMap || conceptMap || causalLoopDiagram,
     thinkingMapChrome: thinkingMap,
     flowOrientation: type === 'flow_map',
     flowSubstepArrangement: type === 'flow_map',
     conceptMap,
+    causalLoopDiagram,
     waterfall: true,
-    oneSentence: true,
+    oneSentence: !causalLoopDiagram,
     topicGenerate: true,
     conceptGenerate: conceptMap,
-    explain: mindMap || thinkingMap || conceptMap,
-    mindClassroom: mindMap || thinkingMap || conceptMap,
+    explain: mindMap || thinkingMap || conceptMap || causalLoopDiagram,
+    mindClassroom: mindMap || thinkingMap || conceptMap || causalLoopDiagram,
     docGenerate: v2,
     learningSheetPanel: v2 || thinkingMap || conceptMap,
     outline: v2 || thinkingMap,

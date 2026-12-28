@@ -8,6 +8,7 @@ All Rights Reserved
 Proprietary License
 """
 
+from .causal_loop import CausalLoopDiagramAgent
 from .mind_maps import MindMapAgent
 from .novak_concept_map import NovakConceptMapAgent
 from .thinking_maps import (
@@ -25,6 +26,8 @@ from .thinking_maps import (
 AGENT_REGISTRY = {
     # Concept Maps (Novak hierarchical concept map generator)
     "concept_map": NovakConceptMapAgent,
+    # Causal Loop Diagrams (System Dynamics feedback loop generator)
+    "causal_loop_diagram": CausalLoopDiagramAgent,
     # Mind Maps
     "mindmap": MindMapAgent,
     # Thinking Maps
@@ -80,6 +83,7 @@ def is_agent_available(diagram_type: str) -> bool:
 
 __all__ = [
     "NovakConceptMapAgent",
+    "CausalLoopDiagramAgent",
     "MindMapAgent",
     "FlowMapAgent",
     "TreeMapAgent",

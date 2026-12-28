@@ -91,6 +91,7 @@ export function getEdgeTypeForDiagram(
     multi_flow_map: 'straight',
     brace_map: 'brace',
     bridge_map: 'bridge',
+    causal_loop_diagram: 'cldArc',
   }
 
   return edgeTypeMap[diagramType] || 'curved'

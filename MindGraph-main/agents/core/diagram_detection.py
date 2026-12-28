@@ -29,6 +29,7 @@ VALID_DIAGRAM_TYPES = frozenset(
         "flow_map",
         "multi_flow_map",
         "mind_map",
+        "causal_loop_diagram",
     }
 )
 
@@ -37,6 +38,9 @@ _TYPE_ALIASES = {
     "mind-map": "mind_map",
     "tree-map": "tree_map",
     "flow-map": "flow_map",
+    "cld": "causal_loop_diagram",
+    "causal_loop": "causal_loop_diagram",
+    "causal-loop-diagram": "causal_loop_diagram",
 }
 
 

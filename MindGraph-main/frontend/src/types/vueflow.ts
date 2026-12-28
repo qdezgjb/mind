@@ -23,10 +23,13 @@ export type MindGraphNodeType =
   | 'label' // Classification dimension label
   | 'summary' // Mind-map v2 summary topic
   | 'linking_phrase' // Concept map shared linking phrase node
+  | 'cld_variable' // Causal loop diagram variable node
+  | 'cld_loop_badge' // Causal loop diagram center R/B loop badge
 
 // Custom edge types
 export type MindGraphEdgeType =
   | 'curved' // For concept maps, double bubble maps
+  | 'cldArc' // Causal loop diagram outward-bowed arc with +/- polarity & || delay mark
   | 'mindmapOrthogonal' // Mind maps: rounded orthogonal topology
   | 'straight' // For flow maps
   | 'step' // For tree maps (T/L shaped orthogonal connectors, vertical-first)
@@ -126,12 +129,13 @@ export function diagramNodeToVueFlowNode(
   const useCircleForTopic = isCircleMap || isBubbleMap || isDoubleBubbleMap
 
   const isConceptMap = diagramType === 'concept_map'
+  const isCausalLoop = diagramType === 'causal_loop_diagram'
   const nodeTypeMap: Record<string, MindGraphNodeType> = {
     topic: isConceptMap ? 'concept' : useCircleForTopic ? 'circle' : 'topic',
     center: isConceptMap ? 'concept' : useCircleForTopic ? 'circle' : 'topic',
     child: 'branch',
     bubble: 'circle',
-    branch: isConceptMap ? 'concept' : 'branch', // concept_map uses ConceptNode for concept nodes
+    branch: isConceptMap ? 'concept' : isCausalLoop ? 'cld_variable' : 'branch',
     left: 'branch',
     right: 'branch',
     boundary: 'boundary',
@@ -141,12 +145,14 @@ export function diagramNodeToVueFlowNode(
     label: 'label', // Classification dimension label for tree_map and brace_map
     summary: 'summary',
     linking_phrase: 'linking_phrase',
+    cld_variable: 'cld_variable',
+    cld_loop_badge: 'cld_loop_badge',
   }
 
   const mappedType = nodeTypeMap[node.type] || 'branch'
-  // Topic, center, and boundary nodes are not draggable (except concept_map topic)
+  // Topic, center, and boundary nodes are not draggable (except concept_map & causal_loop_diagram banners)
   const isDraggable =
-    isConceptMap && node.type === 'topic'
+    (isConceptMap || isCausalLoop) && node.type === 'topic'
       ? true
       : !['topic', 'center', 'boundary'].includes(node.type)
   // Boundary nodes are not selectable
@@ -252,6 +258,13 @@ export function connectionToVueFlowEdge(
       linkedFromConnectionId: connection.linkedFromConnectionId,
       isAssociation: connection.edgeType === 'association',
       curveOffset: connection.curveOffset,
+      polarity: connection.polarity,
+      hasDelay: connection.hasDelay,
+      delayType: connection.delayType,
+      delayLabel: connection.delayLabel,
+      mechanism: connection.mechanism,
+      strength: connection.strength,
+      loopIds: connection.loopIds,
     },
   }
 }
@@ -273,6 +286,8 @@ export function vueFlowNodeToDiagramNode(node: MindGraphNode): DiagramNode {
     label: 'label',
     summary: 'summary',
     linking_phrase: 'linking_phrase',
+    cld_variable: 'cld_variable',
+    cld_loop_badge: 'cld_loop_badge',
   }
 
   const data = node.data

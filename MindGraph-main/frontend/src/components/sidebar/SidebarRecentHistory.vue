@@ -53,6 +53,7 @@ const KNOWN_DIAGRAM_TYPES = new Set<DiagramType>([
   'multi_flow_map',
   'bridge_map',
   'concept_map',
+  'causal_loop_diagram',
   'mindmap',
   'mind_map',
 ])

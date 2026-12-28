@@ -509,7 +509,7 @@ export function useVueFlowIntegrationSlice(ctx: DiagramContext) {
         if (isAssoc) {
           edge.zIndex = 8
         }
-        if (diagramType === 'concept_map' || isAssoc) {
+        if (diagramType === 'concept_map' || diagramType === 'causal_loop_diagram' || isAssoc) {
           edge.selectable = true
           edge.selected = ctx.selectedConnectionId.value === conn.id
         } else if (isLegacyMindMap || isV2MindMap) {
@@ -615,6 +615,13 @@ export function useVueFlowIntegrationSlice(ctx: DiagramContext) {
         noLinkingPhrase: existing?.noLinkingPhrase ?? edge.data?.noLinkingPhrase,
         curveOffset: edge.data?.curveOffset ?? existing?.curveOffset,
         edgeType: edge.data?.isAssociation ? 'association' : existing?.edgeType,
+        polarity: (edge.data?.polarity as Connection['polarity']) ?? existing?.polarity,
+        hasDelay: (edge.data?.hasDelay as boolean | undefined) ?? existing?.hasDelay,
+        delayType: (edge.data?.delayType as Connection['delayType']) ?? existing?.delayType,
+        delayLabel: (edge.data?.delayLabel as string | undefined) ?? existing?.delayLabel,
+        mechanism: (edge.data?.mechanism as string | undefined) ?? existing?.mechanism,
+        strength: (edge.data?.strength as number | undefined) ?? existing?.strength,
+        loopIds: (edge.data?.loopIds as string[] | undefined) ?? existing?.loopIds,
       }
       return conn
     })

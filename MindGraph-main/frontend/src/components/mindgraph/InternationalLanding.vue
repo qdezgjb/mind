@@ -114,6 +114,7 @@ const TYPE_TO_ZH_NAME: Record<DiagramType, string> = {
   mindmap: '思维导图',
   mind_map: '思维导图',
   concept_map: '概念图',
+  causal_loop_diagram: '因果循环图',
   diagram: '图表',
 }
 

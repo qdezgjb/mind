@@ -6,6 +6,7 @@ import { useNotifications } from '@/composables/core/useNotifications'
 import { useDiagramSession } from '@/composables/diagram/useDiagramSession'
 import { useAutoComplete } from '@/composables/editor/useAutoComplete'
 import { useLearningAiGate } from '@/composables/learningSpace/useLearningAiGate'
+import { openCausalLoopGenerateModal } from '@/composables/causalLoop/useCausalLoopGenerate'
 import { openNovakConceptMapGenerateModal } from '@/composables/novakConceptMap/useNovakConceptMapGenerate'
 import {
   buildEducationStageInstructions,
@@ -40,6 +41,10 @@ export function useCanvasToolbarApps() {
   }) {
     if (diagramStore.type === 'concept_map') {
       openNovakConceptMapGenerateModal()
+      return
+    }
+    if (diagramStore.type === 'causal_loop_diagram') {
+      openCausalLoopGenerateModal()
       return
     }
     if (!authStore.isAuthenticated) {
