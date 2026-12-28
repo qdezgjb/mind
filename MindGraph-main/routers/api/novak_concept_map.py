@@ -15,6 +15,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from agents.novak_concept_map.assessor import run_concept_map_assessment
 from agents.novak_concept_map.chat_editor import run_novak_chat_edit
 from config.database import get_async_db
 from models.domain.auth import User
@@ -128,4 +129,74 @@ async def novak_concept_map_chat_edit(
         "spec": result.spec,
         "summary": result.summary.to_dict(),
         "clarify_choices": result.clarify_choices,
+    }
+
+
+class NovakConceptMapAssessRequest(BaseModel):
+    """Payload for automated neuro-symbolic scoring of a Novak concept map."""
+
+    spec: dict[str, Any] = Field(default_factory=dict)
+    language: str = Field(default="zh", max_length=20)
+    model: str = Field(default="qwen", max_length=64)
+    diagram_id: Optional[str] = None
+    knowledge_package_id: Optional[int] = None
+
+
+@router.post("/novak-concept-map/assess")
+async def novak_concept_map_assess(
+    req: NovakConceptMapAssessRequest,
+    request: Request,
+    current_user: Optional[User] = Depends(get_current_user_or_api_key),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
+) -> dict[str, Any]:
+    """Score a concept map across 5 dimensions and return anchored improvement callouts."""
+    _ = db
+    identifier = get_rate_limit_identifier(current_user, request)
+    await check_endpoint_rate_limit(
+        "novak_concept_map_assess",
+        identifier,
+        max_requests=25,
+        window_seconds=60,
+    )
+    await assert_collab_blocks_canvas_ai(req.diagram_id, current_user)
+
+    raw_nodes_val = req.spec.get("nodes")
+    raw_nodes: list[Any] = raw_nodes_val if isinstance(raw_nodes_val, list) else []
+    if len(raw_nodes) > _MAX_NODES_FOR_CHAT_EDIT:
+        raise HTTPException(status_code=400, detail="Concept map is too large to assess")
+
+    user_id = current_user.id if current_user and hasattr(current_user, "id") else None
+    organization_id = (
+        getattr(current_user, "organization_id", None)
+        if current_user and hasattr(current_user, "id")
+        else None
+    )
+
+    dispatch_kwargs: dict[str, Any] = {
+        "endpoint_path": "/api/novak-concept-map/assess",
+    }
+    if user_id is not None:
+        dispatch_kwargs["user_id"] = user_id
+    if organization_id is not None:
+        dispatch_kwargs["organization_id"] = organization_id
+
+    try:
+        report = await run_concept_map_assessment(
+            req.spec,
+            language=req.language,
+            model=(req.model or "qwen").strip() or "qwen",
+            dispatch_kwargs=dispatch_kwargs,
+        )
+    except LLMServiceError as exc:
+        if is_passthrough_llm_error(exc):
+            raise_http_for_llm_error(exc)
+        logger.warning("novak_concept_map_assess LLM error: %s", exc)
+        raise_http_for_llm_error(exc)
+    except LLM_CALL_FAILURES as exc:
+        logger.warning("novak_concept_map_assess call failure: %s", exc)
+        raise HTTPException(status_code=502, detail="Concept map assessment LLM request failed") from exc
+
+    return {
+        "success": True,
+        "report": report,
     }

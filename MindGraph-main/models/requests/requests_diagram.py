@@ -135,6 +135,14 @@ class GenerateRequest(BaseModel):
             "'target_to_source' (B→A), 'both' (bidirectional), 'none' (parallel/no arrow)"
         ),
     )
+    collaborative_terms: Optional[List[str]] = Field(
+        None,
+        max_length=25,
+        description=(
+            "Concept map Human-AI co-creation terms (concepts and/or linking phrases) "
+            "that must appear in the generated Novak concept map"
+        ),
+    )
     generation_instructions: Optional[str] = Field(
         None,
         max_length=5000,

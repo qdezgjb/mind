@@ -130,6 +130,7 @@ def fingerprint_generation_request(
     reference_branches: list[Any] | None = None,
     existing_branch_children: list[Any] | None = None,
     secondary_language: str | None = None,
+    collaborative_terms: list[str] | None = None,
 ) -> str:
     """SHA-256 of the canonical complete-match fields (schema ``v2``)."""
     analogies = existing_analogies if isinstance(existing_analogies, list) else []
@@ -162,6 +163,11 @@ def fingerprint_generation_request(
     }
     if _has_text(secondary_language):
         payload["secondary_language"] = normalize_search_text(secondary_language)
+    cleaned_collab = [
+        normalize_search_text(item) for item in (collaborative_terms or []) if _has_text(item)
+    ]
+    if cleaned_collab:
+        payload["collaborative_terms"] = cleaned_collab
     encoded = orjson.dumps(payload, option=orjson.OPT_SORT_KEYS)
     return hashlib.sha256(encoded).hexdigest()
 
@@ -222,6 +228,7 @@ def resolve_generation_cache_lookup(prepared: dict[str, Any]) -> Optional[tuple[
             if "secondary_language" in prepared
             else getattr(req, "secondary_language", None)
         ),
+        collaborative_terms=getattr(req, "collaborative_terms", None),
     )
     return org_id, fingerprint
 

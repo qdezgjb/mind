@@ -184,6 +184,7 @@ async def _generate_spec_with_agent(
     event_emit: EventEmitter | None = None,
     cancel_event: asyncio.Event | None = None,
     secondary_language: str | None = None,
+    collaborative_terms: list[str] | None = None,
 ) -> dict:
     """
     Generate specification using the appropriate specialized agent.
@@ -240,6 +241,8 @@ async def _generate_spec_with_agent(
         if diagram_type == "concept_map":
             route.kwargs["event_emit"] = event_emit
             route.kwargs["cancel_event"] = cancel_event
+            if collaborative_terms:
+                route.kwargs["collaborative_terms"] = collaborative_terms
             rag_block = (rag_context_block or "").strip()
             if rag_block:
                 route.kwargs["reference_text"] = rag_block
@@ -309,6 +312,7 @@ async def agent_graph_workflow_with_styles(
     concept_b=None,
     concept_map_topic=None,
     link_direction=None,
+    collaborative_terms: list[str] | None = None,
     # RAG integration: use knowledge space context
     use_rag=False,
     rag_top_k=5,
@@ -589,6 +593,7 @@ auto-complete - user has dimension but no topic (generate topic and children)
                 event_emit=event_emit,
                 cancel_event=cancel_event,
                 secondary_language=active_secondary_language,
+                collaborative_terms=collaborative_terms,
             )
         generation_time = time.time() - generation_start
         logger.info(

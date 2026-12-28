@@ -31,6 +31,7 @@ import {
   associationLinePendingEditId,
   setAssociationLineHover,
 } from '@/composables/mindMap/useMindMapAssociationLine'
+import { useNovakConceptMapStreamReveal } from '@/composables/novakConceptMap/useNovakConceptMapStreamReveal'
 import { diagramPresentationReadOnlyRef } from '@/composables/presentation/presentationDiagramEdit'
 import { NOVAK_CONCEPT_EDGE_WIDTH, NOVAK_CONCEPT_STROKE_COLOR } from '@/config/novakConceptMapStyle'
 import { useConceptMapRelationshipStore } from '@/stores/conceptMapRelationship'
@@ -55,6 +56,7 @@ const generatingConnectionIds = inject<{ value: Set<string> }>(
 
 const diagramStore = useDiagramSession()
 const { t, currentLanguage } = useLanguage()
+const streamReveal = useNovakConceptMapStreamReveal()
 const {
   edges: vueFlowEdges,
   nodes: vueFlowNodes,
@@ -543,6 +545,13 @@ const isMindMapEdge = computed(() => {
   return dt === 'mindmap' || dt === 'mind_map'
 })
 
+const isConceptStreamHidden = computed(
+  () => isConceptMap.value && streamReveal.isEdgeHidden(props.id)
+)
+const isConceptStreamDrawing = computed(
+  () => isConceptMap.value && streamReveal.isEdgeDrawing(props.id)
+)
+
 const edgeStyle = computed(() => ({
   ...diagramEdgeStrokeStyle(
     props.data?.diagramType,
@@ -551,7 +560,12 @@ const edgeStyle = computed(() => ({
     isConceptMap.value ? NOVAK_CONCEPT_STROKE_COLOR : '#94a3b8',
     isConceptMap.value ? NOVAK_CONCEPT_EDGE_WIDTH : 2
   ),
-  strokeDasharray: isConceptMap.value ? 'none' : props.data?.style?.strokeDasharray || 'none',
+  ...(isConceptStreamDrawing.value
+    ? {}
+    : {
+        strokeDasharray: isConceptMap.value ? 'none' : props.data?.style?.strokeDasharray || 'none',
+      }),
+  ...(isConceptStreamHidden.value ? { opacity: 0 } : {}),
   ...(isMindMapEdge.value ? { strokeLinecap: 'round' as const } : {}),
 }))
 
@@ -831,7 +845,7 @@ onUnmounted(() => {
       class="curved-edge-segment-hit"
       :d="pathSegments.segment1"
       :style="hitAreaStyle"
-      pointer-events="stroke"
+      :pointer-events="isConceptStreamHidden ? 'none' : 'stroke'"
       cursor="pointer"
       @pointerenter="onConceptEdgeHoverEnter"
       @pointerleave="onConceptEdgeHoverLeave"
@@ -840,9 +854,14 @@ onUnmounted(() => {
     <path
       :id="`${id}-segment1`"
       class="vue-flow__edge-path curved-edge curved-edge-segment"
+      :class="{
+        'curved-edge--stream-hidden': isConceptStreamHidden,
+        'curved-edge--stream-draw-seg1': isConceptStreamDrawing,
+      }"
+      :pathLength="isConceptStreamDrawing ? 1 : undefined"
       :d="pathSegments.segment1"
       :style="edgeStyle"
-      :marker-start="sourceMarkerStart"
+      :marker-start="isConceptStreamHidden ? undefined : sourceMarkerStart"
       pointer-events="none"
     />
     <path
@@ -850,7 +869,7 @@ onUnmounted(() => {
       class="curved-edge-segment-hit"
       :d="pathSegments.segment2"
       :style="hitAreaStyle"
-      pointer-events="stroke"
+      :pointer-events="isConceptStreamHidden ? 'none' : 'stroke'"
       cursor="pointer"
       @pointerenter="onConceptEdgeHoverEnter"
       @pointerleave="onConceptEdgeHoverLeave"
@@ -859,9 +878,14 @@ onUnmounted(() => {
     <path
       :id="`${id}-segment2`"
       class="vue-flow__edge-path curved-edge curved-edge-segment"
+      :class="{
+        'curved-edge--stream-hidden': isConceptStreamHidden,
+        'curved-edge--stream-draw-seg2': isConceptStreamDrawing,
+      }"
+      :pathLength="isConceptStreamDrawing ? 1 : undefined"
       :d="pathSegments.segment2"
       :style="edgeStyle"
-      :marker-end="targetMarkerEnd"
+      :marker-end="isConceptStreamHidden ? undefined : targetMarkerEnd"
       pointer-events="none"
     />
   </template>
@@ -1062,6 +1086,43 @@ onUnmounted(() => {
 .curved-edge-segment-hit {
   fill: none;
   transition: none;
+}
+
+.curved-edge--stream-hidden {
+  opacity: 0;
+}
+
+.curved-edge--stream-draw-seg1 {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: novak-edge-draw-seg1 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.curved-edge--stream-draw-seg2 {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  animation: novak-edge-draw-seg2 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.21s forwards;
+}
+
+@keyframes novak-edge-draw-seg1 {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes novak-edge-draw-seg2 {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 1;
+  }
+  100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
 }
 
 .edge-label {

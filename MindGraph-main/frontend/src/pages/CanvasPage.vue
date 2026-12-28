@@ -51,6 +51,8 @@ import {
 import CanvasCachedResultNotice from '@/components/canvas/CanvasCachedResultNotice.vue'
 import CanvasCollabOverlay from '@/components/canvas/CanvasCollabOverlay.vue'
 import CanvasTranslateProgressBanner from '@/components/canvas/CanvasTranslateProgressBanner.vue'
+import ConceptMapAssessmentCallouts from '@/components/canvas/ConceptMapAssessmentCallouts.vue'
+import ConceptMapAssessmentPanel from '@/components/canvas/ConceptMapAssessmentPanel.vue'
 import DiagramShareReadonlyBar from '@/components/canvas/DiagramShareReadonlyBar.vue'
 import DragPracticePanel from '@/components/canvas/DragPracticePanel.vue'
 import DragPracticeSetupModal from '@/components/canvas/DragPracticeSetupModal.vue'
@@ -59,6 +61,7 @@ import HanddrawnFocusQuestionPrompt from '@/components/canvas/HanddrawnFocusQues
 import LearningSheetExportNudge from '@/components/canvas/LearningSheetExportNudge.vue'
 import LearningSheetFloatBar from '@/components/canvas/LearningSheetFloatBar.vue'
 import NovakConceptMapGenerateModal from '@/components/canvas/NovakConceptMapGenerateModal.vue'
+import NovakConceptMapStreamBar from '@/components/canvas/NovakConceptMapStreamBar.vue'
 import DiagramCanvasHost from '@/components/diagram/DiagramCanvasHost.vue'
 import KittyCanvasAnchor from '@/components/kitty/KittyCanvasAnchor.vue'
 import LearningAssignmentCanvasBar from '@/components/learningSpace/LearningAssignmentCanvasBar.vue'
@@ -163,6 +166,11 @@ import { useMindMapSlidePresentation } from '@/composables/mindMap/useMindMapSli
 import { useMindMapV2Chrome } from '@/composables/mindMap/useMindMapV2Chrome'
 import { useSlideRemote } from '@/composables/mindMap/useSlideRemote'
 import {
+  closeConceptMapAssessmentPanel,
+  resetConceptMapAssessmentSession,
+  useConceptMapAssessment,
+} from '@/composables/novakConceptMap/useConceptMapAssessment'
+import {
   resetExpertSkeletonSession,
   useExpertSkeletonMap,
 } from '@/composables/novakConceptMap/useExpertSkeletonMap'
@@ -254,6 +262,7 @@ useHomeworkCanvasRoute()
 const llmResultsStore = useLLMResultsStore()
 const panelsStore = usePanelsStore()
 const expertSkeleton = useExpertSkeletonMap()
+const conceptMapAssessment = useConceptMapAssessment()
 
 watch(
   () => panelsStore.diagramBrainstormPanel.isOpen,
@@ -261,11 +270,24 @@ watch(
     if (open && expertSkeleton.isOpen.value) {
       expertSkeleton.closePanel()
     }
+    if (open && conceptMapAssessment.isOpen.value) {
+      closeConceptMapAssessmentPanel()
+    }
+  }
+)
+
+watch(
+  () => dragPracticeActive.value || dragPracticePicking.value,
+  (open) => {
+    if (open && conceptMapAssessment.isOpen.value) {
+      closeConceptMapAssessmentPanel()
+    }
   }
 )
 
 onUnmounted(() => {
   resetExpertSkeletonSession()
+  resetConceptMapAssessmentSession()
 })
 const { promptLanguage, t, currentLanguage } = useLanguage()
 const notify = useNotifications()
@@ -1904,6 +1926,35 @@ onUnmounted(() => {
           />
 
           <HanddrawnFocusQuestionPrompt v-if="diagramStore.type === 'concept_map'" />
+          <!-- Concept Map Automated Assessment floating transparent frame over live canvas -->
+          <Transition name="diagram-brainstorm-slide">
+            <div
+              v-if="
+                !dragPracticeSplitOpen &&
+                conceptMapAssessment.isOpen.value &&
+                diagramStore.type === 'concept_map' &&
+                !panelsStore.diagramBrainstormPanel.isOpen &&
+                !expertSkeleton.isOpen.value &&
+                !isViewer &&
+                !mindClassroomSlideDeck
+              "
+              class="cm-assess-floating-shell absolute z-40 flex flex-col rounded-2xl overflow-hidden"
+              :style="{
+                left: '20px',
+                top: `${PANEL_INSET.TOP}px`,
+                bottom: `${PANEL_INSET.BOTTOM}px`,
+                width: 'min(460px, 34vw)',
+                minWidth: '420px',
+                maxWidth: '480px',
+                border: '1.5px solid rgba(148, 163, 184, 0.48)',
+                background: 'transparent',
+              }"
+            >
+              <ConceptMapAssessmentPanel @close="conceptMapAssessment.closePanel" />
+            </div>
+          </Transition>
+          <ConceptMapAssessmentCallouts v-if="diagramStore.type === 'concept_map'" />
+          <NovakConceptMapStreamBar v-if="diagramStore.type === 'concept_map'" />
           <MindMapSidePanel
             v-if="showMindMapSidePanel && activeTool && !dragPracticeSplitOpen"
             :tool="activeTool"

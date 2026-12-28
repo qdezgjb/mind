@@ -16,6 +16,8 @@ import { useLanguage } from '@/composables/core/useLanguage'
 import { useDiagramNodeTextReadonly } from '@/composables/diagram/useDiagramNodeTextReadonly'
 import { useNodeDimensions } from '@/composables/editor/useNodeDimensions'
 import { useLearningSheetBlankFrame } from '@/composables/mindMap/useLearningSheetBlankFrame'
+import { useConceptMapAssessment } from '@/composables/novakConceptMap/useConceptMapAssessment'
+import { useNovakConceptMapStreamReveal } from '@/composables/novakConceptMap/useNovakConceptMapStreamReveal'
 import { diagramPaintFontFamily } from '@/fonts/diagramCanvasFonts'
 import type { MindGraphNodeProps } from '@/types'
 import { DIAGRAM_NODE_FONT_STACK } from '@/utils/diagramNodeFontStack'
@@ -33,10 +35,56 @@ const blankFrame = useLearningSheetBlankFrame(
 )
 const isTextReadonly = useDiagramNodeTextReadonly(() => props.data.hidden === true)
 
+const { currentLanguage } = useLanguage()
+const streamReveal = useNovakConceptMapStreamReveal()
+const conceptMapAssessment = useConceptMapAssessment()
+const isStreamRevealActive = computed(() => streamReveal.isRevealing.value)
+const isStreamRevealHidden = computed(() => streamReveal.isNodeHidden(props.id))
+
+const assessmentSeverity = computed(() =>
+  props.data.hidden === true ? null : conceptMapAssessment.getNodeAssessmentSeverity(props.id)
+)
+const assessmentSpotlight = computed(
+  () =>
+    assessmentSeverity.value !== null && conceptMapAssessment.isNodeActivelySpotlighted(props.id)
+)
+
+const isCoCreatedUserTerm = computed(
+  () =>
+    props.data.hidden !== true &&
+    Boolean((props.data as { coCreatedUserTerm?: unknown }).coCreatedUserTerm)
+)
+
+const coCreatedTooltip = computed<string | undefined>(() => {
+  if (!isCoCreatedUserTerm.value) return undefined
+  const extra = props.data as {
+    coCreatedOriginalTerm?: unknown
+    coCreatedAdjusted?: unknown
+    coCreatedAdjustmentReason?: unknown
+  }
+  const orig =
+    typeof extra.coCreatedOriginalTerm === 'string' && extra.coCreatedOriginalTerm.trim()
+      ? extra.coCreatedOriginalTerm.trim()
+      : (props.data.label ?? '')
+  const adjusted = Boolean(extra.coCreatedAdjusted)
+  const reason =
+    typeof extra.coCreatedAdjustmentReason === 'string'
+      ? extra.coCreatedAdjustmentReason.trim()
+      : ''
+  const isZh = currentLanguage.value === 'zh' || currentLanguage.value === 'zh-tw'
+  if (adjusted) {
+    return isZh
+      ? `人机协作必含连接词（由「${orig}」微调${reason ? `：${reason}` : ''}）`
+      : `Co-created linking phrase (refined from "${orig}"${reason ? `: ${reason}` : ''})`
+  }
+  return isZh ? `人机协作必含连接词：${orig}` : `Co-created linking phrase: ${orig}`
+})
+
 const phraseStyle = computed(() => {
   const s = props.data.style
+  const defaultBg = isCoCreatedUserTerm.value ? 'rgba(254, 243, 199, 0.88)' : 'transparent'
   return {
-    backgroundColor: s?.backgroundColor || 'transparent',
+    backgroundColor: s?.backgroundColor || defaultBg,
     color: s?.textColor || '#111827',
     fontFamily: diagramPaintFontFamily(s?.fontFamily, DIAGRAM_NODE_FONT_STACK),
     fontSize: `${s?.fontSize ?? 13}px`,
@@ -61,8 +109,6 @@ function handleTextSave(newText: string, textSecondary?: string) {
 function handleEditCancel() {
   isEditing.value = false
 }
-
-const { currentLanguage } = useLanguage()
 
 const linkHandleTitle = computed(() => {
   if (currentLanguage.value === 'zh') return '拖拽创建分支连接'
@@ -114,7 +160,13 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="linking-phrase-wrapper relative">
+  <div
+    class="linking-phrase-wrapper relative"
+    :class="{
+      'linking-phrase-wrapper--stream-active': isStreamRevealActive,
+      'linking-phrase-wrapper--stream-hidden': isStreamRevealHidden,
+    }"
+  >
     <div
       v-show="showLinkMenuIcon"
       class="linking-phrase-link-icon concept-link-handle absolute nodrag"
@@ -134,7 +186,14 @@ onUnmounted(() => {
     <div
       ref="phraseNodeRef"
       class="linking-phrase-node flex items-center justify-center px-1.5 py-0.5 cursor-grab select-none"
-      :class="{ 'is-selected': selected }"
+      :class="{
+        'is-selected': selected,
+        'linking-phrase-node--co-created': isCoCreatedUserTerm,
+        'linking-phrase-node--assess-error': assessmentSeverity === 'error',
+        'linking-phrase-node--assess-warning': assessmentSeverity === 'warning',
+        'linking-phrase-node--assess-spotlight': assessmentSpotlight,
+      }"
+      :title="coCreatedTooltip"
       :style="[phraseStyle, blankFrame]"
     >
       <!-- Primary center handles -->
@@ -300,6 +359,18 @@ onUnmounted(() => {
   transform: translate(0, 0);
 }
 
+.linking-phrase-wrapper--stream-active {
+  transition:
+    opacity 0.36s ease-out,
+    transform 0.36s ease-out;
+}
+
+.linking-phrase-wrapper--stream-hidden {
+  opacity: 0;
+  transform: translateY(-5px) scale(0.94);
+  pointer-events: none;
+}
+
 .linking-phrase-link-icon {
   bottom: 100%;
   left: 50%;
@@ -332,6 +403,35 @@ onUnmounted(() => {
 
 .linking-phrase-node:hover {
   border-color: rgba(59, 130, 246, 0.45);
+}
+
+.linking-phrase-node--co-created {
+  padding-left: 7px;
+  padding-right: 7px;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.38);
+}
+
+.linking-phrase-node--assess-error {
+  padding-left: 7px;
+  padding-right: 7px;
+  border-radius: 6px;
+  border-color: rgba(225, 29, 72, 0.72) !important;
+  background-color: rgba(255, 241, 242, 0.94) !important;
+  box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.22);
+}
+
+.linking-phrase-node--assess-warning {
+  padding-left: 7px;
+  padding-right: 7px;
+  border-radius: 6px;
+  border-color: rgba(234, 88, 12, 0.8) !important;
+  background-color: rgba(255, 247, 237, 0.96) !important;
+  box-shadow: 0 0 0 2.5px rgba(234, 88, 12, 0.24);
+}
+
+.linking-phrase-node--assess-spotlight {
+  transform: scale(1.06);
 }
 
 .linking-phrase-node.is-selected {

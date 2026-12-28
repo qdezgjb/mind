@@ -19,6 +19,11 @@ import { resolvePaintDiagramSession } from '@/composables/diagram/useDiagramSess
 import { isPlaceholderText } from '@/composables/editor/placeholderText'
 import { useLearningAiGate } from '@/composables/learningSpace/useLearningAiGate'
 import { useOrgCustomLlm } from '@/composables/llm/useOrgCustomLlm'
+import {
+  prepareConceptMapStreamReveal,
+  resetConceptMapStreamReveal,
+  startConceptMapStreamRevealPlayback,
+} from '@/composables/novakConceptMap/useNovakConceptMapStreamReveal'
 import { canvasRunModel } from '@/config/canvasLlmMenu'
 import { applyThemeToConceptMapSpec } from '@/config/novakConceptMapStyle'
 import { diagramGenerationLanguages } from '@/diagramBilingual/generationRequest'
@@ -41,8 +46,34 @@ import {
   withOrgGenerationCacheBypass,
 } from '@/utils/orgGenerationCache'
 
+const MAX_COLLABORATIVE_TERMS = 25
+const MAX_COLLABORATIVE_TERM_LENGTH = 40
+
+/** Parse comma/newline separated user co-creation terms matching backend rules. */
+export function parseCollaborativeTerms(rawInput: string): string[] {
+  const seen = new Set<string>()
+  const result: string[] = []
+  for (const part of rawInput.split(/[，,、；;\r\n]+/)) {
+    let trimmed = part.trim().replace(/\s+/g, ' ')
+    if (!trimmed) continue
+    if (trimmed.length > MAX_COLLABORATIVE_TERM_LENGTH) {
+      trimmed = trimmed.slice(0, MAX_COLLABORATIVE_TERM_LENGTH).trim()
+    }
+    if (!trimmed) continue
+    const key = trimmed.toLowerCase()
+    if (seen.has(key)) continue
+    seen.add(key)
+    result.push(trimmed)
+    if (result.length >= MAX_COLLABORATIVE_TERMS) break
+  }
+  return result
+}
+
 const isOpen = ref(false)
 const focusQuestionInput = ref('')
+const collaborativeTermsInput = ref('')
+const includeLinkingPhrases = ref(true)
+const streamConceptMap = ref(false)
 const isGenerating = ref(false)
 const stageMessage = ref('')
 const stageIndex = ref(0)
@@ -72,6 +103,7 @@ function extractCurrentCanvasFocusQuestion(): string {
 export function openNovakConceptMapGenerateModal(initialQuestion?: string): void {
   errorMessage.value = ''
   if (!isGenerating.value) {
+    resetConceptMapStreamReveal()
     stageMessage.value = ''
     stageIndex.value = 0
     stageTotal.value = 5
@@ -129,7 +161,10 @@ export function useNovakConceptMapGenerate() {
     return `HTTP ${response.status}`
   }
 
-  function applyGeneratedSpec(payload: GenerateGraphCompletePayload): boolean {
+  function applyGeneratedSpec(
+    payload: GenerateGraphCompletePayload,
+    useStreamReveal: boolean
+  ): boolean {
     const spec = payload.spec
     if (!spec || typeof spec !== 'object') {
       return false
@@ -137,9 +172,16 @@ export function useNovakConceptMapGenerate() {
     const diagramStore = resolvePaintDiagramSession()
     const activeTheme = diagramStore.data?._mindmap_theme
     const specToLoad = activeTheme ? applyThemeToConceptMapSpec(spec, activeTheme) : spec
+    const revealPrepared = useStreamReveal ? prepareConceptMapStreamReveal(specToLoad) : false
     const loaded = diagramStore.loadFromSpec(specToLoad, 'concept_map')
     if (!loaded) {
+      if (revealPrepared) {
+        resetConceptMapStreamReveal()
+      }
       return false
+    }
+    if (revealPrepared) {
+      startConceptMapStreamRevealPlayback()
     }
     noteOrgGenerationCacheResult(payload)
     return true
@@ -168,6 +210,7 @@ export function useNovakConceptMapGenerate() {
       return false
     }
 
+    const useStreamPresentation = streamConceptMap.value
     errorMessage.value = ''
     isGenerating.value = true
     stageIndex.value = 1
@@ -176,6 +219,11 @@ export function useNovakConceptMapGenerate() {
 
     const controller = new AbortController()
     activeAbortController = controller
+
+    const handleStreamFailure = (message: string): false => {
+      errorMessage.value = message
+      return false
+    }
 
     try {
       const outputLanguages = diagramGenerationLanguages()
@@ -201,6 +249,10 @@ export function useNovakConceptMapGenerate() {
       if (packageIdForGenerate.value !== null) {
         requestBody.knowledge_package_id = packageIdForGenerate.value
       }
+      const collabTerms = parseCollaborativeTerms(collaborativeTermsInput.value)
+      if (collabTerms.length > 0) {
+        requestBody.collaborative_terms = collabTerms
+      }
 
       const response = await authFetch('/api/generate_graph/stream', {
         method: 'POST',
@@ -210,13 +262,9 @@ export function useNovakConceptMapGenerate() {
 
       if (!response.ok) {
         const httpErr = await readHttpError(response)
-        errorMessage.value = resolveGenerateGraphErrorMessage(
-          httpErr,
-          'http',
-          t,
-          'autoComplete.generationFailedRetry'
+        return handleStreamFailure(
+          resolveGenerateGraphErrorMessage(httpErr, 'http', t, 'autoComplete.generationFailedRetry')
         )
-        return false
       }
 
       let streamError: string | undefined
@@ -258,62 +306,60 @@ export function useNovakConceptMapGenerate() {
       }
 
       if (streamError) {
-        errorMessage.value = resolveGenerateGraphErrorMessage(
-          streamError,
-          streamErrorType,
-          t,
-          'autoComplete.generationFailedRetry'
+        return handleStreamFailure(
+          resolveGenerateGraphErrorMessage(
+            streamError,
+            streamErrorType,
+            t,
+            'autoComplete.generationFailedRetry'
+          )
         )
-        return false
       }
 
       if (!completePayload) {
-        errorMessage.value = String(t('autoComplete.generationFailedRetry'))
-        return false
+        return handleStreamFailure(String(t('autoComplete.generationFailedRetry')))
       }
 
       const failure = extractFailureFromPayload(completePayload)
       if (failure) {
-        errorMessage.value = resolveGenerateGraphErrorMessage(
-          failure.error,
-          failure.errorType,
-          t,
-          'autoComplete.generationFailedRetry'
+        return handleStreamFailure(
+          resolveGenerateGraphErrorMessage(
+            failure.error,
+            failure.errorType,
+            t,
+            'autoComplete.generationFailedRetry'
+          )
         )
-        return false
       }
 
-      const applied = applyGeneratedSpec(completePayload)
+      const applied = applyGeneratedSpec(completePayload, useStreamPresentation)
       if (!applied) {
-        errorMessage.value = String(t('autoComplete.generationFailedRetry'))
-        return false
+        return handleStreamFailure(String(t('autoComplete.generationFailedRetry')))
       }
 
       dismissReplacingNotification()
       isOpen.value = false
       stageMessage.value = ''
       stageIndex.value = 0
-      notify.success(
-        String(
-          t('autoComplete.modelsReadyCount', {
-            success: 1,
-            total: 1,
-          })
+      if (!useStreamPresentation) {
+        notify.success(
+          String(
+            t('autoComplete.modelsReadyCount', {
+              success: 1,
+              total: 1,
+            })
+          )
         )
-      )
+      }
       return true
     } catch (error) {
       if (error instanceof Error && error.name === 'AbortError') {
         return false
       }
       const raw = error instanceof Error ? error.message : 'Unknown error'
-      errorMessage.value = resolveGenerateGraphErrorMessage(
-        raw,
-        'generation',
-        t,
-        'autoComplete.generationFailedRetry'
+      return handleStreamFailure(
+        resolveGenerateGraphErrorMessage(raw, 'generation', t, 'autoComplete.generationFailedRetry')
       )
-      return false
     } finally {
       if (activeAbortController === controller) {
         activeAbortController = null
@@ -325,6 +371,9 @@ export function useNovakConceptMapGenerate() {
   return {
     isOpen,
     focusQuestionInput,
+    collaborativeTermsInput,
+    includeLinkingPhrases,
+    streamConceptMap,
     isGenerating,
     stageMessage,
     stageIndex,

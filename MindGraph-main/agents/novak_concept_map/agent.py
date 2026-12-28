@@ -24,6 +24,10 @@ from agents.core.llm_spec_stream import (
     dispatch_llm_chat,
     llm_dispatch_kwargs,
 )
+from agents.novak_concept_map.co_creation import (
+    normalize_collaborative_terms,
+    run_novak_co_creation_pipeline,
+)
 from agents.novak_concept_map.pipeline import (
     PASSTHROUGH_LLM_ERRORS,
     LLMStageCaller,
@@ -130,19 +134,33 @@ class NovakConceptMapAgent(BaseAgent):
         event_emit: EventEmitter | None = kwargs.get("event_emit")
         cancel_event: asyncio.Event | None = kwargs.get("cancel_event")
         reference_text: str | None = kwargs.get("reference_text")
+        collaborative_terms = normalize_collaborative_terms(kwargs.get("collaborative_terms"))
         caller = self._build_llm_caller(kwargs)
 
         try:
-            result = await run_novak_generation_pipeline(
-                cleaned_prompt,
-                llm_caller=caller,
-                language=resolved_lang,
-                reference_text=reference_text,
-                config=effective_config,
-                event_emit=event_emit,
-                cancel_event=cancel_event,
-                model=self.model,
-            )
+            if collaborative_terms:
+                result = await run_novak_co_creation_pipeline(
+                    cleaned_prompt,
+                    collaborative_terms,
+                    llm_caller=caller,
+                    language=resolved_lang,
+                    reference_text=reference_text,
+                    config=effective_config,
+                    event_emit=event_emit,
+                    cancel_event=cancel_event,
+                    model=self.model,
+                )
+            else:
+                result = await run_novak_generation_pipeline(
+                    cleaned_prompt,
+                    llm_caller=caller,
+                    language=resolved_lang,
+                    reference_text=reference_text,
+                    config=effective_config,
+                    event_emit=event_emit,
+                    cancel_event=cancel_event,
+                    model=self.model,
+                )
         except asyncio.CancelledError:
             raise
         except PASSTHROUGH_LLM_ERRORS:

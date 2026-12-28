@@ -5,19 +5,25 @@
  */
 import { computed, nextTick, ref, watch } from 'vue'
 
-import { ElDialog } from 'element-plus'
+import { ElDialog, ElSwitch } from 'element-plus'
 
-import { Loader2, Sparkles, X } from '@lucide/vue'
+import { Loader2, Settings2, Sparkles, X } from '@lucide/vue'
 
 import { useLanguage } from '@/composables/core/useLanguage'
-import { useNovakConceptMapGenerate } from '@/composables/novakConceptMap/useNovakConceptMapGenerate'
+import {
+  parseCollaborativeTerms,
+  useNovakConceptMapGenerate,
+} from '@/composables/novakConceptMap/useNovakConceptMapGenerate'
 import { useUIStore } from '@/stores/ui'
 
-const { t } = useLanguage()
+const { t, currentLanguage } = useLanguage()
 const uiStore = useUIStore()
 const {
   isOpen,
   focusQuestionInput,
+  collaborativeTermsInput,
+  includeLinkingPhrases,
+  streamConceptMap,
   isGenerating,
   stageMessage,
   stageIndex,
@@ -32,6 +38,76 @@ const {
 const textareaRef = ref<HTMLTextAreaElement | null>(null)
 
 const isChineseUi = computed(() => String(uiStore.language || 'zh').startsWith('zh'))
+
+const parsedCollaborativeTerms = computed<string[]>(() =>
+  parseCollaborativeTerms(collaborativeTermsInput.value)
+)
+
+const advancedCopy = computed(() => {
+  if (currentLanguage.value === 'zh') {
+    return {
+      sectionTitle: '高级设置',
+      collabTitle: '人机协作生成概念图',
+      collabBadge: '必含内容',
+      collabPlaceholder:
+        '请输入相关的概念、连接词等，用「，」隔开（例如：地轴倾斜，公转，决定于，导致）',
+      collabHelp: '后续生成的概念图中必须用到这里输入的内容，可输入概念、连接词等，用「，」隔开。',
+      collabCount: (n: number) => `已识别 ${n} 项`,
+      collabClear: '清空',
+      collabRemoveTerm: (term: string) => `移除「${term}」`,
+      linkingTitle: '是否需要连接词',
+      linkingDesc: '开启后在概念连线上生成连接词；关闭则仅保留概念节点与连线',
+      streamTitle: '是否流式输出概念图',
+      streamDesc: '开启后逐步实时在画布上呈现概念图；关闭则生成完成后整体呈现',
+    }
+  }
+  if (currentLanguage.value === 'zh-tw') {
+    return {
+      sectionTitle: '進階設定',
+      collabTitle: '人機協作生成概念圖',
+      collabBadge: '必含內容',
+      collabPlaceholder:
+        '請輸入相關的概念、連接詞等，用「，」隔開（例如：地軸傾斜，公轉，決定於，導致）',
+      collabHelp: '後續生成的概念圖中必須用到這裡輸入的內容，可輸入概念、連接詞等，用「，」隔開。',
+      collabCount: (n: number) => `已識別 ${n} 項`,
+      collabClear: '清空',
+      collabRemoveTerm: (term: string) => `移除「${term}」`,
+      linkingTitle: '是否需要連接詞',
+      linkingDesc: '開啟後在概念連線上生成連接詞；關閉則僅保留概念節點與連線',
+      streamTitle: '是否串流輸出概念圖',
+      streamDesc: '開啟後逐步即時在畫布上呈現概念圖；關閉則生成完成後整體呈現',
+    }
+  }
+  return {
+    sectionTitle: 'Advanced Settings',
+    collabTitle: 'Human-AI Co-Creation',
+    collabBadge: 'Required',
+    collabPlaceholder:
+      'Enter related concepts, linking phrases, etc., separated by commas (e.g. axial tilt, orbit, determines, causes)',
+    collabHelp:
+      'Items entered here must be included in the generated concept map. Separate concepts or linking phrases with commas.',
+    collabCount: (n: number) => `${n} item${n === 1 ? '' : 's'}`,
+    collabClear: 'Clear',
+    collabRemoveTerm: (term: string) => `Remove "${term}"`,
+    linkingTitle: 'Include Linking Phrases',
+    linkingDesc:
+      'Show linking phrases along connections when enabled, or clean direct links when off.',
+    streamTitle: 'Stream Concept Map Output',
+    streamDesc: 'Progressively render nodes and links on the canvas as they generate.',
+  }
+})
+
+function handleRemoveCollaborativeTerm(targetTerm: string): void {
+  if (isGenerating.value) return
+  const separator = isChineseUi.value ? '，' : ', '
+  const remaining = parsedCollaborativeTerms.value.filter((item) => item !== targetTerm)
+  collaborativeTermsInput.value = remaining.join(separator)
+}
+
+function handleClearCollaborativeTerms(): void {
+  if (isGenerating.value) return
+  collaborativeTermsInput.value = ''
+}
 
 const quickExamples = computed(() =>
   isChineseUi.value
@@ -143,6 +219,117 @@ function handleClose(): void {
           >
             {{ example }}
           </button>
+        </div>
+
+        <div
+          class="novak-advanced"
+          data-testid="novak-advanced-panel"
+        >
+          <div class="novak-advanced__header">
+            <Settings2
+              class="novak-advanced__header-icon h-3.5 w-3.5 shrink-0"
+              aria-hidden="true"
+            />
+            <span class="novak-advanced__title">{{ advancedCopy.sectionTitle }}</span>
+          </div>
+
+          <div class="novak-advanced__panel">
+            <div class="novak-advanced__field">
+              <div class="novak-advanced__field-head">
+                <div class="novak-advanced__field-label-wrap">
+                  <label
+                    for="novak-collab-terms-input"
+                    class="novak-advanced__label"
+                  >
+                    {{ advancedCopy.collabTitle }}
+                  </label>
+                  <span class="novak-advanced__tag">{{ advancedCopy.collabBadge }}</span>
+                </div>
+                <div
+                  v-if="parsedCollaborativeTerms.length > 0"
+                  class="novak-advanced__field-meta"
+                >
+                  <span class="novak-advanced__count">
+                    {{ advancedCopy.collabCount(parsedCollaborativeTerms.length) }}
+                  </span>
+                  <button
+                    type="button"
+                    class="novak-advanced__clear"
+                    :disabled="isGenerating"
+                    @click="handleClearCollaborativeTerms"
+                  >
+                    {{ advancedCopy.collabClear }}
+                  </button>
+                </div>
+              </div>
+
+              <textarea
+                id="novak-collab-terms-input"
+                v-model="collaborativeTermsInput"
+                class="novak-advanced__textarea"
+                data-testid="novak-collab-terms-input"
+                rows="2"
+                :disabled="isGenerating"
+                :placeholder="advancedCopy.collabPlaceholder"
+              />
+
+              <p class="novak-advanced__hint">
+                {{ advancedCopy.collabHelp }}
+              </p>
+
+              <div
+                v-if="parsedCollaborativeTerms.length > 0"
+                class="novak-advanced__terms"
+              >
+                <span
+                  v-for="term in parsedCollaborativeTerms"
+                  :key="term"
+                  class="novak-advanced__term-chip"
+                >
+                  <span class="novak-advanced__term-text">{{ term }}</span>
+                  <button
+                    type="button"
+                    class="novak-advanced__term-remove"
+                    :disabled="isGenerating"
+                    :aria-label="advancedCopy.collabRemoveTerm(term)"
+                    @click="handleRemoveCollaborativeTerm(term)"
+                  >
+                    <X class="h-3 w-3" />
+                  </button>
+                </span>
+              </div>
+            </div>
+
+            <div class="novak-advanced__switches">
+              <div class="novak-advanced__switch-row">
+                <div class="novak-advanced__switch-info">
+                  <span class="novak-advanced__label">{{ advancedCopy.linkingTitle }}</span>
+                  <span class="novak-advanced__desc">{{ advancedCopy.linkingDesc }}</span>
+                </div>
+                <ElSwitch
+                  v-model="includeLinkingPhrases"
+                  size="small"
+                  data-testid="novak-include-linking-switch"
+                  :disabled="isGenerating"
+                  :aria-label="advancedCopy.linkingTitle"
+                />
+              </div>
+
+              <div class="novak-advanced__switch-row">
+                <div class="novak-advanced__switch-info">
+                  <span class="novak-advanced__label">{{ advancedCopy.streamTitle }}</span>
+                  <span class="novak-advanced__desc">{{ advancedCopy.streamDesc }}</span>
+                </div>
+                <ElSwitch
+                  v-model="streamConceptMap"
+                  size="small"
+                  data-testid="novak-stream-output-switch"
+                  :disabled="isGenerating"
+                  :aria-label="advancedCopy.streamTitle"
+                />
+              </div>
+            </div>
+          </div>
         </div>
 
         <div
@@ -345,6 +532,228 @@ function handleClose(): void {
   background: #e9eefa;
   border-color: #4a72d4;
   color: #2a3d66;
+}
+
+.novak-advanced {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 18px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.novak-advanced__header {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.novak-advanced__header-icon {
+  color: #3b5bdb;
+}
+
+.novak-advanced__title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.3;
+}
+
+.novak-advanced__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.novak-advanced__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.novak-advanced__field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.novak-advanced__field-label-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.novak-advanced__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+  line-height: 1.3;
+}
+
+.novak-advanced__tag {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(59, 91, 219, 0.08);
+  color: #3b5bdb;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.novak-advanced__field-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.novak-advanced__count {
+  color: #3b5bdb;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.novak-advanced__clear {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.novak-advanced__clear:hover:not(:disabled) {
+  color: #0f172a;
+  text-decoration: underline;
+}
+
+.novak-advanced__clear:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.novak-advanced__textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #0f172a;
+  background: #ffffff;
+  resize: vertical;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.novak-advanced__textarea:focus {
+  outline: none;
+  border-color: #4a72d4;
+  box-shadow: 0 0 0 3px rgba(74, 114, 212, 0.12);
+}
+
+.novak-advanced__textarea:disabled {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.novak-advanced__hint {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #64748b;
+}
+
+.novak-advanced__terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.novak-advanced__term-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 2px 6px 2px 8px;
+  border: 1px solid #c7d6f5;
+  border-radius: 999px;
+  background: #eef3ff;
+  color: #2c4799;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.novak-advanced__term-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 180px;
+}
+
+.novak-advanced__term-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #4a63a8;
+  cursor: pointer;
+}
+
+.novak-advanced__term-remove:hover:not(:disabled) {
+  background: rgba(59, 91, 219, 0.15);
+  color: #1e3a8a;
+}
+
+.novak-advanced__term-remove:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.novak-advanced__switches {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.novak-advanced__switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 11px;
+}
+
+.novak-advanced__switch-row + .novak-advanced__switch-row {
+  border-top: 1px solid #e2e8f0;
+}
+
+.novak-advanced__switch-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.novak-advanced__desc {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: #64748b;
 }
 
 .novak-modal__progress {

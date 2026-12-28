@@ -18,6 +18,8 @@ import { useDiagramNodeTextReadonly } from '@/composables/diagram/useDiagramNode
 import { useDiagramSession } from '@/composables/diagram/useDiagramSession'
 import { useNodeDimensions } from '@/composables/editor/useNodeDimensions'
 import { useLearningSheetBlankFrame } from '@/composables/mindMap/useLearningSheetBlankFrame'
+import { useConceptMapAssessment } from '@/composables/novakConceptMap/useConceptMapAssessment'
+import { useNovakConceptMapStreamReveal } from '@/composables/novakConceptMap/useNovakConceptMapStreamReveal'
 import { diagramPaintFontFamily } from '@/fonts/diagramCanvasFonts'
 import { getConceptMapFocusQuestionEditableSplit } from '@/stores/diagram/diagramDefaultLabels'
 import { useUIStore } from '@/stores/ui'
@@ -41,6 +43,8 @@ const blankFrame = useLearningSheetBlankFrame(
   () => props.data
 )
 const uiStore = useUIStore()
+const streamReveal = useNovakConceptMapStreamReveal()
+const conceptMapAssessment = useConceptMapAssessment()
 const isTextReadonly = useDiagramNodeTextReadonly(() => props.data.hidden === true)
 
 const { getNodeStyle } = useTheme({
@@ -58,6 +62,63 @@ const isConceptMapFocusTopic = computed(
     props.data.diagramType === 'concept_map' &&
     (novakRole.value === 'focus_question' || (isTopic.value && novakRole.value !== 'root'))
 )
+
+const isCoCreatedUserTerm = computed(() => {
+  if (props.data.diagramType !== 'concept_map' || isConceptMapFocusTopic.value) return false
+  if (props.data.hidden === true) return false
+  return Boolean((props.data as { coCreatedUserTerm?: unknown }).coCreatedUserTerm)
+})
+
+const assessmentSeverity = computed(() => {
+  if (
+    props.data.diagramType !== 'concept_map' ||
+    isConceptMapFocusTopic.value ||
+    props.data.hidden === true
+  ) {
+    return null
+  }
+  return conceptMapAssessment.getNodeAssessmentSeverity(props.id)
+})
+
+const assessmentSpotlight = computed(
+  () =>
+    assessmentSeverity.value !== null && conceptMapAssessment.isNodeActivelySpotlighted(props.id)
+)
+
+const isStreamRevealActive = computed(
+  () => props.data.diagramType === 'concept_map' && streamReveal.isRevealing.value
+)
+const isStreamRevealHidden = computed(
+  () => props.data.diagramType === 'concept_map' && streamReveal.isNodeHidden(props.id)
+)
+const isStreamFocusThinking = computed(
+  () => props.data.diagramType === 'concept_map' && streamReveal.isFocusThinking(props.id)
+)
+
+const coCreatedTooltip = computed<string | undefined>(() => {
+  if (!isCoCreatedUserTerm.value) return undefined
+  const extra = props.data as {
+    coCreatedOriginalTerm?: unknown
+    coCreatedAdjusted?: unknown
+    coCreatedAdjustmentReason?: unknown
+  }
+  const orig =
+    typeof extra.coCreatedOriginalTerm === 'string' && extra.coCreatedOriginalTerm.trim()
+      ? extra.coCreatedOriginalTerm.trim()
+      : (props.data.label ?? '')
+  const adjusted = Boolean(extra.coCreatedAdjusted)
+  const reason =
+    typeof extra.coCreatedAdjustmentReason === 'string'
+      ? extra.coCreatedAdjustmentReason.trim()
+      : ''
+  const isZh = String(uiStore.language || 'zh').startsWith('zh')
+  if (adjusted) {
+    return isZh
+      ? `人机协作必含词（由「${orig}」微调${reason ? `：${reason}` : ''}）`
+      : `Co-created term (refined from "${orig}"${reason ? `: ${reason}` : ''})`
+  }
+  return isZh ? `人机协作必含词：${orig}` : `Co-created term: ${orig}`
+})
 /** Topic→根概念连线目标节点：Tab 触发生成根概念（与焦点问题 Tab 分流） */
 const isConceptMapRootConceptNode = computed(() => {
   if (props.data.diagramType !== 'concept_map' || isTopic.value || novakRole.value === 'root') {
@@ -127,6 +188,12 @@ const nodeStyle = computed(() => {
 
   const baseStyle = {
     backgroundColor,
+    ...(isCoCreatedUserTerm.value
+      ? {
+          backgroundImage:
+            'linear-gradient(135deg, rgba(254, 243, 199, 0.84) 0%, rgba(255, 251, 235, 0.62) 100%)',
+        }
+      : {}),
     color:
       s?.textColor ||
       painted?.textColor ||
@@ -142,7 +209,20 @@ const nodeStyle = computed(() => {
     ...(s?.minWidth != null ? { minWidth: `${s.minWidth}px` } : {}),
     ...borderProps,
     borderRadius: resolvedBorderRadius.value,
-    boxShadow: borderWidth > 0 ? '0 2px 6px rgba(0, 0, 0, 0.08)' : 'none',
+    boxShadow:
+      assessmentSeverity.value === 'error'
+        ? assessmentSpotlight.value
+          ? '0 0 0 4px rgba(225, 29, 72, 0.36), 0 6px 18px rgba(225, 29, 72, 0.22)'
+          : '0 0 0 2.5px rgba(225, 29, 72, 0.28), 0 3px 10px rgba(225, 29, 72, 0.14)'
+        : assessmentSeverity.value === 'warning'
+          ? assessmentSpotlight.value
+            ? '0 0 0 4.5px rgba(234, 88, 12, 0.36), 0 6px 20px rgba(234, 88, 12, 0.24)'
+            : '0 0 0 3px rgba(234, 88, 12, 0.3), 0 3px 12px rgba(234, 88, 12, 0.16)'
+          : isCoCreatedUserTerm.value
+            ? '0 0 0 2.5px rgba(245, 158, 11, 0.34), 0 2px 8px rgba(217, 119, 6, 0.14)'
+            : borderWidth > 0
+              ? '0 2px 6px rgba(0, 0, 0, 0.08)'
+              : 'none',
   }
 
   if (s?.nodeShape === 'underline') {
@@ -219,6 +299,11 @@ onUnmounted(() => {
 <template>
   <div
     class="concept-node-wrapper relative"
+    :class="{
+      'concept-node-wrapper--stream-active': isStreamRevealActive,
+      'concept-node-wrapper--stream-hidden': isStreamRevealHidden,
+      'concept-node-wrapper--stream-thinking': isStreamFocusThinking,
+    }"
     :style="{ borderRadius: resolvedBorderRadius }"
   >
     <!-- Link handle: pointer only, nodrag; node body below stays draggable. -->
@@ -243,7 +328,12 @@ onUnmounted(() => {
       :class="{
         'concept-topic': isTopic && isConceptMapFocusTopic,
         'concept-node-pill': isPillShape,
+        'concept-node--co-created': isCoCreatedUserTerm,
+        'concept-node--assess-error': assessmentSeverity === 'error',
+        'concept-node--assess-warning': assessmentSeverity === 'warning',
+        'concept-node--assess-spotlight': assessmentSpotlight,
       }"
+      :title="coCreatedTooltip"
       :style="[nodeStyle, blankFrame]"
     >
       <!-- Primary handles: centered on each side -->
@@ -510,6 +600,36 @@ onUnmounted(() => {
   border-radius: 10px;
 }
 
+.concept-node-wrapper--stream-active {
+  transition:
+    opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.concept-node-wrapper--stream-hidden {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.95);
+  pointer-events: none;
+}
+
+.concept-node-wrapper--stream-thinking .concept-node {
+  animation: novak-focus-thinking-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes novak-focus-thinking-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(59, 91, 219, 0.28),
+      0 4px 12px rgba(59, 91, 219, 0.18);
+  }
+  50% {
+    box-shadow:
+      0 0 0 8px rgba(59, 91, 219, 0.08),
+      0 6px 18px rgba(59, 91, 219, 0.24);
+  }
+}
+
 .concept-link-icon {
   bottom: 100%;
   left: 50%;
@@ -556,6 +676,18 @@ onUnmounted(() => {
 
 .concept-node:active {
   cursor: grabbing;
+}
+
+.concept-node--assess-error {
+  border-color: #e11d48 !important;
+}
+
+.concept-node--assess-warning {
+  border-color: #ea580c !important;
+}
+
+.concept-node--assess-spotlight {
+  transform: scale(1.03);
 }
 
 /* Zero-size handles sit flush on the node border so edges meet the border with 0px gap */

@@ -110,6 +110,9 @@ def _build_workflow_kwargs(req: GenerateRequest, prepared: dict[str, Any]) -> di
         "concept_b": req.concept_b if hasattr(req, "concept_b") else None,
         "concept_map_topic": req.concept_map_topic if hasattr(req, "concept_map_topic") else None,
         "link_direction": req.link_direction if hasattr(req, "link_direction") else None,
+        "collaborative_terms": (
+            req.collaborative_terms if hasattr(req, "collaborative_terms") else None
+        ),
         "use_rag": req.use_rag if req.use_rag else False,
         "rag_top_k": req.rag_top_k if req.rag_top_k else 5,
         "diagram_id": req.diagram_id,
