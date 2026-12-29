@@ -38,7 +38,11 @@ from agents.causal_loop.schema import (
     PolarityDisplayMode,
     VariableRole,
 )
-from agents.causal_loop.validator import CldValidatorConfig, validate_and_normalize_cld
+from agents.causal_loop.validator import (
+    CldValidatorConfig,
+    enforce_canonical_loop_closure,
+    validate_and_normalize_cld,
+)
 from agents.core.generate_events import EventEmitter, GenerateGraphEvent
 from agents.core.json_parser import extract_json_from_response
 from services.infrastructure.http.error_handler import (
@@ -160,6 +164,23 @@ def _coerce_bot_pattern(value: object, loop_type: str) -> BotPattern:
     return "exponential_growth" if loop_type == "R" else "goal_seeking"
 
 
+def _matches_collaborative_term(label: str, collab_lower: set[str], llm_flag: bool) -> bool:
+    """Only mark user_specified when the user explicitly supplied collaborative terms."""
+    if not collab_lower:
+        return False
+    norm_label = label.strip().lower()
+    if any(term in norm_label or norm_label in term for term in collab_lower):
+        return True
+    if not llm_flag:
+        return False
+    # Allow neutralized variants of a user-entered term (e.g. "专注力下降" -> "专注力水平")
+    # while blocking unrelated words copied from the dynamic question.
+    for term in collab_lower:
+        if len(term) >= 2 and any(term[i : i + 2] in norm_label for i in range(len(term) - 1)):
+            return True
+    return False
+
+
 def _build_ir_from_payloads(
     *,
     dynamic_question: str,
@@ -182,8 +203,10 @@ def _build_ir_from_payloads(
         if not label or vid in seen_ids:
             continue
         seen_ids.add(vid)
-        user_spec = bool(item.get("user_specified")) or (
-            any(term in label.lower() or label.lower() in term for term in collab_lower)
+        user_spec = _matches_collaborative_term(
+            label,
+            collab_lower,
+            bool(item.get("user_specified")),
         )
         variables.append(
             CldVariable(
@@ -412,14 +435,22 @@ async def run_cld_generation_pipeline(
                 repaired_ir,
                 config=cfg.validator_config,
             )
-            # Accept repair if strictly fewer hard errors or more closed loops
-            if len(candidate_report.error_issues) <= len(report.error_issues):
+            # Accept repair if it keeps valid loops and reduces/matches hard error count
+            if candidate_report.detected_loops and len(candidate_report.error_issues) <= len(
+                report.error_issues
+            ):
                 normalized_ir, report = candidate_ir, candidate_report
         except PASSTHROUGH_LLM_ERRORS:
             raise
         except Exception as exc:
             logger.warning("CLD critic repair round %d failed softly: %s", critic_rounds, exc)
             break
+
+    # Deterministic canonical closure guard: ensure zero orphan internal chords or dead-end sinks
+    normalized_ir, report = enforce_canonical_loop_closure(
+        normalized_ir,
+        config=cfg.validator_config,
+    )
 
     # Stage 5: Deterministic cycle-basis ring layout + canvas spec compilation
     _check_cancelled(cancel_event)

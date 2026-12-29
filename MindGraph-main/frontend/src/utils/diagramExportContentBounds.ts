@@ -50,6 +50,11 @@ const FLOW_INK_SELECTOR = [
   '.vue-flow__edge-text',
   '.vue-flow__connection-path',
   '.edge-label',
+  '.cld-arc-path',
+  '.cld-arc-arrow',
+  '.cld-delay-mark line',
+  '.cld-polarity-badge',
+  '.cld-delay-chip',
   '.mindmap-underline-bar',
   '.brace-overlay path',
   '.brace-overlay line',
@@ -143,6 +148,26 @@ function readSvgLocalBounds(element: Element): DiagramExportFlowRect | null {
   return { x: box.x, y: box.y, width: box.width, height: box.height }
 }
 
+function readFlowAnchoredHtmlBounds(element: Element): DiagramExportFlowRect | null {
+  if (!(element instanceof HTMLElement)) return null
+  const rawX = element.dataset.flowX
+  const rawY = element.dataset.flowY
+  if (rawX === undefined || rawY === undefined) return null
+  const cx = Number(rawX)
+  const cy = Number(rawY)
+  if (!Number.isFinite(cx) || !Number.isFinite(cy)) return null
+  const fallbackW = element.classList.contains('cld-polarity-badge') ? 24 : 72
+  const fallbackH = 24
+  const width = element.offsetWidth > 0 ? element.offsetWidth : fallbackW
+  const height = element.offsetHeight > 0 ? element.offsetHeight : fallbackH
+  return {
+    x: cx - width / 2,
+    y: cy - height / 2,
+    width,
+    height,
+  }
+}
+
 /**
  * Flow-space bounds of nodes plus overlay/edge geometry.
  * SVG getBBox ignores the viewport transform, so path data stays in flow units.
@@ -158,17 +183,17 @@ export function measureDiagramExportFlowBounds(
     if (rect) rects.push(rect)
   }
   forEachExportInkElement(container, (element) => {
-    const rect = readSvgLocalBounds(element)
+    const rect = readSvgLocalBounds(element) ?? readFlowAnchoredHtmlBounds(element)
     if (rect) rects.push(rect)
   })
   return unionFlowRects(rects, pad)
 }
 
-const SERPENTINE_FIT_TYPES = new Set(['flow_map', 'bridge_map'])
+const SERPENTINE_FIT_TYPES = new Set(['flow_map', 'bridge_map', 'causal_loop_diagram'])
 
 /**
- * Flow arrows and the bridge stroke step out past the nodes on a U-turn.
- * Node-only fitView clips that rail once the nodes fill the padded viewport.
+ * Flow arrows, bridge strokes, and causal-loop Bézier arcs bow past the outer nodes.
+ * Node-only fitView clips those outer curves once the nodes fill the padded viewport.
  */
 export function serpentineFitInkBounds(
   diagramType: string | null | undefined,

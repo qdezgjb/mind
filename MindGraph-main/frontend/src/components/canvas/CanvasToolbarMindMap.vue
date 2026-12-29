@@ -22,6 +22,7 @@ import {
   LayoutGrid,
   Lightbulb,
   Link2,
+  Loader2,
   MessageSquare,
   Mic,
   MonitorPlay,
@@ -93,6 +94,7 @@ import {
   closeConceptMapAssessmentPanel,
   useConceptMapAssessment,
 } from '@/composables/novakConceptMap/useConceptMapAssessment'
+import { useConceptMapAutoLayout } from '@/composables/novakConceptMap/useConceptMapAutoLayout'
 import {
   exitExpertSkeletonMap,
   resetExpertSkeletonSession,
@@ -155,6 +157,7 @@ const authStore = useAuthStore()
 const panelsStore = usePanelsStore()
 const expertSkeleton = useExpertSkeletonMap()
 const conceptMapAssessment = useConceptMapAssessment()
+const conceptMapAutoLayout = useConceptMapAutoLayout()
 const savedDiagramsStore = useSavedDiagramsStore()
 const shareSeminarOpen = ref(false)
 const knowledgeOpen = ref(false)
@@ -415,6 +418,34 @@ const conceptParkingLotLabel = computed(() => {
   if (currentLanguage.value === 'zh-tw') return '概念停車場'
   return 'Concept Parking Lot'
 })
+
+const conceptMapAutoLayoutLabel = computed(() => {
+  if (conceptMapAutoLayout.layoutBusy.value) {
+    if (currentLanguage.value === 'zh') return '正在布局…'
+    if (currentLanguage.value === 'zh-tw') return '正在佈局…'
+    return 'Laying out…'
+  }
+  if (currentLanguage.value === 'zh') return 'AI 一键布局'
+  if (currentLanguage.value === 'zh-tw') return 'AI 一鍵佈局'
+  return 'AI Auto Layout'
+})
+
+async function handleConceptMapAutoLayoutClick(): Promise<void> {
+  if (conceptMapAutoLayout.layoutBusy.value) return
+  if (aiBlockedByCollab.value) {
+    notifyCollabGuestAiBlocked()
+    return
+  }
+  closeHanddrawnFocusPrompt()
+  closeConceptMapAssessmentPanel()
+  if (expertSkeleton.isOpen.value) {
+    exitExpertSkeletonMap(diagramStore)
+  }
+  await conceptMapAutoLayout.runAutoLayout({
+    mode: 'ai',
+    foldSharedPhrases: true,
+  })
+}
 
 function handleExpertSkeletonMapClick(): void {
   if (expertSkeleton.isOpen.value) {
@@ -1409,6 +1440,39 @@ watch(
             >
               <PenTool class="w-4 h-4" />
               <span class="mm-btn__label">{{ handdrawnConceptMapLabel }}</span>
+            </button>
+          </ElTooltip>
+          <ElTooltip
+            v-if="caps.conceptMap"
+            :content="
+              aiBlockedByCollab ? t('canvas.toolbar.collabAiBlocked') : conceptMapAutoLayoutLabel
+            "
+            placement="bottom"
+            :disabled="shortLabels && !aiBlockedByCollab"
+          >
+            <button
+              type="button"
+              class="mm-btn"
+              :class="{
+                'is-dimmed': aiBlockedByCollab || conceptMapAutoLayout.layoutBusy.value,
+              }"
+              :disabled="conceptMapAutoLayout.layoutBusy.value"
+              :aria-disabled="aiBlockedByCollab || conceptMapAutoLayout.layoutBusy.value"
+              data-testid="concept-map-auto-layout-btn"
+              :aria-label="
+                aiBlockedByCollab ? t('canvas.toolbar.collabAiBlocked') : conceptMapAutoLayoutLabel
+              "
+              @click="onGuestAiToolClick($event, handleConceptMapAutoLayoutClick)"
+            >
+              <Loader2
+                v-if="conceptMapAutoLayout.layoutBusy.value"
+                class="w-4 h-4 animate-spin"
+              />
+              <Sparkles
+                v-else
+                class="w-4 h-4"
+              />
+              <span class="mm-btn__label">{{ conceptMapAutoLayoutLabel }}</span>
             </button>
           </ElTooltip>
           <I18nTooltip

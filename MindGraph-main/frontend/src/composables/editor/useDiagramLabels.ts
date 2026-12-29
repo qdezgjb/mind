@@ -98,6 +98,14 @@ const DIAGRAM_TYPE_LABELS: Record<
     af: 'Konsepkaart',
     si: 'සංකල්ප සිතියම',
   },
+  causal_loop_diagram: {
+    zh: '因果循环图',
+    en: 'Causal Loop Diagram',
+    az: 'Səbəb-nəticə dövrəsi',
+    fr: 'Diagramme de boucle causale',
+    af: 'Oorsaaklike lusdiagram',
+    si: 'හේතු-ඵල ලූප් සිතියම',
+  },
 }
 
 function pickLocale(

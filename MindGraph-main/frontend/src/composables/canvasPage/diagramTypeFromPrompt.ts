@@ -39,6 +39,11 @@ const DIAGRAM_TYPE_ALIASES: ReadonlyArray<{ alias: string; slug: DiagramType }> 
   { alias: 'concept map', slug: 'concept_map' },
   { alias: 'concept_map', slug: 'concept_map' },
   { alias: '概念图', slug: 'concept_map' },
+  { alias: 'causal loop diagram', slug: 'causal_loop_diagram' },
+  { alias: 'causal_loop_diagram', slug: 'causal_loop_diagram' },
+  { alias: 'causal-loop-diagram', slug: 'causal_loop_diagram' },
+  { alias: '因果循环图', slug: 'causal_loop_diagram' },
+  { alias: '因果回路图', slug: 'causal_loop_diagram' },
 ]
 
 const SORTED_ALIASES = [...DIAGRAM_TYPE_ALIASES].sort((a, b) => b.alias.length - a.alias.length)

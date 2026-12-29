@@ -36,7 +36,9 @@ export function tabAddsNestedNode(diagramType: string | null | undefined): boole
 export function resolveTabKeyEvent(
   diagramType: string | null | undefined
 ): CanvasPageShortcutEvent | null {
-  if (!diagramType || diagramType === 'concept_map') return null
+  if (!diagramType || diagramType === 'concept_map' || diagramType === 'causal_loop_diagram') {
+    return null
+  }
   if (tabAddsNestedNode(diagramType) || isMindMapDiagramType(diagramType)) {
     return 'diagram:add_child_requested'
   }
@@ -61,7 +63,7 @@ export function resolveInsertKeyEvent(
 export function resolveEnterKeyEvent(
   diagramType: string | null | undefined
 ): CanvasPageShortcutEvent | null {
-  if (!diagramType || diagramType === 'concept_map') {
+  if (!diagramType || diagramType === 'concept_map' || diagramType === 'causal_loop_diagram') {
     return null
   }
   if (isMindMapDiagramType(diagramType)) {

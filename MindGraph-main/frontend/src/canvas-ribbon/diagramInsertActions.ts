@@ -167,7 +167,7 @@ export function diagramInsertActions(
       },
     ]
   }
-  if (type === 'concept_map') {
+  if (type === 'concept_map' || type === 'causal_loop_diagram') {
     return [{ id: 'node', labelKey: 'canvas.toolbar.addNode', needsSelection: false }]
   }
   if (isThinkingMapDiagramType(type)) {

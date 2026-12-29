@@ -168,6 +168,44 @@ describe('diagramExportContentBounds', () => {
     container.remove()
   })
 
+  it('fits a causal loop diagram to outward-bowed arcs and flow-anchored polarity/delay labels', () => {
+    const container = document.createElement('div')
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+    const arc = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+    arc.setAttribute('class', 'cld-arc-path')
+    arc.getBBox = () =>
+      ({
+        x: 200,
+        y: 300,
+        width: 220,
+        height: 180,
+      }) as DOMRect
+    svg.appendChild(arc)
+
+    const pol = document.createElement('button')
+    pol.className = 'cld-polarity-badge'
+    pol.dataset.flowX = '430'
+    pol.dataset.flowY = '495'
+    container.append(svg, pol)
+    document.body.appendChild(container)
+
+    const nodes = [
+      {
+        computedPosition: { x: 100, y: 100 },
+        dimensions: { width: 160, height: 48 },
+      },
+    ]
+
+    // pol center (430, 495) with fallback 24x24 -> [418..442] x [483..507], plus pad 12
+    expect(serpentineFitInkBounds('causal_loop_diagram', container, nodes)).toEqual({
+      x: 88,
+      y: 88,
+      width: 366,
+      height: 431,
+    })
+    container.remove()
+  })
+
   it('crops to brace ink below the node boxes', () => {
     const container = document.createElement('div')
     mockClientRect(container, { left: 0, top: 0, width: 800, height: 600 })

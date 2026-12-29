@@ -174,8 +174,8 @@ async def _prepare_generate_graph(
 
     raw_prompt = (req.prompt or "").strip()
     diagram_type_value = req.diagram_type.value if req.diagram_type else None
-    if diagram_type_value == "concept_map":
-        # Preserve the user's exact concept-map input verbatim without mind-map
+    if diagram_type_value in ("concept_map", "causal_loop_diagram"):
+        # Preserve the user's exact focus/dynamic question verbatim without mind-map
         # audience phrase stripping, learning-sheet stripping, or 【用户要求】 splicing.
         prompt = raw_prompt
         generation_instructions = (req.generation_instructions or "").strip() or None

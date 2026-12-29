@@ -101,46 +101,74 @@ def _format_focus_banner_text(focus_question: str, language: str) -> str:
     return f"{prefix}{stripped}"
 
 
+def _measured_or_estimated(
+    node_id: str,
+    measured_dims: dict[str, tuple[float, float]] | None,
+    fallback: tuple[float, float],
+) -> tuple[float, float]:
+    """Use real DOM measured (width, height) when valid; otherwise fallback estimate."""
+    if measured_dims:
+        cand = measured_dims.get(node_id)
+        if cand is not None:
+            mw, mh = cand
+            if math.isfinite(mw) and math.isfinite(mh) and mw >= 24.0 and mh >= 16.0:
+                return round(float(mw), 1), round(float(mh), 1)
+    return fallback
+
+
 def _build_node_dimensions(
     bipartite: BipartiteConceptMap,
     root_id: str | None,
+    measured_dims: dict[str, tuple[float, float]] | None = None,
 ) -> dict[str, tuple[float, float]]:
-    """Precompute estimated (width, height) for focus banner, concepts, and phrases."""
+    """Precompute (width, height) for focus banner, concepts, and phrases."""
     dims: dict[str, tuple[float, float]] = {}
 
     banner_text = _format_focus_banner_text(bipartite.focus_question, bipartite.language)
-    dims[FOCUS_NODE_ID] = estimate_text_box(
-        banner_text,
-        font_size=15.0,
-        h_pad=56.0,
-        v_pad=24.0,
-        min_width=240.0,
-        max_width=640.0,
+    dims[FOCUS_NODE_ID] = _measured_or_estimated(
+        FOCUS_NODE_ID,
+        measured_dims,
+        estimate_text_box(
+            banner_text,
+            font_size=15.0,
+            h_pad=56.0,
+            v_pad=24.0,
+            min_width=240.0,
+            max_width=640.0,
+        ),
     )
 
     for concept in bipartite.concepts:
         is_root = concept.id == root_id
         # Match ConceptNode.vue's wide single-line cap (480px) so long Chinese/English
         # noun phrases are sized accurately as single lines without phantom wrapping.
-        dims[concept.id] = estimate_text_box(
-            concept.label,
-            font_size=17.0 if is_root else 15.0,
-            h_pad=46.0 if is_root else 42.0,
-            v_pad=18.0 if is_root else 16.0,
-            min_width=96.0 if is_root else 88.0,
-            max_width=480.0,
+        dims[concept.id] = _measured_or_estimated(
+            concept.id,
+            measured_dims,
+            estimate_text_box(
+                concept.label,
+                font_size=17.0 if is_root else 15.0,
+                h_pad=46.0 if is_root else 42.0,
+                v_pad=18.0 if is_root else 16.0,
+                min_width=96.0 if is_root else 88.0,
+                max_width=480.0,
+            ),
         )
 
     for phrase in bipartite.linking_phrases:
         # LinkingPhraseNode.vue renders single-line text; use a wide cap (400px) so
         # long Chinese linking phrases never underestimate width and collide in export.
-        dims[phrase.id] = estimate_text_box(
-            phrase.label,
-            font_size=13.0,
-            h_pad=26.0,
-            v_pad=12.0,
-            min_width=44.0,
-            max_width=400.0,
+        dims[phrase.id] = _measured_or_estimated(
+            phrase.id,
+            measured_dims,
+            estimate_text_box(
+                phrase.label,
+                font_size=13.0,
+                h_pad=26.0,
+                v_pad=12.0,
+                min_width=44.0,
+                max_width=400.0,
+            ),
         )
 
     return dims
@@ -1292,6 +1320,9 @@ def _final_overlap_safety_sweep(raw_boxes: dict[str, NodeBoxLayout]) -> None:
 def compute_novak_layout(
     bipartite: BipartiteConceptMap,
     config: LayoutConfig | None = None,
+    *,
+    measured_dims: dict[str, tuple[float, float]] | None = None,
+    include_focus_node: bool = True,
 ) -> NovakLayoutResult:
     """
     Compute deterministic top-down Sugiyama layered coordinates for a bipartite map.
@@ -1309,7 +1340,7 @@ def compute_novak_layout(
 
     concept_map = {concept.id: concept for concept in bipartite.concepts}
     root_id = bipartite.root_concept_id
-    dims = _build_node_dimensions(bipartite, root_id)
+    dims = _build_node_dimensions(bipartite, root_id, measured_dims=measured_dims)
 
     horizontal_chains, main_half_rows, corridor_phrases = _classify_phrases(bipartite, concept_map)
     branch_order = _optimize_branch_order(bipartite, concept_map)
@@ -1818,7 +1849,7 @@ def compute_novak_layout(
                     wide_fan_half_rows.add(half_key)
 
     focus_w, focus_h = dims[FOCUS_NODE_ID]
-    root_y = cfg.top_margin + focus_h + cfg.focus_to_root_gap
+    root_y = (cfg.top_margin + focus_h + cfg.focus_to_root_gap) if include_focus_node else cfg.top_margin
     level_y: dict[int, float] = {}
     level_band_bottom: dict[int, float] = {}
     cursor_y = root_y
@@ -1964,6 +1995,8 @@ def compute_novak_layout(
 
     # Center Focus Question banner over Level-0 root (re-verified again after final sweep).
     def _place_focus_over_root() -> None:
+        if not include_focus_node:
+            return
         if root_id and root_id in raw_boxes:
             root_box = raw_boxes[root_id]
             focus_cx = root_box.x + root_box.width / 2.0

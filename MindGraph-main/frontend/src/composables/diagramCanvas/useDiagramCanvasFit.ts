@@ -314,6 +314,7 @@ export function useDiagramCanvasFit(options: {
     return resolveDiagramFitChromeInsetsPx({
       ribbonChrome: mindMapV2Chrome.value,
       conceptMap: diagramStore.type === 'concept_map',
+      causalLoopDiagram: diagramStore.type === 'causal_loop_diagram',
       treeMapAltDims: diagramHasTreeMapAlternativeDimensions(diagramStore.type, diagramStore.data),
       presentationRailVisible: railVisible,
     })
@@ -753,6 +754,7 @@ export function useDiagramCanvasFit(options: {
     if (
       !hasFitTriggeringChange ||
       diagramStore.type === 'concept_map' ||
+      diagramStore.type === 'causal_loop_diagram' ||
       isMindMapDiagramType(diagramStore.type) ||
       (diagramStore.type === 'tree_map' && diagramStore.layoutMeasureSettling) ||
       !fitViewOnInit.value ||
@@ -784,7 +786,9 @@ export function useDiagramCanvasFit(options: {
     (newLength, oldLength) => {
       if (!fitViewOnInit.value || newLength === 0) return
       if (oldLength === undefined) return
-      if (diagramStore.type === 'concept_map') return
+      if (diagramStore.type === 'concept_map' || diagramStore.type === 'causal_loop_diagram') {
+        return
+      }
       if (diagramStore.type === 'tree_map' && diagramStore.layoutMeasureSettling) return
       setTimeout(() => {
         viewBus.emit('view:fit_to_canvas_requested', { animate: true })
@@ -796,7 +800,9 @@ export function useDiagramCanvasFit(options: {
     () => panelsStore.anyPanelOpen,
     (isOpen, wasOpen) => {
       if (!fitViewOnInit.value) return
-      if (diagramStore.type === 'concept_map') return
+      if (diagramStore.type === 'concept_map' || diagramStore.type === 'causal_loop_diagram') {
+        return
+      }
       if (nodesLength.value > 0 && isOpen !== wasOpen) {
         setTimeout(() => fitDiagram(true), ANIMATION.PANEL_DELAY)
       }
@@ -811,7 +817,9 @@ export function useDiagramCanvasFit(options: {
     ],
     () => {
       if (!fitViewOnInit.value) return
-      if (diagramStore.type === 'concept_map') return
+      if (diagramStore.type === 'concept_map' || diagramStore.type === 'causal_loop_diagram') {
+        return
+      }
       if (nodesLength.value > 0) {
         setTimeout(() => fitDiagram(true), ANIMATION.PANEL_DELAY)
       }
@@ -822,7 +830,9 @@ export function useDiagramCanvasFit(options: {
     () => presentationRailOpen.value,
     (active, wasActive) => {
       if (!fitViewOnInit.value) return
-      if (diagramStore.type === 'concept_map') return
+      if (diagramStore.type === 'concept_map' || diagramStore.type === 'causal_loop_diagram') {
+        return
+      }
       if (active === wasActive) return
       if (active && getNodes().length > 0) {
         setTimeout(() => fitDiagram(true), ANIMATION.FIT_VIEWPORT_DELAY)
@@ -834,7 +844,9 @@ export function useDiagramCanvasFit(options: {
     () => Boolean(presentationRailOpen.value && presentationToolIsNotTimer.value),
     () => {
       if (!fitViewOnInit.value) return
-      if (diagramStore.type === 'concept_map') return
+      if (diagramStore.type === 'concept_map' || diagramStore.type === 'causal_loop_diagram') {
+        return
+      }
       if (!presentationRailOpen.value || getNodes().length === 0) return
       setTimeout(() => fitDiagram(true), ANIMATION.FIT_VIEWPORT_DELAY)
     }

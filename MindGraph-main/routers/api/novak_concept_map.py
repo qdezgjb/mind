@@ -9,13 +9,14 @@ interrelated, theme-aligned concepts around a target or selected node.
 from __future__ import annotations
 
 import logging
-from typing import Any, Optional
+from typing import Any, Literal, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from agents.novak_concept_map.assessor import run_concept_map_assessment
+from agents.novak_concept_map.canvas_relayout import run_novak_canvas_relayout
 from agents.novak_concept_map.chat_editor import run_novak_chat_edit
 from config.database import get_async_db
 from models.domain.auth import User
@@ -199,4 +200,83 @@ async def novak_concept_map_assess(
     return {
         "success": True,
         "report": report,
+    }
+
+
+class NovakConceptMapAutoLayoutRequest(BaseModel):
+    """Payload for one-click AI semantic hierarchy + Novak layout on a canvas spec."""
+
+    spec: dict[str, Any] = Field(default_factory=dict)
+    measured_dims: dict[str, dict[str, float]] = Field(default_factory=dict)
+    mode: Literal["ai", "fast"] = Field(default="ai")
+    fold_shared_phrases: bool = Field(default=True)
+    language: str = Field(default="zh", max_length=20)
+    model: str = Field(default="qwen", max_length=64)
+    diagram_id: Optional[str] = None
+
+
+@router.post("/novak-concept-map/auto-layout")
+async def novak_concept_map_auto_layout(
+    req: NovakConceptMapAutoLayoutRequest,
+    request: Request,
+    current_user: Optional[User] = Depends(get_current_user_or_api_key),
+    db: AsyncSession = Depends(get_async_db, scope="function"),
+) -> dict[str, Any]:
+    """Re-layout a user-drawn or edited concept map via AI semantic layering + Novak layout engine."""
+    if current_user is not None and req.mode == "ai":
+        await assert_student_ai_capability(db, current_user, request, "conversational_edit")
+
+    identifier = get_rate_limit_identifier(current_user, request)
+    await check_endpoint_rate_limit(
+        "novak_concept_map_auto_layout",
+        identifier,
+        max_requests=30,
+        window_seconds=60,
+    )
+    await assert_collab_blocks_canvas_ai(req.diagram_id, current_user)
+
+    raw_nodes_val = req.spec.get("nodes")
+    raw_nodes: list[Any] = raw_nodes_val if isinstance(raw_nodes_val, list) else []
+    if len(raw_nodes) > _MAX_NODES_FOR_CHAT_EDIT:
+        raise HTTPException(status_code=400, detail="Concept map is too large to auto-layout")
+
+    user_id = current_user.id if current_user and hasattr(current_user, "id") else None
+    organization_id = (
+        getattr(current_user, "organization_id", None)
+        if current_user and hasattr(current_user, "id")
+        else None
+    )
+
+    dispatch_kwargs: dict[str, Any] = {
+        "endpoint_path": "/api/novak-concept-map/auto-layout",
+    }
+    if user_id is not None:
+        dispatch_kwargs["user_id"] = user_id
+    if organization_id is not None:
+        dispatch_kwargs["organization_id"] = organization_id
+
+    try:
+        result = await run_novak_canvas_relayout(
+            req.spec,
+            measured_dims=req.measured_dims,
+            mode=req.mode,
+            fold_shared_phrases=req.fold_shared_phrases,
+            language=req.language,
+            model=(req.model or "qwen").strip() or "qwen",
+            dispatch_kwargs=dispatch_kwargs,
+        )
+    except LLMServiceError as exc:
+        if is_passthrough_llm_error(exc):
+            raise_http_for_llm_error(exc)
+        logger.warning("novak_concept_map_auto_layout LLM error: %s", exc)
+        raise_http_for_llm_error(exc)
+    except LLM_CALL_FAILURES as exc:
+        logger.warning("novak_concept_map_auto_layout call failure: %s", exc)
+        raise HTTPException(status_code=502, detail="Concept map auto-layout LLM request failed") from exc
+
+    return {
+        "success": result.success,
+        "mutated": result.mutated,
+        "spec": result.spec,
+        "summary": result.summary.to_dict(),
     }

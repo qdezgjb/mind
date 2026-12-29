@@ -77,6 +77,7 @@ const flowMapOrientation = computed(
 const isTreeMap = computed(() => props.data.diagramType === 'tree_map')
 const isBraceMap = computed(() => props.data.diagramType === 'brace_map')
 const isMultiFlowMap = computed(() => props.data.diagramType === 'multi_flow_map')
+const isCausalLoopBanner = computed(() => props.data.diagramType === 'causal_loop_diagram')
 
 const isTopicAutoCompleteGlowing = computed(() => isWholeDiagramGenerating.value)
 
@@ -241,6 +242,20 @@ const nodeStyle = computed(() => {
     }
   }
 
+  if (isCausalLoopBanner.value) {
+    const targetW =
+      typeof props.data.style?.width === 'number' && props.data.style.width >= 240
+        ? Math.min(700, Math.round(props.data.style.width))
+        : null
+    return {
+      ...shapedStyle,
+      ...(targetW !== null
+        ? { width: `${targetW}px`, minWidth: `${targetW}px` }
+        : { width: 'fit-content', minWidth: '320px' }),
+      maxWidth: '700px',
+    }
+  }
+
   return shapedStyle
 })
 
@@ -256,6 +271,9 @@ const topicRingBorderRadius = computed(() => {
 })
 
 const topicMaxWidth = computed(() => {
+  if (isCausalLoopBanner.value) {
+    return '652px'
+  }
   const label = labelWithNodeIcon(
     diagramStore.data,
     props.id,

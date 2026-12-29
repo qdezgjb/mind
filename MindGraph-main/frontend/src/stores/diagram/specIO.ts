@@ -614,6 +614,29 @@ export function useSpecIOSlice(ctx: DiagramContext) {
         spec.focus_question = fq.trim()
       }
     }
+    if (ctx.type.value === 'causal_loop_diagram') {
+      if (typeof dataRecord.dynamic_question === 'string' && dataRecord.dynamic_question.trim()) {
+        spec.dynamic_question = dataRecord.dynamic_question.trim()
+      }
+      if (typeof dataRecord.archetype === 'string' && dataRecord.archetype.trim()) {
+        spec.archetype = dataRecord.archetype.trim()
+      }
+      if (typeof dataRecord.domain === 'string' && dataRecord.domain.trim()) {
+        spec.domain = dataRecord.domain.trim()
+      }
+      if (typeof dataRecord.cld_polarity_mode === 'string') {
+        spec.cld_polarity_mode = dataRecord.cld_polarity_mode
+      }
+      if (typeof dataRecord.cld_loop_badge_style === 'string') {
+        spec.cld_loop_badge_style = dataRecord.cld_loop_badge_style
+      }
+      if (typeof dataRecord.cld_node_style_preset === 'string') {
+        spec.cld_node_style_preset = dataRecord.cld_node_style_preset
+      }
+      if (Array.isArray(dataRecord.cld_loops)) {
+        spec.cld_loops = dataRecord.cld_loops
+      }
+    }
     if (ctx.type.value === 'mindmap' || ctx.type.value === 'mind_map') {
       const canvasMode = resolveSessionMindMapCanvasMode(ctx.mindMapCanvasMode.value)
       snapshotMindMapCanvasBucket(ctx.data.value, canvasMode)

@@ -11,6 +11,7 @@ export type DiagramFitChromeInsetsInput = {
   /** New-canvas ribbon: title + tools + status bar sit in page flow, not over Vue Flow. */
   ribbonChrome: boolean
   conceptMap: boolean
+  causalLoopDiagram?: boolean
   treeMapAltDims: boolean
   presentationRailVisible: boolean
 }
@@ -41,7 +42,10 @@ export function resolveDiagramFitChromeInsetsPx(
   }
 }
 
-export function diagramHasTreeMapAlternativeDimensions(type: string | null, data: unknown): boolean {
+export function diagramHasTreeMapAlternativeDimensions(
+  type: string | null,
+  data: unknown
+): boolean {
   if (type !== 'tree_map' || !data || typeof data !== 'object') return false
   if (!('alternative_dimensions' in data)) return false
   const altDims = (data as { alternative_dimensions?: unknown }).alternative_dimensions
@@ -50,7 +54,14 @@ export function diagramHasTreeMapAlternativeDimensions(type: string | null, data
 
 function resolveFitTopPx(input: DiagramFitChromeInsetsInput): number {
   if (input.ribbonChrome) {
+    if (input.causalLoopDiagram) {
+      // Reserve vertical breathing room below the floating CausalLoopToolbarOverlay bar.
+      return FIT_PADDING.STANDARD_PX + 68
+    }
     return FIT_PADDING.STANDARD_PX
+  }
+  if (input.causalLoopDiagram) {
+    return FIT_PADDING.TOP_UI_HEIGHT_PX + 68
   }
   if (input.conceptMap) {
     return FIT_PADDING.TOP_UI_HEIGHT_PX + FIT_PADDING.MAIN_TOPIC_MENU_ICON_PX
@@ -60,6 +71,9 @@ function resolveFitTopPx(input: DiagramFitChromeInsetsInput): number {
 
 function resolveFitBottomPx(input: DiagramFitChromeInsetsInput): number {
   const base = input.ribbonChrome ? FIT_PADDING.STANDARD_PX : FIT_PADDING.BOTTOM_UI_HEIGHT_PX
+  if (input.causalLoopDiagram) {
+    return base + 12
+  }
   if (!input.treeMapAltDims) {
     return base
   }

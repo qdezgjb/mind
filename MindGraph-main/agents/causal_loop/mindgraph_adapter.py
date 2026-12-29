@@ -224,6 +224,20 @@ def to_mindgraph_cld_spec(
                     "x": egeom.curve_offset_x if egeom else 0.0,
                     "y": egeom.curve_offset_y if egeom else 0.0,
                 },
+                "cldLayout": (
+                    {
+                        "polarityT": egeom.polarity_t,
+                        "polaritySide": egeom.polarity_side,
+                        "polarityDist": egeom.polarity_dist,
+                        "delayT": egeom.delay_t,
+                        "delaySide": egeom.delay_side,
+                        "delayDist": egeom.delay_dist,
+                        "sourcePortOffset": egeom.source_port_offset,
+                        "targetPortOffset": egeom.target_port_offset,
+                    }
+                    if egeom
+                    else None
+                ),
                 "polarity": lk.polarity,
                 "hasDelay": lk.has_delay,
                 "delayType": lk.delay_type,

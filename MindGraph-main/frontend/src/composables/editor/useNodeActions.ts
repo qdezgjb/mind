@@ -9,6 +9,11 @@
  */
 import { onMounted, onUnmounted } from 'vue'
 
+import {
+  addCausalVariableNode,
+  deleteCausalLink,
+  recomputeCausalLoopsOnCanvas,
+} from '@/composables/causalLoop/useCausalLoopState'
 import { eventBus } from '@/composables/core/useEventBus'
 import { useLanguage } from '@/composables/core/useLanguage'
 import { useNotifications } from '@/composables/core/useNotifications'
@@ -109,7 +114,7 @@ export function registerDiagramNodeActionEventBus(
 export function useNodeActions(options: UseNodeActionsOptions = {}) {
   const opts = { ...DEFAULT_NODE_ACTIONS_OPTIONS, ...options }
   const diagramStore = useDiagramSession()
-  const { t } = useLanguage()
+  const { t, currentLanguage } = useLanguage()
   const notify = useNotifications()
   const label = (key: string, named?: Record<string, unknown>): InsertLabel =>
     diagramInsertLabel(diagramStore.data?.languages, key, named)
@@ -460,6 +465,19 @@ export function useNodeActions(options: UseNodeActionsOptions = {}) {
       return
     }
 
+    if (diagramType === 'causal_loop_diagram') {
+      const isZh = String(currentLanguage.value || 'zh').startsWith('zh')
+      const addedId = addCausalVariableNode(
+        undefined,
+        isZh ? '新变量' : 'New Variable',
+        'endogenous'
+      )
+      if (addedId) {
+        notify.successKey('canvas.toolbar.nodeAddedGeneric')
+      }
+      return
+    }
+
     notify.infoKey('canvas.toolbar.addNodeInDevelopment')
   }
 
@@ -512,6 +530,11 @@ export function useNodeActions(options: UseNodeActionsOptions = {}) {
     const selectedNodesArray = [...diagramStore.selectedNodes]
     if (selectedNodesArray.length === 0) {
       const selectedConnId = diagramStore.selectedConnectionId
+      if (selectedConnId && diagramType === 'causal_loop_diagram') {
+        const isZh = String(currentLanguage.value || 'zh').startsWith('zh')
+        deleteCausalLink(selectedConnId, isZh)
+        return
+      }
       if (selectedConnId && diagramStore.removeConceptMapConnection(selectedConnId)) {
         return
       }
@@ -661,6 +684,22 @@ export function useNodeActions(options: UseNodeActionsOptions = {}) {
       if (deleted > 0) {
         diagramStore.clearSelection()
         diagramStore.pushHistory(t('canvas.toolbar.deleteNodesHistory'))
+        notify.successKey('canvas.toolbar.deletedNodes', { count: deleted })
+      } else {
+        notify.warningKey('canvas.toolbar.cannotDeleteSelected')
+      }
+      return
+    }
+
+    if (diagramType === 'causal_loop_diagram') {
+      let deleted = 0
+      for (const nodeId of selectedNodesArray) {
+        if (diagramStore.removeNode(nodeId)) deleted++
+      }
+      if (deleted > 0) {
+        diagramStore.clearSelection()
+        const isZh = String(currentLanguage.value || 'zh').startsWith('zh')
+        recomputeCausalLoopsOnCanvas(isZh)
         notify.successKey('canvas.toolbar.deletedNodes', { count: deleted })
       } else {
         notify.warningKey('canvas.toolbar.cannotDeleteSelected')

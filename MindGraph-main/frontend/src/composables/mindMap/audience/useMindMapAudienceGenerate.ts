@@ -1,6 +1,7 @@
 /**
  * Mind-map AI generate — 专业程度 instructions, not classic 学段.
  */
+import { openCausalLoopGenerateModal } from '@/composables/causalLoop/useCausalLoopGenerate'
 import { useCollabGuestAiGate } from '@/composables/collab/useCollabGuestAiGate'
 import { useLanguage } from '@/composables/core/useLanguage'
 import { useNotifications } from '@/composables/core/useNotifications'
@@ -36,6 +37,10 @@ export function useMindMapAudienceGenerate() {
   }): Promise<void> {
     if (diagramStore.type === 'concept_map') {
       openNovakConceptMapGenerateModal()
+      return
+    }
+    if (diagramStore.type === 'causal_loop_diagram') {
+      openCausalLoopGenerateModal()
       return
     }
     if (!authStore.isAuthenticated) {

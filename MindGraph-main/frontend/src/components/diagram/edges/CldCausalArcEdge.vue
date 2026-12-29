@@ -52,6 +52,22 @@ const loopIds = computed<string[]>(() =>
   Array.isArray(props.data?.loopIds) ? (props.data.loopIds as string[]) : []
 )
 
+interface CldEdgeLayoutHints {
+  polarityT?: number
+  polaritySide?: number
+  polarityDist?: number
+  delayT?: number
+  delaySide?: number
+  delayDist?: number
+  sourcePortOffset?: number
+  targetPortOffset?: number
+}
+
+const cldLayout = computed<CldEdgeLayoutHints | null>(() => {
+  const raw = props.data?.cldLayout
+  return raw && typeof raw === 'object' ? (raw as CldEdgeLayoutHints) : null
+})
+
 const isDimmed = computed(() => {
   const active = activeSpotlightLoopId.value
   if (!active) return false
@@ -120,6 +136,64 @@ function evalQuadTangent(
   return { x: dx / len, y: dy / len }
 }
 
+function isInsideRoundedRect(
+  pt: { x: number; y: number },
+  cx: number,
+  cy: number,
+  w: number,
+  h: number,
+  pad = 3,
+  radius = 10
+): boolean {
+  const hw = w / 2 + pad
+  const hh = h / 2 + pad
+  const r = Math.min(radius + pad, hw, hh)
+  const dx = Math.abs(pt.x - cx)
+  const dy = Math.abs(pt.y - cy)
+  if (dx > hw || dy > hh) return false
+  const ix = Math.max(0, dx - (hw - r))
+  const iy = Math.max(0, dy - (hh - r))
+  return ix * ix + iy * iy <= r * r
+}
+
+function applyPortAnchorOffset(
+  center: { x: number; y: number },
+  w: number,
+  h: number,
+  other: { x: number; y: number },
+  portOffset: number
+): { x: number; y: number } {
+  if (Math.abs(portOffset) <= 0.1) return center
+  const dx = other.x - center.x
+  const dy = other.y - center.y
+  if (Math.abs(dx) / Math.max(1, w) >= Math.abs(dy) / Math.max(1, h)) {
+    const ny = Math.max(center.y - h / 2 + 8, Math.min(center.y + h / 2 - 8, center.y + portOffset))
+    return { x: center.x, y: ny }
+  }
+  const nx = Math.max(center.x - w / 2 + 14, Math.min(center.x + w / 2 - 14, center.x + portOffset))
+  return { x: nx, y: center.y }
+}
+
+function subdivideQuad(
+  p0: { x: number; y: number },
+  pc: { x: number; y: number },
+  p1: { x: number; y: number },
+  t0: number,
+  t1: number
+): { p0: { x: number; y: number }; pc: { x: number; y: number }; p1: { x: number; y: number } } {
+  const q0 = evalQuad(p0, pc, p1, t0)
+  const q1 = evalQuad(p0, pc, p1, t1)
+  const mid = evalQuad(p0, pc, p1, (t0 + t1) / 2)
+  return {
+    p0: q0,
+    pc: {
+      x: 2 * mid.x - (q0.x + q1.x) / 2,
+      y: 2 * mid.y - (q0.y + q1.y) / 2,
+    },
+    p1: q1,
+  }
+}
+
 const arcGeometry = computed(() => {
   const srcNode = vfNodes.value.find((n) => n.id === props.source)
   const tgtNode = vfNodes.value.find((n) => n.id === props.target)
@@ -128,6 +202,10 @@ const arcGeometry = computed(() => {
   const sh = srcNode?.dimensions?.height || Number(srcNode?.data?.style?.height) || 48
   const tw = tgtNode?.dimensions?.width || Number(tgtNode?.data?.style?.width) || 148
   const th = tgtNode?.dimensions?.height || Number(tgtNode?.data?.style?.height) || 48
+  const srcRadius =
+    Number(srcNode?.data?.style?.borderRadius) || (srcNode?.data?.cldRole === 'core' ? 12 : 10)
+  const tgtRadius =
+    Number(tgtNode?.data?.style?.borderRadius) || (tgtNode?.data?.cldRole === 'core' ? 12 : 10)
 
   const sc = srcNode
     ? { x: srcNode.position.x + sw / 2, y: srcNode.position.y + sh / 2 }
@@ -136,77 +214,212 @@ const arcGeometry = computed(() => {
     ? { x: tgtNode.position.x + tw / 2, y: tgtNode.position.y + th / 2 }
     : { x: props.targetX, y: props.targetY }
 
-  const chordMid = { x: (sc.x + tc.x) / 2, y: (sc.y + tc.y) / 2 }
+  const hints = dragOffset.value ? null : cldLayout.value
+  const srcPortOff = Number(hints?.sourcePortOffset ?? 0)
+  const tgtPortOff = Number(hints?.targetPortOffset ?? 0)
+  const p0Anchor = applyPortAnchorOffset(sc, sw, sh, tc, srcPortOff)
+  const p1Anchor = applyPortAnchorOffset(tc, tw, th, sc, tgtPortOff)
+
+  const chordMid = { x: (p0Anchor.x + p1Anchor.x) / 2, y: (p0Anchor.y + p1Anchor.y) / 2 }
   const offset = dragOffset.value ?? props.data?.curveOffset ?? { x: 0, y: 0 }
 
-  // Quadratic control point so curve passes smoothly through apex = chordMid + offset
+  // Full center-to-center quadratic Bézier passing smoothly through apex = chordMid + offset
   const apex = { x: chordMid.x + offset.x, y: chordMid.y + offset.y }
   const rawControl = {
     x: 2 * apex.x - chordMid.x,
     y: 2 * apex.y - chordMid.y,
   }
 
-  // Clip ends smoothly along tangent direction toward the control point
-  const start = clipSegmentToRect(sc.x, sc.y, sw, sh, rawControl.x, rawControl.y, 4)
-  const end = clipSegmentToRect(tc.x, tc.y, tw, th, rawControl.x, rawControl.y, 7)
+  // Exact de Casteljau clipping against source & target rounded boxes (guarantees curve never hooks back inside cards)
+  const steps = 48
+  let lastInSrc = 0
+  for (let i = 0; i < steps; i++) {
+    if (
+      isInsideRoundedRect(
+        evalQuad(p0Anchor, rawControl, p1Anchor, i / steps),
+        sc.x,
+        sc.y,
+        sw,
+        sh,
+        3,
+        srcRadius
+      )
+    ) {
+      lastInSrc = i
+    }
+  }
+  let lo = lastInSrc / steps
+  let hi = Math.min(1, (lastInSrc + 1) / steps)
+  for (let iter = 0; iter < 14; iter++) {
+    const midT = (lo + hi) / 2
+    if (
+      isInsideRoundedRect(
+        evalQuad(p0Anchor, rawControl, p1Anchor, midT),
+        sc.x,
+        sc.y,
+        sw,
+        sh,
+        3,
+        srcRadius
+      )
+    ) {
+      lo = midT
+    } else {
+      hi = midT
+    }
+  }
+  const tStart = hi
 
-  const control = {
-    x: 2 * apex.x - (start.x + end.x) / 2,
-    y: 2 * apex.y - (start.y + end.y) / 2,
+  let firstInTgt = steps
+  const span = Math.max(1e-4, 1 - tStart)
+  for (let j = 1; j <= steps; j++) {
+    const tj = tStart + (j / steps) * span
+    if (
+      isInsideRoundedRect(
+        evalQuad(p0Anchor, rawControl, p1Anchor, tj),
+        tc.x,
+        tc.y,
+        tw,
+        th,
+        4,
+        tgtRadius
+      )
+    ) {
+      firstInTgt = j
+      break
+    }
+  }
+  lo = tStart + (Math.max(0, firstInTgt - 1) / steps) * span
+  hi = tStart + (firstInTgt / steps) * span
+  for (let iter = 0; iter < 14; iter++) {
+    const midT = (lo + hi) / 2
+    if (
+      isInsideRoundedRect(
+        evalQuad(p0Anchor, rawControl, p1Anchor, midT),
+        tc.x,
+        tc.y,
+        tw,
+        th,
+        4,
+        tgtRadius
+      )
+    ) {
+      hi = midT
+    } else {
+      lo = midT
+    }
+  }
+  const tEnd = lo
+
+  let start: { x: number; y: number }
+  let control: { x: number; y: number }
+  let end: { x: number; y: number }
+  if (tEnd <= tStart + 0.015) {
+    start = clipSegmentToRect(sc.x, sc.y, sw, sh, tc.x, tc.y, 3)
+    end = clipSegmentToRect(tc.x, tc.y, tw, th, sc.x, sc.y, 4)
+    control = { x: (start.x + end.x) / 2, y: (start.y + end.y) / 2 }
+  } else {
+    const vis = subdivideQuad(p0Anchor, rawControl, p1Anchor, tStart, tEnd)
+    start = vis.p0
+    control = vis.pc
+    end = vis.p1
   }
 
-  const pathD = `M ${start.x.toFixed(1)} ${start.y.toFixed(1)} Q ${control.x.toFixed(1)} ${control.y.toFixed(1)} ${end.x.toFixed(1)} ${end.y.toFixed(1)}`
+  const fullPathD = `M ${start.x.toFixed(1)} ${start.y.toFixed(1)} Q ${control.x.toFixed(1)} ${control.y.toFixed(1)} ${end.x.toFixed(1)} ${end.y.toFixed(1)}`
 
-  // Arrowhead triangle aligned with end tangent
-  const endTan = evalQuadTangent(start, control, end, 0.99)
+  // Exact tangent at the arrow tip (t = 1.0) so arrowhead aligns cleanly with curve trajectory
+  const endTan = evalQuadTangent(start, control, end, 1)
   const arrowLen = 11.5
-  const arrowHalfW = 5.4
+  const arrowHalfW = 5.0
+  const arrowNotch = 2.2
   const baseX = end.x - endTan.x * arrowLen
   const baseY = end.y - endTan.y * arrowLen
+  const notchX = end.x - endTan.x * (arrowLen - arrowNotch)
+  const notchY = end.y - endTan.y * (arrowLen - arrowNotch)
   const perpX = -endTan.y
   const perpY = endTan.x
-  const arrowPoints = `${end.x.toFixed(1)},${end.y.toFixed(1)} ${(baseX + perpX * arrowHalfW).toFixed(1)},${(baseY + perpY * arrowHalfW).toFixed(1)} ${(baseX - perpX * arrowHalfW).toFixed(1)},${(baseY - perpY * arrowHalfW).toFixed(1)}`
+  const arrowPoints = `${end.x.toFixed(1)},${end.y.toFixed(1)} ${(baseX + perpX * arrowHalfW).toFixed(1)},${(baseY + perpY * arrowHalfW).toFixed(1)} ${notchX.toFixed(1)},${notchY.toFixed(1)} ${(baseX - perpX * arrowHalfW).toFixed(1)},${(baseY - perpY * arrowHalfW).toFixed(1)}`
 
-  // Midpoint (t = 0.5) for delay || mark & curve handle
+  // Retract visible stroke cleanly inside the arrowhead body via de Casteljau so zero line pokes past the sharp tip
+  let visLen = 0
+  let prevPt = start
+  for (let k = 1; k <= 12; k++) {
+    const pt = evalQuad(start, control, end, k / 12)
+    visLen += Math.hypot(pt.x - prevPt.x, pt.y - prevPt.y)
+    prevPt = pt
+  }
+  const retractDist = Math.min(arrowLen - arrowNotch - 1.8, visLen * 0.45)
+  let sLo = 0
+  let sHi = 1
+  for (let iter = 0; iter < 14; iter++) {
+    const midU = (sLo + sHi) / 2
+    const pt = evalQuad(start, control, end, midU)
+    if (Math.hypot(end.x - pt.x, end.y - pt.y) > retractDist) {
+      sLo = midU
+    } else {
+      sHi = midU
+    }
+  }
+  const strokeCurve = subdivideQuad(start, control, end, 0, Math.max(0.05, sLo))
+  const pathD = `M ${strokeCurve.p0.x.toFixed(1)} ${strokeCurve.p0.y.toFixed(1)} Q ${strokeCurve.pc.x.toFixed(1)} ${strokeCurve.pc.y.toFixed(1)} ${strokeCurve.p1.x.toFixed(1)} ${strokeCurve.p1.y.toFixed(1)}`
+
+  // Midpoint (t = 0.5) for bend handle; delay mark uses collision-free delayT when available
   const midPt = evalQuad(start, control, end, 0.5)
-  const midTan = evalQuadTangent(start, control, end, 0.5)
-  const midPerp = { x: -midTan.y, y: midTan.x }
+  const delayT = typeof hints?.delayT === 'number' ? hints.delayT : 0.5
+  const delayPt = evalQuad(start, control, end, delayT)
+  const delayTan = evalQuadTangent(start, control, end, delayT)
+  const delayPerp = { x: -delayTan.y, y: delayTan.x }
 
-  // Delay double-slash lines orthogonal to curve at t = 0.5
+  // Delay double-slash lines orthogonal to curve at delayT
   const slashGap = 3.8
   const slashHalf = 8.5
-  const s1c = { x: midPt.x - midTan.x * slashGap, y: midPt.y - midTan.y * slashGap }
-  const s2c = { x: midPt.x + midTan.x * slashGap, y: midPt.y + midTan.y * slashGap }
+  const s1c = { x: delayPt.x - delayTan.x * slashGap, y: delayPt.y - delayTan.y * slashGap }
+  const s2c = { x: delayPt.x + delayTan.x * slashGap, y: delayPt.y + delayTan.y * slashGap }
   const delaySlash1 = {
-    x1: s1c.x - midPerp.x * slashHalf,
-    y1: s1c.y - midPerp.y * slashHalf,
-    x2: s1c.x + midPerp.x * slashHalf,
-    y2: s1c.y + midPerp.y * slashHalf,
+    x1: s1c.x - delayPerp.x * slashHalf,
+    y1: s1c.y - delayPerp.y * slashHalf,
+    x2: s1c.x + delayPerp.x * slashHalf,
+    y2: s1c.y + delayPerp.y * slashHalf,
   }
   const delaySlash2 = {
-    x1: s2c.x - midPerp.x * slashHalf,
-    y1: s2c.y - midPerp.y * slashHalf,
-    x2: s2c.x + midPerp.x * slashHalf,
-    y2: s2c.y + midPerp.y * slashHalf,
+    x1: s2c.x - delayPerp.x * slashHalf,
+    y1: s2c.y - delayPerp.y * slashHalf,
+    x2: s2c.x + delayPerp.x * slashHalf,
+    y2: s2c.y + delayPerp.y * slashHalf,
   }
 
-  // Polarity badge near arrowhead (t = 0.80) pushed cleanly to outer side of curve
-  const polPt = evalQuad(start, control, end, 0.80)
-  const polTan = evalQuadTangent(start, control, end, 0.80)
+  // Delay chip offset along curve outer normal (never hardcoded upward!)
+  const delayOutDot = delayPerp.x * offset.x + delayPerp.y * offset.y
+  const defaultDelaySide = Math.abs(delayOutDot) < 1e-3 ? 1 : delayOutDot >= 0 ? 1 : -1
+  const delaySide = typeof hints?.delaySide === 'number' ? hints.delaySide : defaultDelaySide
+  const delayDist = typeof hints?.delayDist === 'number' ? hints.delayDist : 22
+  const delayChipPos = {
+    x: delayPt.x + delaySide * delayPerp.x * delayDist,
+    y: delayPt.y + delaySide * delayPerp.y * delayDist,
+  }
+
+  // Polarity badge centered near arc midpoint (using collision-free polarityT/Side/Dist when available)
+  const polT = typeof hints?.polarityT === 'number' ? hints.polarityT : 0.5
+  const polPt = evalQuad(start, control, end, polT)
+  const polTan = evalQuadTangent(start, control, end, polT)
   const polPerp = { x: -polTan.y, y: polTan.x }
   const outDot = polPerp.x * offset.x + polPerp.y * offset.y
-  const outSign = Math.abs(outDot) < 1e-3 ? 1 : outDot >= 0 ? 1 : -1
+  const defaultPolSide = Math.abs(outDot) < 1e-3 ? 1 : outDot >= 0 ? 1 : -1
+  const polSide = typeof hints?.polaritySide === 'number' ? hints.polaritySide : defaultPolSide
+  const polDist = typeof hints?.polarityDist === 'number' ? hints.polarityDist : 17
   const polarityPos = {
-    x: polPt.x + outSign * polPerp.x * 16,
-    y: polPt.y + outSign * polPerp.y * 16,
+    x: polPt.x + polSide * polPerp.x * polDist,
+    y: polPt.y + polSide * polPerp.y * polDist,
   }
 
   return {
     pathD,
+    fullPathD,
     arrowPoints,
     chordMid,
     midPt,
     polarityPos,
+    delayChipPos,
     delaySlash1,
     delaySlash2,
   }
@@ -279,7 +492,7 @@ function startBendDrag(event: PointerEvent): void {
   >
     <!-- Wide invisible hit target for easy click/hover -->
     <path
-      :d="arcGeometry.pathD"
+      :d="arcGeometry.fullPathD"
       fill="none"
       stroke="transparent"
       stroke-width="18"
@@ -304,13 +517,21 @@ function startBendDrag(event: PointerEvent): void {
       :stroke="strokeColor"
       :stroke-width="selected || isHighlighted ? 2.9 : 2.2"
       stroke-linecap="round"
+      class="cld-arc-path"
     />
 
     <!-- Crisp filled arrowhead -->
-    <polygon :points="arcGeometry.arrowPoints" :fill="strokeColor" />
+    <polygon
+      :points="arcGeometry.arrowPoints"
+      :fill="strokeColor"
+      class="cld-arc-arrow"
+    />
 
     <!-- Time delay double-slash || perpendicular to curve at midpoint -->
-    <g v-if="hasDelay" class="cld-delay-mark">
+    <g
+      v-if="hasDelay"
+      class="cld-delay-mark"
+    >
       <line
         :x1="arcGeometry.delaySlash1.x1"
         :y1="arcGeometry.delaySlash1.y1"
@@ -342,6 +563,8 @@ function startBendDrag(event: PointerEvent): void {
         'cld-polarity-badge--neg': polarity === '-',
         'cld-polarity-badge--dimmed': isDimmed,
       }"
+      :data-flow-x="arcGeometry.polarityPos.x"
+      :data-flow-y="arcGeometry.polarityPos.y"
       :style="{
         transform: `translate(-50%, -50%) translate(${arcGeometry.polarityPos.x}px, ${arcGeometry.polarityPos.y}px)`,
       }"
@@ -355,13 +578,15 @@ function startBendDrag(event: PointerEvent): void {
       {{ polarityDisplayText }}
     </button>
 
-    <!-- Delay subtle caption when delay is present -->
+    <!-- Delay subtle caption positioned along collision-free outer normal -->
     <div
       v-if="hasDelay && (delayLabel || delayType !== 'none') && !selected"
       class="cld-delay-chip nodrag nopan"
       :class="{ 'cld-polarity-badge--dimmed': isDimmed }"
+      :data-flow-x="arcGeometry.delayChipPos.x"
+      :data-flow-y="arcGeometry.delayChipPos.y"
       :style="{
-        transform: `translate(-50%, calc(-50% - 18px)) translate(${arcGeometry.midPt.x}px, ${arcGeometry.midPt.y}px)`,
+        transform: `translate(-50%, -50%) translate(${arcGeometry.delayChipPos.x}px, ${arcGeometry.delayChipPos.y}px)`,
       }"
       :title="mechanism || undefined"
     >
@@ -383,7 +608,10 @@ function startBendDrag(event: PointerEvent): void {
         @pointerdown="startBendDrag"
       />
 
-      <div class="cld-edge-toolbar" @click.stop>
+      <div
+        class="cld-edge-toolbar"
+        @click.stop
+      >
         <button
           type="button"
           class="cld-tb-btn"
@@ -421,7 +649,10 @@ function startBendDrag(event: PointerEvent): void {
         </button>
       </div>
 
-      <div v-if="mechanism" class="cld-edge-mechanism">
+      <div
+        v-if="mechanism"
+        class="cld-edge-mechanism"
+      >
         {{ mechanism }}
       </div>
     </div>
@@ -434,7 +665,10 @@ function startBendDrag(event: PointerEvent): void {
         transform: `translate(-50%, calc(-100% - 14px)) translate(${arcGeometry.midPt.x}px, ${arcGeometry.midPt.y}px)`,
       }"
     >
-      <span class="cld-hover-pol" :class="polarity === '+' ? 'is-pos' : 'is-neg'">
+      <span
+        class="cld-hover-pol"
+        :class="polarity === '+' ? 'is-pos' : 'is-neg'"
+      >
         {{ polarity === '+' ? '+' : '−' }}
       </span>
       <span>{{ mechanism }}</span>
@@ -472,7 +706,9 @@ function startBendDrag(event: PointerEvent): void {
   justify-content: center;
   cursor: pointer;
   box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
-  transition: transform 0.14s ease, opacity 0.2s ease;
+  transition:
+    transform 0.14s ease,
+    opacity 0.2s ease;
   z-index: 4;
 }
 

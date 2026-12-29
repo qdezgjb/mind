@@ -265,6 +265,7 @@ export function connectionToVueFlowEdge(
       mechanism: connection.mechanism,
       strength: connection.strength,
       loopIds: connection.loopIds,
+      cldLayout: connection.cldLayout ?? undefined,
     },
   }
 }

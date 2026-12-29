@@ -19,6 +19,7 @@ export const VALID_DIAGRAM_TYPES: DiagramType[] = [
   'brace_map',
   'multi_flow_map',
   'concept_map',
+  'causal_loop_diagram',
   'mindmap',
   'mind_map',
   'diagram',

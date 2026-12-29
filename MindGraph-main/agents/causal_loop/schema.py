@@ -168,10 +168,18 @@ class CldNodeGeometry:
 
 @dataclass(frozen=True)
 class CldEdgeGeometry:
-    """Quadratic arc apex offset from chord midpoint (in flow coordinates)."""
+    """Quadratic arc offset, port fanning, and collision-free label anchors (flow coords)."""
 
     curve_offset_x: float
     curve_offset_y: float
+    polarity_t: float = 0.50
+    polarity_side: float = 1.0
+    polarity_dist: float = 17.0
+    delay_t: float = 0.50
+    delay_side: float = 1.0
+    delay_dist: float = 22.0
+    source_port_offset: float = 0.0
+    target_port_offset: float = 0.0
 
 
 @dataclass(frozen=True)

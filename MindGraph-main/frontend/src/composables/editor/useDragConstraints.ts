@@ -288,9 +288,11 @@ export function useDragConstraints(options: UseDragConstraintsOptions = {}) {
       return false
     }
 
-    // Topic nodes are not draggable except in concept_map
+    // Topic nodes are not draggable except in concept_map and causal_loop_diagram
     if (node.data?.nodeType === 'topic') {
-      return node.data?.diagramType === 'concept_map'
+      return (
+        node.data?.diagramType === 'concept_map' || node.data?.diagramType === 'causal_loop_diagram'
+      )
     }
 
     // Check the node's draggable property

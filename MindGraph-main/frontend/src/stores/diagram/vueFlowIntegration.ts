@@ -285,7 +285,9 @@ export function useVueFlowIntegrationSlice(ctx: DiagramContext) {
     function toFlowNode(node: DiagramNode): MindGraphNode {
       const vueFlowNode = diagramNodeToVueFlowNode(node, resolvedType)
       vueFlowNode.selected = selected.has(node.id)
-      if (resolvedType !== 'concept_map') vueFlowNode.draggable = false
+      if (resolvedType !== 'concept_map' && resolvedType !== 'causal_loop_diagram') {
+        vueFlowNode.draggable = false
+      }
       if (!imageIds.has(node.id)) return vueFlowNode
       vueFlowNode.width = undefined
       vueFlowNode.height = undefined
@@ -622,6 +624,8 @@ export function useVueFlowIntegrationSlice(ctx: DiagramContext) {
         mechanism: (edge.data?.mechanism as string | undefined) ?? existing?.mechanism,
         strength: (edge.data?.strength as number | undefined) ?? existing?.strength,
         loopIds: (edge.data?.loopIds as string[] | undefined) ?? existing?.loopIds,
+        cldLayout:
+          (edge.data?.cldLayout as Connection['cldLayout'] | undefined) ?? existing?.cldLayout,
       }
       return conn
     })

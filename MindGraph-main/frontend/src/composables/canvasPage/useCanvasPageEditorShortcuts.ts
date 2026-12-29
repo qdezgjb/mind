@@ -136,13 +136,13 @@ export function useCanvasPageEditorShortcuts(options: {
 
   function handleAddNodeKey() {
     if (isTypingInInput()) return
-    if (diagramStore.type === 'concept_map') return
+    if (diagramStore.type === 'concept_map' || diagramStore.type === 'causal_loop_diagram') return
     eventBus.emit('diagram:add_node_requested', {})
   }
 
   function handleAddChildKey() {
     if (isTypingInInput()) return
-    if (diagramStore.type === 'concept_map') return
+    if (diagramStore.type === 'concept_map' || diagramStore.type === 'causal_loop_diagram') return
     if (
       diagramStore.type === 'mindmap' ||
       diagramStore.type === 'mind_map' ||
@@ -188,7 +188,7 @@ export function useCanvasPageEditorShortcuts(options: {
   function handleSpaceEditKey(event: KeyboardEvent) {
     if (event.repeat) return
     if (isTypingInInput()) return
-    if (diagramStore.type === 'concept_map') return
+    if (diagramStore.type === 'concept_map' || diagramStore.type === 'causal_loop_diagram') return
     const selectedId = diagramStore.selectedNodes[0]
     if (!selectedId) return
     eventBus.emit('node:edit_requested', { nodeId: selectedId })

@@ -89,6 +89,23 @@ describe('resolveDiagramFitChromeInsetsPx', () => {
       }).right
     ).toBe(FIT_PADDING.PRESENTATION_SIDE_TOOLBAR_RIGHT_PX)
   })
+
+  it('reserves top toolbar clearance and bottom curve breathing room for causal loop diagrams', () => {
+    expect(
+      resolveDiagramFitChromeInsetsPx({
+        ribbonChrome: true,
+        conceptMap: false,
+        causalLoopDiagram: true,
+        treeMapAltDims: false,
+        presentationRailVisible: false,
+      })
+    ).toEqual({
+      top: FIT_PADDING.STANDARD_PX + 68,
+      right: FIT_PADDING.STANDARD_PX,
+      bottom: FIT_PADDING.STANDARD_PX + 12,
+      left: FIT_PADDING.STANDARD_PX,
+    })
+  })
 })
 
 describe('formatFitPaddingPx', () => {

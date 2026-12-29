@@ -144,6 +144,17 @@ export interface Connection {
   strength?: number
   /** Causal Loop Diagram: IDs of primary loops containing this link. */
   loopIds?: string[]
+  /** Causal Loop Diagram: pre-solved collision-free label & port layout hints. */
+  cldLayout?: {
+    polarityT?: number
+    polaritySide?: number
+    polarityDist?: number
+    delayT?: number
+    delaySide?: number
+    delayDist?: number
+    sourcePortOffset?: number
+    targetPortOffset?: number
+  } | null
 }
 
 /** Styles keyed by stable mind-map path (`topic`, `r/0`, `l/1/2`, …). */
