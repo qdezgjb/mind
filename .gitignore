@@ -2,6 +2,11 @@
 /appendonlydir/
 /dump.rdb
 
+# MindGraph platform codebase is managed in its own Git repo
+# (origin = lycosa9527/MindGraph, mine = qdezgjb/MindGraph)
+/MindGraph/
+/MindGraph-main/
+
 # Environment & secrets (never upload)
 .env
 .env.local

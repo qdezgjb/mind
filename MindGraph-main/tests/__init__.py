@@ -1,1 +1,0 @@
-"""MindGraph automated test suite."""

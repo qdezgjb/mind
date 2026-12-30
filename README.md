@@ -5,8 +5,9 @@
 ## 目录总览
 
 ```text
-concept map/
+mind-main/                             # 外层调研与工作区仓（https://github.com/qdezgjb/mind）
 ├── README.md                          # 本文件：工作区总索引
+├── AGENTS.md                          # Agent 开发与双仓自动同步规范
 ├── concept_map_research/              # 诺瓦克层级概念图（Novak Concept Map）完整调研与评测归档
 │   ├── README.md                      # 概念图调研总览与五阶段路线图
 │   ├── docs/                          # 01–11 理论、布局、开源调研、CmapTools、自动评分与50次评测报告
@@ -18,7 +19,9 @@ concept map/
 │   ├── docs/                          # 01–07 定义与理论、建构与系统基模、评测与自动评分、Schema/布局、AI文献、软件/开源、MindGraph方案
 │   ├── examples/                      # 标准因果循环图 JSON 原型（含多回路、极性、延迟与系统基模）
 │   └── references/                    # 系统动力学与 LLM-CLD 核心参考文献清单
-└── MindGraph-main/                    # MindGraph 平台前后端业务源码（含已上线的诺瓦克概念图全套模块）
+└── MindGraph/                         # 独立 Git 源码仓（已由外层 .gitignore 忽略）
+                                       # - origin: https://github.com/lycosa9527/MindGraph.git（官方主仓）
+                                       # - mine:   https://github.com/qdezgjb/MindGraph.git（个人备份/双设备同步仓）
 ```
 
 ## 快速导航
