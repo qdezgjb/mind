@@ -18,8 +18,8 @@ causal_loop_diagram_research/
 │   ├── 06_software_and_opensource_survey.md        # 6. 主流软件与开源生态剖析（Vensim、Stella、Kumu、Loopy、Insight Maker 及 GitHub 开源项目）
 │   └── 07_mindgraph_end_to_end_solution_and_plan.md# 7. MindGraph 平台端到端技术方案、画布交互规范、定性动态推演与 M1–M5 实施路线图
 ├── examples/
-│   ├── EXAMPLES_CATALOG.md                         # 参考样例与反例图库解析（速查卡 + Vensim 绿证电力市场5环图 + 三羧酸循环反例辨析）
-│   ├── images/                                     # 归档参考正例与反例图片（3 张）
+│   ├── EXAMPLES_CATALOG.md                         # 参考样例与反例图库解析（11 张标准正例 + 1 张速查卡 + 1 张三羧酸循环反例逐环数学验算）
+│   ├── images/                                     # 归档参考正例与反例图片（13 张，含 10 张国际权威开源标准因果循环图）
 │   └── sample_cld_spec.json                        # 跨学科标准 JSON 原型（《全球气候变暖与反照率反馈》《学习投入、焦虑与成绩》）
 └── references/
     ├── REFERENCES.md                               # 经典著作、核心论文、OASIS XMILE 标准与 2024–2026 LLM-CLD 文献清单
