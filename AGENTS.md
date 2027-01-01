@@ -4,7 +4,7 @@
 
 - **平台源码仓库**：`MindGraph/`（已由外层 `.gitignore` 忽略，独立 Git 管理）：
   - `origin` = `https://github.com/lycosa9527/MindGraph.git`（平台官方主仓：拉取最新 `main`、完稿后经用户确认推送提 PR）
-  - `mine` = `https://github.com/qdezgjb/MindGraph.git`（个人备份与双设备中转仓：保存 `main`、`concept-map`、`feat/causal-loop` 等分支）
+  - `mine` = `https://github.com/qdezgjb/MindGraph.git`（个人备份与双设备中转仓：保存 `main`、`concept-map`、`feat/causal-loop`、`feat/local-preview` 等分支）
 - **外层调研工作区仓库**：工作区根目录 `mind-main/`（`origin` = `https://github.com/qdezgjb/mind.git`），仅托管 `concept_map_research/`、`causal_loop_diagram_research/`、PDF、`README.md`、`AGENTS.md` 等调研与规范文件。
 - **禁止修改只读备份**：不要在无 `.git` 的旧目录 `MindGraph-main/` 中做任何开发修改。
 
@@ -32,7 +32,27 @@
    - 上述自动流程**仅执行本地拉取与本地合并**；**未经用户明确要求，严禁执行 `git push`、`git push -f` 或创建 PR**。
    - 若本次对话仅做纯问答或只读代码阅读（不修改代码），无需自动执行 `git merge`。
 
-## 3. 当用户明确要求“上传/同步到我自己的仓库”时
+## 3. 三分支协同与回流规范（`feat/local-preview` 边看边改）
+
+为了在本地同时查看最新官方平台与全部自研功能，同时保持各功能分支干净以便分别向官方提 PR，遵循以下分支分工：
+
+- `main`：纯官方基准分支，只同步 `origin/main`，严禁编写业务代码。
+- `concept-map`：概念图二期独立 PR 分支（自动评分、自动重排、AI 协同共创、流式逐步展示等）。
+- `feat/causal-loop`：因果循环图（CLD）独立 PR 分支。
+- `feat/local-preview`：**本地全量集成预览分支**（`origin/main` + `concept-map` + `feat/causal-loop`），供本地日常启动、完整页面联调和边看边改；**严禁直接将 `feat/local-preview` 向官方提 PR**。
+
+在 `feat/local-preview` 上边看边改并保持模块分离的执行规则：
+
+1. **平时停留在 `feat/local-preview` 联调**：可直接在该分支修改代码并通过前后端热更新在完整页面上验证效果。
+2. **单次提交只改一个模块**：提交前按模块拆开 commit（例如 `feat(concept-map): ...`、`fix(causal-loop): ...`），绝不将概念图与因果循环图的改动混入同一个 commit。
+3. **验证满意后按模块回流**：
+   - 属于概念图的改动 → `git cherry-pick` 回 `concept-map` 分支；
+   - 属于因果循环图的改动 → `git cherry-pick` 回 `feat/causal-loop` 分支；
+   - 若改动涉及双模块共享的公共入口文件（`frontend/src/pages/CanvasPage.vue`、`frontend/src/components.d.ts`、`agents/core/workflow.py`、`agents/core/generate_pipeline.py`、`routers/api/diagram_generation.py`、`models/requests/requests_diagram.py`、`services/diagram/generation_result_cache.py`），回流时**必须审查 `git diff`**，确保只带入目标模块改动、绝不混入另一模块代码。
+4. **保持分支同步**：每当 `origin/main`、`concept-map` 或 `feat/causal-loop` 有更新，将其合并到 `feat/local-preview`；从 `feat/local-preview` 回流提交后，按需把对应独立分支合并回 `feat/local-preview` 对齐记录。
+5. **不污染 PR 分支的本地临时改动**：本地环境临时兼容补丁（如未提交的 Windows 兼容修复）不要混入独立功能分支的业务提交，除非用户明确确认提交。
+
+## 4. 当用户明确要求“上传/同步到我自己的仓库”时
 
 - **上传平台代码**：在 `MindGraph/` 中推送到个人远程 `mine`（例如 `git push mine <当前分支>`，并可视情况同步 `git push mine main`），**不要误推到官方 `origin`**（除非用户明确说要推送到官方仓库）。
 - **上传调研文档/工作区配置**：在外层 `mind-main/` 中提交并推送到 `origin`（`https://github.com/qdezgjb/mind.git`）。
